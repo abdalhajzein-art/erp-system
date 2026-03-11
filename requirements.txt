@@ -15,6 +15,6 @@ pytz
 python-dateutil
 reportlab
 openpyxl
-xlsxwriter
-pillow
+XlsxWriter
+Pillow
 PyJWT
