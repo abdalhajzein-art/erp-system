@@ -17,3 +17,4 @@ reportlab
 openpyxl
 xlsxwriter
 pillow
+PyJWT
