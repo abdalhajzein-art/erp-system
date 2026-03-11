@@ -20,4 +20,4 @@ Pillow
 PyJWT
 fpdf
 arabic-reshaper
-python-bidi
+python-bidi==0.4.2
