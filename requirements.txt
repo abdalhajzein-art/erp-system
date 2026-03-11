@@ -18,3 +18,4 @@ openpyxl
 XlsxWriter
 Pillow
 PyJWT
+fpdf
