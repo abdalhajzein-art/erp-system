@@ -19,3 +19,4 @@ XlsxWriter
 Pillow
 PyJWT
 fpdf
+arabic-reshaper
