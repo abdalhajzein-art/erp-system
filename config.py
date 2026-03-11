@@ -1,24 +1,25 @@
 import os
 
 class Config:
-    BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-    INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
+    SECRET_KEY = os.getenv("SECRET_KEY", "change-me")
 
-    # تأكد أن مجلد instance موجود
-    if not os.path.exists(INSTANCE_DIR):
-        os.makedirs(INSTANCE_DIR)
-
-    DB_PATH = os.path.join(INSTANCE_DIR, "erp.db")
-    SQLALCHEMY_DATABASE_URI = "sqlite:///" + DB_PATH
-
+    # -------------------------
+    # Database (PostgreSQL)
+    # -------------------------
+    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    SECRET_KEY = "super-secret-key-change-me"
-    AUTO_MIGRATE = True
 
-    # إعدادات الإيميل عبر Outlook SMTP
-    MAIL_SERVER = "smtp.gmail.com"
-    MAIL_PORT = 587
+    # -------------------------
+    # Redis (External)
+    # -------------------------
+    REDIS_URL = os.getenv("REDIS_URL")
+
+    # -------------------------
+    # Email (Environment-based)
+    # -------------------------
+    MAIL_SERVER = os.getenv("MAIL_SERVER", "smtp.gmail.com")
+    MAIL_PORT = int(os.getenv("MAIL_PORT", 587))
     MAIL_USE_TLS = True
-    MAIL_USERNAME = "Abd.alhajzein@gmail.com"
-    MAIL_PASSWORD = "ipwnplpacezehnac"
-    MAIL_DEFAULT_SENDER = "Abd.alhajzein@gmail.com"
+    MAIL_USERNAME = os.getenv("MAIL_USERNAME")
+    MAIL_PASSWORD = os.getenv("MAIL_PASSWORD")
+    MAIL_DEFAULT_SENDER = os.getenv("MAIL_DEFAULT_SENDER")

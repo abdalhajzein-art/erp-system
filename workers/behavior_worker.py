@@ -1,20 +1,21 @@
-import sys, os
-sys.path.append(os.path.dirname(os.path.dirname(__file__)))
-
+import os
 import json
 import redis
-from models.user_behavior import UserBehavior
+from app import create_app
 from extensions import db
+from models.user_behavior import UserBehavior
 
-print("🔥 DEBUG: Worker module imported:", __file__)
+# Create Flask app context
+app = create_app()
+app.app_context().push()
 
-r = redis.Redis(host="localhost", port=6379, db=0)
+# Redis connection
+REDIS_URL = os.getenv("REDIS_URL")
+r = redis.Redis.from_url(REDIS_URL)
+
 CHANNEL = "behavior_events"
 
-
 def handle_event(event):
-    print("📥 DEBUG: handle_event called with:", event)
-
     etype = event["type"]
     data = event["data"]
 
@@ -40,27 +41,18 @@ def handle_event(event):
         db.session.add(ub)
         db.session.commit()
 
-        print("💾 DEBUG: Behavior saved to DB")
-
-
 def run():
-    print("🔥 DEBUG: run() started")
-
     pubsub = r.pubsub()
     pubsub.subscribe(CHANNEL)
 
-    print("📡 Behavior Worker is running and listening for events...")
+    print("📡 Worker listening on Redis channel:", CHANNEL)
 
     for message in pubsub.listen():
-        print("📨 DEBUG: Raw message from Redis:", message)
-
         if message["type"] != "message":
             continue
 
         payload = json.loads(message["data"])
         handle_event(payload)
 
-
 if __name__ == "__main__":
-    print("🔥 DEBUG: __main__ executed")
     run()
