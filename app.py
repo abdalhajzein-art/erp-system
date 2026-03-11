@@ -13,6 +13,13 @@ def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
 
+    # -------------------------
+    # DEBUG PRINTS
+    # -------------------------
+    print("DEBUG_DATABASE_URL =", os.getenv("DATABASE_URL"))
+    print("DEBUG_SQLALCHEMY_DATABASE_URI =", os.getenv("SQLALCHEMY_DATABASE_URI"))
+    print("DEBUG_INTERNAL =", os.getenv("DATABASE_URL_INTERNAL"))
+
     # Extensions
     db.init_app(app)
     migrate.init_app(app, db)
@@ -79,4 +86,4 @@ def create_app():
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
