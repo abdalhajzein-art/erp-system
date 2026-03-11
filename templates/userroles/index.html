@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block page_title %}أدوار المستخدمين{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">أدوار المستخدمين</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>المستخدم</th>
+                        <th>البريد</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td data-label="#">{{ user.id }}</td>
+                        <td data-label="المستخدم">{{ user.name }}</td>
+                        <td data-label="البريد">{{ user.email }}</td>
+
+                        <td data-label="إجراءات">
+
+                            {# زر إدارة الأدوار يحتاج USERROLES_ADD وليس VIEW #}
+                            {% if 'USERROLES_ADD' in session.permissions %}
+                                <a href="{{ url_for('userroles.assign', user_id=user.id) }}"
+                                   class="uie-btn small primary">
+                                    إدارة الأدوار
+                                </a>
+                            {% else %}
+                                <span class="text-muted">لا تملك صلاحية الإدارة</span>
+                            {% endif %}
+
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

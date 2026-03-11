@@ -1,0 +1,159 @@
+/* ============================================================
+   CUSTOMER FILTERS — DARK THEME (THEME-CONTROLLED)
+   متوافق 100% مع theme.css بدون !important
+============================================================ */
+
+/* ✅ إغلاق كل البانلز افتراضياً */
+.filter-panel {
+    display: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+/* LABELS */
+.filter-panel label {
+    color: var(--text-soft);
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* INPUTS */
+.filter-panel input,
+.filter-panel select,
+.filter-panel textarea {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.filter-panel input:focus,
+.filter-panel select:focus,
+.filter-panel textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+/* FILTER BAR BUTTONS */
+.uie-filter-bar .uie-btn {
+    background: var(--bg-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.uie-filter-bar .uie-btn:hover {
+    background: var(--bg-card);
+}
+
+/* DYNAMIC FILTERS */
+.dynamic-filter {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+/* FILTER PANEL ACTIONS */
+.filter-panel-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+}
+
+/* ============================================================
+   SEARCHABLE TYPE POPUP — DARK MATTE THEME
+============================================================ */
+
+.uie-type-selector {
+    position: relative;
+    width: 100%;
+}
+
+.uie-type-trigger {
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+
+.uie-type-popup {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    width: 100%;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+
+    padding: 10px;
+    z-index: 99999;
+
+    animation: uieFilterFadeIn 0.15s ease;
+}
+
+.uie-type-popup.hidden {
+    display: none;
+}
+
+.uie-type-search {
+    margin-bottom: 10px;
+}
+
+.uie-type-results {
+    max-height: 260px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+/* GROUP TITLE */
+.uie-type-group-title {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin: 10px 0 6px;
+}
+
+/* OPTION */
+.uie-type-option {
+    padding: 10px 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+    color: var(--text);
+}
+
+.uie-type-option:hover {
+    background: var(--bg-card);
+}
+
+.uie-type-option.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+@keyframes uieFilterFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

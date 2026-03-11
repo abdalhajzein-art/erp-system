@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block page_title %}تقرير المنتجات{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">تقرير المنتجات</div>
+
+<!-- أزرار التصدير -->
+<div class="header-actions space-md" style="display:flex; justify-content:space-between; align-items:center;">
+    <div></div>
+
+    <div style="display:flex; gap:10px;">
+
+        <!-- زر PDF -->
+        <a href="/items/report/pdf?type={{ selected_type }}&behavior={{ selected_behavior }}&status={{ selected_status }}"
+           class="uie-btn secondary">
+            تصدير PDF
+        </a>
+
+        <!-- زر Excel -->
+        <button class="uie-btn primary"
+                onclick="exportItemsExcel({
+                    type: '{{ selected_type }}',
+                    behavior: '{{ selected_behavior }}',
+                    status: '{{ selected_status }}'
+                })">
+            تصدير Excel
+        </button>
+
+    </div>
+</div>
+
+<!-- الفلاتر -->
+<div class="card space-md">
+    <div class="card-content">
+
+        <form method="get" class="filters-grid">
+
+            <div class="form-group">
+                <label>النوع</label>
+                <select name="type">
+                    <option value="">الكل</option>
+                    <option value="product" {% if selected_type=='product' %}selected{% endif %}>منتج</option>
+                    <option value="service" {% if selected_type=='service' %}selected{% endif %}>خدمة</option>
+                    <option value="raw" {% if selected_type=='raw' %}selected{% endif %}>مادة خام</option>
+                    <option value="asset" {% if selected_type=='asset' %}selected{% endif %}>أصل</option>
+                    <option value="subscription" {% if selected_type=='subscription' %}selected{% endif %}>اشتراك</option>
+                    <option value="package" {% if selected_type=='package' %}selected{% endif %}>حزمة</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>السلوك</label>
+                <select name="behavior">
+                    <option value="">الكل</option>
+                    <option value="expirable" {% if selected_behavior=='expirable' %}selected{% endif %}>له صلاحية</option>
+                    <option value="batch" {% if selected_behavior=='batch' %}selected{% endif %}>دفعات</option>
+                    <option value="serial" {% if selected_behavior=='serial' %}selected{% endif %}>تسلسلي</option>
+                    <option value="composite" {% if selected_behavior=='composite' %}selected{% endif %}>مركّب</option>
+                    <option value="virtual" {% if selected_behavior=='virtual' %}selected{% endif %}>افتراضي</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الحالة</label>
+                <select name="status">
+                    <option value="">الكل</option>
+                    <option value="active" {% if selected_status=='active' %}selected{% endif %}>نشط</option>
+                    <option value="archived" {% if selected_status=='archived' %}selected{% endif %}>مؤرشف</option>
+                    <option value="deleted" {% if selected_status=='deleted' %}selected{% endif %}>محذوف</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <button class="uie-btn primary" style="width:100%;">عرض التقرير</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- جدول التقرير -->
+<div class="table-wrapper space-lg">
+    <table>
+        <thead>
+            <tr>
+                <th>الاسم</th>
+                <th>الكود</th>
+                <th>النوع</th>
+                <th>السلوك</th>
+                <th>الوحدة</th>
+                <th>سعر البيع</th>
+                <th>سعر التكلفة</th>
+                <th>الحالة</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in report %}
+            <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ row.code }}</td>
+                <td>{{ row.type }}</td>
+                <td>{{ row.behavior }}</td>
+                <td>{{ row.base_unit }}</td>
+                <td>{{ "%.2f"|format(row.base_price) }}</td>
+                <td>{{ "%.2f"|format(row.cost_price) }}</td>
+                <td>{{ row.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+{% endblock %}
+
+{% block report_scripts %}
+<script src="{{ url_for('static', filename='libs/exceljs.min.js') }}"></script>
+<script src="{{ url_for('static', filename='export/report_engine.js') }}"></script>
+<script src="{{ url_for('static', filename='items/items_report_export.js') }}"></script>
+{% endblock %}

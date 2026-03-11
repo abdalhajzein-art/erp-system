@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div id="fullview-overlay"></div>
+
+<div id="fullview-panel">
+    <div class="fv-header">
+        <div class="fv-header-title"></div>
+        <div class="fv-header-subtitle"></div>
+        <button class="fv-close">×</button>
+    </div>
+
+    <div class="fv-tabs"></div>
+    <div class="fv-tab-content"></div>
+</div>
+
+<link rel="stylesheet" href="/static/purchase_orders/css/view_full.css">
+<script src="/static/purchase_orders/js/view_full.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        FullView.open("po", {{ po.id }});
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block page_title %}تعديل الملف الشخصي{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">تعديل الملف الشخصي</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <form action="{{ url_for('profile.edit') }}" method="POST" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>الاسم</label>
+                <input type="text" name="name" value="{{ current_user.name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" name="email" value="{{ current_user.email }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="text" name="phone" value="{{ current_user.phone }}">
+            </div>
+
+            <div class="form-group">
+                <label>الصورة الشخصية</label>
+                <input type="file" name="avatar">
+            </div>
+
+            <button class="uie-btn primary" style="width:100%;">حفظ التعديلات</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

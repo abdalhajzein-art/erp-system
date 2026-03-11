@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block page_title %}تقرير المصاريف{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">تقرير المصاريف</div>
+
+<!-- أزرار التصدير -->
+<div class="header-actions space-md" style="display:flex; justify-content:flex-end; gap:10px;">
+
+    <!-- PDF -->
+    <button class="uie-btn danger"
+            onclick="exportExpensesPDF({
+                start_date: '{{ start_date }}',
+                end_date: '{{ end_date }}',
+                category: '{{ category }}',
+                supplier_id: '{{ supplier_id }}'
+            })">
+        تصدير PDF
+    </button>
+
+    <!-- Excel -->
+    <button class="uie-btn primary"
+            onclick="exportExpensesExcel({
+                start_date: '{{ start_date }}',
+                end_date: '{{ end_date }}',
+                category: '{{ category }}',
+                supplier_id: '{{ supplier_id }}'
+            })">
+        تصدير Excel
+    </button>
+
+</div>
+
+<!-- الفلاتر -->
+<div class="card space-md">
+    <div class="card-content">
+
+        <form method="get" class="filters-grid">
+
+            <div class="form-group">
+                <label>من تاريخ</label>
+                <input type="date" name="start_date" value="{{ start_date or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>إلى تاريخ</label>
+                <input type="date" name="end_date" value="{{ end_date or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>التصنيف</label>
+                <input type="text" name="category" placeholder="مثال: كهرباء" value="{{ category or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>المورد</label>
+                <select name="supplier_id">
+                    <option value="">الكل</option>
+                    {% for s in suppliers %}
+                        <option value="{{ s.id }}" {% if supplier_id == s.id|string %}selected{% endif %}>
+                            {{ s.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <button class="uie-btn primary" style="width:100%;">عرض التقرير</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- KPI -->
+<div class="items-kpi-grid space-md">
+    <div class="kpi-card">
+        <div class="kpi-label">إجمالي المصاريف</div>
+        <div class="kpi-value">{{ total }}</div>
+        <div class="kpi-foot">حسب الفلاتر الحالية</div>
+    </div>
+</div>
+
+<!-- جدول التقرير -->
+<div class="table-wrapper space-lg">
+    <table>
+        <thead>
+            <tr>
+                <th>التاريخ</th>
+                <th>التصنيف</th>
+                <th>المورد</th>
+                <th>المبلغ</th>
+                <th>ملاحظات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for e in expenses %}
+            <tr>
+                <td>{{ e.date.strftime("%Y-%m-%d") }}</td>
+                <td>{{ e.category }}</td>
+                <td>{{ e.supplier.name if e.supplier else "-" }}</td>
+                <td>{{ e.amount }}</td>
+                <td>{{ e.notes or "-" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+{% block report_scripts %}
+<script src="{{ url_for('static', filename='expenses/expenses_report_export.js') }}"></script>
+{% endblock %}

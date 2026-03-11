@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block page_title %}إضافة منتج{% endblock %}
+
+{% block item_modal_template %}
+    {% include "items/modal.html" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">إضافة منتج جديد</div>
+
+<div class="card space-md">
+    <div class="card-content">
+
+        <form action="{{ url_for('products.add') }}" method="POST">
+
+            <div class="form-group">
+                <label>اسم المنتج</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>SKU</label>
+                <input type="text" name="sku">
+            </div>
+
+            <div class="form-group">
+                <label>السعر</label>
+                <input type="number" step="0.01" name="price">
+            </div>
+
+            <div class="form-group">
+                <label>ملاحظات</label>
+                <textarea name="notes"></textarea>
+            </div>
+
+            <button class="uie-btn primary">إضافة المنتج</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

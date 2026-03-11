@@ -1,0 +1,139 @@
+/* ============================================================
+   UIE MODAL CORE — OFFICIAL VERSION
+   Dynamic sizing + scroll + overlay + animations
+============================================================ */
+
+/* ROOT MODAL CONTAINER */
+#uie-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 90vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 999999999;
+
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+#uie-modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none !important;
+}
+
+/* OVERLAY */
+#uie-modal-overlay,
+.uie-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 1;
+    transition: opacity 0.22s ease;
+}
+
+#uie-modal-overlay.hidden,
+.uie-modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none !important;
+}
+
+/* MODAL WINDOW */
+.uie-modal-window {
+    position: relative;
+
+    background: rgba(20, 20, 26, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    width: auto;
+    max-width: 95%;
+    max-height: 88vh;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.55),
+        0 0 0 1px rgba(255,255,255,0.03) inset;
+
+    transform: translateY(24px) scale(0.98);
+    opacity: 0;
+
+    transition:
+        transform 0.22s cubic-bezier(.16,.84,.44,1),
+        opacity 0.22s ease;
+}
+
+.uie-modal-window.uie-modal-open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* HEADER */
+.uie-modal-header {
+    padding: 18px 22px;
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.uie-modal-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* BODY (scrollable) */
+.uie-modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* FOOTER */
+.uie-modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* RESPONSIVE — MOBILE */
+@media (max-width: 600px) {
+    .uie-modal-window {
+        width: 92%;
+        max-height: 80vh;
+        border-radius: 16px;
+    }
+
+    .uie-modal-body {
+        padding: 16px;
+    }
+
+    .uie-modal-header {
+        padding: 14px 18px;
+    }
+
+    .uie-modal-footer {
+        padding: 14px 18px;
+    }
+}

@@ -1,0 +1,149 @@
+/* ============================================================
+   تحسين واجهة العملاء على الموبايل — DARK THEME
+   متوافق 100% مع theme.css
+============================================================ */
+
+@media (max-width: 900px) {
+
+    /* العناوين */
+    .uie-title {
+        font-size: 20px;
+        margin-bottom: 4px;
+        color: var(--text);
+    }
+
+    .uie-subtitle {
+        font-size: 13px;
+        margin-bottom: 10px;
+        color: var(--text-soft);
+    }
+
+    /* شريط البحث */
+    .uie-search {
+        height: 40px;
+        font-size: 14px;
+        padding: 6px 10px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        color: var(--text);
+    }
+
+    /* زر إضافة عميل صغير */
+    .add-customer-small {
+        padding: 6px 10px;
+        font-size: 13px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+    }
+
+    /* شريط الفلاتر */
+    .uie-filter-bar {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding: 4px 2px 8px 2px;
+        border-bottom: 1px solid var(--border);
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        background: var(--bg-soft);
+    }
+
+    .uie-filter-bar .uie-btn {
+        flex: 0 0 auto;
+        font-size: 13px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        scroll-snap-align: start;
+    }
+
+    .uie-filter-bar::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .uie-filter-bar::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 4px;
+    }
+
+    /* Panels الفلاتر */
+    .filter-panel {
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+    }
+
+    .filter-panel-row {
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .filter-panel label {
+        font-size: 12px;
+        color: var(--text-soft);
+    }
+
+    .filter-inline-input {
+        min-width: 130px;
+        height: 36px;
+        font-size: 13px;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        color: var(--text);
+    }
+
+    .filter-panel-actions .uie-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+
+    /* تفاصيل العميل */
+    .customer-details-box {
+        padding: 12px;
+        border-radius: 10px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        color: var(--text);
+    }
+
+    .customer-actions .uie-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+
+    /* عناصر القائمة */
+    .smart-line {
+        padding: 10px 8px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+    }
+
+    .smart-line .col-name,
+    .smart-line .col-type,
+    .smart-line .col-phone {
+        font-size: 14px;
+        color: var(--text);
+    }
+}
+
+/* ============================================================
+   تحسين المسافات العامة لصفحة العملاء
+============================================================ */
+
+.uie-page-customers {
+    padding-bottom: 40px;
+}
+
+#customers_list {
+    margin-top: 20px;
+}

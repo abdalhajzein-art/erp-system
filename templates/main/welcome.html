@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='welcome.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome-bg"></div>
+
+<div class="welcome-center">
+
+    <h1 class="welcome-title">مرحبًا {{ session['user_name'] }} 👋</h1>
+    <p class="welcome-subtitle">نتمنى لك يومًا مليئًا بالإنتاجية</p>
+
+    <!-- WRAPPER + LENS -->
+    <div class="dynamic-lens-wrapper">
+        <div class="dynamic-lens">
+
+            <div class="lens-item">
+                💱 1 دولار = <strong>{{ usd_rate }}</strong> ليرة سورية
+            </div>
+
+            <div class="lens-item">
+                📜 {{ quote }}
+            </div>
+
+            <div class="lens-item">
+                💡 {{ tips[0] }}
+            </div>
+
+            <div class="lens-item">
+                🕒 {{ last_activity }}
+            </div>
+
+        </div>
+    </div>
+
+    <!-- الزر تحت العدسة -->
+    <a href="/dashboard" class="uie-btn primary" style="margin-top: 25px;">
+        ابدأ يومك
+    </a>
+
+</div>
+
+<!-- سكربت التبديل بين المحتويات -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const items = document.querySelectorAll(".lens-item");
+    let index = 0;
+
+    function showNext() {
+        items.forEach(i => i.classList.remove("active"));
+        items[index].classList.add("active");
+        index = (index + 1) % items.length;
+    }
+
+    showNext();
+    setInterval(showNext, 3500);
+});
+</script>
+
+{% endblock %}

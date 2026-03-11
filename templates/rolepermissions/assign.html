@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block page_title %}صلاحيات الدور{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">صلاحيات الدور</div>
+
+<!-- Smart Lines -->
+<div class="smart-line-list">
+
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">🛡️</div>
+        <div class="smart-line-title">الدور</div>
+        <div class="smart-line-number">—</div>
+        <div class="smart-line-note">{{ role.name }}</div>
+    </div>
+
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">📄</div>
+        <div class="smart-line-title">الوصف</div>
+        <div class="smart-line-number">—</div>
+        <div class="smart-line-note">{{ role.description or '—' }}</div>
+    </div>
+
+</div>
+
+<!-- بطاقة الصلاحيات -->
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="card-title">تعديل الصلاحيات</div>
+
+        <form action="{{ url_for('rolepermissions.assign', role_id=role.id) }}" method="POST">
+
+            <div class="form-group">
+                <label>اختر الصلاحيات</label>
+
+                <div class="permissions-list">
+
+                    {% for perm in permissions %}
+                    <label class="checkbox-item">
+
+                        <input type="checkbox"
+                               name="permissions[]"
+                               value="{{ perm.id }}"
+                               {% if perm.id in current_permissions %}checked{% endif %}>
+
+                        <span>{{ perm.code }}</span>
+                        <small style="opacity:0.7;">{{ perm.description or "" }}</small>
+
+                    </label>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <button class="uie-btn primary" style="width:100%;">حفظ الصلاحيات</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

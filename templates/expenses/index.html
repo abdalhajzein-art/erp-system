@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title space-md">المصاريف</div>
+
+<div class="card space-md">
+    <div class="card-content" style="display: flex; justify-content: space-between; align-items: center;">
+
+        <div></div>
+
+        <div style="display: flex; gap: 10px;">
+            <a href="{{ url_for('expenses.add') }}" class="uie-btn primary">
+                إضافة مصروف
+            </a>
+
+            <a href="{{ url_for('expenses.report') }}" class="uie-btn light">
+                تقرير المصاريف
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>المبلغ</th>
+                <th>التصنيف</th>
+                <th>المورد</th>
+                <th>التاريخ</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for e in expenses %}
+            <tr>
+                <td data-label="#"> {{ e.id }} </td>
+                <td data-label="المبلغ">{{ e.amount }}</td>
+                <td data-label="التصنيف">{{ e.category }}</td>
+                <td data-label="المورد">{{ e.supplier.name if e.supplier else "-" }}</td>
+                <td data-label="التاريخ">{{ e.date.strftime("%Y-%m-%d") }}</td>
+
+                <td data-label="إجراءات" style="display:flex; gap:6px;">
+
+                    <a href="{{ url_for('expenses.edit', id=e.id) }}" class="uie-btn small light">
+                        تعديل
+                    </a>
+
+                    <form action="{{ url_for('expenses.delete', id=e.id) }}" method="POST" style="display:inline;">
+                        <button class="uie-btn small danger" onclick="return confirm('حذف المصروف؟')">
+                            حذف
+                        </button>
+                    </form>
+
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

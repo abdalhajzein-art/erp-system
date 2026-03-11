@@ -1,0 +1,151 @@
+/* ============================================================
+   UIE TYPE SELECTOR BUTTON — DARK MATTE THEME (Unified)
+============================================================ */
+
+/* BUTTON */
+.uie-type-btn {
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.uie-type-btn:hover {
+    background: var(--bg-soft);
+}
+
+.uie-type-btn:active {
+    background: var(--bg);
+}
+
+/* ============================================================
+   POPUP
+============================================================ */
+
+.uie-type-popup {
+    position: absolute;
+    margin-top: 6px;
+    width: 100%;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+
+    z-index: 999999;
+    max-height: 320px;
+    overflow: hidden;
+
+    animation: uieFadeIn 0.15s ease;
+}
+
+.uie-type-popup.hidden {
+    display: none;
+}
+
+.uie-type-popup-inner {
+    padding: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+/* ============================================================
+   SECTOR + TYPE LISTS
+============================================================ */
+
+.uie-sector-box,
+.uie-type-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    margin-bottom: 12px;
+}
+
+.uie-sector-title {
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+}
+
+.uie-sector-list,
+.uie-type-list {
+    max-height: 150px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.uie-sector-option,
+.uie-type-option {
+    padding: 10px 12px;
+
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    margin-bottom: 6px;
+    color: var(--text);
+
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.uie-sector-option:hover,
+.uie-type-option:hover {
+    background: var(--bg-card);
+}
+
+.uie-sector-option.active,
+.uie-type-option.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+/* ============================================================
+   TYPE OPTION CONTENT
+============================================================ */
+
+.uie-type-icon {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+.uie-type-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.uie-type-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.uie-type-desc {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+/* ============================================================
+   ANIMATION
+============================================================ */
+
+@keyframes uieFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

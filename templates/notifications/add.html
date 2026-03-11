@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block page_title %}إضافة إشعار{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">إضافة إشعار جديد</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <form action="{{ url_for('notifications.add') }}" method="POST">
+
+            <div class="form-group">
+                <label>العنوان</label>
+                <input type="text" name="title" required>
+            </div>
+
+            <div class="form-group">
+                <label>النوع</label>
+                <select name="type">
+                    <option value="info">معلومة</option>
+                    <option value="success">نجاح</option>
+                    <option value="warning">تحذير</option>
+                    <option value="error">خطأ</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الرسالة</label>
+                <textarea name="message" rows="5" required></textarea>
+            </div>
+
+            <button class="uie-btn primary" style="width:100%;">حفظ الإشعار</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

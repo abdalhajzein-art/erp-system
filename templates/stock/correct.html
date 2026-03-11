@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block page_title %}تصحيح المخزون{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">تصحيح المخزون</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="card-title">تعديل مباشر للكمية</div>
+
+        <form action="{{ url_for('stock.correct_inventory_html') }}" method="POST">
+
+            <div class="form-group">
+                <label>المنتج</label>
+                <select name="item_id" required>
+                    {% for p in products %}
+                    <option value="{{ p.id }}">{{ p.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>المستودع</label>
+                <select name="warehouse_id" required>
+                    {% for w in warehouses %}
+                    <option value="{{ w.id }}">{{ w.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الكمية الجديدة</label>
+                <input type="number" name="new_qty" min="0" required>
+            </div>
+
+            <button class="uie-btn primary" style="width:100%;">حفظ التعديل</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

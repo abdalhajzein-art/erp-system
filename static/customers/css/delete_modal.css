@@ -1,0 +1,18 @@
+/* ============================================================
+   UIE DELETE MODAL — SMALL VERSION (DARK THEME)
+   متوافق 100% مع theme.css
+============================================================ */
+
+/* نص رسالة الحذف */
+.uie-delete-text {
+    font-size: 15px;
+    color: var(--text);
+    text-align: center;
+    padding: 10px 0 4px 0;
+    line-height: 1.7;
+}
+
+/* حجم المودال الصغير */
+.uie-modal-container.uie-size-sm {
+    max-width: 360px;
+}

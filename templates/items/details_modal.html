@@ -1,0 +1,182 @@
+<div class="uie-tabs">
+
+    <!-- شريط التبويبات -->
+    <div class="uie-tabs-header">
+        <button class="tab active" data-tab="overview">نظرة عامة</button>
+        <button class="tab" data-tab="behavior">السلوكيات</button>
+        <button class="tab" data-tab="units">الوحدات</button>
+        <button class="tab" data-tab="attributes">الخصائص</button>
+        <button class="tab" data-tab="weight">الوزن والحجم</button>
+        <button class="tab" data-tab="timeline">السجل الزمني</button>
+    </div>
+
+    <!-- محتوى التبويبات -->
+    <div class="uie-tabs-body">
+
+        <!-- نظرة عامة -->
+        <div class="tab-content active" id="overview">
+            <div class="uie-card">
+                <div class="uie-card-header"><h3>نظرة عامة</h3></div>
+                <div class="uie-card-body">
+
+                    <div class="row">
+                        <span class="label">الاسم:</span>
+                        <span class="value" data-editable="name">{{ item.name }}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">النوع:</span>
+                        <span class="value" data-editable="type">{{ item.type }}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">الحالة:</span>
+                        <span class="value" data-editable="status">{{ item.status }}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">الوحدة الأساسية:</span>
+                        <span class="value" data-editable="base_unit">{{ item.base_unit or "—" }}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">السعر الأساسي:</span>
+                        <span class="value" data-editable="base_price">{{ item.base_price or "—" }}</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- السلوكيات -->
+        <div class="tab-content" id="behavior">
+            <div class="uie-card">
+                <div class="uie-card-header"><h3>السلوكيات</h3></div>
+                <div class="uie-card-body uie-flags">
+
+                    <span class="flag {% if item.is_expirable %}active{% endif %}"
+                          data-toggle="behavior:is_expirable">صلاحية</span>
+
+                    <span class="flag {% if item.is_batch_tracked %}active{% endif %}"
+                          data-toggle="behavior:is_batch_tracked">دفعات</span>
+
+                    <span class="flag {% if item.is_serial_tracked %}active{% endif %}"
+                          data-toggle="behavior:is_serial_tracked">تسلسلي</span>
+
+                    <span class="flag {% if item.is_composite %}active{% endif %}"
+                          data-toggle="behavior:is_composite">مركّب</span>
+
+                    <span class="flag {% if item.is_virtual %}active{% endif %}"
+                          data-toggle="behavior:is_virtual">افتراضي</span>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- الوحدات -->
+        <div class="tab-content" id="units">
+            <div class="uie-card">
+                <div class="uie-card-header"><h3>الوحدات والتحويلات</h3></div>
+                <div class="uie-card-body">
+
+                    {% if item.units %}
+                        {% for u in item.units %}
+                        <div class="row">
+                            <span class="unit-name" data-editable="unit_name:{{ u.id }}">{{ u.name }}</span>
+                            <span>=</span>
+                            <span class="unit-value" data-editable="unit_value:{{ u.id }}">{{ u.factor }}</span>
+                            <span class="unit-base">{{ item.base_unit }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="empty">لا توجد وحدات مرتبطة</p>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+        <!-- الخصائص -->
+        <div class="tab-content" id="attributes">
+            <div class="uie-card">
+                <div class="uie-card-header"><h3>الخصائص</h3></div>
+                <div class="uie-card-body">
+
+                    {% if item.attributes %}
+                        {% for a in item.attributes %}
+                        <div class="row">
+                            <span class="attr-key" data-editable="attr_key:{{ a.id }}">{{ a.key }}</span>
+                            <span class="attr-value" data-editable="attr_value:{{ a.id }}">{{ a.value }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="empty">لا توجد خصائص</p>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+        <!-- الوزن والحجم -->
+        <div class="tab-content" id="weight">
+            <div class="uie-card">
+                <div class="uie-card-header"><h3>الوزن والحجم</h3></div>
+                <div class="uie-card-body">
+
+                    <div class="row">
+                        <span class="label">الوزن الصافي:</span>
+                        <span class="value" data-editable="net_weight">{{ item.net_weight or "—" }}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">الوزن الإجمالي:</span>
+                        <span class="value" data-editable="gross_weight">{{ item.gross_weight or "—" }}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">الحجم:</span>
+                        <span class="value" data-editable="volume">{{ item.volume or "—" }}</span>
+                    </div>
+
+                    <div class="row">
+                        <span class="label">الأبعاد:</span>
+                        <span class="value">
+                            {% if item.length and item.width and item.height %}
+                                <span data-editable="length">{{ item.length }}</span>
+                                ×
+                                <span data-editable="width">{{ item.width }}</span>
+                                ×
+                                <span data-editable="height">{{ item.height }}</span>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- السجل الزمني -->
+        <div class="tab-content" id="timeline">
+            <div class="uie-card">
+                <div class="uie-card-header"><h3>السجل الزمني</h3></div>
+                <div class="uie-card-body">
+
+                    {% if item.timeline %}
+                        {% for t in item.timeline %}
+                        <div class="row">
+                            <span class="time">{{ t.date }}</span>
+                            <span class="event">{{ t.event }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="empty">لا يوجد سجل</p>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

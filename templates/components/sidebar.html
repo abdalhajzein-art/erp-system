@@ -1,0 +1,140 @@
+<div class="sidebar-scroll">
+
+    <!-- Header -->
+    <div class="sidebar-head">
+        <a href="/auth/logout" class="logout-btn">
+            <span class="icon">🔒</span>
+            <span>تسجيل الخروج</span>
+        </a>
+    </div>
+
+    <!-- Menu -->
+    <nav class="sidebar-menu">
+
+        <!-- Dashboard -->
+        <a href="/dashboard" class="menu-parent">
+            <span class="icon">📊</span>
+            <span>لوحة التحكم</span>
+        </a>
+
+        <!-- Users -->
+        <a href="/users" class="menu-parent">
+            <span class="icon">👥</span>
+            <span>المستخدمون</span>
+        </a>
+
+        <!-- Roles -->
+        <a href="/roles" class="menu-parent">
+            <span class="icon">🛡️</span>
+            <span>الأدوار</span>
+        </a>
+
+        <!-- Permissions -->
+        <a href="/permissions" class="menu-parent">
+            <span class="icon">⚙️</span>
+            <span>الصلاحيات</span>
+        </a>
+
+        <!-- Customers -->
+        <a href="/customers" class="menu-parent">
+            <span class="icon">📇</span>
+            <span>العملاء</span>
+        </a>
+
+        <!-- Suppliers -->
+        <a href="/suppliers" class="menu-parent">
+            <span class="icon">🏭</span>
+            <span>الموردين</span>
+        </a>
+
+        <!-- Items -->
+        <a href="/items" class="menu-parent">
+            <span class="icon">📦</span>
+            <span>المنتجات</span>
+        </a>
+
+        <!-- Notifications -->
+        <a href="/notifications" class="menu-parent">
+            <span class="icon">🔔</span>
+            <span>الإشعارات</span>
+        </a>
+
+        <!-- Inventory -->
+        <div class="menu-parent has-sub" data-target="submenuInventory">
+            <span class="icon">📦</span>
+            <span>المخزون</span>
+            <span class="menu-arrow">▸</span>
+        </div>
+
+        <div class="submenu" id="submenuInventory">
+
+            <a href="{{ url_for('purchase_orders.index') }}" class="submenu-item">
+                <span class="icon">📥</span>
+                <span>أوامر الشراء</span>
+            </a>
+
+            <a href="{{ url_for('sales_orders.index') }}" class="submenu-item">
+                <span class="icon">📤</span>
+                <span>أوامر البيع</span>
+            </a>
+
+            <a href="{{ url_for('stock.view_movements') }}" class="submenu-item">
+                <span class="icon">📄</span>
+                <span>سجل الحركات</span>
+            </a>
+
+            <a href="{{ url_for('stock.new_movement') }}" class="submenu-item">
+                <span class="icon">➕</span>
+                <span>إضافة حركة</span>
+            </a>
+
+            <a href="{{ url_for('stock.view_transfers') }}" class="submenu-item">
+                <span class="icon">🔁</span>
+                <span>سجل التحويلات</span>
+            </a>
+
+            <a href="{{ url_for('stock.new_transfer') }}" class="submenu-item">
+                <span class="icon">🔄</span>
+                <span>تحويل مخزون</span>
+            </a>
+
+            <a href="/warehouses" class="submenu-item">
+                <span class="icon">🏭</span>
+                <span>إدارة المستودعات</span>
+            </a>
+
+            <!-- ⭐ تقرير المخزون الجديد -->
+            <a href="{{ url_for('inventory.report') }}" class="submenu-item">
+                <span class="icon">📊</span>
+                <span>تقرير المخزون</span>
+            </a>
+
+        </div>
+
+        <!-- Expenses -->
+        <a href="{{ url_for('expenses.index') }}" class="menu-parent">
+            <span class="icon">💸</span>
+            <span>المصاريف</span>
+        </a>
+
+        <!-- Settings -->
+        <div class="menu-parent has-sub" data-target="submenuSettings">
+            <span class="icon">⚙️</span>
+            <span>الإعدادات</span>
+            <span class="menu-arrow">▸</span>
+        </div>
+
+        <div class="submenu" id="submenuSettings">
+            <a href="/settings" class="submenu-item">
+                <span class="icon">⚙️</span>
+                <span>إعدادات النظام</span>
+            </a>
+
+            <a href="{{ url_for('profile.index') }}" class="submenu-item">
+                <span class="icon">👤</span>
+                <span>الملف الشخصي</span>
+            </a>
+        </div>
+
+    </nav>
+</div>

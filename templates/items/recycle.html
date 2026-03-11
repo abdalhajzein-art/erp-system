@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='items/products.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/products_lens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/products_modal.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="items-page">
+
+    <!-- الهيدر -->
+    <div class="items-header">
+        <div>
+            <div class="page-title">🗑️ سلة المحذوفات</div>
+            <p class="page-subtitle">العناصر التي تم حذفها من المحرك الكوني.</p>
+        </div>
+
+        <div class="header-actions" style="gap: 10px;">
+
+            <a href="/items" class="uie-btn outline">
+                🏠 العودة للمحرك
+            </a>
+
+            <a href="/items/archive" class="uie-btn light">
+                📦 الأرشيف
+            </a>
+
+            <button class="uie-btn danger" onclick="recycleDeleteAllForever()">
+                ❌ حذف الجميع نهائيًا
+            </button>
+
+        </div>
+    </div>
+
+    <!-- البحث -->
+    <div class="items-search-row">
+        <div class="search-wrapper">
+            <input
+                type="text"
+                id="recycle-search"
+                placeholder="ابحث داخل سلة المحذوفات..."
+                oninput="filterRecycle()"
+            >
+            <span class="search-icon">🔍</span>
+        </div>
+    </div>
+
+    <!-- KPI -->
+    <div class="items-kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">عدد العناصر المحذوفة</div>
+            <div class="kpi-value">{{ items|length }}</div>
+            <div class="kpi-foot">Deleted Items</div>
+        </div>
+    </div>
+
+    <!-- منطقة العرض -->
+    <div class="items-layout" id="recycle-layout">
+
+        {% for item in items %}
+        <div class="item-card deleted" data-name="{{ item.name }}">
+            <div class="item-card-header">
+                <h3 class="item-title">{{ item.name }}</h3>
+                <span class="item-type">{{ item.type }}</span>
+            </div>
+
+            <div class="item-card-body">
+                <p class="item-behavior">السلوك: {{ item.behavior }}</p>
+            </div>
+
+            <div class="item-card-actions" style="display:flex; gap:8px;">
+                <button class="uie-btn small primary" onclick="restoreFromRecycle({{ item.id }})">
+                    استعادة
+                </button>
+
+                <button class="uie-btn small danger" onclick="purgeItem({{ item.id }})">
+                    حذف نهائي
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='items/products.js') }}"></script>
+
+<script>
+function filterRecycle() {
+    const q = document.getElementById("recycle-search").value.toLowerCase();
+    document.querySelectorAll("#recycle-layout .item-card").forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        card.style.display = name.includes(q) ? "block" : "none";
+    });
+}
+</script>
+{% endblock %}

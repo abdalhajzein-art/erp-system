@@ -1,0 +1,121 @@
+/* ============================================================
+   UIE LAYOUT — FLEX + GRID HELPERS (Dark Matte Theme)
+============================================================ */
+
+/* FLEX HELPERS */
+.uie-flex {
+    display: flex;
+    align-items: center;
+}
+
+.uie-flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* GRID HELPERS */
+.uie-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.uie-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.uie-grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+/* SPACER */
+.uie-spacer {
+    height: 16px;
+}
+
+/* DIVIDER */
+.uie-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 12px 0;
+}
+
+/* ============================================================
+   SIDEBAR — MOBILE FIRST
+============================================================ */
+
+/* السايدبار (مغلقة افتراضياً على الموبايل) */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar-bg, #1e1e1e);
+    border-left: 1px solid var(--border, #333);
+    transform: translateX(260px); /* مخفية */
+    transition: transform 0.3s ease;
+    z-index: 999;
+}
+
+/* عند فتح السايدبار */
+.sidebar-open .sidebar {
+    transform: translateX(0);
+}
+
+/* زر الفتح على الموبايل */
+.sidebar-toggle {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 30px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    backdrop-filter: blur(4px);
+}
+
+.sidebar-toggle .bar {
+    height: 3px;
+    background: var(--text, #fff);
+    border-radius: 3px;
+    transition: 0.2s ease;
+}
+
+/* ============================================================
+   DESKTOP MODE — السايدبار ثابتة بدون ما تنزل الصفحة
+============================================================ */
+@media (min-width: 900px) {
+
+    /* السايدبار ثابتة دائماً */
+    .sidebar {
+        transform: none !important;
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+    }
+
+    /* إخفاء زر الفتح */
+    .sidebar-toggle {
+        display: none;
+    }
+
+    /* إزاحة المحتوى ليظهر بجانب السايدبار */
+    .main-content {
+        margin-right: 260px;
+    }
+}

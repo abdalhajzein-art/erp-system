@@ -1,0 +1,341 @@
+/* ============================================================
+   SMART LINE — DARK MATTE THEME (Unified UIE Version)
+   متوافق 100% مع theme.css
+============================================================ */
+
+/* ------------------------------------------------------------
+   GENERAL
+------------------------------------------------------------ */
+.smart-line-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+/* ------------------------------------------------------------
+   SMART LINE — DEFAULT (لصفحات العملاء)
+------------------------------------------------------------ */
+.smart-line {
+    background: var(--bg-soft);
+    border-radius: 12px;
+    padding: 14px 16px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+
+    transition: 0.15s ease;
+    font-size: 15px;
+}
+
+.smart-line:hover {
+    background: var(--bg-card);
+    transform: translateY(-2px);
+}
+
+/* ------------------------------------------------------------
+   SMART LINE COLUMNS — لصفحات العملاء
+------------------------------------------------------------ */
+.smart-line .col-name {
+    font-weight: 600;
+    flex: 2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+}
+
+.smart-line .col-type {
+    flex: 1;
+    text-align: center;
+    font-weight: 500;
+    color: var(--text-soft);
+}
+
+.smart-line .col-phone {
+    flex: 1;
+    text-align: end;
+    direction: ltr;
+    color: var(--text);
+}
+
+/* ------------------------------------------------------------
+   DETAILS BOX — DARK
+------------------------------------------------------------ */
+.customer-details-box {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 16px;
+
+    margin-top: -6px;
+    margin-bottom: 10px;
+
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+.customer-details-box div {
+    margin-bottom: 6px;
+}
+
+/* ------------------------------------------------------------
+   DETAILS ACTIONS
+------------------------------------------------------------ */
+.customer-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+}
+
+/* ------------------------------------------------------------
+   EMPTY STATES — DARK
+------------------------------------------------------------ */
+.customers-empty-state {
+    text-align: center;
+    padding: 40px 10px;
+    color: var(--text-soft);
+}
+
+.spinner {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.15);
+    border-top-color: var(--accent);
+    margin: 0 auto 10px;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ------------------------------------------------------------
+   FILTER PANEL — DARK
+------------------------------------------------------------ */
+.uie-filters-panel {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 16px;
+
+    margin-top: 10px;
+
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+/* ------------------------------------------------------------
+   FILTER TYPE DROPDOWN — DARK
+------------------------------------------------------------ */
+#filter_type_list {
+    background: var(--bg-card);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+
+    margin-top: 6px;
+    display: none;
+    max-height: 220px;
+    overflow-y: auto;
+
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+.uie-type-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: 0.15s;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.uie-type-item:hover {
+    background: var(--accent-soft);
+}
+
+/* ------------------------------------------------------------
+   DYNAMIC FILTERS — DARK
+------------------------------------------------------------ */
+.dynamic-filter-box {
+    margin-top: 12px;
+}
+
+.uie-filter-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+    color: var(--text-soft);
+}
+
+/* ------------------------------------------------------------
+   FILTER TOGGLE BUTTON
+------------------------------------------------------------ */
+.uie-filter-toggle-box {
+    margin-top: 10px;
+    text-align: start;
+}
+
+/* ------------------------------------------------------------
+   MOBILE SUPPORT — لصفحات العملاء فقط
+------------------------------------------------------------ */
+@media (max-width: 600px) {
+    .smart-line {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .col-type,
+    .col-phone {
+        text-align: start;
+    }
+
+    .customer-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   SMART LINE KPI — للـ Dashboard فقط
+============================================================ */
+
+.smart-line-kpi {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+
+    padding: 14px 16px;
+    background: var(--bg-soft);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+.smart-line-kpi > * {
+    flex-shrink: 0;
+}
+
+.smart-line-kpi .smart-line-number {
+    margin-right: auto;
+    font-weight: bold;
+}
+
+.smart-line-kpi .smart-line-note {
+    display: none;
+}
+
+/* موبايل — يبقى سطر واحد */
+@media (max-width: 600px) {
+    .smart-line-kpi {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+    }
+}
+/* ============================================================
+   SMART LINE KPI — Dashboard Compact Version
+============================================================ */
+
+.smart-line-kpi {
+    display: flex;
+    align-items: center;
+    background: var(--bg-soft);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+
+    height: 44px;
+    font-size: 14px;
+    white-space: nowrap;
+    gap: 10px;
+}
+
+/* العنوان — أقصى اليمين */
+.smart-line-kpi .kpi-title {
+    flex: 1;
+    text-align: right;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* الأيقونة داخل العنوان */
+.smart-line-kpi .kpi-title .kpi-icon {
+    font-size: 17px;
+    opacity: 0.9;
+}
+
+/* الرقم — بالمنتصف */
+.smart-line-kpi .kpi-number {
+    flex: 0 0 auto;
+    min-width: 60px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* الحالة — أقصى اليسار */
+.smart-line-kpi .kpi-status {
+    flex: 1;
+    text-align: left;
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+/* موبايل — يبقى سطر واحد */
+@media (max-width: 600px) {
+    .smart-line-kpi {
+        height: 42px;
+        gap: 8px;
+    }
+}
+/* ============================================================
+   ONE-LINE ROWS INSIDE CARDS & COLLAPSE
+============================================================ */
+
+.kpi-inline {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 6px 0;
+    gap: 10px;
+    font-size: 14px;
+}
+
+/* يمين */
+.kpi-inline .kpi-inline-title {
+    flex: 1;
+    text-align: right;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* وسط */
+.kpi-inline .kpi-inline-value {
+    flex: 0 0 auto;
+    min-width: 60px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* يسار */
+.kpi-inline .kpi-inline-status {
+    flex: 1;
+    text-align: left;
+    color: var(--text-soft);
+    font-size: 15px;
+}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block page_title %}المستخدمون{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">المستخدمون</div>
+
+<div class="smart-line-list space-md">
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">👥</div>
+        <div class="smart-line-title">عدد المستخدمين</div>
+        <div class="smart-line-number">{{ users|length if users else 0 }}</div>
+        <div class="smart-line-note">إجمالي المستخدمين</div>
+    </div>
+</div>
+
+<div class="space-md">
+    <a href="{{ url_for('users.add') }}" class="uie-btn primary" style="width:100%;">➕ إضافة مستخدم</a>
+</div>
+
+<div class="table-wrapper space-lg">
+    <table>
+        <thead>
+            <tr>
+                <th>الاسم</th>
+                <th>البريد</th>
+                <th>الحالة</th>
+                <th>الدور</th>
+                <th>خيارات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td data-label="الاسم">{{ u.name }}</td>
+                <td data-label="البريد">{{ u.email }}</td>
+
+                <td data-label="الحالة">
+                    {% if u.is_active %}
+                        <span style="color: green; font-weight: bold;">نشط</span>
+                    {% else %}
+                        <span style="color: red; font-weight: bold;">معطّل</span>
+                    {% endif %}
+                </td>
+
+                <td data-label="الدور">
+                    {% set role = u.role if u.role else '—' %}
+                    {{ role }}
+                </td>
+
+                <td data-label="خيارات" style="display:flex; gap:8px; flex-wrap:wrap;">
+
+                    <!-- عرض -->
+                    <a href="{{ url_for('users.profile', id=u.id) }}" class="uie-btn small primary">عرض</a>
+
+                    <!-- تعديل -->
+                    <a href="{{ url_for('users.edit', id=u.id) }}" class="uie-btn small light">تعديل</a>
+
+                    <!-- تعطيل / تفعيل -->
+                    {% if u.id != 7 %}
+                        {% if u.is_active %}
+                            <form action="{{ url_for('users.disable', id=u.id) }}" method="POST">
+                                <button class="uie-btn small warning" onclick="return confirm('تعطيل هذا المستخدم؟');">تعطيل</button>
+                            </form>
+                        {% else %}
+                            <form action="{{ url_for('users.activate', id=u.id) }}" method="POST">
+                                <button class="uie-btn small success" onclick="return confirm('تفعيل هذا المستخدم؟');">تفعيل</button>
+                            </form>
+                        {% endif %}
+                    {% endif %}
+
+                    <!-- حذف -->
+                    {% if u.id != 7 %}
+                        <form action="{{ url_for('users.delete', id=u.id) }}" method="POST">
+                            <button class="uie-btn small danger" onclick="return confirm('هل أنت متأكد من حذف هذا المستخدم؟');">حذف</button>
+                        </form>
+                    {% endif %}
+
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="table-empty">لا يوجد مستخدمون بعد</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block page_title %}إنشاء أمر بيع{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">إنشاء أمر بيع</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>العميل</label>
+                <select name="customer_id" required>
+                    {% for c in customers %}
+                    <option value="{{ c.id }}">{{ c.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>المستودع</label>
+                <select name="warehouse_id" required>
+                    {% for w in warehouses %}
+                    <option value="{{ w.id }}">{{ w.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>ملاحظات</label>
+                <textarea name="notes"></textarea>
+            </div>
+
+            <button class="uie-btn primary">إنشاء</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

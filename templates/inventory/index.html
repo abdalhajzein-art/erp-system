@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block page_title %}رصيد المخزون{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">رصيد المخزون</div>
+
+<!-- ============================
+     KPIs — Smart Lines
+============================= -->
+<div class="smart-line-list">
+
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">📦</div>
+        <div class="smart-line-title">عدد المنتجات</div>
+        <div class="smart-line-number">{{ products_count or 0 }}</div>
+        <div class="smart-line-note">إجمالي المنتجات</div>
+    </div>
+
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">📊</div>
+        <div class="smart-line-title">عناصر المخزون</div>
+        <div class="smart-line-number">{{ inventory_items or 0 }}</div>
+        <div class="smart-line-note">إجمالي العناصر</div>
+    </div>
+
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">💰</div>
+        <div class="smart-line-title">قيمة المخزون</div>
+        <div class="smart-line-number">{{ inventory_value or 0 }}</div>
+        <div class="smart-line-note">إجمالي القيمة</div>
+    </div>
+
+</div>
+
+<!-- ============================
+     جدول المخزون
+============================= -->
+<div class="table-wrapper space-lg">
+    <table>
+        <thead>
+            <tr>
+                <th>المنتج</th>
+                <th>المستودع</th>
+                <th>الكمية</th>
+                <th>الحد الأدنى</th>
+                <th>الحالة</th>
+                <th>خيارات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td data-label="المنتج">{{ item.product.name }}</td>
+                <td data-label="المستودع">{{ item.warehouse.name }}</td>
+                <td data-label="الكمية">{{ item.quantity }}</td>
+                <td data-label="الحد الأدنى">{{ item.min_quantity }}</td>
+
+                <td data-label="الحالة">
+                    {% if item.quantity == 0 %}
+                        <span class="smart-dot-red"></span> نفاذ
+                    {% elif item.quantity < item.min_quantity %}
+                        <span class="smart-dot-yellow"></span> منخفض
+                    {% else %}
+                        <span class="smart-dot-green"></span> جيد
+                    {% endif %}
+                </td>
+
+                <td data-label="خيارات" style="display:flex; gap:6px;">
+                    <a href="{{ url_for('inventory.adjust', id=item.id) }}" class="uie-btn small light">
+                        تعديل
+                    </a>
+
+                    <a href="{{ url_for('inventory.correct', id=item.id) }}" class="uie-btn small danger">
+                        تصحيح
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="table-empty">لا توجد بيانات بعد</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

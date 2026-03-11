@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block page_title %}نظام إدارة الموارد{% endblock %}</title>
+
+    <!-- THEME -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+
+    <!-- UIE CORE (GLOBAL CSS) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_core.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_modal_core.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_buttons.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_inputs.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_dropdown.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_lens.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_animations.css') }}">
+
+    <!-- UIE TOAST -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_toast.css') }}">
+
+    <!-- GLOBAL EDIT MODAL CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global_edit_modal.css') }}">
+
+    {% block styles %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- ============================================================
+         UIE MODAL ROOT
+    ============================================================ -->
+
+    <div id="uie-modal-overlay" class="uie-modal-overlay hidden"></div>
+
+    <div id="uie-modal" class="uie-modal hidden">
+        <div class="uie-modal-window uie-size-auto">
+
+            <div class="uie-modal-header">
+                <div id="uie-modal-title" class="uie-modal-title"></div>
+                <button class="uie-modal-close" onclick="UIEModal.close()">✖</button>
+            </div>
+
+            <div id="uie-modal-body" class="uie-modal-body"></div>
+
+            <div id="uie-modal-footer" class="uie-modal-footer"></div>
+
+        </div>
+    </div>
+
+    <!-- ============================================================
+         GLOBAL EDIT MODAL
+    ============================================================ -->
+    <div id="globalEditModal" class="global-edit-modal" style="display:none;">
+        <div id="globalEditModalContent" class="global-edit-modal-content">
+            <div class="loading">جاري التحميل...</div>
+        </div>
+    </div>
+
+    {% block item_modal_template %}{% endblock %}
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        {% include "components/sidebar.html" %}
+    </aside>
+
+    <!-- TOGGLE -->
+    <div class="sidebar-toggle" id="sidebarToggle">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- UIE LENS -->
+    {% include "components/uie_lens.html" %}
+
+    {% block modals %}{% endblock %}
+
+    <!-- ============================================================
+         UIE CORE JS
+    ============================================================ -->
+
+    <script src="{{ url_for('static', filename='uie/uie_core.js') }}"></script>
+    <script src="{{ url_for('static', filename='uie/uie_layout.js') }}"></script>
+    <script src="{{ url_for('static', filename='uie/uie_dropdown_core.js') }}"></script>
+    <script src="{{ url_for('static', filename='uie/uie_modal_core.js') }}"></script>
+
+    <!-- ExcelJS -->
+    <script src="{{ url_for('static', filename='libs/exceljs.min.js') }}"></script>
+
+    <!-- REPORT ENGINE -->
+    <script src="{{ url_for('static', filename='export/report_engine.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+    {% block report_scripts %}{% endblock %}
+
+    <!-- GLOBAL EDIT MODAL JS -->
+    <script src="{{ url_for('static', filename='js/global_edit_modal.js') }}"></script>
+
+    <!-- ============================================================
+         🔥 سكربت السايدبار — النسخة النهائية
+    ============================================================ -->
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const toggle = document.getElementById("sidebarToggle");
+
+        // فتح/إغلاق عند الضغط على زر القائمة
+        if (toggle) {
+            toggle.addEventListener("click", () => {
+                document.body.classList.toggle("sidebar-open");
+            });
+        }
+
+        // إغلاق السايدبار عند الضغط خارجها
+        document.addEventListener("click", function (e) {
+            // إذا السايدبار غير مفتوحة → تجاهل
+            if (!document.body.classList.contains("sidebar-open")) return;
+
+            // إذا الضغط داخل السايدبار → تجاهل
+            if (sidebar.contains(e.target)) return;
+
+            // إذا الضغط على زر الفتح → تجاهل
+            if (toggle.contains(e.target)) return;
+
+            // إغلاق السايدبار
+            document.body.classList.remove("sidebar-open");
+        });
+    </script>
+
+</body>
+</html>

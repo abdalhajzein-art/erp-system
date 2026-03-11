@@ -1,0 +1,420 @@
+from flask import Blueprint, render_template, request, redirect, url_for, flash, Response, send_file
+from utils.auth_middleware import login_required
+from utils.access_control import permission_required
+
+from models.customers import Customer
+from models.warehouses import Warehouse
+from models.items import Item
+
+from .services import (
+    list_sales_orders,
+    get_sales_order,
+    create_sales_order,
+    update_sales_order,
+    delete_sales_order,
+    add_item_to_order,
+    update_order_item,
+    delete_order_item,
+    confirm_order,
+    deliver_order,
+    cancel_order,
+    report_sales,
+    export_sales_to_csv,
+    export_sales_to_excel,
+)
+
+bp = Blueprint("sales_orders", __name__, url_prefix="/sales-orders")
+
+
+# ============================================================
+#   عرض قائمة أوامر البيع
+# ============================================================
+
+@bp.route("/")
+@login_required
+@permission_required("SALES_ORDERS_VIEW")
+def index():
+    orders = list_sales_orders()
+    return render_template("sales_orders/index.html", orders=orders)
+
+
+# ============================================================
+#   إنشاء أمر بيع
+# ============================================================
+
+@bp.route("/add", methods=["GET", "POST"])
+@login_required
+@permission_required("SALES_ORDERS_ADD")
+def add():
+    customers = Customer.query.all()
+    warehouses = Warehouse.query.all()
+
+    if request.method == "POST":
+        data = {
+            "customer_id": request.form.get("customer_id"),
+            "warehouse_id": request.form.get("warehouse_id"),
+            "notes": request.form.get("notes"),
+        }
+
+        order_id = create_sales_order(data)
+        flash("تم إنشاء أمر البيع", "success")
+        return redirect(url_for("sales_orders.edit", id=order_id))
+
+    return render_template(
+        "sales_orders/add.html",
+        customers=customers,
+        warehouses=warehouses,
+    )
+
+
+# ============================================================
+#   تعديل أمر بيع
+# ============================================================
+
+@bp.route("/edit/<int:id>", methods=["GET", "POST"])
+@login_required
+@permission_required("SALES_ORDERS_EDIT")
+def edit(id):
+    order = get_sales_order(id)
+
+    customers = Customer.query.all()
+    warehouses = Warehouse.query.all()
+    items = Item.query.all()
+
+    if request.method == "POST":
+        data = {
+            "customer_id": request.form.get("customer_id"),
+            "warehouse_id": request.form.get("warehouse_id"),
+            "notes": request.form.get("notes"),
+        }
+
+        update_sales_order(id, data)
+        flash("تم تحديث أمر البيع", "success")
+        return redirect(url_for("sales_orders.edit", id=id))
+
+    return render_template(
+        "sales_orders/edit.html",
+        order=order,
+        customers=customers,
+        warehouses=warehouses,
+        items=items,
+    )
+
+
+# ============================================================
+#   عرض أمر بيع
+# ============================================================
+
+@bp.route("/view/<int:id>")
+@login_required
+@permission_required("SALES_ORDERS_VIEW")
+def view(id):
+    order = get_sales_order(id)
+    customers = Customer.query.all()
+    warehouses = Warehouse.query.all()
+    items = Item.query.all()
+
+    return render_template(
+        "sales_orders/view.html",
+        order=order,
+        customers=customers,
+        warehouses=warehouses,
+        items=items,
+    )
+
+
+# ============================================================
+#   حذف أمر بيع
+# ============================================================
+
+@bp.route("/delete/<int:id>", methods=["POST"])
+@login_required
+@permission_required("SALES_ORDERS_DELETE")
+def delete(id):
+    delete_sales_order(id)
+    flash("تم حذف أمر البيع", "success")
+    return redirect(url_for("sales_orders.index"))
+
+
+# ============================================================
+#   عناصر أمر البيع
+# ============================================================
+
+@bp.route("/<int:order_id>/items/add", methods=["POST"])
+@login_required
+@permission_required("SALES_ORDERS_EDIT")
+def add_item(order_id):
+    data = {
+        "item_id": request.form.get("item_id"),
+        "quantity": request.form.get("quantity"),
+        "unit_price": request.form.get("unit_price"),
+    }
+
+    add_item_to_order(order_id, data)
+    flash("تم إضافة العنصر", "success")
+    return redirect(url_for("sales_orders.edit", id=order_id))
+
+
+@bp.route("/<int:order_id>/items/<int:item_id>/update", methods=["POST"])
+@login_required
+@permission_required("SALES_ORDERS_EDIT")
+def update_item(order_id, item_id):
+    data = {
+        "quantity": request.form.get("quantity"),
+        "unit_price": request.form.get("unit_price"),
+    }
+
+    update_order_item(item_id, data)
+    flash("تم تحديث العنصر", "success")
+    return redirect(url_for("sales_orders.edit", id=order_id))
+
+
+@bp.route("/<int:order_id>/items/<int:item_id>/delete", methods=["POST"])
+@login_required
+@permission_required("SALES_ORDERS_EDIT")
+def delete_item(order_id, item_id):
+    delete_order_item(item_id)
+    flash("تم حذف العنصر", "success")
+    return redirect(url_for("sales_orders.edit", id=order_id))
+
+
+# ============================================================
+#   إدارة الحالات
+# ============================================================
+
+@bp.route("/confirm/<int:id>", methods=["POST"])
+@login_required
+@permission_required("SALES_ORDERS_EDIT")
+def confirm(id):
+    if confirm_order(id):
+        flash("تم اعتماد أمر البيع", "success")
+    else:
+        flash("لا يمكن اعتماد هذا الطلب", "danger")
+    return redirect(url_for("sales_orders.edit", id=id))
+
+
+@bp.route("/deliver/<int:id>", methods=["POST"])
+@login_required
+@permission_required("SALES_ORDERS_EDIT")
+def deliver(id):
+    if deliver_order(id):
+        flash("تم تسليم الطلب وخصم المخزون", "success")
+    else:
+        flash("لا يمكن تسليم هذا الطلب", "danger")
+    return redirect(url_for("sales_orders.edit", id=id))
+
+
+@bp.route("/cancel/<int:id>", methods=["POST"])
+@login_required
+@permission_required("SALES_ORDERS_EDIT")
+def cancel(id):
+    if cancel_order(id):
+        flash("تم إلغاء أمر البيع", "success")
+    else:
+        flash("لا يمكن إلغاء هذا الطلب", "danger")
+    return redirect(url_for("sales_orders.edit", id=id))
+
+
+# ============================================================
+#   تقرير المبيعات (متقدم)
+# ============================================================
+
+@bp.route("/report")
+@login_required
+@permission_required("SALES_ORDERS_VIEW")
+def sales_report():
+    customer_id = request.args.get("customer_id")
+    warehouse_id = request.args.get("warehouse_id")
+    date_from = request.args.get("date_from")
+    date_to = request.args.get("date_to")
+
+    filters = {
+        "customer_id": customer_id or None,
+        "warehouse_id": warehouse_id or None,
+        "date_from": date_from or None,
+        "date_to": date_to or None,
+    }
+
+    report, total = report_sales(filters)
+
+    customers = Customer.query.all()
+    warehouses = Warehouse.query.all()
+
+    return render_template(
+        "sales_orders/report.html",
+        report=report,
+        total=total,
+        customers=customers,
+        warehouses=warehouses,
+        selected_customer=customer_id,
+        selected_warehouse=warehouse_id,
+        date_from=date_from,
+        date_to=date_to,
+    )
+
+
+# ============================================================
+#   تصدير CSV
+# ============================================================
+
+@bp.route("/report/export_csv")
+@login_required
+@permission_required("SALES_ORDERS_VIEW")
+def export_csv():
+    customer_id = request.args.get("customer_id")
+    warehouse_id = request.args.get("warehouse_id")
+    date_from = request.args.get("date_from")
+    date_to = request.args.get("date_to")
+
+    filters = {
+        "customer_id": customer_id or None,
+        "warehouse_id": warehouse_id or None,
+        "date_from": date_from or None,
+        "date_to": date_to or None,
+    }
+
+    csv_data = export_sales_to_csv(filters)
+
+    return Response(
+        csv_data,
+        mimetype="text/csv",
+        headers={"Content-Disposition": "attachment; filename=sales_report.csv"}
+    )
+
+
+# ============================================================
+#   تصدير Excel
+# ============================================================
+
+@bp.route("/report/export_excel")
+@login_required
+@permission_required("SALES_ORDERS_VIEW")
+def export_excel():
+    customer_id = request.args.get("customer_id")
+    warehouse_id = request.args.get("warehouse_id")
+    date_from = request.args.get("date_from")
+    date_to = request.args.get("date_to")
+
+    filters = {
+        "customer_id": customer_id or None,
+        "warehouse_id": warehouse_id or None,
+        "date_from": date_from or None,
+        "date_to": date_to or None,
+    }
+
+    wb = export_sales_to_excel(filters)
+
+    from io import BytesIO
+    output = BytesIO()
+    wb.save(output)
+    output.seek(0)
+
+    return send_file(
+        output,
+        as_attachment=True,
+        download_name="sales_report.xlsx",
+        mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
+
+
+# ============================================================
+#   API: بيانات تقرير المبيعات (للـ Frontend)
+# ============================================================
+
+@bp.route("/report-data")
+@login_required
+@permission_required("SALES_ORDERS_VIEW")
+def report_data():
+    customer_id = request.args.get("customer_id")
+    warehouse_id = request.args.get("warehouse_id")
+    date_from = request.args.get("date_from")
+    date_to = request.args.get("date_to")
+
+    filters = {
+        "customer_id": customer_id or None,
+        "warehouse_id": warehouse_id or None,
+        "date_from": date_from or None,
+        "date_to": date_to or None,
+    }
+
+    report, total = report_sales(filters)
+
+    return {
+        "ok": True,
+        "report": report,
+        "total": total
+    }
+
+
+# ============================================================
+#   تصدير PDF (FPDF Engine الجديد)
+# ============================================================
+
+@bp.route("/report/pdf")
+@login_required
+@permission_required("SALES_ORDERS_VIEW")
+def export_pdf():
+    print(">>> EXPORTING PDF USING NEW FPDF ENGINE")
+
+    from utils.pdf_engine import ReportPDF
+    from datetime import datetime
+
+    customer_id = request.args.get("customer_id")
+    warehouse_id = request.args.get("warehouse_id")
+    date_from = request.args.get("date_from")
+    date_to = request.args.get("date_to")
+
+    filters = {
+        "customer_id": customer_id or None,
+        "warehouse_id": warehouse_id or None,
+        "date_from": date_from or None,
+        "date_to": date_to or None,
+    }
+
+    report, total = report_sales(filters)
+
+    pdf = ReportPDF(
+        title="تقرير المبيعات",
+        subtitle="تقرير صادر عن قسم المبيعات"
+    )
+
+    summary_rows = [
+        ("عدد الطلبات", len(report)),
+        ("إجمالي المبيعات", total),
+    ]
+
+    # -------------------------
+    #   إضافة عمود التاريخ
+    # -------------------------
+    headers = ["رقم الطلب", "العميل", "المستودع", "الحالة", "الإجمالي", "تاريخ الطلب"]
+    widths  = [25, 40, 35, 28, 25, 33]
+
+    rows = []
+    for r in report:
+        if r["order_date"]:
+            date_str = r["order_date"].strftime("%d.%m.%Y")
+            time_str = r["order_date"].strftime("%H:%M")
+            full_date = f"{date_str} . {time_str}"
+        else:
+            full_date = "-"
+
+        rows.append([
+            r["id"],
+            r["customer_name"],
+            r["warehouse_name"],
+            r["status"],
+            f"{float(r['total_amount']):.2f}",
+            full_date,
+        ])
+
+    pdf.add_page()
+    pdf.add_summary(summary_rows, datetime.now())
+    pdf.add_table(headers, widths, rows)
+
+    pdf_bytes = bytes(pdf.output(dest="S"))
+
+    return Response(
+        pdf_bytes,
+        mimetype="application/pdf",
+        headers={"Content-Disposition": "attachment; filename=sales_report.pdf"}
+    )

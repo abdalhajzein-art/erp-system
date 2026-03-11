@@ -1,0 +1,877 @@
+{
+  "sectors": {
+    "personal": {
+      "label": "القطاع الفردي / المهني",
+      "icon": "👤",
+      "color": "#4A90E2",
+      "types": {
+        "individual": {
+          "label": "فرد",
+          "icon": "👤",
+          "color": "#4A90E2",
+          "roles": {
+            "customer": { "label": "زبون" },
+            "user": { "label": "مستخدم" },
+            "beneficiary": { "label": "مستفيد" },
+            "buyer": { "label": "مشتري" },
+            "follower": { "label": "متابع" },
+            "interested": { "label": "مهتم" }
+          }
+        },
+        "freelancer": {
+          "label": "مهني مستقل",
+          "icon": "🧑‍💼",
+          "color": "#3B7DD8",
+          "roles": {
+            "engineer": { "label": "مهندس مستقل" },
+            "lawyer": { "label": "محامي مستقل" },
+            "doctor": { "label": "طبيب مستقل" },
+            "accountant": { "label": "محاسب مستقل" },
+            "trainer": { "label": "مدرب مستقل" },
+            "consultant": { "label": "مستشار مستقل" },
+            "designer": { "label": "مصمم مستقل" },
+            "developer": { "label": "مطوّر مستقل" },
+            "marketer": { "label": "مسوّق مستقل" },
+            "content_creator": { "label": "صانع محتوى" },
+            "translator": { "label": "مترجم" },
+            "writer": { "label": "كاتب" }
+          }
+        },
+        "craftsman": {
+          "label": "حرفي",
+          "icon": "🛠️",
+          "color": "#2E86C1",
+          "roles": {
+            "carpenter": { "label": "نجار" },
+            "blacksmith": { "label": "حداد" },
+            "electrician": { "label": "كهربائي" },
+            "plumber": { "label": "سبّاك" },
+            "ac_technician": { "label": "فني تكييف" },
+            "maintenance": { "label": "فني صيانة" },
+            "painter": { "label": "دهّان" },
+            "tiler": { "label": "بلاّط" },
+            "mechanic": { "label": "ميكانيكي" },
+            "car_technician": { "label": "فني سيارات" }
+          }
+        }
+      }
+    },
+
+    "medical": {
+      "label": "القطاع الطبي",
+      "icon": "🩺",
+      "color": "#E74C3C",
+      "types": {
+        "doctor": {
+          "label": "طبيب",
+          "icon": "🩺",
+          "roles": {
+            "general": { "label": "طبيب عام" },
+            "dentist": { "label": "طبيب أسنان" },
+            "derma": { "label": "طبيب جلدية" },
+            "pediatric": { "label": "طبيب أطفال" },
+            "gynecology": { "label": "طبيب نسائية" },
+            "ophthalmology": { "label": "طبيب عيون" },
+            "cardiology": { "label": "طبيب قلب" },
+            "orthopedic": { "label": "طبيب عظام" },
+            "psychiatry": { "label": "طبيب نفسي" },
+            "cosmetic": { "label": "طبيب تجميل" },
+            "emergency": { "label": "طبيب طوارئ" }
+          }
+        },
+        "nurse": {
+          "label": "ممرض",
+          "icon": "💉",
+          "roles": {
+            "general": { "label": "ممرض عام" },
+            "er": { "label": "ممرض طوارئ" },
+            "surgery": { "label": "ممرض عمليات" },
+            "icu": { "label": "ممرض عناية مركزة" }
+          }
+        },
+        "patient": {
+          "label": "مريض",
+          "icon": "🧍‍♂️",
+          "roles": {
+            "new": { "label": "مريض جديد" },
+            "follow_up": { "label": "مريض متابع" },
+            "chronic": { "label": "مريض مزمن" }
+          }
+        }
+      }
+    },
+
+    "commercial": {
+      "label": "القطاع التجاري",
+      "icon": "🏢",
+      "color": "#F39C12",
+      "types": {
+        "company": {
+          "label": "شركة",
+          "icon": "🏢",
+          "roles": {
+            "small": { "label": "شركة صغيرة" },
+            "medium": { "label": "شركة متوسطة" },
+            "large": { "label": "شركة كبيرة" },
+            "startup": { "label": "شركة ناشئة" },
+            "holding": { "label": "شركة قابضة" }
+          }
+        },
+        "merchant": {
+          "label": "تاجر",
+          "icon": "🛒",
+          "roles": {
+            "wholesale": { "label": "تاجر جملة" },
+            "retail": { "label": "تاجر تجزئة" },
+            "online": { "label": "تاجر إلكتروني" },
+            "food": { "label": "تاجر مواد غذائية" },
+            "building": { "label": "تاجر مواد بناء" },
+            "clothes": { "label": "تاجر ملابس" },
+            "electronics": { "label": "تاجر أجهزة" }
+          }
+        }
+      }
+    },
+
+    "education": {
+      "label": "القطاع التعليمي",
+      "icon": "🎓",
+      "color": "#9B59B6",
+      "types": {
+        "institution": {
+          "label": "مؤسسة تعليمية",
+          "icon": "🏫",
+          "roles": {
+            "school": { "label": "مدرسة" },
+            "private_school": { "label": "مدرسة خاصة" },
+            "international_school": { "label": "مدرسة دولية" },
+            "kindergarten": { "label": "روضة" },
+            "nursery": { "label": "حضانة" },
+            "institute": { "label": "معهد" },
+            "training_center": { "label": "مركز تدريب" },
+            "language_center": { "label": "مركز لغات" },
+            "academy": { "label": "أكاديمية" },
+            "university": { "label": "جامعة" },
+            "college": { "label": "كلية" }
+          }
+        }
+      }
+    },
+
+    "restaurants": {
+      "label": "قطاع المطاعم",
+      "icon": "🍽️",
+      "color": "#D35400",
+      "types": {
+        "restaurant": {
+          "label": "مطعم",
+          "icon": "🍽️",
+          "roles": {
+            "dine_in": { "label": "مطعم جلسات" },
+            "takeaway": { "label": "مطعم سفري" },
+            "fast_food": { "label": "وجبات سريعة" },
+            "grill": { "label": "مشاوي" },
+            "seafood": { "label": "مأكولات بحرية" },
+            "traditional": { "label": "مطعم شعبي" }
+          }
+        },
+        "cafe": {
+          "label": "مقهى",
+          "icon": "☕",
+          "roles": {
+            "coffee_shop": { "label": "كوفي شوب" },
+            "specialty_coffee": { "label": "قهوة مختصة" },
+            "tea_house": { "label": "بيت شاي" }
+          }
+        },
+        "food_truck": {
+          "label": "عربة طعام",
+          "icon": "🚚",
+          "roles": {
+            "truck": { "label": "فود ترك" },
+            "mobile_kitchen": { "label": "مطبخ متنقل" }
+          }
+        }
+      }
+    },
+
+    "construction": {
+      "label": "قطاع المقاولات",
+      "icon": "🏗️",
+      "color": "#7F8C8D",
+      "types": {
+        "contractor_company": {
+          "label": "شركة مقاولات",
+          "icon": "🏢",
+          "roles": {
+            "general_contractor": { "label": "مقاول عام" },
+            "finishing_contractor": { "label": "مقاول تشطيب" },
+            "electrical_contractor": { "label": "مقاول كهرباء" },
+            "mechanical_contractor": { "label": "مقاول ميكانيك" },
+            "infrastructure_contractor": { "label": "مقاول بنى تحتية" },
+            "maintenance_contractor": { "label": "مقاول صيانة" }
+          }
+        },
+        "engineering_office": {
+          "label": "مكتب هندسي",
+          "icon": "📐",
+          "roles": {
+            "architect": { "label": "مهندس معماري" },
+            "structural_engineer": { "label": "مهندس إنشائي" },
+            "electrical_engineer": { "label": "مهندس كهرباء" },
+            "mechanical_engineer": { "label": "مهندس ميكانيك" },
+            "planner": { "label": "مهندس تخطيط" },
+            "interior_designer": { "label": "مهندس تصميم داخلي" },
+            "supervisor": { "label": "مهندس إشراف" }
+          }
+        },
+        "individual_contractor": {
+          "label": "مقاول فردي",
+          "icon": "🧱",
+          "roles": {
+            "finishing": { "label": "مقاول تشطيب" },
+            "maintenance": { "label": "مقاول صيانة" },
+            "electrician": { "label": "مقاول كهرباء" },
+            "mechanic": { "label": "مقاول ميكانيك" }
+          }
+        },
+        "building_material_supplier": {
+          "label": "مورد مواد بناء",
+          "icon": "🚧",
+          "roles": {
+            "cement": { "label": "مورد إسمنت" },
+            "steel": { "label": "مورد حديد" },
+            "wood": { "label": "مورد خشب" },
+            "paint": { "label": "مورد دهانات" },
+            "ceramic": { "label": "مورد سيراميك" },
+            "sanitary": { "label": "مورد أدوات صحية" }
+          }
+        }
+      }
+    },
+
+    "real_estate": {
+      "label": "قطاع العقارات",
+      "icon": "🏠",
+      "color": "#27AE60",
+      "types": {
+        "real_estate_company": {
+          "label": "شركة عقارية",
+          "icon": "🏢",
+          "roles": {
+            "developer": { "label": "مطور عقاري" },
+            "marketer": { "label": "مسوّق عقاري" },
+            "property_manager": { "label": "مدير أملاك" },
+            "sales_company": { "label": "شركة بيع عقارات" },
+            "rental_company": { "label": "شركة تأجير عقارات" }
+          }
+        },
+        "broker": {
+          "label": "وسيط عقاري",
+          "icon": "🤝",
+          "roles": {
+            "broker": { "label": "وسيط عقاري" },
+            "agent": { "label": "سمسار" },
+            "office": { "label": "مكتب عقاري" }
+          }
+        },
+        "property_owner": {
+          "label": "مالك عقار",
+          "icon": "🔑",
+          "roles": {
+            "land_owner": { "label": "مالك أرض" },
+            "apartment_owner": { "label": "مالك شقة" },
+            "building_owner": { "label": "مالك مبنى" },
+            "villa_owner": { "label": "مالك فيلا" }
+          }
+        },
+        "investor": {
+          "label": "مستثمر عقاري",
+          "icon": "💰",
+          "roles": {
+            "real_estate_investor": { "label": "مستثمر عقاري" },
+            "independent_developer": { "label": "مطور مستقل" }
+          }
+        }
+      }
+    },
+
+    "industry": {
+      "label": "قطاع الصناعة",
+      "icon": "🏭",
+      "color": "#34495E",
+      "types": {
+        "factory": {
+          "label": "مصنع",
+          "icon": "🏭",
+          "roles": {
+            "food_factory": { "label": "مصنع غذائي" },
+            "pharma_factory": { "label": "مصنع أدوية" },
+            "clothes_factory": { "label": "مصنع ملابس" },
+            "furniture_factory": { "label": "مصنع أثاث" },
+            "plastic_factory": { "label": "مصنع بلاستيك" },
+            "metal_factory": { "label": "مصنع معادن" },
+            "building_material_factory": { "label": "مصنع مواد بناء" },
+            "electronics_factory": { "label": "مصنع إلكترونيات" }
+          }
+        },
+        "workshop": {
+          "label": "ورشة",
+          "icon": "🛠️",
+          "roles": {
+            "metal_workshop": { "label": "ورشة حدادة" },
+            "wood_workshop": { "label": "ورشة نجارة" },
+            "aluminum_workshop": { "label": "ورشة ألمنيوم" },
+            "mechanic_workshop": { "label": "ورشة ميكانيك" },
+            "maintenance_workshop": { "label": "ورشة صيانة" }
+          }
+        },
+        "raw_material_supplier": {
+          "label": "مورد مواد خام",
+          "icon": "📦",
+          "roles": {
+            "raw_material": { "label": "مورد مواد أولية" },
+            "industrial_material": { "label": "مورد مواد صناعية" },
+            "chemical_material": { "label": "مورد مواد كيميائية" }
+          }
+        }
+      }
+    },
+
+    "energy_environment": {
+      "label": "قطاع الطاقة والبيئة",
+      "icon": "⚡",
+      "color": "#F1C40F",
+      "types": {
+        "energy_company": {
+          "label": "شركة طاقة",
+          "icon": "🔌",
+          "roles": {
+            "electricity_company": { "label": "شركة كهرباء" },
+            "solar_energy": { "label": "شركة طاقة شمسية" },
+            "renewable_energy": { "label": "شركة طاقة متجددة" }
+          }
+        },
+        "environment_company": {
+          "label": "شركة بيئية",
+          "icon": "🌿",
+          "roles": {
+            "recycling_company": { "label": "شركة إعادة تدوير" },
+            "waste_management": { "label": "شركة معالجة نفايات" },
+            "environmental_services": { "label": "شركة بيئية" }
+          }
+        }
+      }
+    },
+
+    "security": {
+      "label": "قطاع الأمن والحماية",
+      "icon": "🛡️",
+      "color": "#2C3E50",
+      "types": {
+        "security_company": {
+          "label": "شركة أمن",
+          "icon": "🚨",
+          "roles": {
+            "security_firm": { "label": "شركة أمن" },
+            "guard_company": { "label": "شركة حراسة" },
+            "surveillance_company": { "label": "شركة مراقبة" }
+          }
+        },
+        "security_staff": {
+          "label": "أفراد أمن",
+          "icon": "👮",
+          "roles": {
+            "security_guard": { "label": "حارس أمن" },
+            "camera_operator": { "label": "مراقب كاميرات" },
+            "security_supervisor": { "label": "مشرف أمن" }
+          }
+        }
+      }
+    },
+
+    "media_production": {
+      "label": "قطاع الإعلام والإنتاج",
+      "icon": "🎥",
+      "color": "#8E44AD",
+      "types": {
+        "production_company": {
+          "label": "شركة إنتاج",
+          "icon": "🎬",
+          "roles": {
+            "production_house": { "label": "شركة إنتاج" },
+            "filming_company": { "label": "شركة تصوير" },
+            "editing_company": { "label": "شركة مونتاج" }
+          }
+        },
+        "content_creator": {
+          "label": "صناع محتوى",
+          "icon": "📱",
+          "roles": {
+            "influencer": { "label": "مؤثر" },
+            "creator": { "label": "صانع محتوى" },
+            "photographer": { "label": "مصور" },
+            "director": { "label": "مخرج" },
+            "script_writer": { "label": "كاتب سيناريو" }
+          }
+        }
+      }
+    },
+
+    "sports_fitness": {
+      "label": "قطاع الرياضة واللياقة",
+      "icon": "🏋️",
+      "color": "#27AE60",
+      "types": {
+        "sports_club": {
+          "label": "نادي رياضي",
+          "icon": "🏟️",
+          "roles": {
+            "gym": { "label": "مركز لياقة" },
+            "training_center": { "label": "مركز تدريب" },
+            "sports_academy": { "label": "أكاديمية رياضية" }
+          }
+        },
+        "coach": {
+          "label": "مدرب",
+          "icon": "🏋️‍♂️",
+          "roles": {
+            "personal_trainer": { "label": "مدرب شخصي" },
+            "fitness_trainer": { "label": "مدرب لياقة" },
+            "swimming_coach": { "label": "مدرب سباحة" },
+            "bodybuilding_coach": { "label": "مدرب كمال أجسام" },
+            "sports_specialist": { "label": "مدرب رياضي متخصص" }
+          }
+        },
+        "sports_team": {
+          "label": "فريق رياضي",
+          "icon": "⚽",
+          "roles": {
+            "football_team": { "label": "فريق كرة قدم" },
+            "basketball_team": { "label": "فريق كرة سلة" },
+            "swimming_team": { "label": "فريق سباحة" },
+            "martial_arts_team": { "label": "فريق ألعاب قتالية" }
+          }
+        },
+        "sports_store": {
+          "label": "متجر رياضي",
+          "icon": "🏪",
+          "roles": {
+            "equipment_store": { "label": "متجر معدات رياضية" },
+            "sportswear_store": { "label": "متجر ملابس رياضية" }
+          }
+        }
+      }
+    },
+
+    "home_services": {
+      "label": "قطاع الخدمات المنزلية",
+      "icon": "🏠",
+      "color": "#E67E22",
+      "types": {
+        "cleaning_company": {
+          "label": "شركة تنظيف",
+          "icon": "🧹",
+          "roles": {
+            "home_cleaning": { "label": "تنظيف منازل" },
+            "office_cleaning": { "label": "تنظيف مكاتب" },
+            "deep_cleaning": { "label": "تنظيف عميق" }
+          }
+        },
+        "maintenance_company": {
+          "label": "شركة صيانة",
+          "icon": "🛠️",
+          "roles": {
+            "electrical_maintenance": { "label": "صيانة كهرباء" },
+            "plumbing_maintenance": { "label": "صيانة سباكة" },
+            "ac_maintenance": { "label": "صيانة تكييف" },
+            "home_repairs": { "label": "صيانة منزلية عامة" }
+          }
+        },
+        "pest_control": {
+          "label": "مكافحة آفات",
+          "icon": "🐜",
+          "roles": {
+            "insects_control": { "label": "مكافحة حشرات" },
+            "rodents_control": { "label": "مكافحة قوارض" }
+          }
+        },
+        "home_beauty": {
+          "label": "خدمات تجميل منزلية",
+          "icon": "💄",
+          "roles": {
+            "makeup_artist": { "label": "خبيرة مكياج" },
+            "hair_stylist": { "label": "مصصففة شعر" },
+            "nail_technician": { "label": "فنية أظافر" }
+          }
+        }
+      }
+    },
+
+    "printing_packaging": {
+      "label": "قطاع الطباعة والتغليف",
+      "icon": "🖨️",
+      "color": "#9B59B6",
+      "types": {
+        "printing_press": {
+          "label": "مطبعة",
+          "icon": "🖨️",
+          "roles": {
+            "digital_printing": { "label": "طباعة رقمية" },
+            "offset_printing": { "label": "طباعة أوفست" },
+            "large_format": { "label": "طباعة كبيرة" }
+          }
+        },
+        "packaging_company": {
+          "label": "شركة تغليف",
+          "icon": "📦",
+          "roles": {
+            "food_packaging": { "label": "تغليف غذائي" },
+            "industrial_packaging": { "label": "تغليف صناعي" },
+            "custom_boxes": { "label": "علب مخصصة" }
+          }
+        },
+        "design_studio": {
+          "label": "استوديو تصميم",
+          "icon": "🎨",
+          "roles": {
+            "graphic_designer": { "label": "مصمم جرافيك" },
+            "branding_specialist": { "label": "متخصص هوية بصرية" }
+          }
+        }
+      }
+    },
+
+    "telecom": {
+      "label": "قطاع الاتصالات",
+      "icon": "📡",
+      "color": "#2980B9",
+      "types": {
+        "telecom_company": {
+          "label": "شركة اتصالات",
+          "icon": "📶",
+          "roles": {
+            "mobile_operator": { "label": "مشغل جوال" },
+            "internet_provider": { "label": "مزود إنترنت" },
+            "fiber_provider": { "label": "مزود ألياف" }
+          }
+        },
+        "telecom_store": {
+          "label": "متجر اتصالات",
+          "icon": "📱",
+          "roles": {
+            "mobile_store": { "label": "متجر جوالات" },
+            "accessories_store": { "label": "متجر إكسسوارات" },
+            "sim_reseller": { "label": "موزع شرائح" }
+          }
+        },
+        "network_services": {
+          "label": "خدمات شبكات",
+          "icon": "🛠️",
+          "roles": {
+            "network_installation": { "label": "تركيب شبكات" },
+            "network_maintenance": { "label": "صيانة شبكات" }
+          }
+        }
+      }
+    },
+
+    "non_profit": {
+      "label": "قطاع المنظمات غير الربحية",
+      "icon": "🤝",
+      "color": "#16A085",
+      "types": {
+        "charity": {
+          "label": "جمعية خيرية",
+          "icon": "❤️",
+          "roles": {
+            "donor": { "label": "متبرع" },
+            "volunteer": { "label": "متطوع" },
+            "beneficiary": { "label": "مستفيد" }
+          }
+        },
+        "ngo": {
+          "label": "منظمة غير ربحية",
+          "icon": "🌍",
+          "roles": {
+            "project_manager": { "label": "مدير مشروع" },
+            "field_worker": { "label": "عامل ميداني" },
+            "coordinator": { "label": "منسق" }
+          }
+        },
+        "community_center": {
+          "label": "مركز مجتمعي",
+          "icon": "🏛️",
+          "roles": {
+            "trainer": { "label": "مدرب" },
+            "event_organizer": { "label": "منظم فعاليات" }
+          }
+        }
+      }
+    },
+
+    "digital_marketing": {
+      "label": "قطاع الإعلام الرقمي والتسويق",
+      "icon": "📱",
+      "color": "#E74C3C",
+      "types": {
+        "marketing_agency": {
+          "label": "وكالة تسويق",
+          "icon": "📣",
+          "roles": {
+            "social_media": { "label": "إدارة سوشيال ميديا" },
+            "ads_specialist": { "label": "أخصائي إعلانات" },
+            "seo_specialist": { "label": "أخصائي SEO" },
+            "content_creator": { "label": "صانع محتوى" }
+          }
+        },
+        "production_studio": {
+          "label": "استوديو إنتاج",
+          "icon": "🎥",
+          "roles": {
+            "videographer": { "label": "مصور فيديو" },
+            "editor": { "label": "مونتير" },
+            "director": { "label": "مخرج" },
+            "photographer": { "label": "مصور فوتوغرافي" }
+          }
+        },
+        "influencer": {
+          "label": "مؤثر",
+          "icon": "⭐",
+          "roles": {
+            "content_creator": { "label": "صانع محتوى" },
+            "brand_ambassador": { "label": "سفير علامة" }
+          }
+        }
+      }
+    },
+
+    "legal_consulting": {
+      "label": "قطاع القانون والاستشارات",
+      "icon": "⚖️",
+      "color": "#2C3E50",
+      "types": {
+        "law_firm": {
+          "label": "مكتب محاماة",
+          "icon": "📜",
+          "roles": {
+            "lawyer": { "label": "محامي" },
+            "legal_consultant": { "label": "مستشار قانوني" },
+            "legal_researcher": { "label": "باحث قانوني" }
+          }
+        },
+        "consulting_office": {
+          "label": "مكتب استشارات",
+          "icon": "💼",
+          "roles": {
+            "business_consultant": { "label": "مستشار أعمال" },
+            "management_consultant": { "label": "مستشار إداري" },
+            "strategy_consultant": { "label": "مستشار استراتيجي" }
+          }
+        },
+        "notary": {
+          "label": "كاتب عدل",
+          "icon": "🖋️",
+          "roles": {
+            "notary_officer": { "label": "كاتب عدل" }
+          }
+        }
+      }
+    },
+
+    "retail": {
+      "label": "قطاع التجزئة والمتاجر",
+      "icon": "🛍️",
+      "color": "#9B59B6",
+      "types": {
+        "store": {
+          "label": "متجر",
+          "icon": "🏪",
+          "roles": {
+            "clothes_store": { "label": "متجر ملابس" },
+            "shoes_store": { "label": "متجر أحذية" },
+            "perfume_store": { "label": "متجر عطور" },
+            "electronics_store": { "label": "متجر إلكترونيات" },
+            "furniture_store": { "label": "متجر أثاث" },
+            "gift_store": { "label": "متجر هدايا" }
+          }
+        },
+        "supermarket": {
+          "label": "سوبرماركت",
+          "icon": "🛒",
+          "roles": {
+            "mini_market": { "label": "ميني ماركت" },
+            "grocery": { "label": "بقالة" },
+            "hypermarket": { "label": "هايبر ماركت" }
+          }
+        },
+        "pharmacy": {
+          "label": "صيدلية",
+          "icon": "💊",
+          "roles": {
+            "pharmacy": { "label": "صيدلية" },
+            "medical_store": { "label": "متجر مستلزمات طبية" }
+          }
+        }
+      }
+    },
+
+    "public_services": {
+      "label": "قطاع الخدمات العامة",
+      "icon": "🏛️",
+      "color": "#16A085",
+      "types": {
+        "government_office": {
+          "label": "جهة حكومية",
+          "icon": "🏢",
+          "roles": {
+            "public_department": { "label": "دائرة حكومية" },
+            "municipality": { "label": "بلدية" },
+            "service_center": { "label": "مركز خدمات" }
+          }
+        },
+        "utility_company": {
+          "label": "شركة خدمات",
+          "icon": "💡",
+          "roles": {
+            "water_company": { "label": "شركة مياه" },
+            "electricity_company": { "label": "شركة كهرباء" },
+            "gas_company": { "label": "شركة غاز" }
+          }
+        },
+        "public_facility": {
+          "label": "مرفق عام",
+          "icon": "🏟️",
+          "roles": {
+            "park": { "label": "حديقة" },
+            "library": { "label": "مكتبة" },
+            "community_center": { "label": "مركز مجتمعي" }
+          }
+        }
+      }
+    },
+
+    "media_entertainment": {
+      "label": "قطاع الإعلام والترفيه",
+      "icon": "🎭",
+      "color": "#E67E22",
+      "types": {
+        "entertainment_company": {
+          "label": "شركة ترفيه",
+          "icon": "🎬",
+          "roles": {
+            "event_producer": { "label": "منظم فعاليات" },
+            "show_producer": { "label": "منتج عروض" },
+            "artist_manager": { "label": "مدير فنانين" }
+          }
+        },
+        "artist": {
+          "label": "فنان",
+          "icon": "⭐",
+          "roles": {
+            "actor": { "label": "ممثل" },
+            "singer": { "label": "مغنّي" },
+            "musician": { "label": "عازف" },
+            "comedian": { "label": "كوميدي" }
+          }
+        },
+        "event_company": {
+          "label": "شركة فعاليات",
+          "icon": "🎉",
+          "roles": {
+            "event_planner": { "label": "منظم فعاليات" },
+            "stage_designer": { "label": "مصمم مسرح" },
+            "sound_engineer": { "label": "مهندس صوت" }
+          }
+        }
+      }
+    },
+
+    "advanced_logistics": {
+      "label": "قطاع اللوجستيات المتقدمة",
+      "icon": "🚛",
+      "color": "#34495E",
+      "types": {
+        "fulfillment_center": {
+          "label": "مركز تجهيز وشحن",
+          "icon": "📦",
+          "roles": {
+            "order_fulfillment": { "label": "تجهيز طلبات" },
+            "inventory_management": { "label": "إدارة مخزون" },
+            "packing_specialist": { "label": "مختص تغليف" }
+          }
+        },
+        "delivery_company": {
+          "label": "شركة توصيل",
+          "icon": "🚚",
+          "roles": {
+            "last_mile_delivery": { "label": "توصيل الميل الأخير" },
+            "express_delivery": { "label": "توصيل سريع" },
+            "scheduled_delivery": { "label": "توصيل مجدول" }
+          }
+        },
+        "warehouse_operator": {
+          "label": "مشغل مستودعات",
+          "icon": "🏬",
+          "roles": {
+            "warehouse_keeper": { "label": "أمين مستودع" },
+            "forklift_operator": { "label": "سائق رافعة" },
+            "stock_controller": { "label": "مراقب مخزون" }
+          }
+        }
+      }
+    },
+
+    "banking": {
+      "label": "قطاع المصارف",
+      "icon": "🏦",
+      "color": "#1F618D",
+      "types": {
+        "commercial_bank": {
+          "label": "بنك تجاري",
+          "icon": "🏦",
+          "roles": {
+            "relationship_manager": { "label": "مدير علاقات" },
+            "branch_manager": { "label": "مدير فرع" },
+            "account_officer": { "label": "مسؤول حسابات" },
+            "customer_service": { "label": "خدمة عملاء" }
+          }
+        },
+        "islamic_bank": {
+          "label": "بنك إسلامي",
+          "icon": "🕌",
+          "roles": {
+            "relationship_manager": { "label": "مدير علاقات" },
+            "sharia_supervisor": { "label": "مشرف شرعي" },
+            "financing_officer": { "label": "مسؤول تمويل" }
+          }
+        },
+        "digital_bank": {
+          "label": "بنك رقمي",
+          "icon": "📱",
+          "roles": {
+            "digital_support": { "label": "دعم رقمي" },
+            "app_specialist": { "label": "أخصائي تطبيقات" }
+          }
+        },
+        "bank_branch": {
+          "label": "فرع بنكي",
+          "icon": "🏢",
+          "roles": {
+            "teller": { "label": "موظف صرافة" },
+            "service_agent": { "label": "موظف خدمات" }
+          }
+        },
+        "financial_institution": {
+          "label": "مؤسسة مالية",
+          "icon": "💼",
+          "roles": {
+            "finance_officer": { "label": "مسؤول مالي" },
+            "risk_officer": { "label": "مسؤول مخاطر" },
+            "compliance_officer": { "label": "مسؤول امتثال" }
+          }
+        }
+      }
+    }
+  }
+}

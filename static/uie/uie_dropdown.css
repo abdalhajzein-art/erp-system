@@ -1,0 +1,95 @@
+/* ============================================================
+   UIE DROPDOWN — DARK MATTE THEME (Unified with theme.css)
+============================================================ */
+
+/* ============================================================
+   WRAPPER
+============================================================ */
+
+.uie-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* ============================================================
+   MENU
+============================================================ */
+
+.uie-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+
+    min-width: 180px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    padding: 6px 0;
+    box-shadow: var(--shadow-md);
+
+    display: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+
+    z-index: 99999;
+}
+
+/* فتح القائمة */
+.uie-dropdown.open .uie-dropdown-menu {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================================
+   ITEMS
+============================================================ */
+
+.uie-dropdown-item {
+    padding: 10px 14px;
+    cursor: pointer;
+
+    font-size: 14px;
+    color: var(--text);
+
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.uie-dropdown-item:hover {
+    background: var(--bg-soft);
+    color: var(--text);
+}
+
+/* عنصر مع أيقونة */
+.uie-dropdown-item-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.uie-dropdown-item-icon span:first-child {
+    font-size: 18px;
+    width: 22px;
+    text-align: center;
+}
+
+/* ============================================================
+   DIVIDER
+============================================================ */
+
+.uie-dropdown-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 6px 0;
+}
+
+/* ============================================================
+   ALIGN RIGHT
+============================================================ */
+
+.uie-dropdown.right .uie-dropdown-menu {
+    left: auto;
+    right: 0;
+}

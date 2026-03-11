@@ -1,0 +1,53 @@
+/* ============================
+   UIE Toast (Card Style)
+   ============================ */
+
+.uie-toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.uie-toast {
+    min-width: 260px;
+    max-width: 340px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    font-family: inherit;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: auto;
+    transition: all 0.25s ease;
+}
+
+.uie-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.uie-toast .icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.uie-toast .text {
+    flex: 1;
+    line-height: 1.4;
+}
+
+/* Colors */
+.uie-toast.success { background: #2ecc71; }
+.uie-toast.error   { background: #e74c3c; }
+.uie-toast.info    { background: #3498db; }
+.uie-toast.warning { background: #f1c40f; color: #000; }

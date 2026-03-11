@@ -1,0 +1,284 @@
+/* ============================================================
+   UIE DESIGN SYSTEM — V1 (Dark Matte Theme)
+   Unified Identity for the Entire System
+   Abd & Copilot
+============================================================ */
+
+/* --------------------------------------------
+   1) CORE COLORS — Matte Dark Palette
+-------------------------------------------- */
+
+:root {
+    --bg: #1b1b1b;
+    --bg-soft: #222222;
+    --bg-card: #262626;
+
+    --text: #e6e6e6;
+    --text-soft: #bfbfbf;
+
+    --accent: #3A6EA5;
+    --accent-soft: rgba(58, 110, 165, 0.25);
+
+    --border: #333333;
+
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    --shadow-sm: 0 4px 12px rgba(0,0,0,0.25);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.28);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.35);
+}
+
+/* --------------------------------------------
+   2) TYPOGRAPHY
+-------------------------------------------- */
+
+body {
+    font-family: "Cairo", sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+}
+
+/* --------------------------------------------
+   3) SPACING SYSTEM
+-------------------------------------------- */
+
+.space-xs { margin-bottom: 6px; }
+.space-sm { margin-bottom: 12px; }
+.space-md { margin-bottom: 18px; }
+.space-lg { margin-bottom: 26px; }
+.space-xl { margin-bottom: 40px; }
+
+/* --------------------------------------------
+   4) BUTTONS
+-------------------------------------------- */
+
+.uie-btn {
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-size: 14px;
+}
+
+.uie-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.uie-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.uie-btn.primary:hover {
+    background: #2f5a87;
+}
+
+.uie-btn.danger {
+    background: #b84a4a;
+    border-color: #b84a4a;
+    color: #fff;
+}
+
+.uie-btn.danger:hover {
+    background: #9e3f3f;
+}
+
+.uie-btn.ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text-soft);
+}
+
+.uie-btn.ghost:hover {
+    color: var(--text);
+}
+
+/* --------------------------------------------
+   5) INPUTS
+-------------------------------------------- */
+
+.uie-input,
+.uie-select,
+.uie-textarea {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    color: var(--text);
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.uie-input:focus,
+.uie-select:focus,
+.uie-textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+    outline: none;
+}
+
+/* --------------------------------------------
+   6) CARDS
+-------------------------------------------- */
+
+.uie-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-md);
+    transition: 0.2s ease;
+}
+
+.uie-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg);
+}
+
+/* --------------------------------------------
+   7) SECTIONS
+-------------------------------------------- */
+
+.uie-section {
+    margin-bottom: 22px;
+}
+
+.uie-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+/* --------------------------------------------
+   8) ROWS
+-------------------------------------------- */
+
+.uie-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.uie-row span {
+    color: var(--text-soft);
+}
+
+.uie-row strong {
+    color: var(--text);
+}
+
+.uie-row:last-child {
+    border-bottom: none;
+}
+
+/* --------------------------------------------
+   9) AVATARS
+-------------------------------------------- */
+
+.uie-avatar-lg {
+    width: 64px;
+    height: 64px;
+    background: var(--bg-soft);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* --------------------------------------------
+   10) TIMELINE
+-------------------------------------------- */
+
+.uie-timeline-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.uie-timeline-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 6px;
+}
+
+.uie-timeline-content {
+    background: var(--bg-soft);
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.uie-timeline-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.uie-timeline-text {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+.uie-timeline-date {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+/* --------------------------------------------
+   11) MODALS
+-------------------------------------------- */
+
+.uie-modal-overlay {
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(4px);
+}
+
+.uie-modal-box {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+}
+
+/* --------------------------------------------
+   12) GRID
+-------------------------------------------- */
+
+.uie-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.uie-grid.auto-fit {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* --------------------------------------------
+   13) ACTIONS BAR
+-------------------------------------------- */
+
+.uie-actions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}

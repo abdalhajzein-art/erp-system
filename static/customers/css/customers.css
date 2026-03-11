@@ -1,0 +1,82 @@
+/* ============================================================
+   CUSTOMERS PAGE — DARK THEME (THEME-CONTROLLED)
+   متوافق 100% مع theme.css
+============================================================ */
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.customers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    color: var(--text);
+}
+
+.customers-header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* ============================================================
+   CUSTOMER CARD
+============================================================ */
+
+.customer-card {
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+
+    transition: transform 0.15s ease;
+}
+
+.customer-card:hover {
+    transform: translateY(-2px);
+}
+
+.customer-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.customer-phone {
+    color: var(--text-soft);
+    margin-top: 4px;
+}
+
+/* ============================================================
+   ACTION BUTTONS
+============================================================ */
+
+.customer-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.customer-actions button {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: white;
+}
+
+/* EDIT BUTTON */
+.customer-actions .edit-btn {
+    background: var(--accent);
+}
+
+/* DELETE BUTTON */
+.customer-actions .delete-btn {
+    background: #dc3545;
+}

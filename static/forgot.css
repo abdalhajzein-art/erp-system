@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+body {
+    background: #050816;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.forgot-container {
+    width: 90%;
+    max-width: 380px;
+
+    padding: 34px;
+    border-radius: 24px;
+
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+
+    animation: fadeIn 0.6s ease;
+    box-shadow: 0 0 14px rgba(99, 102, 241, 0.18);
+}
+
+.forgot-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+.forgot-desc {
+    text-align: center;
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-top: -10px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    font-size: 15px;
+    opacity: 0.9;
+    color: #e5e7eb;
+}
+
+.form-group input {
+    padding: 14px 16px;
+    border-radius: 16px;
+
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e5e7eb;
+
+    font-size: 15px;
+    transition: 0.25s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: rgba(15, 23, 42, 0.75);
+}
+
+.btn-send {
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+    border: none;
+
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.35);
+    margin-top: 6px;
+}
+
+.btn-send:hover {
+    opacity: 0.95;
+    transform: translateY(-2px);
+}
+
+.links {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.links a {
+    font-size: 14px;
+    color: #93c5fd;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.links a:hover {
+    color: #bfdbfe;
+    text-decoration: underline;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

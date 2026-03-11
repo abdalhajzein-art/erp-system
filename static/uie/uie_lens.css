@@ -1,0 +1,25 @@
+/* ============================================================
+   UIE LENS — BASIC VISUAL EFFECTS (Dark Matte Theme)
+============================================================ */
+
+.uie-lens {
+    position: relative;
+    overflow: hidden;
+}
+
+.uie-lens::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        circle at center,
+        rgba(255,255,255,0.12),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+#uie-lens.hidden {
+    display: none !important;
+}

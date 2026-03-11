@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block page_title %}الأدوار{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">الأدوار</div>
+
+<!-- زر إضافة -->
+<div class="space-md" style="display:flex; justify-content:flex-end;">
+    <button class="uie-btn primary" id="addRoleBtn">➕ إضافة دور</button>
+</div>
+
+<!-- نافذة الإضافة -->
+<div class="add-card-container" id="addRoleCard" style="display:none;">
+    <div class="add-card glass-effect" id="addRoleCardInner">
+
+        <div class="card-title">إضافة دور جديد</div>
+
+        <form method="POST" action="{{ url_for('roles.add') }}">
+
+            <div class="form-group">
+                <label>اسم الدور</label>
+                <input type="text" name="name" placeholder="مثال: مدير، موظف..." required>
+            </div>
+
+            <div class="form-group">
+                <label>الوصف</label>
+                <textarea name="description" placeholder="وصف الدور"></textarea>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:15px;">
+                <button type="submit" class="uie-btn primary">حفظ</button>
+                <button type="button" class="uie-btn danger" id="cancelAddRole">إلغاء</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- قائمة الأدوار -->
+<div class="smart-cards">
+
+    {% for role in roles %}
+    <div class="smart-card glass-effect">
+
+        <div class="smart-header">
+            <span class="smart-title">{{ role.name }}</span>
+            <span class="smart-tag">عدد الصلاحيات: {{ role.permissions_count }}</span>
+        </div>
+
+        <div class="smart-info">
+            <span>{{ role.description or "—" }}</span>
+        </div>
+
+        <div class="smart-actions">
+
+            <form action="{{ url_for('roles.delete', id=role.id) }}" method="POST">
+                <button class="uie-btn small danger"
+                        onclick="return confirm('هل أنت متأكد من الحذف؟')">
+                    حذف
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<script>
+const addCard = document.getElementById("addRoleCard");
+const addCardInner = document.getElementById("addRoleCardInner");
+
+document.getElementById("addRoleBtn").onclick = () => {
+    addCard.style.display = "block";
+    setTimeout(() => {
+        addCardInner.style.opacity = "1";
+        addCardInner.style.transform = "translateY(0)";
+    }, 10);
+};
+
+document.getElementById("cancelAddRole").onclick = () => {
+    addCardInner.style.opacity = "0";
+    addCardInner.style.transform = "translateY(10px)";
+    setTimeout(() => {
+        addCard.style.display = "none";
+    }, 200);
+};
+</script>
+
+{% endblock %}

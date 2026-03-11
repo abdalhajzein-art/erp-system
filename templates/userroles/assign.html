@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block page_title %}أدوار {{ user.name }}{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">إدارة أدوار المستخدم: {{ user.name }}</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>اختر الأدوار</label>
+
+                <div class="permissions-list">
+
+                    {% for role in roles %}
+                    <label class="checkbox-item">
+
+                        <input type="checkbox"
+                               name="roles[]"
+                               value="{{ role.id }}"
+                               {% if role.id in current_roles %}checked{% endif %}>
+
+                        <span>{{ role.name }}</span>
+
+                    </label>
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:20px;">
+                <button class="uie-btn primary">حفظ</button>
+                <a href="{{ url_for('userroles.index') }}" class="uie-btn light">رجوع</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

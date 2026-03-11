@@ -1,0 +1,33 @@
+/* ============================================================
+   UIE ANIMATIONS — FADE, SLIDE, POP (Unified Clean Version)
+============================================================ */
+
+/* Fade In */
+.uie-fade-in {
+    animation: uieFadeIn 0.25s ease forwards;
+}
+
+@keyframes uieFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Slide Up */
+.uie-slide-up {
+    animation: uieSlideUp 0.25s ease forwards;
+}
+
+@keyframes uieSlideUp {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Pop */
+.uie-pop {
+    animation: uiePop 0.2s ease forwards;
+}
+
+@keyframes uiePop {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}

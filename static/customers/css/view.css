@@ -1,0 +1,114 @@
+/* ============================================================
+   UIE TIMELINE — DARK MATTE THEME (Unified with theme.css)
+============================================================ */
+
+/* ============================================================
+   TIMELINE WRAPPER
+============================================================ */
+
+.uie-timeline {
+    margin-top: 12px;
+    position: relative;
+    padding-left: 18px;
+}
+
+/* الخط العمودي */
+.uie-timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+}
+
+/* ============================================================
+   TIMELINE ITEM
+============================================================ */
+
+.uie-timeline-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 22px;
+    position: relative;
+}
+
+/* النقطة */
+.uie-timeline-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(58,110,165,0.6);
+}
+
+/* المحتوى */
+.uie-timeline-content {
+    background: var(--bg-card);
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    width: 100%;
+    transition: 0.2s ease;
+}
+
+.uie-timeline-content:hover {
+    border-color: var(--accent);
+    background: var(--bg-soft);
+}
+
+/* ============================================================
+   TEXT
+============================================================ */
+
+.uie-timeline-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.uie-timeline-text {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.5;
+}
+
+.uie-timeline-date {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-soft);
+    opacity: 0.8;
+}
+
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+
+.uie-empty-text {
+    color: var(--text-soft);
+    text-align: center;
+    padding: 20px 0;
+    font-size: 13px;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 600px) {
+    .uie-timeline {
+        padding-left: 14px;
+    }
+
+    .uie-timeline-item {
+        gap: 10px;
+    }
+
+    .uie-timeline-content {
+        padding: 12px 14px;
+    }
+}

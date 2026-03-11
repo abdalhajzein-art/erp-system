@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block page_title %}تقرير المشتريات{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='purchase_orders/css/purchase_orders_report.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="uie-page uie-report-page">
+
+    <!-- HEADER -->
+    <div class="uie-header">
+        <h1 class="uie-title">📊 تقرير المشتريات</h1>
+        <p class="uie-subtitle">تحليل شامل لأوامر الشراء حسب التاريخ والمورد والحالة</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="uie-card uie-report-filters">
+
+        <form method="GET" action="{{ url_for('purchase_orders.report') }}">
+
+            <div class="uie-filter-grid">
+
+                <div class="uie-form-row">
+                    <label>من تاريخ</label>
+                    <input type="date" name="date_from" class="uie-input" value="{{ request.args.get('date_from', '') }}">
+                </div>
+
+                <div class="uie-form-row">
+                    <label>إلى تاريخ</label>
+                    <input type="date" name="date_to" class="uie-input" value="{{ request.args.get('date_to', '') }}">
+                </div>
+
+                <div class="uie-form-row">
+                    <label>المورد</label>
+                    <select name="supplier_id" class="uie-input">
+                        <option value="">الكل</option>
+                        {% for s in suppliers %}
+                            <option value="{{ s.id }}" {% if request.args.get('supplier_id') == s.id|string %}selected{% endif %}>
+                                {{ s.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="uie-form-row">
+                    <label>المستودع</label>
+                    <select name="warehouse_id" class="uie-input">
+                        <option value="">الكل</option>
+                        {% for w in warehouses %}
+                            <option value="{{ w.id }}" {% if request.args.get('warehouse_id') == w.id|string %}selected{% endif %}>
+                                {{ w.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="uie-form-row">
+                    <label>الحالة</label>
+                    <select name="status" class="uie-input">
+                        <option value="">الكل</option>
+                        <option value="DRAFT">مسودة</option>
+                        <option value="APPPORTED">معتمد</option>
+                        <option value="RECEIVED">مستلم</option>
+                        <option value="CANCELLED">ملغي</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="uie-actions-bar" style="margin-top: 14px;">
+                <button type="submit" class="uie-btn primary">🔍 عرض التقرير</button>
+                <a href="{{ url_for('purchase_orders.report') }}" class="uie-btn light">مسح الفلاتر</a>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="uie-stats-grid">
+
+        <div class="uie-stat-card">
+            <div class="uie-stat-number">{{ stats.total_orders }}</div>
+            <div class="uie-stat-label">إجمالي أوامر الشراء</div>
+        </div>
+
+        <div class="uie-stat-card">
+            <div class="uie-stat-number">{{ "%.2f"|format(stats.total_amount) }}</div>
+            <div class="uie-stat-label">إجمالي المبالغ</div>
+        </div>
+
+        <div class="uie-stat-card">
+            <div class="uie-stat-number">{{ stats.draft }}</div>
+            <div class="uie-stat-label">مسودات</div>
+        </div>
+
+        <div class="uie-stat-card">
+            <div class="uie-stat-number">{{ stats.approved }}</div>
+            <div class="uie-stat-label">معتمدة</div>
+        </div>
+
+        <div class="uie-stat-card">
+            <div class="uie-stat-number">{{ stats.received }}</div>
+            <div class="uie-stat-label">مستلمة</div>
+        </div>
+
+        <div class="uie-stat-card">
+            <div class="uie-stat-number">{{ stats.cancelled }}</div>
+            <div class="uie-stat-label">ملغاة</div>
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="uie-card uie-report-table">
+
+        <table class="uie-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>المورد</th>
+                    <th>المستودع</th>
+                    <th>التاريخ</th>
+                    <th>الإجمالي</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for po in results %}
+                <tr>
+                    <td>#{{ po.id }}</td>
+                    <td>{{ po.supplier_name }}</td>
+                    <td>{{ po.warehouse_name }}</td>
+                    <td>{{ po.date }}</td>
+                    <td>{{ "%.2f"|format(po.total_amount) }}</td>
+                    <td>{{ po.status_label }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if not results %}
+            <p class="uie-empty-text">لا توجد بيانات مطابقة للفلاتر</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

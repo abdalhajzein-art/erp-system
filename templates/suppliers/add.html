@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block page_title %}إضافة مورد{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">إضافة مورد جديد</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <form action="{{ url_for('suppliers.add') }}" method="POST">
+
+            <div class="form-group">
+                <label>اسم المورد <span style="color:red">*</span></label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>اسم الشركة</label>
+                <input type="text" name="company">
+            </div>
+
+            <div class="form-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" name="email">
+            </div>
+
+            <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="text" name="phone">
+            </div>
+
+            <div class="form-group">
+                <label>العنوان</label>
+                <input type="text" name="address">
+            </div>
+
+            <div class="form-group">
+                <label>الرقم الضريبي</label>
+                <input type="text" name="tax_number">
+            </div>
+
+            <div class="form-group">
+                <label>ملاحظات</label>
+                <textarea name="notes"></textarea>
+            </div>
+
+            <div style="margin-top:20px; display:flex; gap:10px;">
+                <button class="uie-btn primary">إضافة المورد</button>
+                <a href="{{ url_for('suppliers.index') }}" class="uie-btn light">رجوع</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

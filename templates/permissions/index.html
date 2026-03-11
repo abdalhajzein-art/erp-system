@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block page_title %}إدارة الصلاحيات{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">الصلاحيات</div>
+
+<div class="space-md">
+    <a href="{{ url_for('permissions.add') }}" class="uie-btn primary">➕ إضافة صلاحية</a>
+</div>
+
+<div class="table-wrapper space-md">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>الرمز</th>
+                <th>الوصف</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for perm in permissions %}
+            <tr>
+                <td data-label="#">{{ perm.id }}</td>
+                <td data-label="الرمز">{{ perm.code }}</td>
+                <td data-label="الوصف">{{ perm.description or "-" }}</td>
+
+                <td data-label="إجراءات" style="display:flex; gap:8px;">
+                    <a href="{{ url_for('permissions.edit', id=perm.id) }}" class="uie-btn small light">تعديل</a>
+
+                    <form method="POST" action="{{ url_for('permissions.delete', id=perm.id) }}" style="display:inline;">
+                        <button class="uie-btn small danger" onclick="return confirm('هل أنت متأكد من الحذف؟')">
+                            حذف
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

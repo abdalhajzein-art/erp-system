@@ -1,0 +1,32 @@
+/* ============================================================
+   UIE CORE — BASE RESET + THEME VARIABLES (Dark Matte)
+   متوافق 100% مع theme.css
+============================================================ */
+
+/* لا نعيد تعريف المتغيرات هنا — كلها تأتي من theme.css */
+
+/* ============================================================
+   BASE CARD (Core Component)
+============================================================ */
+/* إزالة الوميض الأزرق عند اللمس على الموبايل */
+* {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+.uie-card {
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 14px;
+
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+
+    color: var(--text);
+    transition: 0.2s ease;
+}
+
+.uie-card:hover {
+    background: var(--bg-soft);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}

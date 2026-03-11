@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تقرير أمر شراء #{{ order.id }}</title>
+
+    <style>
+        body {
+            font-family: "Tahoma", sans-serif;
+            margin: 30px;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            margin: 0 0 10px 0;
+            padding: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .header h3 {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 25px 0 12px;
+            border-bottom: 2px solid #444;
+            padding-bottom: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 8px 20px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        table th {
+            background: #f0f0f0;
+            padding: 8px;
+            border: 1px solid #ccc;
+            font-weight: bold;
+        }
+
+        table td {
+            padding: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .total-box {
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .notes-box {
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px dashed #777;
+            background: #fafafa;
+            font-size: 13px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>تقرير أمر شراء</h1>
+        <h3>رقم الطلب: {{ order.id }}</h3>
+    </div>
+
+    <!-- معلومات عامة -->
+    <div class="section-title">معلومات عامة</div>
+
+    <div class="info-grid">
+        <div>الحالة:</div>
+        <div>{{ order.status }}</div>
+
+        <div>تاريخ الطلب:</div>
+        <div>{{ order.order_date.strftime('%Y-%m-%d') if order.order_date else "-" }}</div>
+
+        <div>التاريخ المتوقع:</div>
+        <div>{{ order.expected_date.strftime('%Y-%m-%d') if order.expected_date else "-" }}</div>
+
+        <div>الإجمالي:</div>
+        <div>{{ "%.2f"|format(order.total_amount) }}</div>
+
+        <!-- خانة المورد الجديدة -->
+        <div>المورد:</div>
+        <div>{{ order.supplier.name }}</div>
+    </div>
+
+    <!-- بيانات المورد -->
+    <div class="section-title">بيانات المورد</div>
+
+    <div class="info-grid">
+        <div>الاسم:</div>
+        <div>{{ order.supplier.name }}</div>
+
+        <div>الهاتف:</div>
+        <div>{{ order.supplier.phone or "-" }}</div>
+
+        <div>البريد:</div>
+        <div>{{ order.supplier.email or "-" }}</div>
+
+        <div>العنوان:</div>
+        <div>{{ order.supplier.address or "-" }}</div>
+    </div>
+
+    <!-- بيانات المستودع -->
+    <div class="section-title">بيانات المستودع</div>
+
+    <div class="info-grid">
+        <div>الاسم:</div>
+        <div>{{ order.warehouse.name }}</div>
+
+        <div>الموقع:</div>
+        <div>{{ order.warehouse.location or "-" }}</div>
+    </div>
+
+    <!-- الأصناف -->
+    <div class="section-title">الأصناف</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>الصنف</th>
+                <th>الكمية</th>
+                <th>السعر</th>
+                <th>الإجمالي</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.items %}
+            <tr>
+                <td>{{ item.item.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ "%.2f"|format(item.unit_price) }}</td>
+                <td>{{ "%.2f"|format(item.total_price) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- الإجمالي -->
+    <div class="total-box">
+        إجمالي الطلب: {{ "%.2f"|format(order.total_amount) }}
+    </div>
+
+    <!-- الملاحظات -->
+    {% if order.notes %}
+    <div class="section-title">ملاحظات</div>
+    <div class="notes-box">
+        {{ order.notes }}
+    </div>
+    {% endif %}
+
+    <!-- الفوتر -->
+    <div class="footer">
+        تم إنشاء هذا التقرير بواسطة نظام إدارة الموارد — {{ now().strftime('%Y-%m-%d') }}
+    </div>
+
+</body>
+</html>

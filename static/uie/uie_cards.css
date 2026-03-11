@@ -1,0 +1,126 @@
+/* ============================================================
+   UIE CARDS — DARK MATTE THEME (Unified with theme.css)
+============================================================ */
+
+/* ============================================================
+   BASE CARD
+============================================================ */
+
+.uie-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.uie-card:hover {
+    background: var(--bg-soft);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+}
+
+/* ============================================================
+   CARD HEADER
+============================================================ */
+
+.uie-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.uie-card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.uie-card-subtitle {
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-top: 2px;
+}
+
+/* ============================================================
+   CARD BODY
+============================================================ */
+
+.uie-card-body {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.55;
+}
+
+/* ============================================================
+   CARD FOOTER
+============================================================ */
+
+.uie-card-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ============================================================
+   CARD LIST
+============================================================ */
+
+.uie-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ============================================================
+   MINI CARD
+============================================================ */
+
+.uie-card-item {
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.uie-card-item:hover {
+    background: var(--bg-soft);
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   CARD WITH ICON
+============================================================ */
+
+.uie-card-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.uie-card-icon {
+    font-size: 26px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--bg-soft);
+    border-radius: 10px;
+}
+
+.uie-card-icon-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+}

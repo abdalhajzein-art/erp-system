@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block page_title %}سجل التحويلات{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">سجل التحويلات</div>
+
+<div class="smart-line-list space-md">
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">🔁</div>
+        <div class="smart-line-title">عدد التحويلات</div>
+        <div class="smart-line-number">{{ transfers|length if transfers else 0 }}</div>
+        <div class="smart-line-note">إجمالي عمليات التحويل بين المستودعات</div>
+    </div>
+</div>
+
+<div class="table-wrapper space-lg">
+    <table>
+        <thead>
+            <tr>
+                <th>المنتج</th>
+                <th>من مستودع</th>
+                <th>إلى مستودع</th>
+                <th>الكمية</th>
+                <th>الملاحظة</th>
+                <th>التاريخ</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for t in transfers %}
+            <tr>
+                <td data-label="المنتج">{{ t.item.name }}</td>
+
+                <td data-label="من">
+                    {{ t.from_warehouse_rel.name if t.from_warehouse_rel else "—" }}
+                </td>
+
+                <td data-label="إلى">
+                    {{ t.to_warehouse_rel.name if t.to_warehouse_rel else "—" }}
+                </td>
+
+                <td data-label="الكمية">{{ t.quantity }}</td>
+                <td data-label="الملاحظة">{{ t.note or '—' }}</td>
+
+                <td data-label="التاريخ">
+                    {{ t.created_at.strftime("%Y-%m-%d %H:%M") }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="table-empty">لا توجد تحويلات مسجلة بعد</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

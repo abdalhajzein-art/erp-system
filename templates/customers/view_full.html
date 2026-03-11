@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block page_title %}السجل الكامل للعميل{% endblock %}
+
+{% block content %}
+
+<div class="uie-page uie-view-layout" style="margin-top: 50px;">
+
+    <!-- HEADER BUTTONS -->
+    <div style="display:flex; justify-content:space-between; margin-bottom:15px; align-items:center;">
+        <button class="uie-btn" onclick="window.history.back()">
+            ⬅ رجوع
+        </button>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="uie-page uie-view-layout">
+
+        {% set TYPE_AR = {
+            "individual": "فرد",
+            "company": "شركة",
+            "doctor": "طبيب",
+            "hospital": "مستشفى",
+            "supplier": "مورد",
+            "patient": "مريض",
+            "pharmacy": "صيدلية",
+            "clinic": "عيادة",
+            "lab": "مخبر"
+        } %}
+
+        <!-- LEFT PANEL -->
+        <div class="uie-view-left">
+
+            <div class="uie-card uie-view-card" id="exportArea">
+
+                <!-- HEADER -->
+                <div class="uie-view-header">
+                    <div class="uie-avatar-lg">
+                        {{ customer.name[0] if customer.name else "?" }}
+                    </div>
+
+                    <div class="uie-header-text">
+                        <h2 class="uie-title">{{ customer.name }}</h2>
+                        <div class="uie-tag">
+                            {{ TYPE_AR.get(customer.type, customer.type) }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BASIC INFO -->
+                <div class="uie-section">
+                    <div class="uie-section-title">المعلومات الأساسية</div>
+
+                    <div class="uie-row"><span>📞 الهاتف</span> <strong>{{ customer.phone or "—" }}</strong></div>
+                    <div class="uie-row"><span>📧 البريد الإلكتروني</span> <strong>{{ customer.email or "—" }}</strong></div>
+                    <div class="uie-row"><span>📍 العنوان</span> <strong>{{ customer.address or "—" }}</strong></div>
+
+                    <div class="uie-row">
+                        <span>⚡ الحالة</span>
+                        <strong>
+                            {% if customer.status == "active" %} نشط
+                            {% elif customer.status == "inactive" %} غير نشط
+                            {% elif customer.status == "vip" %} VIP
+                            {% elif customer.status == "new" %} جديد
+                            {% else %} {{ customer.status }}
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="uie-row"><span>🏷️ الوسوم</span> <strong>{{ customer.tags or "—" }}</strong></div>
+                    <div class="uie-row"><span>⭐ الدرجة</span> <strong>{{ customer.grade }}</strong></div>
+                    <div class="uie-row"><span>🕒 آخر تعديل</span> <strong>{{ customer.updated_at }}</strong></div>
+                </div>
+
+                <!-- DYNAMIC FIELDS -->
+                {% if customer.dynamic_fields %}
+                <div class="uie-section">
+                    <div class="uie-section-title">الحقول الإضافية</div>
+
+                    {% for key, value in customer.dynamic_fields.items() %}
+                    <div class="uie-row">
+                        <span>{{ key }}</span>
+                        <strong>{{ value }}</strong>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- TYPE-SPECIFIC -->
+                {% if customer.type == "doctor" %}
+                <div class="uie-section">
+                    <div class="uie-section-title">بيانات الطبيب</div>
+                    <div class="uie-row"><span>🩺 الاختصاص</span> <strong>{{ customer.specialty or "—" }}</strong></div>
+                    <div class="uie-row"><span>📞 هاتف العيادة</span> <strong>{{ customer.clinic_phone or "—" }}</strong></div>
+                    <div class="uie-row"><span>📍 عنوان العيادة</span> <strong>{{ customer.clinic_address or "—" }}</strong></div>
+                </div>
+
+                {% elif customer.type == "company" %}
+                <div class="uie-section">
+                    <div class="uie-section-title">بيانات الشركة</div>
+                    <div class="uie-row"><span>🏢 اسم الشركة</span> <strong>{{ customer.company_name or "—" }}</strong></div>
+                    <div class="uie-row"><span>🧾 السجل التجاري</span> <strong>{{ customer.registration or "—" }}</strong></div>
+                    <div class="uie-row"><span>👤 الشخص المسؤول</span> <strong>{{ customer.contact_person or "—" }}</strong></div>
+                    <div class="uie-row"><span>📞 هاتف المسؤول</span> <strong>{{ customer.contact_phone or "—" }}</strong></div>
+                </div>
+
+                {% elif customer.type == "supplier" %}
+                <div class="uie-section">
+                    <div class="uie-section-title">بيانات المورد</div>
+                    <div class="uie-row"><span>📦 نوع التوريد</span> <strong>{{ customer.supply_type or "—" }}</strong></div>
+                </div>
+
+                {% elif customer.type == "patient" %}
+                <div class="uie-section">
+                    <div class="uie-section-title">بيانات المريض</div>
+                    <div class="uie-row"><span>🆔 الرقم الطبي</span> <strong>{{ customer.medical_id or "—" }}</strong></div>
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="uie-view-right">
+
+            <!-- TIMELINE -->
+            <div class="uie-card uie-timeline-card">
+                <div class="uie-section-title">السجل الزمني الكامل</div>
+
+                <div class="uie-timeline" id="timelineContainer">
+                    <p class="uie-empty-text">جاري التحميل...</p>
+                </div>
+            </div>
+
+            <!-- FILES -->
+            <div class="uie-card uie-timeline-card" style="margin-top:20px;">
+                <div class="uie-section-title">الملفات</div>
+
+                <div id="filesContainer">
+                    <p class="uie-empty-text">جاري التحميل...</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.customerData = JSON.parse(`{{ customer | tojson | safe }}`);
+    // تشغيل محرك الصفحة
+    if (typeof customerViewFull !== "undefined") {
+        customerViewFull.init(window.customerData.id);
+    }
+</script>
+{% endblock %}

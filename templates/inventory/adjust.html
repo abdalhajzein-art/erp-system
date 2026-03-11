@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block page_title %}تعديل كمية{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">تعديل كمية المخزون</div>
+
+<div class="card space-md">
+    <div class="card-content">
+
+        <form action="{{ url_for('inventory.adjust', id=item.id) }}" method="POST">
+
+            <div class="form-group">
+                <label>المنتج</label>
+                <input type="text" value="{{ item.product.name }}" disabled>
+            </div>
+
+            <div class="form-group">
+                <label>المستودع</label>
+                <input type="text" value="{{ item.warehouse.name }}" disabled>
+            </div>
+
+            <div class="form-group">
+                <label>الكمية الحالية</label>
+                <input type="number" value="{{ item.quantity }}" disabled>
+            </div>
+
+            <div class="form-group">
+                <label>الكمية الجديدة</label>
+                <input type="number" name="quantity" min="0" required>
+            </div>
+
+            <button class="uie-btn primary">حفظ التعديل</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

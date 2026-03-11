@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="main-content" style="display:flex; justify-content:center; align-items:center; min-height:70vh;">
+
+    <div class="card" style="max-width:420px; width:100%; padding:26px; text-align:center;">
+
+        <h2 class="card-title" style="margin-bottom:20px;">
+            رابط غير صالح
+        </h2>
+
+        {% if error %}
+            <div class="alert alert-error" style="margin-bottom:20px;">
+                {{ error }}
+            </div>
+        {% else %}
+            <div class="alert alert-error" style="margin-bottom:20px;">
+                الرابط غير صالح أو منتهي الصلاحية.
+            </div>
+        {% endif %}
+
+        <a href="/auth/forgot" class="uie-btn primary" style="width:100%; margin-bottom:10px;">
+            طلب رابط جديد
+        </a>
+
+        <a href="/auth/login" class="uie-btn light" style="width:100%;">
+            العودة لتسجيل الدخول
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block page_title %}أوامر الشراء{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='purchase_orders/css/purchase_orders_filters.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='purchase_orders/css/purchase_orders_smart_card.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='purchase_orders/css/purchase_orders_listing.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='purchase_orders/css/view_full.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/global_edit_modal.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="uie-page uie-page-purchase-orders">
+
+    <!-- HEADER -->
+    <div class="uie-header">
+        <h1 class="uie-title">📑 أوامر الشراء</h1>
+        <p class="uie-subtitle">إدارة أوامر الشراء — بحث + فلاتر ديناميكية</p>
+    </div>
+
+    <!-- SEARCH + ACTIONS -->
+    <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
+        <input 
+            id="po_search"
+            type="text"
+            class="uie-input uie-search"
+            placeholder="ابحث باسم المورد، رقم PO، الصنف، أو الفاتورة…"
+        >
+
+        <button class="uie-btn primary" id="btn_add_supplier">➕ إضافة مورد</button>
+        <button class="uie-btn accent" id="btn_add_po">➕ عملية شراء</button>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="uie-filter-bar">
+        <button class="uie-btn light filter-btn" data-filter="supplier">المورد</button>
+        <button class="uie-btn light filter-btn" data-filter="warehouse">المستودع</button>
+        <button class="uie-btn light filter-btn" data-filter="status">الحالة</button>
+        <button class="uie-btn light filter-btn" data-filter="date">التاريخ</button>
+        <button class="uie-btn light filter-btn" data-filter="totals">الإجمالي</button>
+        <button class="uie-btn light filter-btn" data-filter="files">الملفات</button>
+    </div>
+
+    <!-- FILTER PANELS -->
+    <div id="filter_panels_container" style="opacity:0; visibility:hidden;">
+        {% include "purchase_orders/filter_panels.html" %}
+    </div>
+
+    <!-- LIST -->
+    <div id="po_list" class="uie-list"></div>
+
+</div>
+
+<!-- FULLVIEW PANEL -->
+<div id="fullview-overlay"></div>
+
+<div id="fullview-panel">
+    <div class="fv-header">
+        <div class="fv-header-title"></div>
+        <div class="fv-header-subtitle"></div>
+        <button class="fv-close">×</button>
+    </div>
+
+    <div class="fv-tabs"></div>
+    <div class="fv-tab-content"></div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<!-- Full View Panel JS -->
+<script src="/static/purchase_orders/js/view_full.js"></script>
+
+<!-- Listing Modules (Correct Order) -->
+<script src="/static/purchase_orders/js/po_listing.core.js"></script>
+<script src="/static/purchase_orders/js/po_listing.rows.js"></script>
+<script src="/static/purchase_orders/js/po_listing.po.js"></script>        <!-- يجب أن يكون هنا -->
+<script src="/static/purchase_orders/js/po_listing.expand.js"></script>    <!-- بعد po.js -->
+<script src="/static/purchase_orders/js/po_listing.supplier.js"></script>
+<script src="/static/purchase_orders/js/po_listing.item.js"></script>
+<script src="/static/purchase_orders/js/po_listing.warehouse.js"></script>
+<script src="/static/purchase_orders/js/po_listing.actions.js"></script>
+<script src="/static/purchase_orders/js/po_listing.bootstrap.js"></script>
+
+<!-- Add Modals -->
+<script src="{{ url_for('static', filename='purchase_orders/js/po_add_modal.js') }}"></script>
+<script src="{{ url_for('static', filename='purchase_orders/js/supplier_add_modal.js') }}"></script>
+<script src="{{ url_for('static', filename='purchase_orders/js/purchase_orders_filters.js') }}"></script>
+
+<!-- Global Edit Modal -->
+<script src="/static/purchase_orders/js/item_edit_modal.js"></script>
+<script src="/static/purchase_orders/js/supplier_edit_modal.js"></script>
+<script src="/static/purchase_orders/js/warehouse_edit_modal.js"></script>
+<script src="/static/js/global_edit_modal.js"></script>
+
+
+<!-- PO Edit Init -->
+<script src="/static/purchase_orders/js/po_edit_modal.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const btnAddPO = document.getElementById("btn_add_po");
+    if (btnAddPO) btnAddPO.addEventListener("click", () => POAddModal.open());
+
+    const btnAddSupplier = document.getElementById("btn_add_supplier");
+    if (btnAddSupplier) btnAddSupplier.addEventListener("click", () => SupplierAddModal.open());
+});
+</script>
+
+<script>
+window.addEventListener("load", () => {
+    const fp = document.getElementById("filter_panels_container");
+    if (fp) {
+        fp.style.transition = "opacity .25s ease";
+        fp.style.opacity = "1";
+        fp.style.visibility = "visible";
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+/* ============================================================
+   ARCHIVE MODAL — UIE CORE COMPATIBLE DARK GLASS
+   (Rewritten for UIE Modal Engine)
+============================================================ */
+
+/* نطبّق الستايل فقط على محتوى المودال، وليس على overlay */
+#archiveModal .uie-modal-card {
+    width: min(420px, 92vw);
+    background: rgba(22, 22, 28, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 18px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    animation: fadeIn 0.25s ease;
+}
+
+/* HEADER */
+#archiveModal .uie-modal-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+
+#archiveModal .uie-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: 0.2s;
+}
+
+#archiveModal .uie-modal-close:hover {
+    opacity: 1;
+}
+
+/* SEARCH */
+#archiveModal .archive-search input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* COUNTER */
+#archiveModal .archive-counter {
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 10px;
+}
+
+/* LIST */
+#archiveModal .archive-list {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#archiveModal .archive-item {
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#archiveModal .archive-item:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* EMPTY */
+#archiveModal .archive-empty {
+    text-align: center;
+    padding: 20px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block page_title %}الملف الشخصي{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">الملف الشخصي</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="profile-header">
+            <img src="/static/uploads/{{ current_user.avatar or 'default.png' }}" class="profile-avatar">
+            <h3>{{ current_user.name }}</h3>
+            <p>{{ current_user.email }}</p>
+        </div>
+
+        <div class="form-group">
+            <label>الاسم</label>
+            <div class="form-value">{{ current_user.name }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <div class="form-value">{{ current_user.email }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>رقم الهاتف</label>
+            <div class="form-value">{{ current_user.phone or '—' }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>الدور</label>
+            <div class="form-value">
+                {{ current_user.roles[0].name if current_user.roles else "—" }}
+            </div>
+        </div>
+
+        <div class="space-md"></div>
+
+        <a href="{{ url_for('profile.edit') }}" class="uie-btn primary" style="width:100%;">تعديل الملف الشخصي</a>
+        <div style="height: 12px;"></div>
+        <a href="{{ url_for('profile.password') }}" class="uie-btn light" style="width:100%;">تغيير كلمة المرور</a>
+
+    </div>
+</div>
+
+{% endblock %}

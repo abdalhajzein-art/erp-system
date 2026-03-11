@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block page_title %}تعديل أمر بيع #{{ order.id }}{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">تعديل أمر بيع #{{ order.id }}</div>
+
+<div class="card space-md">
+    <div class="card-content">
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>العميل</label>
+                <select name="customer_id">
+                    {% for c in customers %}
+                    <option value="{{ c.id }}" {% if c.id == order.customer_id %}selected{% endif %}>
+                        {{ c.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>المستودع</label>
+                <select name="warehouse_id">
+                    {% for w in warehouses %}
+                    <option value="{{ w.id }}" {% if w.id == order.warehouse_id %}selected{% endif %}>
+                        {{ w.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>ملاحظات</label>
+                <textarea name="notes">{{ order.notes }}</textarea>
+            </div>
+
+            <button class="uie-btn primary">تحديث</button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- ============================
+     العناصر
+============================= -->
+<div class="page-title space-md">العناصر</div>
+
+<div class="card space-md">
+    <div class="card-content">
+
+        <form method="POST" action="{{ url_for('sales_orders.add_item', order_id=order.id) }}"
+              style="display:grid; grid-template-columns: 1fr 1fr 1fr auto; gap:15px;">
+
+            <div class="form-group">
+                <label>الصنف</label>
+                <select name="item_id">
+                    {% for i in items %}
+                    <option value="{{ i.id }}">{{ i.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الكمية</label>
+                <input type="number" step="0.01" name="quantity" required>
+            </div>
+
+            <div class="form-group">
+                <label>السعر</label>
+                <input type="number" step="0.01" name="unit_price" required>
+            </div>
+
+            <div class="form-group" style="display:flex; align-items:end;">
+                <button class="uie-btn primary" style="width:100%;">إضافة</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- ============================
+     جدول العناصر
+============================= -->
+<div class="table-wrapper space-lg">
+    <table>
+        <thead>
+            <tr>
+                <th>الصنف</th>
+                <th>الكمية</th>
+                <th>السعر</th>
+                <th>الإجمالي</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in order.items %}
+            <tr>
+                <td data-label="الصنف">{{ item.item.name }}</td>
+                <td data-label="الكمية">{{ item.quantity }}</td>
+                <td data-label="السعر">{{ item.unit_price }}</td>
+                <td data-label="الإجمالي">{{ item.total_price }}</td>
+
+                <td data-label="إجراءات">
+                    <form method="POST" action="{{ url_for('sales_orders.delete_item', order_id=order.id, item_id=item.id) }}">
+                        <button class="uie-btn small danger">حذف</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ============================
+     الإجراءات
+============================= -->
+<div class="page-title space-md">الإجراءات</div>
+
+<div style="display:flex; gap:10px; flex-wrap:wrap;">
+
+    <form method="POST" action="{{ url_for('sales_orders.confirm', id=order.id) }}">
+        <button class="uie-btn primary">اعتماد</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('sales_orders.deliver', id=order.id) }}">
+        <button class="uie-btn primary">تسليم</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('sales_orders.cancel', id=order.id) }}">
+        <button class="uie-btn light">إلغاء</button>
+    </form>
+
+</div>
+
+{% endblock %}

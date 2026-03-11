@@ -1,0 +1,267 @@
+/* ============================================================
+   UIE LIST — DARK MATTE THEME (Arabic Full Version)
+============================================================ */
+
+.uie-page-customers {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    overflow-x: hidden;
+}
+
+.uie-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.uie-subtitle {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-top: -4px;
+}
+
+.uie-header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.uie-search {
+    flex: 1;
+    min-width: 200px;
+}
+
+.uie-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+}
+
+.smart-line-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/* ============================================================
+   CUSTOMER ROW
+============================================================ */
+
+.smart-line.customer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: var(--bg-soft);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: 0.25s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    min-height: 48px;
+}
+
+.smart-line.customer-row:hover {
+    background: var(--bg-card);
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+.badge-transferred {
+    background: #ff6b6b22;
+    color: #ff6b6b;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+/* ============================================================
+   ⭐ تمييز العميل الذي تم تفريغ طلباته
+============================================================ */
+
+.smart-line.customer-row.transferred-empty {
+    border-right: 4px solid #ff6b6b;
+    background: rgba(255, 0, 0, 0.06);
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.12);
+}
+
+/* ============================================================
+   COLUMNS
+============================================================ */
+
+.col-name {
+    flex: 1;
+    text-align: right;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.name-icon {
+    font-size: 17px;
+    opacity: 0.9;
+}
+
+.col-type {
+    flex: 1;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.type-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.col-phone {
+    flex: 1;
+    text-align: left;
+    direction: ltr;
+    font-size: 14px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.phone-icon {
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+/* ============================================================
+   DETAILS BOX — ARABIC 100%
+============================================================ */
+
+.customer-details-box {
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    margin: 6px 0 14px;
+    line-height: 1.9;
+    overflow-x: auto;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    direction: rtl;
+    text-align: right;
+    animation: fadeIn 0.15s ease;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.detail-row strong {
+    color: var(--text);
+    font-weight: 700;
+    min-width: 80px;
+}
+
+.detail-row span {
+    color: var(--text-soft);
+}
+
+.empty-info {
+    color: var(--text-soft);
+    padding: 6px 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ============================================================
+   DETAILS ICONS
+============================================================ */
+
+.details-icons {
+    display: flex;
+    gap: 14px;
+    justify-content: flex-start;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    direction: ltr;
+}
+
+.icon-btn {
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.75;
+    transition: 0.2s ease;
+}
+
+.icon-btn:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.details-icons .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;      /* ← كان 18px */
+    opacity: 0.8;
+    transition: 0.2s ease;
+}
+
+.details-icons .icon-btn span {
+    font-size: 12px;      /* ← نص أصغر */
+}
+
+.details-icons .icon-btn:hover {
+    opacity: 1;
+    transform: scale(1.05); /* ← تصغير تأثير hover */
+}
+/* ============================================================
+   ANIMATION
+============================================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+    .smart-line.customer-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .col-name,
+    .col-type,
+    .col-phone {
+        flex: 1;
+        width: auto;
+    }
+}

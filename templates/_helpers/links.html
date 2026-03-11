@@ -1,0 +1,19 @@
+{# templates/_helpers/links.html #}
+
+{% macro add_link(bp, label="إضافة") %}
+    <a href="{{ url_for(bp ~ '.add') }}" class="btn-primary">{{ label }}</a>
+{% endmacro %}
+
+{% macro edit_link(bp, obj_id, label="تعديل") %}
+    <a href="{{ url_for(bp ~ '.edit', id=obj_id) }}" class="btn-small">{{ label }}</a>
+{% endmacro %}
+
+{% macro delete_link(bp, obj_id, label="حذف", confirm_text="هل أنت متأكد من الحذف؟") %}
+    <form action="{{ url_for(bp ~ '.delete', id=obj_id) }}" method="POST" style="display:inline;">
+        <button class="btn-danger-small" onclick="return confirm('{{ confirm_text }}')">{{ label }}</button>
+    </form>
+{% endmacro %}
+
+{% macro profile_link(bp, obj_id, text) %}
+    <a href="{{ url_for(bp ~ '.profile', id=obj_id) }}">{{ text }}</a>
+{% endmacro %}

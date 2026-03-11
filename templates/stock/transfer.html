@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block page_title %}تحويل مخزون{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">تحويل مخزون</div>
+
+<div class="smart-line-list space-md">
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">🔄</div>
+        <div class="smart-line-title">عملية تحويل</div>
+        <div class="smart-line-number">—</div>
+        <div class="smart-line-note">من مستودع → إلى مستودع</div>
+    </div>
+</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="card-title">تفاصيل التحويل</div>
+
+        <form action="{{ url_for('stock.create_transfer_html') }}" method="POST">
+
+            <div class="form-group">
+                <label>المنتج</label>
+                <select name="item_id" required>
+                    {% for p in products %}
+                    <option value="{{ p.id }}">{{ p.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>من المستودع</label>
+                <select name="from_warehouse_id" required>
+                    {% for w in warehouses %}
+                    <option value="{{ w.id }}">{{ w.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>إلى المستودع</label>
+                <select name="to_warehouse_id" required>
+                    {% for w in warehouses %}
+                    <option value="{{ w.id }}">{{ w.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الكمية</label>
+                <input type="number" name="quantity" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label>ملاحظة (اختياري)</label>
+                <textarea name="note" placeholder="مثال: تحويل بين الفروع / إعادة توزيع"></textarea>
+            </div>
+
+            <button class="uie-btn primary" style="width:100%;">تنفيذ التحويل</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

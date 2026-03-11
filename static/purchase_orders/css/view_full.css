@@ -1,0 +1,533 @@
+/* ================================
+   FULL VIEW OVERLAY
+================================ */
+
+#fullview-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
+    z-index: 9998;
+}
+
+#fullview-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ================================
+   FULL VIEW PANEL (CENTER MODAL)
+================================ */
+
+#fullview-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 850px;
+    max-width: 95%;
+    max-height: 90%;
+    transform: translate(-50%, -50%) scale(0.92);
+    background: #1e1e1e;
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.55);
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+    z-index: 9999;
+}
+
+#fullview-panel.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.fv-header {
+    padding: 18px 22px;
+    background: #2a2a2a;
+    border-bottom: 1px solid #3a3a3a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fv-header-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f0f0f0;
+}
+
+.fv-header-subtitle {
+    font-size: 14px;
+    color: #bbb;
+    margin-top: 4px;
+}
+
+.fv-close {
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: #bbb;
+    transition: color .2s;
+}
+
+.fv-close:hover {
+    color: #fff;
+}
+
+/* ================================
+   TABS
+================================ */
+
+.fv-tabs {
+    display: flex;
+    border-bottom: 1px solid #333;
+    background: #252525;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+}
+
+.fv-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.fv-tab {
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #aaa;
+    transition: background .2s, color .2s;
+    flex-shrink: 0;
+}
+
+.fv-tab:hover {
+    background: #333;
+    color: #fff;
+}
+
+.fv-tab.active {
+    background: #1e1e1e;
+    color: #fff;
+    font-weight: 600;
+    border-bottom: 2px solid #0d6efd;
+}
+
+/* ================================
+   TAB CONTENT
+================================ */
+
+.fv-tab-content {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+    color: #e0e0e0;
+}
+
+.fv-tab-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.fv-tab-content::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+.fv-tab-content::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ================================
+   SECTIONS
+================================ */
+
+.fv-section {
+    margin-bottom: 18px;
+    padding: 14px;
+    background: #262626;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+.fv-section h3 {
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.fv-section div {
+    margin-bottom: 6px;
+    font-size: 15px;
+    color: #ddd;
+}
+
+/* ================================
+   GRID (Key/Value)
+================================ */
+
+.fv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.fv-kv {
+    background: #2b2b2b;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #333;
+}
+
+.fv-kv-label {
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 4px;
+}
+
+.fv-kv-value {
+    font-size: 15px;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ================================
+   TABLES — DARK MODE
+================================ */
+
+.fv-table-wrapper {
+    margin-bottom: 18px;
+    background: #262626;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.fv-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.fv-table thead {
+    background: #2f2f2f;
+}
+
+.fv-table th {
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 14px;
+    color: #e0e0e0;
+    border-bottom: 1px solid #3a3a3a;
+    font-weight: 600;
+}
+
+.fv-table tbody tr {
+    border-bottom: 1px solid #333;
+    transition: background .15s ease;
+}
+
+.fv-table tbody tr:hover {
+    background: #383838;
+}
+
+.fv-table td {
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #d0d0d0;
+}
+
+.fv-table td a {
+    color: #4da3ff;
+    text-decoration: none;
+}
+
+.fv-table td a:hover {
+    text-decoration: underline;
+}
+
+/* ================================
+   SIMPLE LISTS
+================================ */
+
+.fv-subsection {
+    margin-bottom: 16px;
+}
+
+.fv-subsection h4 {
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.fv-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fv-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid #333;
+    color: #ddd;
+}
+
+/* ================================
+   TIMELINE
+================================ */
+
+.fv-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fv-tl-item {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+}
+
+.fv-tl-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.fv-tl-action {
+    font-weight: 600;
+    color: #4da3ff;
+}
+
+.fv-tl-date {
+    font-size: 13px;
+    color: #aaa;
+}
+
+.fv-tl-note {
+    margin-bottom: 4px;
+    color: #ddd;
+}
+
+.fv-tl-user {
+    font-size: 13px;
+    color: #bbb;
+}
+
+/* ================================
+   FILES
+================================ */
+
+.fv-files {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fv-file-item {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+}
+
+.fv-file-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fv-file-name {
+    color: #4da3ff;
+    text-decoration: none;
+}
+
+.fv-file-name:hover {
+    text-decoration: underline;
+}
+
+.fv-file-size {
+    font-size: 13px;
+    color: #aaa;
+}
+
+.fv-file-meta {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #bbb;
+}
+
+/* ================================
+   EMPTY STATE
+================================ */
+
+.fv-empty {
+    padding: 20px;
+    text-align: center;
+    color: #aaa;
+}
+
+/* ================================
+   LOADING
+================================ */
+
+.fv-loading {
+    padding: 40px;
+    text-align: center;
+    color: #ccc;
+}
+
+.fv-spinner {
+    width: 32px;
+    height: 32px;
+    border: 4px solid #444;
+    border-top-color: #0d6efd;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    animation: fv-spin 0.8s linear infinite;
+}
+
+@keyframes fv-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ================================
+   ERROR
+================================ */
+
+.fv-error {
+    padding: 30px;
+    text-align: center;
+    color: #ffb3b3;
+    background: #2a1e1e;
+    border: 1px solid #442222;
+    border-radius: 8px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.fv-btn {
+    padding: 6px 12px;
+    background: #0d6efd;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background .2s;
+    border: none;
+    cursor: pointer;
+}
+
+.fv-btn:hover {
+    background: #0b5ed7;
+}
+
+/* ================================
+   WAREHOUSE STATS CARDS
+================================ */
+
+.fv-stats-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+@media (min-width: 600px) {
+    .fv-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .fv-stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.fv-stat-card {
+    background: #262626;
+    border: 1px solid #333;
+    padding: 14px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.fv-stat-title {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 6px;
+}
+
+.fv-stat-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* ================================
+   MOBILE OPTIMIZATION
+================================ */
+
+@media (max-width: 480px) {
+    #fullview-panel {
+        width: 96%;
+        height: 92%;
+        max-height: 92%;
+        border-radius: 10px;
+    }
+
+    .fv-header-title {
+        font-size: 17px;
+    }
+
+    .fv-tab {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .fv-tab-content {
+        padding: 14px;
+    }
+
+    .fv-section {
+        padding: 10px;
+    }
+
+    .fv-section div,
+    .fv-table td,
+    .fv-table th {
+        font-size: 13px;
+    }
+
+    .fv-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+    }
+}
+
+/* ================================
+   RTL SMART SCROLL
+================================ */
+
+@media (max-width: 600px) {
+    .fv-table-wrapper {
+        direction: rtl;
+    }
+
+    .fv-table {
+        direction: ltr;
+    }
+}

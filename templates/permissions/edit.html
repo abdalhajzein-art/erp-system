@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block page_title %}تعديل صلاحية{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">تعديل صلاحية</div>
+
+<div class="card space-md">
+    <div class="card-content">
+
+        <form method="POST" action="{{ url_for('permissions.edit', id=perm.id) }}">
+
+            <div class="form-group">
+                <label>كود الصلاحية</label>
+                <input type="text" name="code" value="{{ perm.code }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>الوصف</label>
+                <input type="text" name="description" value="{{ perm.description }}">
+            </div>
+
+            <div class="form-actions" style="display:flex; gap:10px;">
+                <button class="uie-btn primary">حفظ التعديلات</button>
+                <a href="{{ url_for('permissions.index') }}" class="uie-btn light">رجوع</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

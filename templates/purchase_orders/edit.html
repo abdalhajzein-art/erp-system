@@ -1,0 +1,9 @@
+{% if entity == "po" %}
+    {% include "purchase_orders/partials/po.html" %}
+{% elif entity == "item" %}
+    {% include "purchase_orders/partials/item.html" %}
+{% elif entity == "supplier" %}
+    {% include "purchase_orders/partials/supplier.html" %}
+{% elif entity == "warehouse" %}
+    {% include "purchase_orders/partials/warehouse.html" %}
+{% endif %}

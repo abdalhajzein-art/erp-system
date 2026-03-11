@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block page_title %}الأدوار{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">الأدوار</div>
+
+<!-- Smart Line -->
+<div class="smart-line-list space-md">
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">🛡️</div>
+        <div class="smart-line-title">عدد الأدوار</div>
+        <div class="smart-line-number">{{ roles|length if roles else 0 }}</div>
+        <div class="smart-line-note">إجمالي الأدوار المتاحة</div>
+    </div>
+</div>
+
+<!-- زر إضافة -->
+<div class="space-md">
+    <a href="{{ url_for('roles.add') }}" class="uie-btn primary" style="width:100%;">
+        ➕ إضافة دور
+    </a>
+</div>
+
+<!-- جدول الأدوار -->
+<div class="table-wrapper space-lg">
+    <table>
+        <thead>
+            <tr>
+                <th>اسم الدور</th>
+                <th>الوصف</th>
+                <th>خيارات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for r in roles %}
+            <tr>
+                <td data-label="اسم الدور">{{ r.name }}</td>
+                <td data-label="الوصف">{{ r.description or '—' }}</td>
+
+                <td data-label="خيارات">
+                    <a href="{{ url_for('roles.edit', id=r.id) }}" class="uie-btn small light">
+                        تعديل
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3" class="table-empty">لا توجد أدوار بعد</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

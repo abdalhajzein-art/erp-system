@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="main-content" style="display:flex; justify-content:center; align-items:center; min-height:70vh;">
+
+    <div class="card" style="max-width:420px; width:100%; padding:26px;">
+
+        <h2 class="card-title" style="text-align:center; margin-bottom:20px;">
+            إنشاء حساب جديد
+        </h2>
+
+        {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>الاسم الكامل</label>
+                <input type="text" name="name" class="uie-input" required>
+            </div>
+
+            <div class="form-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" name="email" class="uie-input" required>
+            </div>
+
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" name="password" class="uie-input" required>
+            </div>
+
+            <button type="submit" class="uie-btn primary" style="width:100%; margin-top:10px;">
+                إنشاء الحساب
+            </button>
+        </form>
+
+        <div style="margin-top:20px; text-align:center; display:flex; justify-content:center; gap:16px;">
+            <a href="/auth/login" class="uie-btn light small">تسجيل الدخول</a>
+            <a href="/auth/forgot" class="uie-btn outline small">نسيت كلمة المرور؟</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block page_title %}أوامر البيع{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">أوامر البيع</div>
+
+<!-- أزرار أعلى الصفحة -->
+<div class="header-actions space-md" style="display:flex; justify-content:space-between; align-items:center;">
+
+    <div></div>
+
+    <div style="display:flex; gap:10px;">
+        <a href="{{ url_for('sales_orders.sales_report') }}" class="uie-btn primary">
+            تقرير المبيعات
+        </a>
+
+        <a href="{{ url_for('sales_orders.add') }}" class="uie-btn primary">
+            إنشاء أمر بيع
+        </a>
+    </div>
+
+</div>
+
+<!-- جدول أوامر البيع -->
+<div class="table-wrapper space-lg">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>العميل</th>
+                <th>المستودع</th>
+                <th>الحالة</th>
+                <th>الإجمالي</th>
+                <th>التاريخ</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td data-label="#">{{ order.id }}</td>
+                <td data-label="العميل">{{ order.customer.name }}</td>
+                <td data-label="المستودع">{{ order.warehouse.name }}</td>
+
+                <td data-label="الحالة">
+                    {% if order.status == "DRAFT" %}
+                        <span class="tag gray">مسودة</span>
+                    {% elif order.status == "CONFIRMED" %}
+                        <span class="tag blue">معتمد</span>
+                    {% elif order.status == "DELIVERED" %}
+                        <span class="tag green">تم التسليم</span>
+                    {% elif order.status == "CANCELLED" %}
+                        <span class="tag red">ملغي</span>
+                    {% endif %}
+                </td>
+
+                <td data-label="الإجمالي">{{ "%.2f"|format(order.total_amount) }}</td>
+                <td data-label="التاريخ">{{ order.order_date.strftime("%Y-%m-%d") }}</td>
+
+                <td data-label="إجراءات" style="display:flex; gap:8px;">
+                    <a href="{{ url_for('sales_orders.edit', id=order.id) }}" class="uie-btn small primary">
+                        تعديل
+                    </a>
+
+                    <a href="{{ url_for('sales_orders.view', id=order.id) }}" class="uie-btn small light">
+                        عرض
+                    </a>
+
+                    <form action="{{ url_for('sales_orders.delete', id=order.id) }}"
+                          method="POST" style="display:inline;">
+                        <button class="uie-btn small danger"
+                                onclick="return confirm('حذف الطلب؟')">
+                            حذف
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+{% endblock %}

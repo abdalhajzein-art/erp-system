@@ -1,0 +1,139 @@
+/* -----------------------------------------------------------
+   Ultra Premium Copilot UI — animations.css
+   ----------------------------------------------------------- */
+
+/* Fade In */
+.fade-in {
+    animation: fadeIn 0.45s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Fade In Up */
+.fade-in-up {
+    animation: fadeInUp 0.55s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slide In Right */
+.slide-in-right {
+    animation: slideInRight 0.45s ease forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Slide In Down */
+.slide-in-down {
+    animation: slideInDown 0.45s ease forwards;
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Scale In */
+.scale-in {
+    animation: scaleIn 0.35s ease forwards;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.92);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Ripple Effect */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple:after {
+    content: "";
+    position: absolute;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    width: 5px;
+    height: 5px;
+    opacity: 0;
+    transform: scale(1);
+    transition: transform 0.6s, opacity 0.6s;
+}
+
+.ripple:active:after {
+    opacity: 1;
+    transform: scale(22);
+    transition: 0s;
+}
+
+/* Hover Glow */
+.hover-glow:hover {
+    box-shadow: 0 0 18px rgba(99, 102, 241, 0.55);
+    transform: translateY(-2px);
+}
+
+/* Dropdown Opening Animation */
+.dropdown-animate {
+    animation: dropdownOpen 0.25s ease forwards;
+}
+
+@keyframes dropdownOpen {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modal Fade + Scale */
+.modal-animate {
+    animation: modalPop 0.35s ease forwards;
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

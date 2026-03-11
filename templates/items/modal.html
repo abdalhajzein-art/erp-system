@@ -1,0 +1,175 @@
+<!-- ITEM MODAL CONTENT — USED BY UIEModal Core -->
+<template id="item-modal-content">
+
+    <!-- TABS -->
+    <div class="item-modal-tabs">
+        <button class="item-tab-btn active" data-section="identity"
+                onclick="switchItemSection(this, 'identity')">الأساسي</button>
+
+        <button class="item-tab-btn" data-section="behavior"
+                onclick="switchItemSection(this, 'behavior')">السلوك</button>
+
+        <button class="item-tab-btn" data-section="units"
+                onclick="switchItemSection(this, 'units')">الوحدات</button>
+
+        <button class="item-tab-btn" data-section="weight"
+                onclick="switchItemSection(this, 'weight')">الوزن والحجم</button>
+
+        <button class="item-tab-btn" data-section="pricing"
+                onclick="switchItemSection(this, 'pricing')">التسعير</button>
+
+        <button class="item-tab-btn" data-section="attributes"
+                onclick="switchItemSection(this, 'attributes')">الخصائص</button>
+    </div>
+
+    <!-- SECTIONS WRAPPER -->
+    <div class="item-sections-wrapper">
+
+        <!-- IDENTITY -->
+        <div class="item-section" id="item-section-identity">
+
+            <div class="item-section-title">المعلومات الأساسية</div>
+
+            <div class="item-section-grid">
+
+                <div class="item-field full" style="position: relative;">
+                    <label>اسم العنصر</label>
+                    <input type="text" id="item-name">
+                    <div id="item-name-autocomplete" class="autocomplete-box"></div>
+                </div>
+
+                <div class="item-field full">
+                    <label>الكود / المرجع</label>
+                    <input type="text" id="item-code">
+                </div>
+
+                <div class="item-field">
+                    <label>نوع العنصر</label>
+                    <select id="item-type">
+                        <option value="product">منتج</option>
+                        <option value="service">خدمة</option>
+                        <option value="raw">مادة خام</option>
+                        <option value="asset">أصل</option>
+                        <option value="subscription">اشتراك</option>
+                        <option value="package">حزمة</option>
+                    </select>
+                </div>
+
+                <div class="item-field">
+                    <label>الحالة</label>
+                    <select id="item-status">
+                        <option value="active">نشط</option>
+                        <option value="draft">مسودة</option>
+                        <option value="archived">مؤرشف</option>
+                    </select>
+                </div>
+
+                <div class="item-field full">
+                    <label>سلوك العنصر (اختياري)</label>
+                    <input type="text" id="item-behavior" placeholder="مثال: Expirable / Batch / Serial">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BEHAVIOR -->
+        <div class="item-section hidden" id="item-section-behavior">
+            <div class="item-section-title">السلوكيات</div>
+            <div class="item-section-grid">
+                <label class="item-toggle"><input type="checkbox" id="item-is-expirable"> له صلاحية</label>
+                <label class="item-toggle"><input type="checkbox" id="item-is-batch"> دفعات</label>
+                <label class="item-toggle"><input type="checkbox" id="item-is-serial"> أرقام تسلسلية</label>
+                <label class="item-toggle"><input type="checkbox" id="item-is-composite"> مركّب</label>
+                <label class="item-toggle"><input type="checkbox" id="item-has-weight"> له وزن</label>
+                <label class="item-toggle"><input type="checkbox" id="item-has-volume"> له حجم</label>
+            </div>
+        </div>
+
+        <!-- UNITS -->
+        <div class="item-section hidden" id="item-section-units">
+
+            <div class="item-section-title">الوحدة الأساسية</div>
+
+            <div class="item-section-grid">
+                <div class="item-field full">
+                    <input type="text" id="item-base-unit">
+                </div>
+            </div>
+
+            <div class="item-section-title">الوحدات المرتبطة</div>
+
+            <div class="item-section-grid">
+                <div class="item-field full">
+
+                    <!-- LIST OF UNITS -->
+                    <div id="units-list"></div>
+
+                    <!-- ADD BUTTON -->
+                    <button class="uie-btn small light" onclick="addUnitRow()">➕ إضافة وحدة</button>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- WEIGHT -->
+        <div class="item-section hidden" id="item-section-weight">
+
+            <div class="item-section-title">الأوزان</div>
+
+            <div class="item-dim-row">
+                <input type="number" id="item-net-weight" placeholder="الوزن الصافي">
+                <input type="number" id="item-gross-weight" placeholder="الوزن الإجمالي">
+                <input type="number" id="item-volume" placeholder="الحجم">
+            </div>
+
+            <div class="item-section-title">الأبعاد</div>
+
+            <div class="item-dim-row">
+                <input type="number" id="item-length" placeholder="الطول">
+                <input type="number" id="item-width" placeholder="العرض">
+                <input type="number" id="item-height" placeholder="الارتفاع">
+            </div>
+
+        </div>
+
+        <!-- PRICING -->
+        <div class="item-section hidden" id="item-section-pricing">
+
+            <div class="item-section-title">التسعير</div>
+
+            <div class="item-section-grid">
+                <div class="item-field">
+                    <label>سعر البيع</label>
+                    <input type="number" id="item-base-price">
+                </div>
+
+                <div class="item-field">
+                    <label>سعر الشراء</label>
+                    <input type="number" id="item-cost-price">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ATTRIBUTES -->
+        <div class="item-section hidden" id="item-section-attributes">
+
+            <div class="item-section-title">الخصائص</div>
+
+            <div class="item-section-grid">
+                <div class="item-field full">
+
+                    <!-- LIST OF ATTRIBUTES -->
+                    <div id="attributes-list"></div>
+
+                    <!-- ADD BUTTON -->
+                    <button class="uie-btn small light" onclick="addAttributeRow()">➕ إضافة خاصية</button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</template>

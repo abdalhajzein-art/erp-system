@@ -1,0 +1,143 @@
+/* ============================================================
+   UIE CUSTOMER VIEW MODAL — DARK MATTE THEME (Unified)
+============================================================ */
+
+/* WRAPPER */
+.uie-view-modal {
+    padding-top: 6px;
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.uie-view-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.uie-avatar-lg {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--accent);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+
+    box-shadow: var(--shadow-sm);
+}
+
+.uie-header-text .uie-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.uie-header-text .uie-tag {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-top: 4px;
+}
+
+/* ============================================================
+   SECTIONS
+============================================================ */
+
+.uie-section {
+    background: var(--bg-soft);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+
+    padding: 16px 18px 18px 18px;
+    margin-bottom: 18px;
+}
+
+.uie-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+/* ============================================================
+   ROWS
+============================================================ */
+
+.uie-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.uie-row:last-child {
+    border-bottom: none;
+}
+
+.uie-row span {
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+.uie-row strong {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* ============================================================
+   EMPTY / MUTED TEXT
+============================================================ */
+
+.uie-muted-text {
+    font-size: 13px;
+    color: var(--text-soft);
+    padding: 4px 0;
+}
+
+/* ============================================================
+   TABS SCROLL INDICATOR (Horizontal Scroll Hint)
+============================================================ */
+
+.details-tabs-wrapper {
+    position: relative;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none; /* Firefox */
+}
+
+.details-tabs-wrapper::-webkit-scrollbar {
+    display: none; /* Chrome */
+}
+
+/* Fade Right */
+.details-tabs-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(to left, rgba(0,0,0,0.35), transparent);
+}
+
+/* Fade Left */
+.details-tabs-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(0,0,0,0.35), transparent);
+}

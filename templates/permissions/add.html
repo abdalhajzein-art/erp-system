@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block page_title %}إضافة صلاحية{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">إضافة صلاحية جديدة</div>
+
+<div class="card space-md">
+    <div class="card-content">
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>رمز الصلاحية</label>
+                <input type="text" name="code" required>
+            </div>
+
+            <div class="form-group">
+                <label>الوصف</label>
+                <input type="text" name="description">
+            </div>
+
+            <div class="form-actions" style="display:flex; gap:10px;">
+                <button class="uie-btn primary">حفظ</button>
+                <a href="{{ url_for('permissions.index') }}" class="uie-btn light">رجوع</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

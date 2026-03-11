@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block page_title %}عرض الإشعار{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">تفاصيل الإشعار</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="form-group">
+            <label>العنوان</label>
+            <div class="form-value">{{ notif.title }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>النوع</label>
+            <div class="form-value">{{ notif.type }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>الرسالة</label>
+            <div class="form-value">{{ notif.message }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>التاريخ</label>
+            <div class="form-value">{{ notif.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+        </div>
+
+        <form action="{{ url_for('notifications.delete', id=notif.id) }}" method="POST" style="margin-top:20px;">
+            <button class="uie-btn danger" style="width:100%;" onclick="return confirm('هل تريد حذف هذا الإشعار؟');">
+                حذف الإشعار
+            </button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

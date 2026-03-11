@@ -1,0 +1,88 @@
+/* ============================================================
+   PURCHASE ORDERS FILTERS — ABD UI DARK MATTE
+   متوافقة 100% مع Smart Card + Customer Box
+============================================================ */
+
+/* شريط الفلاتر */
+.uie-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.uie-filter-bar .filter-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.uie-filter-bar .filter-btn:hover {
+    background: var(--bg-card);
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+/* ============================================================
+   PANELS
+============================================================ */
+
+.filter-panel {
+    padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-card);
+    animation: fadeIn 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ============================================================
+   ROWS
+============================================================ */
+
+.filter-panel label {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+}
+
+.filter-panel .uie-input {
+    min-width: 180px;
+    flex: 1;
+}
+
+/* ============================================================
+   ACTIONS
+============================================================ */
+
+.filter-panel-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.filter-panel-actions .uie-btn {
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* ============================================================
+   ANIMATION
+============================================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

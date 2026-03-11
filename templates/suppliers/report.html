@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block page_title %}تقرير الموردين{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">تقرير الموردين</div>
+
+<!-- أزرار التصدير -->
+<div class="header-actions space-md" style="display:flex; justify-content:flex-end; gap:10px;">
+
+    <!-- زر PDF -->
+    <a href="/suppliers/report/pdf?name={{ selected_name }}&company={{ selected_company }}&phone={{ selected_phone }}"
+       class="uie-btn secondary">
+        تصدير PDF
+    </a>
+
+    <!-- زر Excel -->
+    <button class="uie-btn primary"
+            onclick="exportSuppliersExcel({
+                name: '{{ selected_name }}',
+                company: '{{ selected_company }}',
+                phone: '{{ selected_phone }}'
+            })">
+        تصدير Excel
+    </button>
+
+</div>
+
+<!-- الفلاتر -->
+<div class="card space-md">
+    <div class="card-content">
+
+        <form method="get" class="filters-grid">
+
+            <div class="form-group">
+                <label>اسم المورد</label>
+                <input type="text" name="name" value="{{ selected_name or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>الشركة</label>
+                <input type="text" name="company" value="{{ selected_company or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>الهاتف</label>
+                <input type="text" name="phone" value="{{ selected_phone or '' }}">
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <button class="uie-btn primary" style="width:100%;">عرض التقرير</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- جدول التقرير -->
+<div class="table-wrapper space-lg">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>اسم المورد</th>
+                <th>الشركة</th>
+                <th>الهاتف</th>
+                <th>الإيميل</th>
+                <th>العنوان</th>
+                <th>الرقم الضريبي</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for s in report %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.company or '-' }}</td>
+                <td>{{ s.phone or '-' }}</td>
+                <td>{{ s.email or '-' }}</td>
+                <td>{{ s.address or '-' }}</td>
+                <td>{{ s.tax_number or '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+{% endblock %}
+
+{% block report_scripts %}
+<script src="{{ url_for('static', filename='suppliers/suppliers_report_export.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,572 @@
+/* ============================================================
+   ABD UI — PURCHASE ORDERS (FULL UI)
+   Desktop + Mobile + Android Mini
+============================================================ */
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================================
+   PAGE LAYOUT — الواجهة الأساسية
+============================================================ */
+
+.uie-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 18px;
+}
+
+.uie-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.uie-subtitle {
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+.uie-flex-between {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+#po_search {
+    flex: 1;
+    height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.uie-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.uie-filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.uie-empty {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+/* ============================================================
+   LIST ROW — السطر الأساسي
+============================================================ */
+
+.po-row {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    animation: fadeIn 0.25s ease;
+}
+
+.po-row:hover {
+    background: var(--bg-card);
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+.po-row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* ============================================================
+   ONE-LINE ROW CONTENT — توزيع 3 أعمدة
+============================================================ */
+
+.po-row-line-flex {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* يمين - وسط - يسار */
+    align-items: center;
+    direction: rtl;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* ===== العمود الأول (يمين) ===== */
+.po-row-line-flex .po-id {
+    grid-column: 1;
+    justify-self: start; /* أقصى اليمين */
+    font-weight: 700;
+}
+
+/* ===== العمود الثاني (وسط) ===== */
+.po-row-line-flex .po-supplier {
+    grid-column: 2;
+    justify-self: center; /* بالنص */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    font-weight: 500;
+    color: var(--text-soft);
+}
+
+/* ===== العمود الثالث (يسار) ===== */
+.po-row-line-flex .po-total,
+.po-row-line-flex .po-status {
+    grid-column: 3;
+    justify-self: end; /* أقصى اليسار */
+}
+
+.po-row-line-flex .po-total {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.po-row-line-flex .po-status {
+    font-weight: 600;
+    color: #d17;
+}
+
+/* الفواصل لم نعد نحتاجها */
+.po-row-line-flex .sep {
+    display: none;
+}
+
+/* ============================================================
+   EXPAND LAYER
+============================================================ */
+
+.po-expand {
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    height: 0;
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        height 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.po-expand.open {
+    opacity: 1;
+    transform: translateY(0);
+    height: auto;
+}
+
+/* ============================================================
+   SMART CARD
+============================================================ */
+
+.po-smart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.po-card-title {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.po-card-subtitle {
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+.po-card-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.po-card-overview-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.po-details-title {
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* ============================================================
+   MODE SWITCH
+============================================================ */
+
+.po-mode-buttons {
+    display: flex;
+    gap: 10px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+}
+
+.po-mode-buttons button {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.po-mode-buttons button.active {
+    background: var(--accent);
+    color: white;
+}
+
+/* ============================================================
+   SUB LIST
+============================================================ */
+
+.po-sub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.po-sub-row {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+.po-sub-line1,
+.po-sub-line2 {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.po-sub-line2 {
+    margin-top: 6px;
+    color: var(--text-soft);
+}
+
+/* ============================================================
+   ACTION BUTTONS
+============================================================ */
+
+.po-expand-actions {
+    display: flex;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.po-action-btn {
+    background: var(--bg-soft);       /* ← نفس لون الأزرار الداكنة */
+    border: 1px solid var(--border);
+    color: white;
+    transition: 0.2s ease;
+}
+
+.po-action-btn:hover {
+    background: var(--bg-card);       /* ← درجة أفتح عند اللمس */
+}
+/* ============================================================
+   TIMELINE
+============================================================ */
+
+.po-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.po-timeline-row {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.po-timeline-line1 {
+    font-weight: 700;
+}
+
+.po-timeline-line2 {
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+/* ============================================================
+   MOBILE — 700px (Comfort Mobile)
+============================================================ */
+
+@media (max-width: 700px) {
+
+    /* ===== الواجهة الأساسية ===== */
+
+    .uie-title { 
+        font-size: 19px; /* ← عدّل حجم عنوان الصفحة */
+    }
+
+    .uie-subtitle { 
+        font-size: 13px; /* ← عدّل حجم الوصف */
+    }
+
+    .uie-flex-between { 
+        gap: 10px; 
+        margin-bottom: 12px; /* ← المسافة بين الهيدر والبحث */
+    }
+
+    #po_search {
+        height: 35px; /* ← ارتفاع مربع البحث */
+        font-size: 14px; /* ← حجم خط البحث */
+        padding: 6px 12px;
+    }
+
+    .uie-btn {
+        padding: 7px 12px; /* ← حجم زر الإضافة */
+        font-size: 13px;
+    }
+
+    .uie-filter-bar {
+        padding: 10px;
+        gap: 8px;
+        margin-bottom: 12px; /* ← المسافة قبل القائمة */
+        flex-wrap: nowrap; /* ← صف واحد */
+        overflow-x: auto; /* ← يسمح بالتمرير إذا ضاقت */
+    }
+
+    .filter-btn {
+        padding: 6px 12px; /* ← حجم زر الفلتر */
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    /* ===== الصندوق ===== */
+
+    .po-smart-card {
+        padding: 14px 16px; /* ← حجم الصندوق */
+        gap: 12px;
+        border-radius: 12px;
+    }
+
+    .po-card-title {
+        font-size: 16px; /* ← حجم عنوان الصندوق */
+    }
+
+    .po-card-subtitle {
+        font-size: 13px;
+    }
+
+    .po-card-overview {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .po-card-overview-item {
+        padding: 10px 12px; /* ← حجم بطاقة التفاصيل */
+        border-radius: 10px;
+    }
+
+    .po-details-title {
+        font-size: 13px;
+    }
+
+    .po-sub-row {
+        padding: 12px 14px; /* ← حجم صف الأصناف */
+        border-radius: 10px;
+    }
+
+    .po-sub-line1,
+    .po-sub-line2 {
+        font-size: 13px; /* ← حجم نص الأصناف */
+    }
+
+    .po-mode-buttons {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .po-mode-buttons button {
+        flex: 1 1 calc(50% - 8px);
+        padding: 8px 10px; /* ← حجم زر الوضعيات */
+        font-size: 13px;
+    }
+
+    .po-expand-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .po-action-btn {
+        width: 100%;
+        padding: 10px; /* ← حجم زر تعديل/حذف/عرض */
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    .po-timeline-row {
+        padding: 12px 14px;
+        border-radius: 10px;
+    }
+
+    .po-timeline-line1,
+    .po-timeline-line2 {
+        font-size: 13px;
+    }
+}
+
+/* ============================================================
+   ANDROID MINI — 420px (Comfort Mini)
+============================================================ */
+
+@media (max-width: 420px) {
+
+    /* ===== الواجهة الأساسية ===== */
+
+    .uie-title { 
+        font-size: 22px; /* ← عدّل حجم العنوان */
+    }
+
+    .uie-subtitle { 
+        font-size: 14px;
+    }
+
+    .uie-flex-between { 
+        gap: 8px; 
+        margin-bottom: 10px; /* ← المسافة بين الهيدر والبحث */
+    }
+
+    #po_search {
+        height: 37px; /* ← ارتفاع مربع البحث */
+        font-size: 13px;
+        padding: 7px 11px;
+        
+    }
+
+    .uie-btn {
+        padding: 6px 12px; /* ← حجم زر الإضافة */
+        font-size: 13px;
+    }
+
+    .uie-filter-bar {
+        padding: 8px;
+        gap: 6px;
+        margin-bottom: 19px;
+        flex-wrap: nowrap; /* ← صف واحد */
+        overflow-x: auto; /* ← يسمح بالتمرير */
+    }
+
+    .filter-btn {
+        padding: 5px 10px; /* ← حجم زر الفلتر */
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    /* ===== الصندوق ===== */
+
+    .po-smart-card {
+        padding: 12px 14px; /* ← حجم الصندوق */
+        gap: 10px;
+        border-radius: 10px;
+    }
+
+    .po-card-title {
+        font-size: 15px; /* ← حجم عنوان الصندوق */
+    }
+
+    .po-card-subtitle {
+        font-size: 12px;
+    }
+
+    .po-card-overview {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .po-card-overview-item {
+        padding: 10px 12px; /* ← حجم بطاقة التفاصيل */
+        border-radius: 9px;
+    }
+
+    .po-details-title {
+        font-size: 12px;
+    }
+
+    .po-sub-row {
+        padding: 12px 14px; /* ← حجم صف الأصناف */
+        border-radius: 9px;
+    }
+
+    .po-sub-line1,
+    .po-sub-line2 {
+        font-size: 12px;
+    }
+
+    .po-mode-buttons {
+        gap: 6px;
+    }
+
+    .po-mode-buttons button {
+        flex: 1 1 calc(50% - 6px);
+        padding: 7px 9px; /* ← حجم زر الوضعيات */
+        font-size: 12px;
+    }
+
+    .po-expand-actions {
+        flex-direction: row;
+        gap: 6px;
+    }
+
+    .po-action-btn {
+        flex: 1;
+        padding: 8px 6px; /* ← حجم زر تعديل/حذف/عرض */
+        font-size: 12px;
+        border-radius: 9px;
+    }
+
+    .po-timeline-row {
+        padding: 12px 14px;
+        border-radius: 9px;
+    }
+
+    .po-timeline-line1,
+    .po-timeline-line2 {
+        font-size: 12px;
+    }
+}

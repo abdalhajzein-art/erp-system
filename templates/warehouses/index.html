@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block page_title %}المستودعات{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">المستودعات</div>
+
+<!-- فلتر العرض -->
+<div class="space-md" style="display:flex; justify-content:space-between; align-items:center;">
+
+    <a href="{{ url_for('warehouses.add_page') }}" class="uie-btn primary">➕ إضافة مستودع</a>
+
+    <form method="GET" action="{{ url_for('warehouses.index') }}">
+        <select name="show" onchange="this.form.submit()">
+            <option value="active" {% if request.args.get('show') != 'archived' %}selected{% endif %}>النشطة فقط</option>
+            <option value="archived" {% if request.args.get('show') == 'archived' %}selected{% endif %}>المؤرشفة</option>
+            <option value="all" {% if request.args.get('show') == 'all' %}selected{% endif %}>الكل</option>
+        </select>
+    </form>
+
+</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>الاسم</th>
+                        <th>الموقع</th>
+                        <th>الحالة</th>
+                        <th>خيارات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for w in warehouses.items %}
+                    <tr>
+                        <td data-label="#">{{ w.id }}</td>
+
+                        <td data-label="الاسم">
+                            <a href="{{ url_for('warehouses.profile', id=w.id) }}">{{ w.name }}</a>
+                        </td>
+
+                        <td data-label="الموقع">{{ w.location or "-" }}</td>
+
+                        <td data-label="الحالة">
+                            {% if w.is_archived %}
+                                <span class="tag gray">مؤرشف</span>
+                            {% else %}
+                                <span class="tag green">نشط</span>
+                            {% endif %}
+                        </td>
+
+                        <td data-label="خيارات" style="display:flex; gap:8px; flex-wrap:wrap;">
+
+                            <a href="{{ url_for('warehouses.edit_page', id=w.id) }}" class="uie-btn small primary">
+                                تعديل
+                            </a>
+
+                            {% if not w.is_archived %}
+                                <form action="{{ url_for('warehouses.archive', id=w.id) }}" method="POST">
+                                    <button class="uie-btn small danger"
+                                            onclick="return confirm('أرشفة المستودع؟')">
+                                        أرشفة
+                                    </button>
+                                </form>
+
+                            {% else %}
+                                <form action="{{ url_for('warehouses.restore', id=w.id) }}" method="POST">
+                                    <button class="uie-btn small light"
+                                            onclick="return confirm('استعادة المستودع؟')">
+                                        استعادة
+                                    </button>
+                                </form>
+
+                                {% if request.args.get('show') == 'archived' %}
+                                <form action="{{ url_for('warehouses.delete_permanent', id=w.id) }}" method="POST">
+                                    <button class="uie-btn small danger"
+                                            onclick="return confirm('⚠️ حذف نهائي؟ لا يمكن التراجع!')">
+                                        حذف نهائي
+                                    </button>
+                                </form>
+                                {% endif %}
+                            {% endif %}
+
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination space-md">
+            {% if warehouses.has_prev %}
+            <a href="{{ url_for('warehouses.index', page=warehouses.prev_num) }}">السابق</a>
+            {% endif %}
+
+            <span>صفحة {{ warehouses.page }} من {{ warehouses.pages }}</span>
+
+            {% if warehouses.has_next %}
+            <a href="{{ url_for('warehouses.index', page=warehouses.next_num) }}">التالي</a>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

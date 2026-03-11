@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block page_title %}الإشعارات{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">الإشعارات</div>
+
+<div class="space-md">
+    <a href="{{ url_for('notifications.add') }}" class="uie-btn primary" style="width:100%;">
+        ➕ إضافة إشعار
+    </a>
+</div>
+
+<div class="table-wrapper space-lg">
+    <table>
+        <thead>
+            <tr>
+                <th>العنوان</th>
+                <th>النوع</th>
+                <th>التاريخ</th>
+                <th>خيارات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for n in notifications %}
+            <tr>
+                <td data-label="العنوان">{{ n.title }}</td>
+                <td data-label="النوع">{{ n.type }}</td>
+                <td data-label="التاريخ">{{ n.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+
+                <td data-label="خيارات" style="display:flex; gap:6px;">
+                    <a href="{{ url_for('notifications.profile', id=n.id) }}" class="uie-btn small light">عرض</a>
+                    <a href="{{ url_for('notifications.edit', id=n.id) }}" class="uie-btn small primary">تعديل</a>
+
+                    <form action="{{ url_for('notifications.delete', id=n.id) }}" method="POST" style="display:inline;">
+                        <button class="uie-btn small danger" onclick="return confirm('هل أنت متأكد من الحذف؟');">
+                            حذف
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="table-empty">لا توجد إشعارات بعد</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

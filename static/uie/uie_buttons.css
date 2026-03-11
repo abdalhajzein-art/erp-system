@@ -1,0 +1,66 @@
+/* ============================================================
+   UIE BUTTONS — DARK MATTE THEME (Unified with theme.css)
+============================================================ */
+
+/* الأساس */
+.uie-btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s ease;
+
+    background: var(--bg-soft);
+    color: var(--text);
+}
+
+.uie-btn:hover {
+    background: var(--bg-card);
+}
+
+/* الأساسي */
+.uie-btn.primary,
+.uie-btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.uie-btn.primary:hover,
+.uie-btn-primary:hover {
+    background: #4f84bd;
+}
+
+.uie-btn.primary:active,
+.uie-btn-primary:active {
+    background: #2f5a87;
+}
+
+/* الخطر */
+.uie-btn-danger {
+    background: #d9534f;
+    color: #fff;
+    border-color: #d9534f;
+}
+
+.uie-btn-danger:hover {
+    opacity: 0.9;
+}
+
+/* صغير */
+.uie-btn.small {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* ثانوي */
+.uie-btn.secondary {
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+}
+
+.uie-btn.secondary:hover {
+    background: var(--bg-card);
+}

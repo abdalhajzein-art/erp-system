@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block page_title %}إضافة دور{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">إضافة دور جديد</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="card-title">بيانات الدور</div>
+
+        <form action="{{ url_for('roles.add') }}" method="POST">
+
+            <div class="form-group">
+                <label>اسم الدور</label>
+                <input type="text" name="name" required placeholder="مثال: مدير - محاسب - موظف مبيعات">
+            </div>
+
+            <div class="form-group">
+                <label>الوصف (اختياري)</label>
+                <textarea name="description" placeholder="مثال: يمتلك صلاحيات كاملة على النظام"></textarea>
+            </div>
+
+            <button class="uie-btn primary" style="width:100%;">حفظ الدور</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
