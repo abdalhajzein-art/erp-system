@@ -25,6 +25,9 @@ def create_app():
     migrate.init_app(app, db)
     mail.init_app(app)
 
+    # ⭐⭐⭐ أهم خطوة: تحميل كل الموديلات ⭐⭐⭐
+    import models
+
     # Login Manager
     from flask_login import LoginManager
     from models.users import User
