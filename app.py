@@ -14,7 +14,7 @@ def create_app():
     app.config.from_object(Config)
 
     # -------------------------
-    # DEBUG PRINTS
+    # DEBUG PRINTS (آمنة)
     # -------------------------
     print("DEBUG_DATABASE_URL =", os.getenv("DATABASE_URL"))
     print("DEBUG_SQLALCHEMY_DATABASE_URI =", os.getenv("SQLALCHEMY_DATABASE_URI"))
@@ -25,7 +25,7 @@ def create_app():
     migrate.init_app(app, db)
     mail.init_app(app)
 
-    # ⭐⭐⭐ أهم خطوة: تحميل كل الموديلات ⭐⭐⭐
+    # تحميل كل الموديلات
     import models
 
     # Login Manager
@@ -89,4 +89,11 @@ def create_app():
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
+    # ⭐ Debug Mode يعتمد على Environment Variable فقط
+    debug_mode = os.getenv("FLASK_DEBUG") == "1"
+
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=debug_mode
+    )

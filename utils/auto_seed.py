@@ -5,7 +5,6 @@ from models.rolepermissions import RolePermission
 from models.userroles import UserRole
 
 from utils.permission_map import (
-    PRODUCT_PERMISSIONS,
     CUSTOMER_PERMISSIONS,
     SUPPLIER_PERMISSIONS,
     INVENTORY_PERMISSIONS,
@@ -19,7 +18,6 @@ from utils.permission_map import (
 )
 
 ALL_PERMISSION_GROUPS = (
-    PRODUCT_PERMISSIONS
     + CUSTOMER_PERMISSIONS
     + SUPPLIER_PERMISSIONS
     + INVENTORY_PERMISSIONS

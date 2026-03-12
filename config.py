@@ -12,7 +12,8 @@ class Config:
         or os.getenv("DATABASE_URL_INTERNAL")
         or os.getenv("POSTGRES_URL")
         or os.getenv("POSTGRESQL_URL")
-        or "sqlite:///database.db"   # fallback for local development (Termux)
+        # Local fallback (Termux) — database stored safely inside HOME
+        or "sqlite:////data/data/com.termux/files/home/db/database.db"
     )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False

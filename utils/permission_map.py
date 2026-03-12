@@ -1,7 +1,7 @@
 # utils/permission_map.py
 
 # ============================
-#   تعريف النية (Intent)
+#   Intent
 # ============================
 
 class Intent:
@@ -14,7 +14,7 @@ class Intent:
 
 
 # ============================
-#   تعريف مستوى الأثر (Impact)
+#   Impact Level
 # ============================
 
 class ImpactLevel:
@@ -25,7 +25,7 @@ class ImpactLevel:
 
 
 # ============================
-#   تعريف القناة (Channel)
+#   Channel
 # ============================
 
 class Channel:
@@ -39,7 +39,7 @@ class Channel:
 
 
 # ============================
-#   تعريف الصلاحية (Permission)
+#   Permission Definition
 # ============================
 
 class PermissionDefinition:
@@ -53,7 +53,7 @@ class PermissionDefinition:
 
 
 # ============================
-#   صلاحيات الأصناف (Items)
+#   ITEMS
 # ============================
 
 ITEMS_PERMISSIONS = [
@@ -65,45 +65,32 @@ ITEMS_PERMISSIONS = [
 
 
 # ============================
-#   صلاحيات المنتجات (قديمة)
+#   CUSTOMERS (fixed names)
 # ============================
 
-PRODUCT_PERMISSIONS = [
-    PermissionDefinition("PRODUCT_VIEW", Intent.SEE, ImpactLevel.LOW, Channel.STOCK),
-    PermissionDefinition("PRODUCT_ADD", Intent.CHANGE, ImpactLevel.MEDIUM, Channel.STOCK),
-    PermissionDefinition("PRODUCT_EDIT", Intent.CHANGE, ImpactLevel.HIGH, Channel.STOCK, monitored=True),
-    PermissionDefinition("PRODUCT_DELETE", Intent.IMPACT, ImpactLevel.CRITICAL, Channel.STOCK, sensitive=True, monitored=True),
-    PermissionDefinition("PRODUCT_EXPORT", Intent.KNOWLEDGE, ImpactLevel.MEDIUM, Channel.ANALYTICS),
+CUSTOMERS_PERMISSIONS = [
+    PermissionDefinition("CUSTOMERS_VIEW", Intent.SEE, ImpactLevel.LOW, Channel.SALES),
+    PermissionDefinition("CUSTOMERS_ADD", Intent.CHANGE, ImpactLevel.MEDIUM, Channel.SALES),
+    PermissionDefinition("CUSTOMERS_EDIT", Intent.CHANGE, ImpactLevel.HIGH, Channel.SALES, monitored=True),
+    PermissionDefinition("CUSTOMERS_DELETE", Intent.IMPACT, ImpactLevel.CRITICAL, Channel.SALES, sensitive=True, monitored=True),
+    PermissionDefinition("CUSTOMERS_EXPORT", Intent.KNOWLEDGE, ImpactLevel.MEDIUM, Channel.ANALYTICS),
 ]
 
 
 # ============================
-#   صلاحيات العملاء
+#   SUPPLIERS (fixed names)
 # ============================
 
-CUSTOMER_PERMISSIONS = [
-    PermissionDefinition("CUSTOMER_VIEW", Intent.SEE, ImpactLevel.LOW, Channel.SALES),
-    PermissionDefinition("CUSTOMER_ADD", Intent.CHANGE, ImpactLevel.MEDIUM, Channel.SALES),
-    PermissionDefinition("CUSTOMER_EDIT", Intent.CHANGE, ImpactLevel.HIGH, Channel.SALES, monitored=True),
-    PermissionDefinition("CUSTOMER_DELETE", Intent.IMPACT, ImpactLevel.CRITICAL, Channel.SALES, sensitive=True, monitored=True),
-    PermissionDefinition("CUSTOMER_EXPORT", Intent.KNOWLEDGE, ImpactLevel.MEDIUM, Channel.ANALYTICS),
+SUPPLIERS_PERMISSIONS = [
+    PermissionDefinition("SUPPLIERS_VIEW", Intent.SEE, ImpactLevel.LOW, Channel.SALES),
+    PermissionDefinition("SUPPLIERS_ADD", Intent.CHANGE, ImpactLevel.MEDIUM, Channel.SALES),
+    PermissionDefinition("SUPPLIERS_EDIT", Intent.CHANGE, ImpactLevel.HIGH, Channel.SALES, monitored=True),
+    PermissionDefinition("SUPPLIERS_DELETE", Intent.IMPACT, ImpactLevel.CRITICAL, Channel.SALES, sensitive=True, monitored=True),
 ]
 
 
 # ============================
-#   صلاحيات الموردين
-# ============================
-
-SUPPLIER_PERMISSIONS = [
-    PermissionDefinition("SUPPLIER_VIEW", Intent.SEE, ImpactLevel.LOW, Channel.SALES),
-    PermissionDefinition("SUPPLIER_ADD", Intent.CHANGE, ImpactLevel.MEDIUM, Channel.SALES),
-    PermissionDefinition("SUPPLIER_EDIT", Intent.CHANGE, ImpactLevel.HIGH, Channel.SALES, monitored=True),
-    PermissionDefinition("SUPPLIER_DELETE", Intent.IMPACT, ImpactLevel.CRITICAL, Channel.SALES, sensitive=True, monitored=True),
-]
-
-
-# ============================
-#   صلاحيات المخزون
+#   INVENTORY
 # ============================
 
 INVENTORY_PERMISSIONS = [
@@ -114,7 +101,29 @@ INVENTORY_PERMISSIONS = [
 
 
 # ============================
-#   صلاحيات أوامر الشراء
+#   STOCK (new)
+# ============================
+
+STOCK_PERMISSIONS = [
+    PermissionDefinition("STOCK_VIEW", Intent.SEE, ImpactLevel.LOW, Channel.STOCK),
+    PermissionDefinition("STOCK_EDIT", Intent.CHANGE, ImpactLevel.HIGH, Channel.STOCK, monitored=True),
+]
+
+
+# ============================
+#   WAREHOUSES (new)
+# ============================
+
+WAREHOUSES_PERMISSIONS = [
+    PermissionDefinition("WAREHOUSES_VIEW", Intent.SEE, ImpactLevel.LOW, Channel.STOCK),
+    PermissionDefinition("WAREHOUSES_ADD", Intent.CHANGE, ImpactLevel.MEDIUM, Channel.STOCK),
+    PermissionDefinition("WAREHOUSES_EDIT", Intent.CHANGE, ImpactLevel.HIGH, Channel.STOCK, monitored=True),
+    PermissionDefinition("WAREHOUSES_DELETE", Intent.IMPACT, ImpactLevel.CRITICAL, Channel.STOCK, sensitive=True, monitored=True),
+]
+
+
+# ============================
+#   PURCHASE ORDERS
 # ============================
 
 PURCHASE_ORDERS_PERMISSIONS = [
@@ -126,7 +135,7 @@ PURCHASE_ORDERS_PERMISSIONS = [
 
 
 # ============================
-#   صلاحيات أوامر البيع
+#   SALES ORDERS
 # ============================
 
 SALES_ORDERS_PERMISSIONS = [
@@ -138,7 +147,38 @@ SALES_ORDERS_PERMISSIONS = [
 
 
 # ============================
-#   صلاحيات الأدوار
+#   SALES (reports)
+# ============================
+
+SALES_PERMISSIONS = [
+    PermissionDefinition("SALES_VIEW", Intent.KNOWLEDGE, ImpactLevel.MEDIUM, Channel.ANALYTICS),
+]
+
+
+# ============================
+#   FILES (new)
+# ============================
+
+FILES_PERMISSIONS = [
+    PermissionDefinition("FILES_UPLOAD", Intent.CHANGE, ImpactLevel.MEDIUM, Channel.SYSTEM),
+    PermissionDefinition("FILES_VIEW", Intent.SEE, ImpactLevel.LOW, Channel.SYSTEM),
+]
+
+
+# ============================
+#   NOTIFICATIONS (new)
+# ============================
+
+NOTIFICATIONS_PERMISSIONS = [
+    PermissionDefinition("NOTIFICATIONS_VIEW", Intent.SEE, ImpactLevel.LOW, Channel.SYSTEM),
+    PermissionDefinition("NOTIFICATIONS_ADD", Intent.CHANGE, ImpactLevel.MEDIUM, Channel.SYSTEM),
+    PermissionDefinition("NOTIFICATIONS_EDIT", Intent.CHANGE, ImpactLevel.HIGH, Channel.SYSTEM, monitored=True),
+    PermissionDefinition("NOTIFICATIONS_DELETE", Intent.IMPACT, ImpactLevel.CRITICAL, Channel.SYSTEM, sensitive=True, monitored=True),
+]
+
+
+# ============================
+#   ROLES
 # ============================
 
 ROLE_PERMISSIONS = [
@@ -150,7 +190,7 @@ ROLE_PERMISSIONS = [
 
 
 # ============================
-#   صلاحيات الصلاحيات
+#   PERMISSIONS
 # ============================
 
 PERMISSION_PERMISSIONS = [
@@ -160,18 +200,17 @@ PERMISSION_PERMISSIONS = [
 
 
 # ============================
-#   صلاحيات ربط الأدوار بالصلاحيات
+#   ROLEPERMISSIONS
 # ============================
 
 ROLEPERMISSIONS_PERMISSIONS = [
     PermissionDefinition("ROLEPERMISSIONS_VIEW", Intent.SEE, ImpactLevel.MEDIUM, Channel.ROLES),
-    PermissionDefinition("ROLEPERMISSIONS_ADD", Intent.GOVERN, ImpactLevel.CRITICAL, Channel.ROLES, sensitive=True, monitored=True),
-    PermissionDefinition("ROLEPERMISSIONS_DELETE", Intent.GOVERN, ImpactLevel.CRITICAL, Channel.ROLES, sensitive=True, monitored=True),
+    PermissionDefinition("ROLEPERMISSIONS_ASSIGN", Intent.GOVERN, ImpactLevel.CRITICAL, Channel.ROLES, sensitive=True, monitored=True),
 ]
 
 
 # ============================
-#   صلاحيات ربط المستخدمين بالأدوار
+#   USERROLES
 # ============================
 
 USERROLES_PERMISSIONS = [
@@ -182,7 +221,7 @@ USERROLES_PERMISSIONS = [
 
 
 # ============================
-#   صلاحيات المستخدمين (النهائية)
+#   USERS
 # ============================
 
 USER_PERMISSIONS = [
@@ -190,15 +229,13 @@ USER_PERMISSIONS = [
     PermissionDefinition("USERS_ADD", Intent.CONTROL, ImpactLevel.HIGH, Channel.USERS, monitored=True),
     PermissionDefinition("USERS_EDIT", Intent.CONTROL, ImpactLevel.CRITICAL, Channel.USERS, sensitive=True, monitored=True),
     PermissionDefinition("USERS_DELETE", Intent.GOVERN, ImpactLevel.CRITICAL, Channel.USERS, sensitive=True, monitored=True),
-
-    # الصلاحيات الجديدة
     PermissionDefinition("USERS_DISABLE", Intent.CONTROL, ImpactLevel.HIGH, Channel.USERS, monitored=True),
     PermissionDefinition("USERS_ACTIVATE", Intent.CONTROL, ImpactLevel.MEDIUM, Channel.USERS),
 ]
 
 
 # ============================
-#   صلاحيات الإعدادات
+#   SETTINGS
 # ============================
 
 SETTINGS_PERMISSIONS = [
@@ -208,9 +245,37 @@ SETTINGS_PERMISSIONS = [
 
 
 # ============================
-#   صلاحيات السجلات
+#   LOGS
 # ============================
 
 LOGS_PERMISSIONS = [
     PermissionDefinition("LOGS_VIEW", Intent.KNOWLEDGE, ImpactLevel.CRITICAL, Channel.SYSTEM, sensitive=True, monitored=True),
 ]
+
+
+# ============================
+#   ALL PERMISSIONS
+# ============================
+
+ALL_PERMISSION_GROUPS = (
+    ITEMS_PERMISSIONS
+    + CUSTOMERS_PERMISSIONS
+    + SUPPLIERS_PERMISSIONS
+    + INVENTORY_PERMISSIONS
+    + STOCK_PERMISSIONS
+    + WAREHOUSES_PERMISSIONS
+    + PURCHASE_ORDERS_PERMISSIONS
+    + SALES_ORDERS_PERMISSIONS
+    + SALES_PERMISSIONS
+    + FILES_PERMISSIONS
+    + NOTIFICATIONS_PERMISSIONS
+    + ROLE_PERMISSIONS
+    + PERMISSION_PERMISSIONS
+    + ROLEPERMISSIONS_PERMISSIONS
+    + USERROLES_PERMISSIONS
+    + USER_PERMISSIONS
+    + SETTINGS_PERMISSIONS
+    + LOGS_PERMISSIONS
+)
+
+PERMISSION_MAP = {p.code: p for p in ALL_PERMISSION_GROUPS}
