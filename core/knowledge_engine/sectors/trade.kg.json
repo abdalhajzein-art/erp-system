@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "sector": "trade",
+    "version": "1.1.0",
+    "description": "Knowledge graph for trade, import, export, distribution, wholesale, distribution networks, and multi‑category goods.",
+    "description_ar": "موسوعة قطاع التجارة: الاستيراد، التصدير، التوزيع، تجارة الجملة، تجارة التجزئة، الشبكات التوزيعية، وتجارة السلع المتنوعة."
+  },
+
+  "sub_sectors": [
+    { "value": "import_export", "label": "Import & Export", "label_ar": "استيراد وتصدير" },
+    { "value": "general_trade", "label": "General Trade", "label_ar": "تجارة عامة" },
+    { "value": "wholesale", "label": "Wholesale Trade", "label_ar": "تجارة جملة" },
+    { "value": "retail", "label": "Retail Trade", "label_ar": "تجارة تجزئة" },
+    { "value": "distribution", "label": "Distribution", "label_ar": "توزيع" },
+    { "value": "food_trade", "label": "Food Trade", "label_ar": "تجارة المواد الغذائية" },
+    { "value": "electronics_trade", "label": "Electronics Trade", "label_ar": "تجارة الإلكترونيات" },
+    { "value": "home_appliances_trade", "label": "Home Appliances Trade", "label_ar": "تجارة الأجهزة المنزلية" },
+    { "value": "multi_category_trade", "label": "Multi‑Category Trade", "label_ar": "تجارة متعددة الأصناف" }
+  ],
+
+  "trade_types": [
+    { "value": "b2b", "label": "B2B", "label_ar": "تجارة بين الشركات" },
+    { "value": "b2c", "label": "B2C", "label_ar": "تجارة مع المستهلك النهائي" },
+    { "value": "b2g", "label": "B2G", "label_ar": "تجارة مع الجهات الحكومية" },
+    { "value": "local", "label": "Local Trade", "label_ar": "تجارة محلية" },
+    { "value": "regional", "label": "Regional Trade", "label_ar": "تجارة إقليمية" },
+    { "value": "international", "label": "International Trade", "label_ar": "تجارة دولية" }
+  ],
+
+  "goods_categories": [
+    { "value": "food", "label": "Food", "label_ar": "مواد غذائية" },
+    { "value": "beverages", "label": "Beverages", "label_ar": "مشروبات" },
+    { "value": "electronics", "label": "Electronics", "label_ar": "إلكترونيات" },
+    { "value": "home_appliances", "label": "Home Appliances", "label_ar": "أجهزة منزلية" },
+    { "value": "textiles", "label": "Textiles", "label_ar": "منسوجات" },
+    { "value": "clothing", "label": "Clothing", "label_ar": "ملابس" },
+    { "value": "raw_materials", "label": "Raw Materials", "label_ar": "مواد أولية" },
+    { "value": "building_materials", "label": "Building Materials", "label_ar": "مواد بناء" },
+    { "value": "general_goods", "label": "General Goods", "label_ar": "بضائع عامة" },
+    { "value": "fast_moving", "label": "FMCG", "label_ar": "سلع استهلاكية سريعة الدوران" }
+  ],
+
+  "shipping_methods": [
+    { "value": "sea", "label": "Sea Freight", "label_ar": "شحن بحري" },
+    { "value": "air", "label": "Air Freight", "label_ar": "شحن جوي" },
+    { "value": "land", "label": "Land Transport", "label_ar": "شحن بري" },
+    { "value": "courier", "label": "Courier / Express", "label_ar": "شحن سريع" }
+  ],
+
+  "incoterms": [
+    "EXW",
+    "FCA",
+    "FOB",
+    "CFR",
+    "CIF",
+    "DAP",
+    "DDP"
+  ],
+
+  "units": [
+    "حاوية",
+    "نصف حاوية",
+    "ربع حاوية",
+    "طبالي",
+    "كرتونة",
+    "علبة",
+    "قطعة",
+    "كغ",
+    "طن",
+    "رول",
+    "طقم",
+    "زوج"
+  ],
+
+  "keywords": [
+    "استيراد",
+    "تصدير",
+    "استيراد بضائع",
+    "تصدير بضائع",
+    "استيراد مواد",
+    "تجارة",
+    "تجارة عامة",
+    "تجارة دولية",
+    "تجارة جملة",
+    "تجارة تجزئة",
+    "موزع",
+    "موزعين",
+    "مورد",
+    "موردين",
+    "شبكة توزيع",
+    "مخزون",
+    "مستودع",
+    "شحن بحري",
+    "شحن جوي",
+    "شحن بري",
+    "جمارك",
+    "حاويات",
+    "بضائع عامة",
+    "مواد غذائية",
+    "إلكترونيات",
+    "أجهزة منزلية"
+  ],
+
+  "synonyms": [
+    "شركة استيراد",
+    "شركة تصدير",
+    "شركة استيراد وتصدير",
+    "شركة تجارة عامة",
+    "شركة تجارة دولية",
+    "شركة توزيع",
+    "شركة تجارة جملة",
+    "شركة تجارة تجزئة",
+    "مؤسسة تجارة",
+    "مؤسسة استيراد",
+    "مؤسسة تصدير",
+    "مؤسسة توزيع"
+  ],
+
+  "related_sectors": [
+    "logistics",
+    "wholesale",
+    "retail",
+    "manufacturing"
+  ],
+
+  "fields": [
+    { "name": "sub_sector", "label": "نوع النشاط التجاري", "label_ar": "نوع النشاط التجاري", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "trade_type", "label": "نوع التجارة", "label_ar": "نوع التجارة", "type": "select", "options_ref": "trade_types", "group": "general" },
+
+    { "name": "main_goods_category", "label": "الفئة الرئيسية للبضائع", "label_ar": "الفئة الرئيسية للبضائع", "type": "select", "options_ref": "goods_categories", "group": "product" },
+    { "name": "secondary_goods_category", "label": "فئة ثانوية للبضائع", "label_ar": "فئة ثانوية للبضائع", "type": "select", "options_ref": "goods_categories", "group": "product" },
+
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text", "group": "trade_flow" },
+    { "name": "transit_country", "label": "بلد العبور", "label_ar": "بلد العبور", "type": "text", "group": "trade_flow" },
+    { "name": "destination_country", "label": "بلد الوجهة", "label_ar": "بلد الوجهة", "type": "text", "group": "trade_flow" },
+
+    { "name": "shipping_method", "label": "طريقة الشحن", "label_ar": "طريقة الشحن", "type": "select", "options_ref": "shipping_methods", "group": "logistics" },
+    { "name": "incoterm", "label": "شروط التوريد (Incoterm)", "label_ar": "شروط التوريد (Incoterm)", "type": "select", "options_ref": "incoterms", "group": "logistics" },
+    { "name": "typical_lead_time_days", "label": "مدة التوريد المعتادة (أيام)", "label_ar": "مدة التوريد المعتادة (أيام)", "type": "number", "group": "logistics" },
+
+    {
+      "name": "trade_items",
+      "label": "أصناف البضائع المتداولة",
+      "label_ar": "أصناف البضائع المتداولة",
+      "type": "table",
+      "group": "items",
+      "columns": [
+        { "name": "item_name", "label": "اسم الصنف", "label_ar": "اسم الصنف", "type": "text" },
+        { "name": "item_category", "label": "فئة الصنف", "label_ar": "فئة الصنف", "type": "select", "options_ref": "goods_categories" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" },
+        { "name": "typical_quantity", "label": "الكمية المعتادة", "label_ar": "الكمية المعتادة", "type": "number" }
+      ]
+    },
+
+    {
+      "name": "trade_channels",
+      "label": "قنوات البيع",
+      "label_ar": "قنوات البيع",
+      "type": "table",
+      "group": "channels",
+      "columns": [
+        { "name": "channel_type", "label": "نوع القناة", "label_ar": "نوع القناة", "type": "select", "options": ["معارض", "محلات تجزئة", "موزعين", "أونلاين", "جملة فقط"] },
+        { "name": "region", "label": "المنطقة", "label_ar": "المنطقة", "type": "text" },
+        { "name": "priority", "label": "الأولوية", "label_ar": "الأولوية", "type": "select", "options": ["عالية", "متوسطة", "منخفضة"] }
+      ]
+    },
+
+    {
+      "name": "pricing_model",
+      "label": "نموذج التسعير",
+      "label_ar": "نموذج التسعير",
+      "type": "select",
+      "options": ["هامش ربح ثابت", "تسعير حسب السوق", "تسعير تعاقدي", "تسعير جملة/تجزئة"],
+      "group": "finance"
+    },
+    { "name": "average_margin_percent", "label": "متوسط هامش الربح (%)", "label_ar": "متوسط هامش الربح (%)", "type": "number", "group": "finance" },
+    { "name": "credit_policy", "label": "سياسة الائتمان", "label_ar": "سياسة الائتمان", "type": "select", "options": ["بدون أجل", "أجل قصير", "أجل متوسط", "أجل طويل"], "group": "finance" },
+
+    {
+      "name": "payment_terms",
+      "label": "شروط الدفع",
+      "label_ar": "شروط الدفع",
+      "type": "table",
+      "group": "finance",
+      "columns": [
+        { "name": "term_type", "label": "نوع الشرط", "label_ar": "نوع الشرط", "type": "select", "options": ["نقدي", "تحويل بنكي", "شيكات", "اعتماد مستندي", "دفعة مقدمة"] },
+        { "name": "max_credit_days", "label": "أقصى مدة ائتمان (أيام)", "label_ar": "أقصى مدة ائتمان (أيام)", "type": "number" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+      ]
+    },
+
+    {
+      "name": "stock_policies",
+      "label": "سياسات المخزون",
+      "label_ar": "سياسات المخزون",
+      "type": "table",
+      "group": "inventory",
+      "columns": [
+        { "name": "policy_type", "label": "نوع السياسة", "label_ar": "نوع السياسة", "type": "select", "options": ["حد أدنى", "حد أقصى", "نقطة إعادة الطلب"] },
+        { "name": "item_category", "label": "فئة الصنف", "label_ar": "فئة الصنف", "type": "select", "options_ref": "goods_categories" },
+        { "name": "value", "label": "القيمة", "label_ar": "القيمة", "type": "number" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" }
+      ]
+    },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "supplier_country", "label": "دولة المورد", "label_ar": "دولة المورد", "type": "text" },
+    { "name": "supplied_category", "label": "فئة البضائع الموردة", "label_ar": "فئة البضائع الموردة", "type": "select", "options_ref": "goods_categories" },
+    { "name": "incoterm", "label": "شروط التوريد (Incoterm)", "label_ar": "شروط التوريد (Incoterm)", "type": "select", "options_ref": "incoterms" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" },
+    { "name": "min_order_qty", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" }
+  ],
+
+  "customer_fields": [
+    { "name": "customer_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text" },
+    { "name": "customer_type", "label": "نوع العميل", "label_ar": "نوع العميل", "type": "select", "options": ["تاجر جملة", "تاجر تجزئة", "موزع", "سوبرماركت", "مؤسسة", "فردي"] },
+    { "name": "region", "label": "المنطقة", "label_ar": "المنطقة", "type": "text" },
+    { "name": "main_goods_interest", "label": "الأصناف الرئيسية المطلوبة", "label_ar": "الأصناف الرئيسية المطلوبة", "type": "select", "options_ref": "goods_categories" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number" },
+    { "name": "payment_behavior", "label": "سلوك السداد", "label_ar": "سلوك السداد", "type": "select", "options": ["منتظم", "متأخر أحياناً", "متأخر دائماً"] }
+  ],
+
+  "ui": {
+    "theme": "trade",
+    "color": "#0d47a1",
+    "icons": {
+      "general": "info-circle",
+      "product": "boxes-stacked",
+      "trade_flow": "arrows-left-right",
+      "logistics": "truck-fast",
+      "items": "list",
+      "channels": "store",
+      "inventory": "warehouse",
+      "finance": "sack-dollar",
+      "meta": "note-sticky",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "product": "بيانات البضائع",
+      "trade_flow": "مسار التجارة",
+      "logistics": "الشحن واللوجستيات",
+      "items": "أصناف البضائع",
+      "channels": "قنوات البيع",
+      "inventory": "المخزون",
+      "finance": "المالية والتسعير",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "trade_by_country": true,
+    "trade_by_category": true,
+    "margin_analysis": true,
+    "top_customers": true,
+    "top_suppliers": true,
+    "stock_turnover": true,
+    "channel_performance": true
+  },
+
+  "workflows": {
+    "import_flow": [
+      "طلب عرض سعر من المورد",
+      "اتفاق على شروط التوريد",
+      "فتح اعتماد أو ترتيب الدفع",
+      "شحن البضاعة",
+      "التخليص الجمركي",
+      "استلام في المستودع",
+      "توزيع على العملاء"
+    ],
+    "local_distribution_flow": [
+      "استلام البضاعة في المستودع",
+      "تجهيز الطلبات",
+      "توزيع على العملاء حسب المناطق",
+      "متابعة التحصيل والدفع"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "import_export": ["general", "product", "trade_flow", "logistics", "items", "finance", "meta"],
+      "distribution": ["general", "product", "items", "channels", "inventory", "logistics", "finance", "meta"],
+      "wholesale": ["general", "product", "items", "channels", "inventory", "finance", "meta"],
+      "retail": ["general", "product", "items", "channels", "inventory", "finance", "meta"],
+      "food_trade": ["general", "product", "items", "inventory", "logistics", "finance", "meta"],
+      "electronics_trade": ["general", "product", "items", "inventory", "logistics", "finance", "meta"],
+      "multi_category_trade": ["general", "product", "items", "channels", "inventory", "finance", "meta"],
+      "general_trade": ["general", "product", "items", "channels", "inventory", "finance", "meta"]
+    }
+  }
+}

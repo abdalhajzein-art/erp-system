@@ -1,0 +1,114 @@
+<!-- ============================================================
+     UIE OPERATION MODAL — FINAL VERSION WITH ICONS
+============================================================ -->
+
+<div id="uie-modal" class="hidden">
+    <div id="uie-modal-overlay" class="hidden"></div>
+    <div class="uie-modal-window">
+        <div class="uie-modal-header">
+            <span id="uie-modal-title">عملية مخزون</span>
+
+            <span id="opBadge"
+                  style="
+                      margin-right:auto;
+                      background:#2d2f33;
+                      padding:4px 10px;
+                      border-radius:8px;
+                      font-size:13px;
+                      color:#9ca3af;
+                  ">
+            </span>
+        </div>
+
+        <div id="uie-modal-body" class="uie-modal-body"></div>
+        <div id="uie-modal-footer" class="uie-modal-footer"></div>
+    </div>
+</div>
+
+<!-- ============================================================
+     TEMPLATE — محتوى المودال الحقيقي
+============================================================ -->
+<div id="operation-modal-content" style="display:none;">
+
+    <div class="uie-modal-body">
+
+        <!-- اختيار الصنف -->
+        <div class="uie-field op-field"
+             data-op="receiving,shipment,expiry_damage,adjustment,correction,cycle_count,transfer">
+            <label>الصنف</label>
+            <input id="op_productSearch" placeholder="ابحث عن صنف…">
+            <div class="uie-autocomplete" id="op_productResults"></div>
+        </div>
+
+        <!-- المستودع -->
+        <div class="uie-field op-field"
+             data-op="receiving,shipment,expiry_damage,adjustment,correction,cycle_count">
+            <label>المستودع</label>
+            <select id="op_warehouseSelect"></select>
+        </div>
+
+        <!-- الكمية -->
+        <div class="uie-field op-field"
+             data-op="receiving,shipment,expiry_damage,adjustment,transfer">
+            <label>الكمية</label>
+            <input id="op_qtyInput" type="text">
+        </div>
+
+        <!-- TRANSFER -->
+        <div class="uie-field op-field" data-op="transfer">
+            <label>من المستودع</label>
+            <select id="op_sourceWarehouse"></select>
+
+            <label style="margin-top:12px;">إلى المستودع</label>
+            <select id="op_targetWarehouse"></select>
+        </div>
+
+        <!-- CORRECTION -->
+        <div class="uie-field op-field" data-op="correction">
+            <label>الكمية الحالية</label>
+
+            <div class="uie-current-wrapper">
+                <input id="op_corrCurrentQty" type="number" disabled
+                       class="uie-current-value" data-tip="قيمة يتم جلبها تلقائيًا">
+                <span class="uie-auto-icon">⚡</span>
+            </div>
+
+            <label style="margin-top:12px;">الكمية المستهدفة</label>
+            <input id="op_corrTargetQty" type="number">
+        </div>
+
+        <!-- CYCLE COUNT -->
+        <div class="uie-field op-field" data-op="cycle_count">
+            <label>الكمية الحالية</label>
+
+            <div class="uie-current-wrapper">
+                <input id="op_ccCurrentQty" type="number" disabled
+                       class="uie-current-value" data-tip="قيمة يتم جلبها تلقائيًا">
+                <span class="uie-auto-icon">⚡</span>
+            </div>
+
+            <label style="margin-top:12px;">الكمية الفعلية</label>
+            <input id="op_ccTargetQty" type="number">
+        </div>
+
+        <!-- REVERSAL -->
+        <div class="uie-field op-field" data-op="reversal">
+            <label>رقم الحركة</label>
+            <input id="op_movementId" type="number" placeholder="اكتب رقم الحركة المراد عكسها">
+        </div>
+
+        <!-- السبب / الملاحظات -->
+        <div class="uie-field op-field"
+             data-op="receiving,shipment,adjustment,correction,cycle_count,reversal">
+            <label>السبب / الملاحظات</label>
+            <textarea id="op_reasonInput"></textarea>
+        </div>
+
+        <!-- نتيجة العملية -->
+        <div id="op_opResultSection" class="hidden">
+            <div id="op_opResultContent"></div>
+        </div>
+
+    </div>
+
+</div>

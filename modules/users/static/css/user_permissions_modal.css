@@ -1,0 +1,174 @@
+/* ============================================================
+   UIE — USER PERMISSIONS MODAL (DARK MODE)
+   نسخة داكنة بالكامل بدون أي لون أبيض
+============================================================ */
+
+/* ألوان أساسية */
+:root {
+    --bg-dark: #1e1e1e;
+    --bg-dark-2: #252525;
+    --bg-dark-3: #2d2d2d;
+    --border-dark: #3a3a3a;
+    --text-light: #e6e6e6;
+    --text-muted: #9a9a9a;
+    --primary: #4da3ff;
+    --success-bg: #1f3b1f;
+    --danger-bg: #3b1f1f;
+}
+
+/* ============================================================
+   TABS (DARK MODE)
+============================================================ */
+
+.uie-tabs-header {
+    display: flex;
+    border-bottom: 1px solid var(--border-dark);
+    margin-bottom: 15px;
+    background: var(--bg-dark-2);
+    border-radius: 6px 6px 0 0;
+}
+
+.uie-tab {
+    padding: 10px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.uie-tab:hover {
+    color: var(--text-light);
+}
+
+.uie-tab.active {
+    color: var(--text-light);
+    font-weight: bold;
+    border-bottom: 2px solid var(--primary);
+}
+
+/* محتوى التابات */
+.uie-tab-content {
+    padding: 10px 5px;
+    color: var(--text-light);
+    background: var(--bg-dark-2);
+    border: 1px solid var(--border-dark);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+}
+
+.uie-tab-content.hidden {
+    display: none;
+}
+
+/* ============================================================
+   ROLE TAB
+============================================================ */
+
+.role-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.role-select-section label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+    color: var(--text-light);
+}
+
+.role-select-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ============================================================
+   ROLE PERMISSIONS LIST
+============================================================ */
+
+.role-permissions-section h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: var(--text-light);
+}
+
+.role-permissions-list {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid var(--border-dark);
+    padding: 10px;
+    border-radius: 6px;
+    background: var(--bg-dark-2);
+}
+
+/* ============================================================
+   PERMISSIONS TAB
+============================================================ */
+
+.permissions-search {
+    margin-bottom: 12px;
+}
+
+.permissions-list {
+    max-height: 350px;
+    overflow-y: auto;
+    border: 1px solid var(--border-dark);
+    padding: 10px;
+    border-radius: 6px;
+    background: var(--bg-dark-2);
+}
+
+.perm-item {
+    padding: 8px;
+    border-bottom: 1px solid var(--border-dark);
+    color: var(--text-light);
+    transition: background 0.3s ease;
+}
+
+.perm-item:last-child {
+    border-bottom: none;
+}
+
+.perm-item label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+/* ألوان التعديلات */
+.perm-added {
+    background: var(--success-bg) !important;
+}
+
+.perm-removed {
+    background: var(--danger-bg) !important;
+}
+
+/* ============================================================
+   LOADING
+============================================================ */
+
+.loading {
+    padding: 10px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ============================================================
+   SCROLLBAR (DARK)
+============================================================ */
+
+.permissions-list::-webkit-scrollbar,
+.role-permissions-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.permissions-list::-webkit-scrollbar-thumb,
+.role-permissions-list::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}

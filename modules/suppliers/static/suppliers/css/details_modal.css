@@ -1,0 +1,243 @@
+/* ============================================================
+   SUPPLIER DETAILS MODAL — PREMIUM DARK MODE
+============================================================ */
+
+.supplier-details-modal {
+    padding: 10px 5px;
+    font-family: "Cairo", sans-serif;
+    color: var(--text);
+}
+
+/* ---------------- TABS ---------------- */
+.sdm-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+    overflow-x: auto;
+}
+
+.sdm-tab {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.sdm-tab.active {
+    color: var(--text);
+    font-weight: 600;
+    border-bottom: 2px solid var(--accent);
+}
+
+/* ---------------- CONTENT ---------------- */
+.sdm-pane {
+    display: none;
+    animation: fadeIn 0.2s ease;
+}
+
+.sdm-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- FIELDS ---------------- */
+.sdm-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.sdm-field {
+    background: var(--bg-card);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.sdm-field-label {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+}
+
+.sdm-field-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* ---------------- EMPTY ---------------- */
+.sdm-empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+/* ---------------- FILES ---------------- */
+.sdm-files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sdm-file-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+}
+
+.sdm-file-main {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.sdm-file-name {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.sdm-file-size {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+.sdm-file-actions a {
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* ---------------- ACTIONS ---------------- */
+.sdm-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sdm-btn {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    background: var(--bg-card);
+    color: var(--text);
+    transition: 0.2s;
+}
+
+.sdm-btn:hover {
+    background: var(--bg-soft);
+}
+
+.sdm-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.sdm-btn.primary:hover {
+    background: #2f5a87;
+}
+
+.sdm-btn.danger {
+    background: #b84a4a;
+    border-color: #b84a4a;
+    color: white;
+}
+
+.sdm-btn.danger:hover {
+    background: #9e3f3f;
+}
+
+/* ---------------- REPORTS ---------------- */
+.sdm-report-content {
+    background: #1e1e1e;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.sdm-kpi-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.sdm-kpi {
+    background: #262626;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+}
+
+.sdm-kpi-icon {
+    font-size: 18px;
+    width: 26px;
+    text-align: center;
+    opacity: 0.9;
+}
+
+.sdm-kpi-label {
+    font-size: 13px;
+    color: #ccc;
+    flex: 1;
+}
+
+.sdm-kpi-value {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* SECTION TITLE */
+.sdm-section-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #fff;
+}
+
+/* TABLE */
+.sdm-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #262626;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sdm-table th {
+    background: #333;
+    padding: 8px;
+    font-size: 12px;
+    color: #ddd;
+}
+
+.sdm-table td {
+    padding: 8px;
+    border-top: 1px solid #3a3a3a;
+    font-size: 12px;
+    color: #eee;
+}

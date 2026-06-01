@@ -1,0 +1,61 @@
+<!-- العميل -->
+<div class="filter-panel" id="panel_customer">
+    <label>العميل</label>
+    <select id="filter_customer" class="uie-input">
+        <option value="">الكل</option>
+        {% for c in customers %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+<!-- المستودع -->
+<div class="filter-panel" id="panel_warehouse">
+    <label>المستودع</label>
+    <select id="filter_warehouse" class="uie-input">
+        <option value="">الكل</option>
+        {% for w in warehouses %}
+            <option value="{{ w.id }}">{{ w.name }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+<!-- الحالة -->
+<div class="filter-panel" id="panel_status">
+    <label>الحالة</label>
+    <select id="filter_status" class="uie-input">
+        <option value="">الكل</option>
+        <option value="DRAFT">مسودة</option>
+        <option value="APPROVED">معتمد</option>
+        <option value="SHIPPED">مشحون</option>
+        <option value="CANCELLED">ملغي</option>
+    </select>
+</div>
+
+<!-- التاريخ -->
+<div class="filter-panel" id="panel_date">
+    <label>من تاريخ</label>
+    <input type="date" id="filter_date_from" class="uie-input">
+
+    <label>إلى تاريخ</label>
+    <input type="date" id="filter_date_to" class="uie-input">
+</div>
+
+<!-- الإجمالي -->
+<div class="filter-panel" id="panel_totals">
+    <label>من</label>
+    <input type="number" id="filter_total_min" class="uie-input" min="0" step="0.01">
+
+    <label>إلى</label>
+    <input type="number" id="filter_total_max" class="uie-input" min="0" step="0.01">
+</div>
+
+<!-- الملفات -->
+<div class="filter-panel" id="panel_files">
+    <label>ملفات</label>
+    <select id="filter_has_files" class="uie-input">
+        <option value="">الكل</option>
+        <option value="yes">مع ملفات</option>
+        <option value="no">بدون ملفات</option>
+    </select>
+</div>

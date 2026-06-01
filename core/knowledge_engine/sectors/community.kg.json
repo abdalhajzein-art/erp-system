@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "sector": "community",
+    "version": "1.0.0",
+    "description": "Knowledge graph for community services: events, workshops, initiatives, youth activities, and social programs.",
+    "description_ar": "موسوعة قطاع المجتمع: الفعاليات، الورشات، المبادرات، الأنشطة الشبابية، والبرامج الاجتماعية."
+  },
+
+  "keywords": [
+    "community",
+    "events",
+    "activities",
+    "initiatives",
+    "programs",
+    "youth",
+    "training",
+    "workshops",
+    "seminars",
+    "campaigns",
+    "local community",
+    "social programs",
+    "volunteering",
+    "community center",
+    "youth center",
+    "event organizer",
+    "ngo",
+    "تجمعات",
+    "نشاطات",
+    "مبادرات",
+    "مجتمع",
+    "محلية",
+    "فعاليات",
+    "ورشات",
+    "برامج"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "community_center", "label": "Community Center", "label_ar": "مركز مجتمعي" },
+    { "value": "youth_center", "label": "Youth Center", "label_ar": "مركز شباب" },
+    { "value": "event_organizer", "label": "Event Organizer", "label_ar": "منظم فعاليات" },
+    { "value": "ngo_program", "label": "NGO Program", "label_ar": "برنامج جمعية" },
+    { "value": "awareness_campaign", "label": "Awareness Campaign", "label_ar": "حملة توعية" }
+  ],
+
+  "event_types": [
+    { "value": "workshop", "label": "Workshop", "label_ar": "ورشة عمل" },
+    { "value": "seminar", "label": "Seminar", "label_ar": "ندوة" },
+    { "value": "youth_activity", "label": "Youth Activity", "label_ar": "نشاط شبابي" },
+    { "value": "community_event", "label": "Community Event", "label_ar": "فعالية مجتمعية" },
+    { "value": "training_program", "label": "Training Program", "label_ar": "برنامج تدريبي" }
+  ],
+
+  "booking_sources": [
+    { "value": "walk_in", "label": "Walk-in", "label_ar": "زيارة مباشرة" },
+    { "value": "phone", "label": "Phone", "label_ar": "هاتف" },
+    { "value": "website", "label": "Website", "label_ar": "موقع إلكتروني" },
+    { "value": "social_media", "label": "Social Media", "label_ar": "وسائل التواصل" },
+    { "value": "partner_org", "label": "Partner Organization", "label_ar": "جهة شريكة" }
+  ],
+
+  "fields": [
+    { "name": "participant_name", "label": "اسم المشارك", "label_ar": "اسم المشارك", "type": "text", "group": "general" },
+    { "name": "participant_phone", "label": "هاتف المشارك", "label_ar": "هاتف المشارك", "type": "text", "group": "general" },
+    { "name": "age_group", "label": "الفئة العمرية", "label_ar": "الفئة العمرية", "type": "text", "group": "general" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "general" },
+
+    { "name": "sub_sector", "label": "نوع النشاط", "label_ar": "نوع النشاط", "type": "select", "options_ref": "sub_sectors", "group": "activity" },
+    { "name": "event_type", "label": "نوع الفعالية", "label_ar": "نوع الفعالية", "type": "select", "options_ref": "event_types", "group": "activity" },
+    { "name": "booking_source", "label": "مصدر التسجيل", "label_ar": "مصدر التسجيل", "type": "select", "options_ref": "booking_sources", "group": "activity" },
+    { "name": "event_date", "label": "تاريخ الفعالية", "label_ar": "تاريخ الفعالية", "type": "date", "group": "activity" },
+    { "name": "attendance_status", "label": "حالة الحضور", "label_ar": "حالة الحضور", "type": "select", "options": ["حضر", "لم يحضر"], "group": "activity" },
+
+    {
+      "name": "activity_logs",
+      "label": "سجل الأنشطة",
+      "label_ar": "سجل الأنشطة",
+      "type": "table",
+      "group": "logs",
+      "columns": [
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        { "name": "description", "label": "الوصف", "label_ar": "الوصف", "type": "textarea" }
+      ]
+    },
+
+    { "name": "fee", "label": "الرسوم", "label_ar": "الرسوم", "type": "number", "group": "payment" },
+    { "name": "discount", "label": "الخصم", "label_ar": "الخصم", "type": "number", "group": "payment" },
+    { "name": "tax", "label": "الضريبة", "label_ar": "الضريبة", "type": "number", "group": "payment" },
+
+    {
+      "name": "total_amount",
+      "label": "الإجمالي",
+      "label_ar": "الإجمالي",
+      "type": "number",
+      "formula": "fee - discount + tax",
+      "group": "payment"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "community",
+    "color": "#5e35b1",
+    "icons": {
+      "general": "user",
+      "activity": "people-group",
+      "logs": "clipboard-list",
+      "payment": "credit-card",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "activity": "تفاصيل النشاط",
+      "logs": "السجلات",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "attendance_rate": true,
+    "top_event_types": true,
+    "revenue_report": true,
+    "participant_statistics": true
+  },
+
+  "workflows": {
+    "community_flow": [
+      "استقبال التسجيل",
+      "تحديد نوع النشاط",
+      "تنفيذ الفعالية",
+      "تسجيل الحضور",
+      "الدفع",
+      "إغلاق النشاط"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "community_center": ["general", "activity", "logs", "payment", "meta"],
+      "youth_center": ["general", "activity", "logs", "meta"],
+      "event_organizer": ["general", "activity", "payment", "meta"],
+      "ngo_program": ["general", "activity", "logs", "meta"]
+    }
+  }
+}

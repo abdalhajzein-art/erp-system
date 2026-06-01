@@ -1,0 +1,56 @@
+/* SECURITY — Security Settings */
+
+.card-content {
+    padding: 28px 26px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.settings-info-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    line-height: 1.9;
+}
+
+.settings-info-box strong {
+    font-size: 15px;
+    color: var(--accent);
+}
+
+.settings-info-box li {
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 6px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-group input {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+}
+
+.settings-save-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+}

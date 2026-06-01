@@ -1,0 +1,33 @@
+{% if item.status == "archived" %}
+
+    <!-- استعادة من الأرشيف -->
+    <button class="btn btn-sm btn-success"
+            onclick="document.dispatchEvent(new CustomEvent('item:restore', { detail: {{ item.id }} }))">
+        استعادة
+    </button>
+
+    <!-- نقل لسلة المحذوفات (status = deleted) -->
+    <button class="btn btn-sm btn-warning"
+            onclick="document.dispatchEvent(new CustomEvent('item:recycle', { detail: {{ item.id }} }))">
+        حذف
+    </button>
+
+{% elif item.status == "deleted" %}
+
+    <!-- استعادة من سلة المحذوفات (deleted → active) -->
+    <button class="btn btn-sm btn-success"
+            onclick="document.dispatchEvent(new CustomEvent('item:restore', { detail: {{ item.id }} }))">
+        استعادة
+    </button>
+
+    <!-- حذف نهائي -->
+    <button class="btn btn-sm btn-danger"
+            onclick="document.dispatchEvent(new CustomEvent('item:purge', { detail: {{ item.id }} }))">
+        حذف نهائي
+    </button>
+
+{% else %}
+
+    <span class="text-muted">لا توجد إجراءات</span>
+
+{% endif %}

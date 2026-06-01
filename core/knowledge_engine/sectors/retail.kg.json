@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "sector": "retail",
+    "version": "1.0.0",
+    "description": "Knowledge graph for retail stores: clothing, electronics, supermarkets, cosmetics, accessories, and general merchandise.",
+    "description_ar": "موسوعة قطاع التجزئة: الألبسة، الإلكترونيات، السوبرماركت، مستحضرات التجميل، الإكسسوارات، والسلع العامة."
+  },
+
+  "keywords": [
+    "retail",
+    "store",
+    "shop",
+    "clothing",
+    "electronics",
+    "supermarket",
+    "cosmetics",
+    "accessories",
+    "furniture",
+    "toys",
+    "stationery",
+    "food",
+    "drinks",
+    "التجزئة",
+    "بيع",
+    "مبيعات",
+    "متجر",
+    "محل",
+    "سلع"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "clothing_store", "label": "Clothing Store", "label_ar": "متجر ألبسة" },
+    { "value": "shoes_store", "label": "Shoes Store", "label_ar": "متجر أحذية" },
+    { "value": "cosmetics_store", "label": "Cosmetics Store", "label_ar": "متجر مستحضرات تجميل" },
+    { "value": "electronics_store", "label": "Electronics Store", "label_ar": "متجر إلكترونيات" },
+    { "value": "mobile_store", "label": "Mobile Store", "label_ar": "متجر موبايلات" },
+    { "value": "supermarket", "label": "Supermarket", "label_ar": "سوبرماركت" },
+    { "value": "mini_market", "label": "Mini Market", "label_ar": "ميني ماركت" },
+    { "value": "home_appliances", "label": "Home Appliances", "label_ar": "أدوات منزلية" },
+    { "value": "furniture_store", "label": "Furniture Store", "label_ar": "متجر أثاث" },
+    { "value": "gift_shop", "label": "Gift Shop", "label_ar": "محل هدايا" },
+    { "value": "toy_store", "label": "Toy Store", "label_ar": "متجر ألعاب" },
+    { "value": "stationery_store", "label": "Stationery Store", "label_ar": "مكتبة" },
+    { "value": "accessories_store", "label": "Accessories Store", "label_ar": "متجر إكسسوارات" }
+  ],
+
+  "product_categories": [
+    { "value": "clothing", "label": "Clothing", "label_ar": "ألبسة" },
+    { "value": "shoes", "label": "Shoes", "label_ar": "أحذية" },
+    { "value": "bags", "label": "Bags", "label_ar": "حقائب" },
+    { "value": "cosmetics", "label": "Cosmetics", "label_ar": "مستحضرات تجميل" },
+    { "value": "perfumes", "label": "Perfumes", "label_ar": "عطور" },
+    { "value": "electronics", "label": "Electronics", "label_ar": "إلكترونيات" },
+    { "value": "mobiles", "label": "Mobiles", "label_ar": "موبايلات" },
+    { "value": "laptops", "label": "Laptops", "label_ar": "لابتوبات" },
+    { "value": "home_appliances", "label": "Home Appliances", "label_ar": "أدوات منزلية" },
+    { "value": "kitchenware", "label": "Kitchenware", "label_ar": "أدوات مطبخ" },
+    { "value": "furniture", "label": "Furniture", "label_ar": "أثاث" },
+    { "value": "toys", "label": "Toys", "label_ar": "ألعاب" },
+    { "value": "stationery", "label": "Stationery", "label_ar": "قرطاسية" },
+    { "value": "food", "label": "Food", "label_ar": "مواد غذائية" },
+    { "value": "drinks", "label": "Drinks", "label_ar": "مشروبات" },
+    { "value": "cleaning_supplies", "label": "Cleaning Supplies", "label_ar": "مواد تنظيف" },
+    { "value": "accessories", "label": "Accessories", "label_ar": "إكسسوارات" }
+  ],
+
+  "units": [
+    { "value": "قطعة", "label": "Piece", "label_ar": "قطعة" },
+    { "value": "علبة", "label": "Box", "label_ar": "علبة" },
+    { "value": "كرتونة", "label": "Carton", "label_ar": "كرتونة" },
+    { "value": "كغ", "label": "Kg", "label_ar": "كغ" },
+    { "value": "غ", "label": "Gram", "label_ar": "غ" },
+    { "value": "لتر", "label": "Liter", "label_ar": "لتر" },
+    { "value": "متر", "label": "Meter", "label_ar": "متر" }
+  ],
+
+  "sales_channels": [
+    { "value": "in_store", "label": "In Store", "label_ar": "داخل المتجر" },
+    { "value": "whatsapp", "label": "WhatsApp", "label_ar": "واتساب" },
+    { "value": "phone", "label": "Phone", "label_ar": "هاتف" },
+    { "value": "facebook", "label": "Facebook", "label_ar": "فيسبوك" },
+    { "value": "instagram", "label": "Instagram", "label_ar": "إنستغرام" },
+    { "value": "website", "label": "Website", "label_ar": "موقع إلكتروني" },
+    { "value": "delivery_app", "label": "Delivery App", "label_ar": "تطبيق توصيل" }
+  ],
+
+  "fields": [
+    { "name": "branch_name", "label": "اسم الفرع", "label_ar": "اسم الفرع", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع المتجر", "label_ar": "نوع المتجر", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "product_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text", "group": "product" },
+    { "name": "product_category", "label": "فئة المنتج", "label_ar": "فئة المنتج", "type": "select", "options_ref": "product_categories", "group": "product" },
+    { "name": "brand", "label": "الماركة", "label_ar": "الماركة", "type": "text", "group": "product" },
+    { "name": "model", "label": "الموديل", "label_ar": "الموديل", "type": "text", "group": "product" },
+    { "name": "barcode", "label": "الباركود", "label_ar": "الباركود", "type": "text", "group": "product" },
+    { "name": "sku", "label": "رمز التخزين SKU", "label_ar": "رمز التخزين SKU", "type": "text", "group": "product" },
+    { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units", "group": "product" },
+
+    { "name": "cost_price", "label": "سعر التكلفة", "label_ar": "سعر التكلفة", "type": "number", "group": "pricing" },
+    { "name": "selling_price", "label": "سعر البيع", "label_ar": "سعر البيع", "type": "number", "group": "pricing" },
+    { "name": "discount", "label": "الخصم", "label_ar": "الخصم", "type": "number", "group": "pricing" },
+    {
+      "name": "final_price",
+      "label": "السعر النهائي",
+      "label_ar": "السعر النهائي",
+      "type": "number",
+      "formula": "selling_price - discount",
+      "group": "pricing"
+    },
+
+    { "name": "stock_quantity", "label": "الكمية في المخزون", "label_ar": "الكمية في المخزون", "type": "number", "group": "inventory" },
+    { "name": "min_stock", "label": "حد إعادة الطلب", "label_ar": "حد إعادة الطلب", "type": "number", "group": "inventory" },
+    { "name": "warehouse_location", "label": "موقع التخزين", "label_ar": "موقع التخزين", "type": "text", "group": "inventory" },
+
+    { "name": "sales_channel", "label": "قناة البيع", "label_ar": "قناة البيع", "type": "select", "options_ref": "sales_channels", "group": "sales" },
+    { "name": "customer_name", "label": "اسم الزبون", "label_ar": "اسم الزبون", "type": "text", "group": "sales" },
+    { "name": "customer_phone", "label": "هاتف الزبون", "label_ar": "هاتف الزبون", "type": "text", "group": "sales" },
+
+    {
+      "name": "sold_items",
+      "label": "الأصناف المباعة",
+      "label_ar": "الأصناف المباعة",
+      "type": "table",
+      "group": "sales",
+      "columns": [
+        { "name": "item_name", "label": "اسم الصنف", "label_ar": "اسم الصنف", "type": "text" },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" },
+        { "name": "unit_price", "label": "سعر الوحدة", "label_ar": "سعر الوحدة", "type": "number" },
+        {
+          "name": "total_price",
+          "label": "الإجمالي",
+          "label_ar": "الإجمالي",
+          "type": "number",
+          "formula": "quantity * unit_price"
+        }
+      ]
+    },
+
+    {
+      "name": "payment_method",
+      "label": "طريقة الدفع",
+      "label_ar": "طريقة الدفع",
+      "type": "select",
+      "options": ["نقدًا", "بطاقة", "تحويل", "دفع إلكتروني"],
+      "group": "payment"
+    },
+    { "name": "tax", "label": "الضريبة", "label_ar": "الضريبة", "type": "number", "group": "payment" },
+    { "name": "total_amount", "label": "الإجمالي النهائي", "label_ar": "الإجمالي النهائي", "type": "number", "group": "payment" },
+
+    { "name": "customer_notes", "label": "ملاحظات الزبون", "label_ar": "ملاحظات الزبون", "type": "textarea", "group": "meta" },
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "product_category", "label": "فئة المنتجات", "label_ar": "فئة المنتجات", "type": "select", "options_ref": "product_categories" },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "min_order_qty", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+    { "name": "delivery_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "retail",
+    "color": "#43a047",
+    "icons": {
+      "product": "box",
+      "inventory": "warehouse",
+      "sales": "shopping-cart",
+      "supplier": "truck",
+      "reports": "chart-bar"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "product": "بيانات المنتج",
+      "pricing": "الأسعار",
+      "inventory": "المخزون",
+      "sales": "المبيعات",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "top_selling_products": true,
+    "sales_by_category": true,
+    "sales_by_channel": true,
+    "inventory_status": true,
+    "low_stock_alerts": true,
+    "daily_revenue": true,
+    "profit_margin_report": true
+  },
+
+  "workflows": {
+    "sales_flow": [
+      "إضافة المنتجات",
+      "تأكيد الطلب",
+      "الدفع",
+      "تسليم المنتج"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "clothing_store": ["general", "product", "pricing", "inventory", "sales", "payment", "meta"],
+      "electronics_store": ["general", "product", "pricing", "inventory", "sales", "payment", "meta"],
+      "supermarket": ["general", "product", "pricing", "inventory", "sales", "payment", "meta"]
+    }
+  },
+
+  "smart_rules": {
+
+    "basic_detection": {
+        "simple_keywords": [
+            "متجر", "محل", "بيع", "مبيعات", "تجزئة",
+            "store", "shop", "retail"
+        ],
+        "allowed_sub_sectors": "all",
+        "weight": 1
+    },
+
+    "clothing_detection": {
+        "clothing_keywords": [
+            "ألبسة", "ملابس", "قمصان", "بناطيل", "جاكيت",
+            "fashion", "clothing", "clothes"
+        ],
+        "allowed_sub_sectors": ["clothing_store"],
+        "weight": 10
+    },
+
+    "shoes_detection": {
+        "shoes_keywords": [
+            "أحذية", "كندرة", "صندل", "shoes", "sneakers"
+        ],
+        "allowed_sub_sectors": ["shoes_store"],
+        "weight": 10
+    },
+
+    "cosmetics_detection": {
+        "cosmetics_keywords": [
+            "مكياج", "تجميل", "عناية", "cosmetics", "makeup"
+        ],
+        "allowed_sub_sectors": ["cosmetics_store"],
+        "weight": 10
+    },
+
+    "electronics_detection": {
+        "electronics_keywords": [
+            "إلكترونيات", "شاشات", "سماعات", "electronics"
+        ],
+        "allowed_sub_sectors": ["electronics_store"],
+        "weight": 10
+    },
+
+    "mobile_detection": {
+        "mobile_keywords": [
+            "موبايل", "هاتف", "جوال", "mobile", "smartphone"
+        ],
+        "allowed_sub_sectors": ["mobile_store"],
+        "weight": 10
+    },
+
+    "supermarket_detection": {
+        "supermarket_keywords": [
+            "مواد غذائية", "خضار", "فواكه", "لحوم",
+            "مشروبات", "سوبرماركت", "food", "drinks"
+        ],
+        "allowed_sub_sectors": ["supermarket"],
+        "weight": 10
+    },
+
+    "mini_market_detection": {
+        "mini_market_keywords": [
+            "ميني ماركت", "بقالية", "mini market"
+        ],
+        "allowed_sub_sectors": ["mini_market"],
+        "weight": 10
+    },
+
+    "home_appliances_detection": {
+        "home_appliances_keywords": [
+            "أدوات منزلية", "أجهزة منزلية", "home appliances"
+        ],
+        "allowed_sub_sectors": ["home_appliances"],
+        "weight": 10
+    },
+
+    "furniture_detection": {
+        "furniture_keywords": [
+            "أثاث", "فرش", "كنب", "سرير", "furniture"
+        ],
+        "allowed_sub_sectors": ["furniture_store"],
+        "weight": 10
+    },
+
+    "gift_detection": {
+        "gift_keywords": [
+            "هدايا", "gift"
+        ],
+        "allowed_sub_sectors": ["gift_shop"],
+        "weight": 10
+    },
+
+    "toy_detection": {
+        "toy_keywords": [
+            "ألعاب", "toy", "toys"
+        ],
+        "allowed_sub_sectors": ["toy_store"],
+        "weight": 10
+    },
+
+    "stationery_detection": {
+        "stationery_keywords": [
+            "قرطاسية", "مكتبة", "stationery"
+        ],
+        "allowed_sub_sectors": ["stationery_store"],
+        "weight": 10
+    },
+
+    "accessories_detection": {
+        "accessories_keywords": [
+            "إكسسوارات", "accessories"
+        ],
+        "allowed_sub_sectors": ["accessories_store"],
+        "weight": 10
+    },
+
+    "negative_rules": {
+        "clothing": ["لا نبيع ملابس", "لا نبيع ألبسة", "لا نقوم ببيع الملابس"],
+        "food": ["لا نبيع مواد غذائية", "لا نبيع أكل", "لا نبيع أغذية"]
+    },
+
+    "enterprise_detection": {
+        "threshold": 120,
+        "allowed_sub_sectors": "all"
+    }
+}

@@ -1,0 +1,234 @@
+<script type="text/template" id="po_add_modal_template">
+
+<div class="po-wizard">
+
+    <!-- ============================
+         WIZARD STEPS HEADER
+    ============================ -->
+    <div class="po-wizard-steps">
+        <div class="po-step" data-step="1">
+            <div class="circle">1</div>
+            <div class="label">المورد</div>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="po-step" data-step="2">
+            <div class="circle">2</div>
+            <div class="label">التفاصيل</div>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="po-step" data-step="3">
+            <div class="circle">3</div>
+            <div class="label">الأصناف</div>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="po-step" data-step="4">
+            <div class="circle">4</div>
+            <div class="label">الإجماليات</div>
+        </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="wizard-step" data-step="1">
+        <div class="po-section-title">معلومات المورد والمستودع</div>
+
+        <div class="uie-grid-2">
+            <div class="uie-field">
+                <label>المورد</label>
+                <input id="po_supplier" class="uie-input" placeholder="اختر المورد…" readonly>
+            </div>
+
+            <div class="uie-field">
+                <label>المستودع</label>
+                <input id="po_warehouse" class="uie-input" placeholder="اختر المستودع…" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         🔥 INTERNAL SUPPLIER SELECT POPUP
+    ============================================================ -->
+    <div id="supplier-select-popup" class="uie-inner-modal hidden">
+
+        <div class="uie-field">
+            <label>ابحث عن مورد</label>
+            <input id="sup_select_input" class="uie-input" placeholder="اكتب اسم المورد…">
+        </div>
+
+        <div id="sup_select_results" class="uie-type-results"></div>
+
+        <div style="text-align:center; margin-top:10px;">
+            <button class="uie-btn light" onclick="SupplierSelectModal.close()">إغلاق</button>
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+         🔥 INTERNAL WAREHOUSE SELECT POPUP (NEW)
+    ============================================================ -->
+    <div id="warehouse-select-popup" class="uie-inner-modal hidden">
+
+        <div class="uie-field">
+            <label>ابحث عن مستودع</label>
+            <input id="wh_select_input" class="uie-input" placeholder="اكتب اسم المستودع…">
+        </div>
+
+        <div id="wh_select_results" class="uie-type-results"></div>
+
+        <div style="text-align:center; margin-top:10px;">
+            <button class="uie-btn light" onclick="WarehouseSelectModal.close()">إغلاق</button>
+        </div>
+
+    </div>
+    <!-- ============================================================ -->
+
+    <!-- STEP 2 -->
+    <div class="wizard-step" data-step="2">
+
+        <div class="po-section-title">تفاصيل الطلب</div>
+
+        <div class="uie-grid-3">
+            <div class="uie-field">
+                <label>تاريخ الطلب</label>
+                <input id="po_order_date" type="date" class="uie-input">
+            </div>
+
+            <div class="uie-field">
+                <label>تاريخ الاستحقاق</label>
+                <input id="po_expected_date" type="date" class="uie-input">
+            </div>
+
+            <div class="uie-field">
+                <label>نوع الطلب</label>
+                <select id="po_type" class="uie-input">
+                    <option value="STANDARD">قياسي</option>
+                    <option value="SERVICE">خدمة</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="uie-grid-2">
+            <div class="uie-field">
+                <label>شروط الدفع</label>
+                <select id="po_payment_terms" class="uie-input">
+                    <option value="CASH">نقدًا</option>
+                    <option value="NET30">NET 30</option>
+                    <option value="NET60">NET 60</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="po-section-title">تفاصيل مالية</div>
+
+        <div class="uie-grid-3">
+            <div class="uie-field">
+                <label>العملة</label>
+                <select id="po_currency" class="uie-input">
+                    <option value="SYP">SYP</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                </select>
+            </div>
+
+            <div class="uie-field">
+                <label>سعر الصرف</label>
+                <input id="po_exchange_rate" type="number" class="uie-input" value="1">
+            </div>
+
+            <div class="uie-field">
+                <label>الخصم العام</label>
+                <input id="po_discount" type="number" class="uie-input" value="0">
+            </div>
+        </div>
+
+        <div class="uie-grid-2">
+            <div class="uie-field">
+                <label>الضريبة العامة (%)</label>
+                <input id="po_tax_rate" type="number" class="uie-input" value="15">
+            </div>
+        </div>
+
+        <div class="uie-field">
+            <label>ملاحظات</label>
+            <textarea id="po_notes" class="uie-input"></textarea>
+        </div>
+
+        <div class="uie-field">
+            <label>ملاحظات داخلية</label>
+            <textarea id="po_internal_notes" class="uie-input"></textarea>
+        </div>
+
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="wizard-step" data-step="3">
+
+        <div class="po-section-title">الأصناف</div>
+
+        <div class="uie-flex-between" style="margin-bottom: 14px; gap: 10px;">
+            <input 
+                id="po_item_search"
+                class="uie-input"
+                placeholder="اكتب اسم الصنف…"
+                style="flex: 1;"
+            >
+        </div>
+
+        <div id="po_item_results" class="po-search-results"></div>
+
+        <table class="po-items-table">
+            <thead>
+                <tr>
+                    <th>الصنف</th>
+                    <th>الكمية</th>
+                    <th>السعر</th>
+                    <th>الخصم</th>
+                    <th>الضريبة</th>
+                    <th>الإجمالي</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="po_items_table"></tbody>
+        </table>
+
+        <div id="po_items_empty" class="empty-state">لا يوجد أصناف</div>
+
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="wizard-step" data-step="4">
+
+        <div class="po-section-title">الإجماليات</div>
+
+        <div class="uie-grid-2">
+            <div class="uie-field">
+                <label>الإجمالي قبل الضريبة</label>
+                <input id="po_total_sub" class="uie-input" readonly>
+            </div>
+
+            <div class="uie-field">
+                <label>إجمالي الضريبة</label>
+                <input id="po_total_tax" class="uie-input" readonly>
+            </div>
+
+            <div class="uie-field">
+                <label>الإجمالي النهائي</label>
+                <input id="po_total_grand" class="uie-input" readonly>
+            </div>
+
+            <div class="uie-field">
+                <label>الإجمالي بالعملة الأساسية</label>
+                <input id="po_total_base" class="uie-input" readonly>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</script>

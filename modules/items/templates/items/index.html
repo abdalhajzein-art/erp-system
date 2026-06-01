@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block page_title %}العناصر / المنتجات{% endblock %}
+
+{% block styles %}
+
+<!-- UIE Core -->
+<link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_modal_core.css') }}">
+
+<!-- ITEMS MODULE CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/items.page.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/items.list.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/items.kpi.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/items.filters.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/items.fullview.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/item.add.modal.css') }}">
+
+<!-- REPORT MODAL CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/report.modal.css') }}">
+
+{% endblock %}
+
+{% block item_modal_template %}
+    {% include "modal.html" %}
+    <template id="item-fullview-template">
+        <div id="item-fullview-body"></div>
+    </template>
+{% endblock %}
+
+{% block content %}
+
+<div class="uie-page uie-page-items">
+
+    <!-- HEADER -->
+    <div class="uie-header">
+        <h1 class="uie-title">📦 العناصر / المنتجات</h1>
+        <p class="uie-subtitle">إدارة المنتجات والعناصر — بحث + فلاتر + عرض كامل.</p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="uie-search-bar">
+        <input
+            type="text"
+            id="item-search"
+            class="uie-input uie-search"
+            placeholder="ابحث بالاسم، الكود، النوع، السلوك، الوحدة..."
+        >
+        <div id="autocomplete-box" class="autocomplete-box"></div>
+    </div>
+
+    <!-- ACTIONS WRAPPER -->
+    <div class="items-actions-wrapper">
+
+        <!-- PRIMARY ACTIONS -->
+        <div class="items-primary-actions">
+            <button class="uie-btn primary" id="btn-add-item">➕ عنصر جديد</button>
+            <button class="uie-btn light" id="btn-report">📊 تقرير المنتجات</button>
+            <button class="uie-btn light" id="btn-show-all">👁️ عرض الكل</button>
+        </div>
+
+        <!-- SECONDARY ACTIONS -->
+        <div class="items-secondary-actions">
+            <button class="uie-btn light" id="btn-archive">🗂️ الأرشيف</button>
+            <button class="uie-btn light" id="btn-recycle">🗑️ المحذوفات</button>
+            <button class="uie-btn danger" id="btn-archive-all">🗄️ أرشفة الكل</button>
+        </div>
+
+        <!-- ACTION BAR (مستقبلًا) -->
+        <div class="items-action-bar"></div>
+
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="uie-filter-bar">
+        <button class="filter-btn" data-filter="type">نوع العنصر</button>
+        <button class="filter-btn" data-filter="behavior">سلوك العنصر</button>
+    </div>
+
+    <!-- FILTER PANELS -->
+    <div id="filter_panels_container">
+
+        <!-- TYPE FILTER -->
+        <div class="filter-panel" id="panel_type">
+            <label>نوع العنصر</label>
+            <div class="intel-chips" id="item-type-chips">
+                <button class="chip active" data-type="any">الكل</button>
+                <button class="chip" data-type="product">منتج</button>
+                <button class="chip" data-type="service">خدمة</button>
+                <button class="chip" data-type="raw">مادة خام</button>
+                <button class="chip" data-type="asset">أصل</button>
+                <button class="chip" data-type="subscription">اشتراك</button>
+                <button class="chip" data-type="package">حزمة</button>
+            </div>
+        </div>
+
+        <!-- BEHAVIOR FILTER -->
+        <div class="filter-panel" id="panel_behavior">
+            <label>سلوك العنصر</label>
+            <div class="intel-chips" id="item-behavior-chips">
+                <button class="chip active" data-behavior="any">الكل</button>
+                <button class="chip" data-behavior="expirable">له صلاحية</button>
+                <button class="chip" data-behavior="batch">دفعات</button>
+                <button class="chip" data-behavior="serial">تسلسلي</button>
+                <button class="chip" data-behavior="composite">مركّب</button>
+                <button class="chip" data-behavior="virtual">افتراضي</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- KPI -->
+    <div class="items-kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">إجمالي العناصر</div>
+            <div class="kpi-value" id="kpi-total-items">0</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-label">أنواع مختلفة</div>
+            <div class="kpi-value" id="kpi-types">0</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-label">وحدات وتحويلات</div>
+            <div class="kpi-value" id="kpi-units">0</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-label">سلوكيات مفعّلة</div>
+            <div class="kpi-value" id="kpi-behaviors">0</div>
+        </div>
+    </div>
+
+    <!-- LIST -->
+    <div id="items-list" class="smart-line-list"></div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<!-- EventBus + Core -->
+<script src="{{ url_for('static', filename='items/modules/items.main.js') }}"></script>
+
+<!-- Utilities + API -->
+<script src="{{ url_for('static', filename='items/modules/items.utils.js') }}"></script>
+<script src="{{ url_for('static', filename='items/modules/items.api.js') }}"></script>
+
+<!-- Smart Search + Rendering -->
+<script src="{{ url_for('static', filename='items/modules/items.smart.js') }}"></script>
+<script src="{{ url_for('static', filename='items/modules/items.render.js') }}"></script>
+<script src="{{ url_for('static', filename='items/modules/items.filters.js') }}"></script>
+
+<!-- Modals + Fullview -->
+<script src="{{ url_for('static', filename='items/modules/items.modal.js') }}"></script>
+<script src="{{ url_for('static', filename='items/modules/items.fullview.js') }}"></script>
+
+<!-- Archive / Recycle Actions -->
+<script src="{{ url_for('static', filename='items/modules/items.archive.js') }}"></script>
+
+<!-- Report Modal -->
+<script src="{{ url_for('static', filename='items/modules/report.modal.js') }}"></script>
+
+<!-- Excel Export -->
+<script src="{{ url_for('static', filename='items/items_report_export.js') }}"></script>
+
+{% endblock %}

@@ -1,6 +1,6 @@
 from extensions import db
-from models.roles import Role
-from models.permissions import Permission
+from rbac.models.roles import Role
+from rbac.models.permissions import Permission
 from models.rolepermissions import RolePermission
 from models.userroles import UserRole
 

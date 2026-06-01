@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "sector": "cold_storage",
+    "version": "1.0.0",
+    "description": "Knowledge graph for refrigerated warehouses, cold rooms, frozen storage, and temperature‑controlled logistics.",
+    "description_ar": "موسوعة قطاع البرادات: غرف التبريد، التخزين المجمد، المستودعات المبردة، والخدمات اللوجستية المبردة."
+  },
+
+  "sub_sectors": [
+    { "value": "refrigerated_warehouse", "label": "Refrigerated Warehouse", "label_ar": "مستودع مبرد" },
+    { "value": "frozen_storage", "label": "Frozen Storage", "label_ar": "تخزين مجمد" },
+    { "value": "chilled_storage", "label": "Chilled Storage", "label_ar": "تخزين مبرد" },
+    { "value": "controlled_atmosphere", "label": "Controlled Atmosphere", "label_ar": "جو متحكم به" },
+    { "value": "seasonal_storage", "label": "Seasonal Storage", "label_ar": "تخزين موسمي" }
+  ],
+
+  "product_types": [
+    { "value": "vegetables", "label": "Vegetables", "label_ar": "خضار" },
+    { "value": "fruits", "label": "Fruits", "label_ar": "فواكه" },
+    { "value": "meat", "label": "Meat", "label_ar": "لحوم" },
+    { "value": "chicken", "label": "Chicken", "label_ar": "دجاج" },
+    { "value": "cheese", "label": "Cheese", "label_ar": "أجبان" },
+    { "value": "dairy", "label": "Dairy", "label_ar": "ألبان" },
+    { "value": "frozen_food", "label": "Frozen Food", "label_ar": "أطعمة مجمدة" },
+    { "value": "seasonal_goods", "label": "Seasonal Goods", "label_ar": "مواد موسمية" }
+  ],
+
+  "fields": [
+    { "name": "customer_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع التخزين", "label_ar": "نوع التخزين", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "contact_person", "label": "الشخص المسؤول", "label_ar": "الشخص المسؤول", "type": "text", "group": "contact" },
+    { "name": "contact_phone", "label": "هاتف التواصل", "label_ar": "هاتف التواصل", "type": "text", "group": "contact" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text", "group": "contact" },
+
+    { "name": "product_type", "label": "نوع المنتج", "label_ar": "نوع المنتج", "type": "select", "options_ref": "product_types", "group": "product" },
+    { "name": "quantity_kg", "label": "الكمية (كغ)", "label_ar": "الكمية (كغ)", "type": "number", "group": "product" },
+    { "name": "pallets", "label": "عدد الطبالي", "label_ar": "عدد الطبالي", "type": "number", "group": "product" },
+    { "name": "batch_number", "label": "رقم الدفعة", "label_ar": "رقم الدفعة", "type": "text", "group": "product" },
+
+    { "name": "required_temperature", "label": "درجة الحرارة المطلوبة", "label_ar": "درجة الحرارة المطلوبة", "type": "number", "group": "storage" },
+    { "name": "required_humidity", "label": "الرطوبة المطلوبة (%)", "label_ar": "الرطوبة المطلوبة (%)", "type": "number", "group": "storage" },
+    { "name": "storage_location", "label": "موقع التخزين", "label_ar": "موقع التخزين", "type": "text", "group": "storage" },
+
+    { "name": "entry_date", "label": "تاريخ الإدخال", "label_ar": "تاريخ الإدخال", "type": "datetime", "group": "timeline" },
+    { "name": "expected_exit_date", "label": "تاريخ الخروج المتوقع", "label_ar": "تاريخ الخروج المتوقع", "type": "datetime", "group": "timeline" },
+    { "name": "actual_exit_date", "label": "تاريخ الخروج الفعلي", "label_ar": "تاريخ الخروج الفعلي", "type": "datetime", "group": "timeline" },
+
+    { "name": "storage_days", "label": "عدد أيام التخزين", "label_ar": "عدد أيام التخزين", "type": "number", "group": "billing" },
+    { "name": "storage_rate", "label": "سعر التخزين (لليوم)", "label_ar": "سعر التخزين (لليوم)", "type": "number", "group": "billing" },
+    { "name": "handling_fees", "label": "رسوم المناولة", "label_ar": "رسوم المناولة", "type": "number", "group": "billing" },
+    { "name": "total_amount", "label": "الإجمالي النهائي", "label_ar": "الإجمالي النهائي", "type": "number", "formula": "storage_days * storage_rate + handling_fees", "group": "billing" },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "cold_storage",
+    "color": "#0288d1",
+    "icons": {
+      "general": "snowflake",
+      "contact": "user",
+      "product": "boxes",
+      "storage": "temperature-low",
+      "timeline": "calendar",
+      "billing": "credit-card",
+      "meta": "note"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "contact": "بيانات التواصل",
+      "product": "بيانات المنتج",
+      "storage": "بيانات التخزين",
+      "timeline": "الجدول الزمني",
+      "billing": "الفوترة",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "storage_load": true,
+    "product_distribution": true,
+    "temperature_violations": true,
+    "customer_storage_days": true,
+    "revenue_by_customer": true
+  },
+
+  "workflows": {
+    "storage_flow": [
+      "استلام البضاعة",
+      "الوزن والفرز",
+      "التخزين",
+      "المراقبة اليومية",
+      "التحضير للخروج",
+      "الخروج"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "refrigerated_warehouse": ["general", "contact", "product", "storage", "timeline", "billing", "meta"],
+      "frozen_storage": ["general", "contact", "product", "storage", "timeline", "billing", "meta"],
+      "seasonal_storage": ["general", "contact", "product", "timeline", "billing", "meta"]
+    }
+  }
+}

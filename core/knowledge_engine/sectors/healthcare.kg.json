@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "sector": "healthcare",
+    "version": "1.0.0",
+    "description": "Knowledge graph for healthcare services: clinics, medical centers, diagnostics, lab tests, radiology, and patient care.",
+    "description_ar": "موسوعة قطاع الرعاية الصحية: العيادات، المراكز الطبية، التشخيص، التحاليل، الأشعة، ورعاية المرضى."
+  },
+
+  "keywords": [
+    "healthcare",
+    "clinic",
+    "medical center",
+    "patients",
+    "appointments",
+    "diagnostics",
+    "lab tests",
+    "radiology",
+    "pharmacy",
+    "treatment",
+    "nursing",
+    "emergency",
+    "checkup",
+    "insurance",
+    "doctors",
+    "nurses",
+    "تحاليل",
+    "أشعة",
+    "مرضى",
+    "عيادة",
+    "مركز طبي",
+    "فحوصات",
+    "رعاية"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "clinic", "label": "Clinic", "label_ar": "عيادة" },
+    { "value": "medical_center", "label": "Medical Center", "label_ar": "مركز طبي" },
+    { "value": "lab", "label": "Laboratory", "label_ar": "مختبر تحاليل" },
+    { "value": "radiology_center", "label": "Radiology Center", "label_ar": "مركز أشعة" },
+    { "value": "dental_clinic", "label": "Dental Clinic", "label_ar": "عيادة أسنان" },
+    { "value": "physiotherapy_center", "label": "Physiotherapy Center", "label_ar": "مركز علاج طبيعي" }
+  ],
+
+  "visit_types": [
+    { "value": "consultation", "label": "Consultation", "label_ar": "استشارة" },
+    { "value": "follow_up", "label": "Follow-up", "label_ar": "متابعة" },
+    { "value": "lab_test", "label": "Lab Test", "label_ar": "تحليل مخبري" },
+    { "value": "radiology", "label": "Radiology", "label_ar": "أشعة" },
+    { "value": "emergency", "label": "Emergency", "label_ar": "طوارئ" }
+  ],
+
+  "booking_sources": [
+    { "value": "walk_in", "label": "Walk-in", "label_ar": "زيارة مباشرة" },
+    { "value": "phone", "label": "Phone", "label_ar": "هاتف" },
+    { "value": "website", "label": "Website", "label_ar": "موقع إلكتروني" },
+    { "value": "social_media", "label": "Social Media", "label_ar": "وسائل التواصل" },
+    { "value": "insurance", "label": "Insurance Company", "label_ar": "شركة تأمين" }
+  ],
+
+  "fields": [
+    { "name": "patient_name", "label": "اسم المريض", "label_ar": "اسم المريض", "type": "text", "group": "general" },
+    { "name": "patient_phone", "label": "هاتف المريض", "label_ar": "هاتف المريض", "type": "text", "group": "general" },
+    { "name": "national_id", "label": "الهوية / الجواز", "label_ar": "الهوية / الجواز", "type": "text", "group": "general" },
+    { "name": "age", "label": "العمر", "label_ar": "العمر", "type": "number", "group": "general" },
+    { "name": "gender", "label": "الجنس", "label_ar": "الجنس", "type": "select", "options": ["ذكر", "أنثى"], "group": "general" },
+
+    { "name": "sub_sector", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "select", "options_ref": "sub_sectors", "group": "visit" },
+    { "name": "visit_type", "label": "نوع الزيارة", "label_ar": "نوع الزيارة", "type": "select", "options_ref": "visit_types", "group": "visit" },
+    { "name": "booking_source", "label": "مصدر الحجز", "label_ar": "مصدر الحجز", "type": "select", "options_ref": "booking_sources", "group": "visit" },
+    { "name": "doctor_name", "label": "اسم الطبيب", "label_ar": "اسم الطبيب", "type": "text", "group": "visit" },
+    { "name": "visit_date", "label": "تاريخ الزيارة", "label_ar": "تاريخ الزيارة", "type": "date", "group": "visit" },
+
+    {
+      "name": "medical_logs",
+      "label": "السجل الطبي",
+      "label_ar": "السجل الطبي",
+      "type": "table",
+      "group": "logs",
+      "columns": [
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+      ]
+    },
+
+    { "name": "fee", "label": "الرسوم", "label_ar": "الرسوم", "type": "number", "group": "payment" },
+    { "name": "discount", "label": "الخصم", "label_ar": "الخصم", "type": "number", "group": "payment" },
+    { "name": "tax", "label": "الضريبة", "label_ar": "الضريبة", "type": "number", "group": "payment" },
+
+    {
+      "name": "total_amount",
+      "label": "الإجمالي",
+      "label_ar": "الإجمالي",
+      "type": "number",
+      "formula": "fee - discount + tax",
+      "group": "payment"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "healthcare",
+    "color": "#00838f",
+    "icons": {
+      "general": "user",
+      "visit": "stethoscope",
+      "logs": "file-medical",
+      "payment": "credit-card",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "visit": "تفاصيل الزيارة",
+      "logs": "السجل الطبي",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "visit_statistics": true,
+    "top_doctors": true,
+    "revenue_report": true,
+    "patient_demographics": true
+  },
+
+  "workflows": {
+    "healthcare_flow": [
+      "استقبال المريض",
+      "فتح ملف",
+      "تحديد نوع الزيارة",
+      "الفحص / التحليل / الأشعة",
+      "الدفع",
+      "إغلاق الزيارة"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "clinic": ["general", "visit", "logs", "payment", "meta"],
+      "medical_center": ["general", "visit", "logs", "payment", "meta"],
+      "lab": ["general", "visit", "logs", "payment", "meta"],
+      "radiology_center": ["general", "visit", "logs", "payment", "meta"],
+      "dental_clinic": ["general", "visit", "logs", "payment", "meta"],
+      "physiotherapy_center": ["general", "visit", "logs", "payment", "meta"]
+    }
+  }
+}

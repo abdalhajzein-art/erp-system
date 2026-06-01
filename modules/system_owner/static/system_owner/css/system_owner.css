@@ -1,0 +1,352 @@
+/* ============================================================
+   SYSTEM OWNER — DARK PREMIUM THEME (B — Medium Upgrade)
+============================================================ */
+
+.system-owner-page {
+    --bg: #0f1115;
+    --bg-card: #181a1f;
+    --bg-hover: #1f2228;
+    --border: #2a2d33;
+    --border-light: #3a3d44;
+    --text: #e5e7eb;
+    --text-soft: #b5b8bd;
+    --accent: #205BBB;
+    --radius: 14px;
+
+    padding: 26px; /* أكبر شوي */
+    color: var(--text);
+}
+
+/* Titles */
+.page-title {
+    font-size: 28px; /* أكبر */
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.page-subtitle {
+    font-size: 15px; /* أكبر */
+    color: var(--text-soft);
+    margin-bottom: 22px;
+}
+
+/* ============================================================
+   CREATE COMPANY BUTTON
+============================================================ */
+
+.create-company-btn {
+    padding: 10px 18px !important;
+    font-size: 15px !important;
+    border-radius: 10px !important;
+    margin-bottom: 22px !important;
+    display: inline-block;
+}
+
+/* ============================================================
+   BUTTONS — UNIFIED SIZE
+============================================================ */
+
+.btn-so {
+    padding: 6px 12px; /* أكبر */
+    font-size: 13px;   /* أكبر */
+    line-height: 1.15;
+    border-radius: 8px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s ease, border .15s ease, color .15s ease;
+}
+
+/* Colors */
+.btn-so-primary {
+    background: #205BBB;
+    border-color: #1c4f9f;
+    color: #eaf2ff;
+}
+.btn-so-primary:hover { background: #2a6cd6; }
+
+.btn-so-success {
+    background: #1f8f4d;
+    border-color: #1a7a42;
+    color: #e9fcef;
+}
+.btn-so-success:hover { background: #26a85c; }
+
+.btn-so-info {
+    background: #1e6bb8;
+    border-color: #195c9c;
+    color: #e8f2ff;
+}
+.btn-so-info:hover { background: #2378cf; }
+
+.btn-so-warning {
+    background: #bba21f;
+    border-color: #9c891a;
+    color: #fff9d9;
+}
+.btn-so-warning:hover { background: #d1b824; }
+
+.btn-so-danger {
+    background: #b83232;
+    border-color: #9c2b2b;
+    color: #ffecec;
+}
+.btn-so-danger:hover { background: #cf3939; }
+
+/* ============================================================
+   COMPANIES LIST — EXPANDABLE CARDS
+============================================================ */
+
+.companies-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* أكبر */
+    margin-top: 16px;
+}
+
+.company-card {
+    background: var(--bg-card);
+    padding: 26px 28px; /* أكبر */
+    border-radius: 18px; /* أنعم */
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background .2s ease, border .2s ease, transform .15s ease;
+}
+
+.company-card:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-light);
+    transform: translateY(-2px);
+}
+
+.company-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.company-header h3 {
+    margin: 0;
+    font-size: 20px; /* أكبر */
+    font-weight: 600;
+    color: var(--text);
+}
+
+.company-date {
+    font-size: 13px; /* أكبر */
+    opacity: 0.7;
+}
+
+.company-expand {
+    margin-top: 16px;
+    display: none;
+    animation: fadeIn .2s ease;
+}
+
+.company-card.expanded .company-expand {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.company-info {
+    margin-bottom: 16px;
+}
+
+.company-info p {
+    margin: 0;
+    font-size: 15px; /* أكبر */
+    color: var(--text-soft);
+}
+
+/* ============================================================
+   ACTION BUTTONS — SLIGHTLY BIGGER
+============================================================ */
+
+.company-actions {
+    display: flex;
+    gap: 10px; /* أكبر */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.company-actions .btn-so {
+    padding: 8px 14px; /* أكبر */
+    font-size: 14px;   /* أكبر */
+    line-height: 1.2;
+}
+
+.company-actions::-webkit-scrollbar {
+    height: 7px;
+}
+
+.company-actions::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   USERS MODAL
+============================================================ */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-box {
+    background: #1a1d23;
+    padding: 26px;
+    border-radius: 16px;
+    width: 460px; /* أكبر */
+    max-width: 95%;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: 1px solid #333;
+}
+
+.modal-title {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 20px; /* أكبر */
+    font-weight: 600;
+}
+
+.modal-close-btn {
+    margin-top: 18px;
+}
+
+.user-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0; /* أكبر */
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.user-row:last-child {
+    border-bottom: none;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-role {
+    font-size: 13px; /* أكبر */
+    color: #9ca3af;
+}
+
+/* ============================================================
+   TOAST
+============================================================ */
+
+.so-toast {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    background: #1f8f4d;
+    color: #e9fcef;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+    transform: translateY(10px);
+    z-index: 99999;
+}
+
+.so-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ============================================================
+   SYSTEM OWNER DASHBOARD CARD
+============================================================ */
+
+.system-owner-card {
+    background: var(--bg-card);
+    padding: 26px 28px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    transition: background .2s ease, border .2s ease, transform .15s ease;
+}
+
+.system-owner-card:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-light);
+    transform: translateY(-2px);
+}
+
+.box-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.box-subtitle {
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 18px;
+}
+
+.box-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.box-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.box-row:last-child {
+    border-bottom: none;
+}
+
+.box-label {
+    font-size: 15px;
+    color: var(--text-soft);
+}
+
+.box-badge {
+    background: #205BBB;
+    color: #eaf2ff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+    .company-header h3 { font-size: 18px; }
+    .company-actions .btn-so { padding: 7px 12px; font-size: 13px; }
+}

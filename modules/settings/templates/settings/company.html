@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+{% block page_title %}ملف الشركة{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('settings.static', filename='company_profile.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">ملف الشركة</div>
+
+<div class="card space-lg">
+
+    <!-- ============================
+         TABS BAR (Horizontal)
+    ============================ -->
+    <div class="tabs-bar">
+        <div class="settings-tab" data-tab="info">🏢 معلومات الشركة</div>
+        <div class="settings-tab" data-tab="business">📊 نموذج العمل</div>
+        <div class="settings-tab" data-tab="dna">🧬 DNA الذكي</div>
+        <div class="settings-tab" data-tab="ops">⚙️ التشغيل</div>
+        <div class="settings-tab" data-tab="branding">🎨 الهوية البصرية</div>
+        <div class="settings-tab" data-tab="advanced">🧩 متقدم</div>
+    </div>
+
+    <div class="card-content">
+
+        <form action="{{ url_for('settings.company') }}" method="POST">
+
+            <!-- ============================
+                 TAB 1 — Company Info
+            ============================ -->
+            <div class="tab-content" id="tab-info">
+
+                <div class="card-title">معلومات الشركة</div>
+
+                <div class="form-group">
+                    <label>الاسم القانوني</label>
+                    <input type="text" name="legal_name" value="{{ tenant.legal_name }}">
+                </div>
+
+                <div class="form-group">
+                    <label>الاسم التجاري</label>
+                    <input type="text" name="display_name" value="{{ tenant.display_name }}">
+                </div>
+
+                <div class="form-group">
+                    <label>نوع الكيان</label>
+                    <input type="text" name="entity_type" value="{{ tenant.entity_type }}">
+                </div>
+
+                <div class="form-group">
+                    <label>الدولة</label>
+                    <input type="text" name="country" value="{{ tenant.country }}">
+                </div>
+
+                <div class="form-group">
+                    <label>العملة</label>
+                    <input type="text" name="currency" value="{{ tenant.currency }}">
+                </div>
+
+                <div class="form-group">
+                    <label>الرقم الضريبي</label>
+                    <input type="text" name="tax_id" value="{{ tenant.tax_id }}">
+                </div>
+
+            </div>
+
+            <!-- ============================
+                 TAB 2 — Business Model + AI Assistant
+            ============================ -->
+            <div class="tab-content" id="tab-business" style="display:none;">
+
+                <div class="card-title">نموذج العمل</div>
+
+                <!-- 🔥 AI CHAT ASSISTANT -->
+                <div class="ai-chat-wrapper">
+
+                    <label class="ai-label">🧠 مساعد النظام</label>
+
+                    <div id="ai_chat_log" class="ai-chat-log"></div>
+
+                    <div class="ai-chat-input">
+                        <textarea id="ai_user_message" placeholder="اكتب هون عن نشاط شركتك..."></textarea>
+                        <button type="button" id="ai_send_btn" class="uie-btn secondary">إرسال</button>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label>📄 الوصف المقترح من النظام (غير قابل للتعديل)</label>
+                    <textarea id="ai_final_description" readonly style="background:#f7f7f7;"></textarea>
+                    <button type="button" id="use_ai_description" class="uie-btn small">استخدام هذا الوصف</button>
+                </div>
+
+                <div class="form-group">
+                    <label>وصف النشاط (القيمة النهائية)</label>
+                    <textarea name="business_description" id="business_description">{{ tenant.business_description }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>نموذج العمل</label>
+                    <input type="text" name="business_model" value="{{ tenant.business_model }}">
+                </div>
+
+                <div class="form-group">
+                    <label>المسار التشغيلي</label>
+                    <input type="text" name="business_path" value="{{ tenant.business_path }}">
+                </div>
+
+            </div>
+
+            <!-- ============================
+                 TAB 3 — DNA (Read Only)
+            ============================ -->
+            <div class="tab-content" id="tab-dna" style="display:none;">
+
+                <div class="card-title">DNA الذكي (قراءة فقط)</div>
+
+                {% set dna = dna or {} %}
+
+                <div class="form-group">
+                    <label>القطاع</label>
+                    <input type="text" value="{{ dna.sector or 'غير محدد' }}" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label>القطاعات الفرعية</label>
+                    <input type="text"
+                           value="{% if dna.sub_sectors %}{{ dna.sub_sectors | join(' ، ') }}{% else %}غير محدد{% endif %}"
+                           disabled>
+                </div>
+
+                <div class="form-group">
+                    <label>نموذج الفوترة</label>
+                    <input type="text"
+                           value="{{ dna.invoices.billing_model if dna.invoices else 'غير محدد' }}"
+                           disabled>
+                </div>
+
+                <div class="form-group">
+                    <label>نوع المخزون</label>
+                    <input type="text"
+                           value="{{ dna.inventory.type if dna.inventory else 'غير محدد' }}"
+                           disabled>
+                </div>
+
+                <div class="form-group">
+                    <label>أنواع العملاء</label>
+                    <input type="text"
+                           value="{% if dna.customers and dna.customers.types %}{{ dna.customers.types | join(' ، ') }}{% else %}غير محدد{% endif %}"
+                           disabled>
+                </div>
+
+            </div>
+
+            <!-- ============================
+                 TAB 4 — Operations
+            ============================ -->
+            <div class="tab-content" id="tab-ops" style="display:none;">
+
+                <div class="card-title">إعدادات التشغيل</div>
+
+                <div class="form-group">
+                    <label>هل يوجد مخزون؟</label>
+                    <select name="has_inventory">
+                        <option value="yes" {% if tenant.has_inventory %}selected{% endif %}>نعم</option>
+                        <option value="no" {% if not tenant.has_inventory %}selected{% endif %}>لا</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>هل تقدم خدمات؟</label>
+                    <select name="has_services">
+                        <option value="yes" {% if tenant.has_services %}selected{% endif %}>نعم</option>
+                        <option value="no" {% if not tenant.has_services %}selected{% endif %}>لا</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>هل تحتاج POS؟</label>
+                    <select name="needs_pos">
+                        <option value="yes" {% if tenant.needs_pos %}selected{% endif %}>نعم</option>
+                        <option value="no" {% if not tenant.needs_pos %}selected{% endif %}>لا</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>هل تحتاج CRM؟</label>
+                    <select name="needs_crm">
+                        <option value="yes" {% if tenant.needs_crm %}selected{% endif %}>نعم</option>
+                        <option value="no" {% if not tenant.needs_crm %}selected{% endif %}>لا</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>هل تحتاج HR؟</label>
+                    <select name="needs_hr">
+                        <option value="yes" {% if tenant.needs_hr %}selected{% endif %}>نعم</option>
+                        <option value="no" {% if not tenant.needs_hr %}selected{% endif %}>لا</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- ============================
+                 TAB 5 — Branding
+            ============================ -->
+            <div class="tab-content" id="tab-branding" style="display:none;">
+                <div class="card-title">الهوية البصرية</div>
+                <p style="color:#777;">(لاحقًا: رفع شعار – اختيار ألوان – ثيم)</p>
+            </div>
+
+            <!-- ============================
+                 TAB 6 — Advanced (FINAL)
+            ============================ -->
+            <div class="tab-content" id="tab-advanced" style="display:none;">
+
+                <div class="card-title">إعدادات متقدمة</div>
+
+                {% set dna = dna or {} %}
+
+                <div class="form-group">
+                    <label>ملخص DNA المستنتج من وصف النشاط</label>
+                    <div class="dna-summary-box">
+                        <ul>
+                            <li>القطاع: <strong>{{ dna.sector or 'غير محدد' }}</strong></li>
+
+                            <li>القطاعات الفرعية:
+                                <strong>
+                                    {% if dna.sub_sectors %}
+                                        {{ dna.sub_sectors | join(' ، ') }}
+                                    {% else %}
+                                        غير محدد
+                                    {% endif %}
+                                </strong>
+                            </li>
+
+                            <li>نموذج الفوترة:
+                                <strong>
+                                    {{ dna.invoices.billing_model if dna.invoices else 'غير محدد' }}
+                                </strong>
+                            </li>
+
+                            <li>نوع المخزون:
+                                <strong>
+                                    {{ dna.inventory.type if dna.inventory else 'غير محدد' }}
+                                </strong>
+                            </li>
+
+                            <li>
+                                أنواع العملاء:
+                                <strong>
+                                    {% if dna.customers and dna.customers.types %}
+                                        {{ dna.customers.types | join(' ، ') }}
+                                    {% else %}
+                                        غير محدد
+                                    {% endif %}
+                                </strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>تأثير وصف النشاط على نظامك</label>
+
+                    <div class="dna-effects-box">
+
+                        <h4>📌 ملاحظات عامة</h4>
+                        <ul>
+                            {% for note in effects["notes"] %}
+                                <li>{{ note }}</li>
+                            {% else %}
+                                <li>لا توجد ملاحظات خاصة</li>
+                            {% endfor %}
+                        </ul>
+
+                        <h4>⚙️ خصائص النظام المفعّلة</h4>
+                        <ul>
+                            <li>
+                                إدارة مخزون:
+                                <strong>{{ effects["needs_inventory"] and "نعم" or "لا" }}</strong>
+                            </li>
+
+                            <li>
+                                نقاط بيع (POS):
+                                <strong>{{ effects["needs_pos"] and "نعم" or "لا" }}</strong>
+                            </li>
+
+                            <li>
+                                نظام تصنيع:
+                                <strong>{{ effects["needs_manufacturing"] and "نعم" or "لا" }}</strong>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="uie-btn primary">حفظ التعديلات</button>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="{{ url_for('settings.static', filename='js/company_ai_assistant.js') }}"></script>
+
+<script>
+    const tabs = document.querySelectorAll(".settings-tab");
+    const contents = document.querySelectorAll(".tab-content");
+
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            tabs.forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+
+            contents.forEach(c => c.style.display = "none");
+            document.getElementById("tab-" + tab.dataset.tab).style.display = "block";
+        });
+    });
+
+    document.querySelector(".settings-tab").click();
+</script>
+
+{% endblock %}

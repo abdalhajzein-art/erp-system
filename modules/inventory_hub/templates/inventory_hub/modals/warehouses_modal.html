@@ -1,0 +1,42 @@
+<div id="warehouses-modal-content" class="hidden">
+
+    <div class="dashboard-box hub-warehouses">
+
+        <div class="box-title">المستودعات</div>
+        <div class="box-subtitle">إدارة مواقع التخزين وعملياتها.</div>
+
+        <div class="quick-actions">
+
+            <!-- إضافة مستودع -->
+            <a href="#" class="quick-btn" onclick="WarehouseModal.openAdd()">
+                <span class="quick-icon">➕</span>
+                <span class="quick-label">إضافة مستودع</span>
+            </a>
+
+            <!-- النشطين -->
+            <a href="#" class="quick-btn" id="btn-warehouses-active">
+                <span class="quick-icon">📂</span>
+                <span class="quick-label">النشطين</span>
+            </a>
+
+            <!-- المؤرشفين -->
+            <a href="#" class="quick-btn" id="btn-warehouses-archived">
+                <span class="quick-icon">🗄️</span>
+                <span class="quick-label">المؤرشفين</span>
+            </a>
+
+            <!-- الكل -->
+            <a href="#" class="quick-btn" id="btn-warehouses-all">
+                <span class="quick-icon">📋</span>
+                <span class="quick-label">الكل</span>
+            </a>
+
+        </div>
+
+        <div class="box-list" id="hub-warehouse-list">
+            <!-- يتم تعبئتها عبر JS -->
+        </div>
+
+    </div>
+
+</div>

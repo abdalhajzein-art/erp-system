@@ -1,0 +1,42 @@
+<div id="inventory-snapshot-modal-content" class="hidden">
+
+    <!-- ============================
+         Snapshot المخزون — CONTENT ONLY
+    ============================= -->
+
+    <!-- شريط الفلاتر -->
+    <div class="movements-filters-bar">
+
+        <!-- فلتر المستودع -->
+        <select id="snapshot-filter-warehouse" class="mv-filter-input">
+            <option value="">كل المستودعات</option>
+        </select>
+
+        <!-- بحث عن صنف -->
+        <input id="snapshot-filter-item" class="mv-filter-input" type="text" placeholder="بحث عن صنف...">
+    </div>
+
+    <!-- الجدول -->
+    <div class="movements-table-wrapper">
+        <table class="movements-table" id="snapshot-table">
+            <thead>
+                <tr>
+                    <th>الصنف</th>
+                    <th>المستودع</th>
+                    <th>الرصيد الفعلي</th>
+                    <th>المحجوز</th>
+                    <th>المتاح للحجز</th>
+                </tr>
+            </thead>
+
+            <tbody id="snapshot-table-body">
+                <tr>
+                    <td colspan="7" style="text-align:center; padding: 12px;">
+                        لا توجد بيانات بعد.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>

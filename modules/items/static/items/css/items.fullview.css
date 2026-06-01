@@ -1,0 +1,250 @@
+/* ============================================================
+   FULLVIEW — OVERLAY
+============================================================ */
+
+#item-fullview-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65); /* أغمق لدارك مود */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.item-fullview-content {
+    background: #1a1a1a;              /* خلفية داكنة */
+    width: 92%;
+    max-width: 950px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 14px;
+    padding: 22px;
+    position: relative;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6); /* ظل داكن */
+    color: #e0e0e0;                   /* نص فاتح */
+}
+
+.close-fullview {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #2a2a2a;              /* زر داكن */
+    border: 1px solid #444;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #ddd;
+}
+
+.close-fullview:hover {
+    background: #333;
+}
+
+/* ============================================================
+   TABS
+============================================================ */
+
+.uie-tabs-header {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.uie-tabs-header .tab {
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: #2a2a2a;              /* داكن */
+    cursor: pointer;
+    border: 1px solid #444;
+    transition: 0.2s;
+    color: #ddd;
+}
+
+.uie-tabs-header .tab:hover {
+    background: #333;
+}
+
+.uie-tabs-header .tab.active {
+    background: #0d6efd;              /* أزرق داكن */
+    color: white;
+    border-color: #0d6efd;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ============================================================
+   CARDS
+============================================================ */
+
+.uie-card {
+    background: #1f1f1f;              /* كارد داكن */
+    border: 1px solid #333;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    color: #ddd;
+}
+
+.uie-card-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #333;
+    font-weight: 600;
+    background: #262626;              /* رأس داكن */
+    color: #e0e0e0;
+}
+
+.uie-card-body {
+    padding: 14px 16px;
+}
+
+/* ============================================================
+   ROWS
+============================================================ */
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.label {
+    font-weight: 600;
+    color: #ccc;
+}
+
+.value {
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 4px;
+    transition: 0.15s;
+    color: #eee;
+}
+
+.value:hover {
+    background: #333;
+}
+
+/* Inline editing */
+.value.editing input {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid #0d6efd;
+    border-radius: 4px;
+    outline: none;
+    background: #111;
+    color: #fff;
+}
+
+/* ============================================================
+   FLAGS
+============================================================ */
+
+.uie-flags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.flag {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #ddd;
+}
+
+.flag:hover {
+    background: #333;
+}
+
+.flag.active {
+    background: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+}
+
+/* ============================================================
+   UNITS & ATTRIBUTES
+============================================================ */
+
+.unit-row,
+.attr-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #333;
+}
+
+.btn-delete-unit,
+.btn-delete-attr {
+    background: #3a0000;
+    border: 1px solid #660000;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #ffb3b3;
+}
+
+.btn-delete-unit:hover,
+.btn-delete-attr:hover {
+    background: #550000;
+}
+
+/* ============================================================
+   DIMENSIONS
+============================================================ */
+
+.dims span {
+    padding: 3px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #ddd;
+}
+
+.dims span:hover {
+    background: #333;
+}
+
+/* ============================================================
+   EMPTY STATES
+============================================================ */
+
+.empty {
+    text-align: center;
+    padding: 12px;
+    color: #999;
+    font-style: italic;
+}
+
+/* ============================================================
+   LOADING / ERROR
+============================================================ */
+
+.loading {
+    text-align: center;
+    padding: 20px;
+    font-size: 1.1rem;
+    color: #ccc;
+}
+
+.error {
+    text-align: center;
+    padding: 20px;
+    color: #ff6b6b;
+    font-weight: bold;
+}

@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "sector": "government_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers of government systems, workflow platforms, archiving solutions, identity systems, queue management, and public service technologies.",
+    "description_ar": "موسوعة قطاع موردي الحكومة: أنظمة حكومية، منصات سير العمل، حلول الأرشفة، أنظمة الهوية، إدارة الطوابير، وتقنيات الخدمات العامة."
+  },
+
+  "keywords": [
+    "government supplier",
+    "public sector systems",
+    "workflow systems",
+    "archiving solutions",
+    "identity systems",
+    "queue management",
+    "gov tech",
+    "توريد حكومي",
+    "أنظمة حكومية",
+    "توريد أرشفة",
+    "توريد طوابير",
+    "توريد هوية وطنية",
+    "توريد أنظمة تراخيص"
+  ],
+
+  "sub_sectors": [
+    { "value": "workflow_systems", "label": "Workflow Systems", "label_ar": "أنظمة سير العمل" },
+    { "value": "archiving_solutions", "label": "Archiving Solutions", "label_ar": "حلول أرشفة" },
+    { "value": "identity_systems", "label": "Identity Systems", "label_ar": "أنظمة هوية" },
+    { "value": "queue_management", "label": "Queue Management", "label_ar": "إدارة الطوابير" },
+    { "value": "public_service_tech", "label": "Public Service Tech", "label_ar": "تقنيات خدمات عامة" }
+  ],
+
+  "product_categories": [
+    { "value": "workflow_platform", "label": "Workflow Platform", "label_ar": "منصة سير عمل" },
+    { "value": "archiving_software", "label": "Archiving Software", "label_ar": "برنامج أرشفة" },
+    { "value": "id_system", "label": "ID System", "label_ar": "نظام هوية" },
+    { "value": "queue_system", "label": "Queue System", "label_ar": "نظام طوابير" },
+    { "value": "public_service_portal", "label": "Public Service Portal", "label_ar": "بوابة خدمات عامة" },
+    { "value": "kiosk_devices", "label": "Kiosk Devices", "label_ar": "أجهزة كشك" },
+    { "value": "gov_security_tools", "label": "Government Security Tools", "label_ar": "أدوات أمن حكومي" }
+  ],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_products",
+      "label": "المنتجات / الأنظمة الموردة",
+      "label_ar": "المنتجات / الأنظمة الموردة",
+      "type": "table",
+      "group": "products",
+      "columns": [
+        { "name": "product_name", "label": "اسم المنتج / النظام", "label_ar": "اسم المنتج / النظام", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "product_categories" },
+        { "name": "license_duration", "label": "مدة الترخيص (أشهر)", "label_ar": "مدة الترخيص (أشهر)", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "support_included", "label": "يشمل الدعم؟", "label_ar": "يشمل الدعم؟", "type": "select", "options": ["نعم","لا"] }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "delivery_method", "label": "طريقة التسليم", "label_ar": "طريقة التسليم", "type": "select", "options": ["سحابي","زيارة ميدانية","تركيب في الموقع"], "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["تحويل بنكي","شيكات","دفعة مقدمة"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "security_standards", "label": "معايير الأمن", "label_ar": "معايير الأمن", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"] },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "government",
+    "color": "#1565c0",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "products": "boxes",
+      "logistics": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "products": "المنتجات / الأنظمة",
+      "logistics": "التسليم",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "products",
+      "logistics",
+      "finance",
+      "compliance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_systems": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة الأنظمة / المنتجات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "workflow_systems": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "archiving_solutions": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "identity_systems": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "queue_management": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "public_service_tech": ["general","company","products","logistics","finance","communication","documents","meta"]
+    }
+  }
+}

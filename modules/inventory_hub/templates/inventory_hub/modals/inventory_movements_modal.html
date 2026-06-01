@@ -1,0 +1,60 @@
+<div id="inventory-movements-modal-content" class="hidden">
+
+    <!-- ============================
+         سجل العمليات — CONTENT ONLY
+    ============================= -->
+
+    <!-- شريط الفلاتر -->
+    <div class="movements-filters-bar">
+        <select id="mv-filter-operation" class="mv-filter-input">
+            <option value="">كل العمليات</option>
+            <option value="receiving">استلام</option>
+            <option value="shipment">صرف</option>
+            <option value="expiry_damage">تلف / انتهاء</option>
+            <option value="reservation">حجز</option>
+            <option value="unreservation">إلغاء حجز</option>
+            <option value="adjustment">تعديل</option>
+            <option value="correction">تصحيح</option>
+            <option value="cycle_count">جرد جزئي</option>
+            <option value="transfer">تحويل</option>
+            <option value="reversal">عكس حركة</option>
+        </select>
+
+        <select id="mv-filter-warehouse" class="mv-filter-input">
+            <option value="">كل المستودعات</option>
+        </select>
+
+        <input id="mv-filter-item" class="mv-filter-input" type="text" placeholder="بحث عن صنف...">
+
+        <input id="mv-filter-date-from" class="mv-filter-input" type="date">
+        <input id="mv-filter-date-to" class="mv-filter-input" type="date">
+    </div>
+
+    <!-- الجدول -->
+    <div class="movements-table-wrapper">
+        <table class="movements-table" id="movements-table">
+            <thead>
+                <tr>
+                    <th>رقم الحركة</th>
+                    <th>التاريخ</th>
+                    <th>العملية</th>
+                    <th>الكمية</th>
+                    <th>المستودع</th>
+                    <th>الصنف</th>
+                    <th>السبب</th>
+                    <th>المرجع</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+
+            <tbody id="movements-table-body">
+                <tr>
+                    <td colspan="9" style="text-align:center; padding: 12px;">
+                        لا توجد بيانات بعد.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>

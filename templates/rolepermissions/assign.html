@@ -32,14 +32,40 @@
 
         <div class="card-title">تعديل الصلاحيات</div>
 
-        <form action="{{ url_for('rolepermissions.assign', role_id=role.id) }}" method="POST">
+        <!-- أزرار التحكم -->
+        <div class="uie-btn-group space-md">
 
-            <div class="form-group">
-                <label>اختر الصلاحيات</label>
+            <button type="button" class="uie-btn secondary" onclick="selectAll()">
+                تحديد الكل
+            </button>
+
+            <button type="button" class="uie-btn secondary" onclick="unselectAll()">
+                إلغاء التحديد
+            </button>
+
+            <button type="button" class="uie-btn danger" onclick="resetDefaults()">
+                إعادة التعيين الافتراضي
+            </button>
+
+        </div>
+
+        <form id="permissionsForm"
+              action="{{ url_for('rolepermissions.assign', role_id=role.id) }}"
+              method="POST">
+
+            <!-- تقسيم الصلاحيات حسب المجموعة -->
+            {% for group, items in grouped_permissions.items() %}
+
+            <div class="permission-group">
+
+                <div class="group-title">
+                    <span class="icon">📁</span>
+                    <span>{{ group }}</span>
+                </div>
 
                 <div class="permissions-list">
 
-                    {% for perm in permissions %}
+                    {% for perm in items %}
                     <label class="checkbox-item">
 
                         <input type="checkbox"
@@ -57,11 +83,31 @@
 
             </div>
 
+            {% endfor %}
+
             <button class="uie-btn primary" style="width:100%;">حفظ الصلاحيات</button>
 
         </form>
 
     </div>
 </div>
+
+<script>
+function selectAll() {
+    document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = true);
+}
+
+function unselectAll() {
+    document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false);
+}
+
+function resetDefaults() {
+    if (!confirm("هل تريد إعادة تعيين الصلاحيات للوضع الافتراضي؟")) return;
+
+    const form = document.getElementById("permissionsForm");
+    const url = "{{ url_for('rolepermissions.reset', role_id=role.id) }}";
+    window.location.href = url;
+}
+</script>
 
 {% endblock %}

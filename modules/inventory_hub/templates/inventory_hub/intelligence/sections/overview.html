@@ -1,0 +1,127 @@
+<div id="overview-modal-content">
+
+    <!-- ============================
+         LOADER
+    ============================= -->
+    <div id="ov-loader" class="loader-center hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- ============================
+         CONTENT
+    ============================= -->
+    <div id="ov-content" class="hidden">
+
+        <!-- ============================
+             WAREHOUSE SELECTOR (NEW)
+        ============================= -->
+        <div class="ov-warehouse-bar">
+            <label for="ov-warehouse-select" class="ov-warehouse-label">المستودع</label>
+            <select id="ov-warehouse-select" class="ov-warehouse-select"></select>
+        </div>
+
+        <!-- KPIs -->
+        <div class="ov-kpi-grid">
+
+            <div class="ov-kpi-card">
+                <div class="kpi-title">إجمالي قيمة المخزون</div>
+                <div id="kpi-total-value" class="kpi-value">0</div>
+            </div>
+
+            <div class="ov-kpi-card">
+                <div class="kpi-title">عدد الأصناف</div>
+                <div id="kpi-total-items" class="kpi-value">0</div>
+            </div>
+
+            <div class="ov-kpi-card">
+                <div class="kpi-title">فئة A</div>
+                <div id="kpi-a-percent" class="kpi-value">0%</div>
+            </div>
+
+            <div class="ov-kpi-card">
+                <div class="kpi-title">فئة B</div>
+                <div id="kpi-b-percent" class="kpi-value">0%</div>
+            </div>
+
+            <div class="ov-kpi-card">
+                <div class="kpi-title">فئة C</div>
+                <div id="kpi-c-percent" class="kpi-value">0%</div>
+            </div>
+
+            <div class="ov-kpi-card">
+                <div class="kpi-title">أصناف حرجة</div>
+                <div id="kpi-safety-issues" class="kpi-value">0</div>
+            </div>
+
+        </div>
+
+        <!-- Snapshots -->
+        <div class="ov-snapshot-grid">
+
+            <div class="ov-snap-card">
+                <div class="snap-title">ABC Snapshot</div>
+                <canvas id="ov-abc-chart" height="120"></canvas>
+            </div>
+
+            <div class="ov-snap-card">
+                <div class="snap-title">Aging Snapshot</div>
+                <canvas id="ov-aging-chart" height="120"></canvas>
+            </div>
+
+            <div class="ov-snap-card">
+                <div class="snap-title">Movement Snapshot</div>
+                <canvas id="ov-movement-chart" height="120"></canvas>
+            </div>
+
+        </div>
+
+        <!-- Insights -->
+        <div class="ov-insights-grid">
+
+            <div class="ov-insight-card">
+                <div class="insight-title">تركيز القيمة</div>
+                <div id="ov-insight-value" class="insight-text"></div>
+            </div>
+
+            <div class="ov-insight-card">
+                <div class="insight-title">حركة الأصناف</div>
+                <div id="ov-insight-movement" class="insight-text"></div>
+            </div>
+
+        </div>
+
+        <!-- Top Items -->
+        <div class="ov-top-grid">
+
+            <div class="ov-top-card">
+                <div class="top-title">أعلى الأصناف قيمة</div>
+                <table class="ov-mini-table">
+                    <tbody id="ov-top-value"></tbody>
+                </table>
+            </div>
+
+            <div class="ov-top-card">
+                <div class="top-title">أعلى الأصناف حركة</div>
+                <table class="ov-mini-table">
+                    <tbody id="ov-top-movement"></tbody>
+                </table>
+            </div>
+
+            <div class="ov-top-card">
+                <div class="top-title">أقدم الأصناف</div>
+                <table class="ov-mini-table">
+                    <tbody id="ov-top-aging"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- Trend -->
+        <div class="ov-trend-card">
+            <div class="trend-title">تغير قيمة المخزون خلال 12 شهر</div>
+            <canvas id="ov-trend-chart" height="160"></canvas>
+        </div>
+
+    </div>
+
+</div>

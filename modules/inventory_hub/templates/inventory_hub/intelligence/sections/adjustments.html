@@ -1,0 +1,110 @@
+<div id="adjustments-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="adj-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="adj-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="adj-item-results" class="smart-results hidden"></div>
+        </div>
+
+        <!-- Reference Type (REMOVED SELECTOR — STATIC FIELD) -->
+        <div class="uie-form-group">
+            <label>نوع التحليل</label>
+            <input type="text" class="uie-input" value="تحليل التعديلات (Adjustment)" disabled>
+        </div>
+
+        <!-- Reference ID -->
+        <div class="uie-form-group">
+            <label>رقم المرجع</label>
+            <input type="text" id="adj-ref-id" class="uie-input" placeholder="اختياري">
+        </div>
+
+        <!-- Date From -->
+        <div class="uie-form-group">
+            <label>من تاريخ</label>
+            <input type="date" id="adj-date-from" class="uie-input">
+        </div>
+
+        <!-- Date To -->
+        <div class="uie-form-group">
+            <label>إلى تاريخ</label>
+            <input type="date" id="adj-date-to" class="uie-input">
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="adj-run" class="uie-btn primary" style="width: 100%;">
+            تشغيل التحليل
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="adj-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">عدد التعديلات</div>
+                <div class="uie-kpi-value" id="adj-total">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي الزيادة (ADJ_IN)</div>
+                <div class="uie-kpi-value" id="adj-in">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي النقصان (ADJ_OUT)</div>
+                <div class="uie-kpi-value" id="adj-out">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">صافي التعديل</div>
+                <div class="uie-kpi-value" id="adj-net">0</div>
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">البيانات التفصيلية</h3>
+            <div class="table-wrapper">
+                <table id="adj-table">
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>الصنف</th>
+                            <th>المستودع</th>
+                            <th>النوع</th>
+                            <th>الكمية</th>
+                            <th>نوع المرجع</th>
+                            <th>رقم المرجع</th>
+                            <th>ملاحظات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adj-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>

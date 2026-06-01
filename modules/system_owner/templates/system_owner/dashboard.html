@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}System Owner Dashboard{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('system_owner.static', filename='css/system_owner.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="system-owner-page">
+
+    <h2 class="page-title">لوحة تحكم الـ System Owner</h2>
+    <p class="page-subtitle">إدارة النظام والشركات من مستوى الجذر.</p>
+
+    <div class="system-owner-card">
+        <h3 class="box-title">نظرة عامة</h3>
+        <p class="box-subtitle">أهم المعلومات الإدارية.</p>
+
+        <div class="box-list">
+
+            <div class="box-row">
+                <span class="box-label">عدد الشركات</span>
+                <span class="box-badge">{{ tenants|length }}</span>
+            </div>
+
+            <div class="box-row">
+                <span class="box-label">عدد المستخدمين</span>
+                <span class="box-badge">{{ users_count }}</span>
+            </div>
+
+        </div>
+    </div>
+
+    <a href="/system-owner/companies" class="btn-so btn-so-primary">إدارة الشركات</a>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('system_owner.static', filename='js/system_owner.js') }}"></script>
+{% endblock %}

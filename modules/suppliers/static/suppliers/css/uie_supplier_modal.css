@@ -1,0 +1,250 @@
+/* ============================================================
+   UIE SUPPLIER MODAL — DARK MATTE THEME (Same as Customers)
+============================================================ */
+
+.uie-supplier-modal {
+    padding-top: 6px;
+}
+
+/* ============================================================
+   GRID
+============================================================ */
+
+.uie-supplier-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 18px;
+}
+
+@media (max-width: 768px) {
+    .uie-supplier-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   COLUMN BOX
+============================================================ */
+
+.uie-supplier-column {
+    background: var(--bg-soft);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 14px 16px 16px 16px;
+}
+
+/* ============================================================
+   TITLES
+============================================================ */
+
+.uie-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
+}
+
+/* ============================================================
+   FIELDS
+============================================================ */
+
+.uie-field {
+    margin-bottom: 12px;
+}
+
+.uie-field label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+}
+
+.uie-input,
+.uie-select {
+    width: 100%;
+    padding: 10px 12px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    color: var(--text);
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.uie-input::placeholder {
+    color: var(--text-soft);
+}
+
+.uie-input:focus,
+.uie-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+    outline: none;
+}
+
+textarea.uie-input {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* ============================================================
+   DYNAMIC FIELDS BOX
+============================================================ */
+
+.uie-dynamic-fields-box {
+    min-height: 80px;
+}
+
+.uie-muted-text {
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+/* ============================================================
+   TABS
+============================================================ */
+
+.uie-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+}
+
+.uie-tab {
+    padding: 8px 14px;
+    background: var(--bg-card);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-soft);
+    transition: 0.2s ease;
+}
+
+.uie-tab:hover {
+    background: var(--bg-soft);
+}
+
+.uie-tab.active {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ============================================================
+   TAB BODIES
+============================================================ */
+
+.uie-tab-bodies {
+    margin-top: 10px;
+}
+
+/* ============================================================
+   MOBILE SCROLL FIX
+============================================================ */
+
+.uie-modal-body-wrapper {
+    flex: 1;
+    overflow-y: auto !important;
+    max-height: calc(100vh - 160px);
+}
+
+/* ============================================================
+   GROUP TABS — NORMAL (NO FREEZE PANES)
+============================================================ */
+
+#group_tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+
+    /* ❌ لا sticky */
+    position: static;
+    top: auto;
+    z-index: auto;
+
+    background: var(--bg-soft);
+}
+
+#group_tabs::-webkit-scrollbar {
+    display: none;
+}
+
+#group_tabs .uie-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   TAB BODIES — NORMAL (NO FREEZE PANES)
+============================================================ */
+
+.uie-tab-bodies {
+    overflow: visible;
+    max-height: none;
+    padding-right: 0;
+    position: static;
+}
+
+.uie-tab-body {
+    padding-top: 8px;
+    display: none;
+}
+
+.uie-tab-body.active {
+    display: block;
+}
+
+/* ============================================================
+   MOBILE TABLE REAL SCROLL — FIX ROOT CAUSE
+============================================================ */
+
+@media (max-width: 768px) {
+
+    /* 1) الحاوية هي اللي تعمل Scroll */
+    .uie-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    /* 2) الجدول ياخد راحته بالعرض */
+    .uie-table {
+        width: max-content !important; /* أهم سطر */
+        min-width: 100%;
+        table-layout: auto !important; /* نرجع للوضع الطبيعي */
+    }
+
+    /* 3) الأعمدة ما تنضغط */
+    .uie-table th,
+    .uie-table td {
+        white-space: nowrap; /* نرجعها مثل الأصل */
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    /* 4) السلكت ياخد عرض طبيعي */
+    .uie-table .table-input {
+        min-width: 140px;
+    }
+}
+@media (max-width: 768px) {
+
+    /* الحقول داخل الجدول يكون إلها عرض منطقي */
+    .uie-table .table-input {
+        min-width: 110px;   /* ما ينخنق */
+        max-width: 160px;   /* ما يتمدد زيادة */
+        width: 100%;
+    }
+
+    /* الأعمدة نفسها ما تتمدد زيادة */
+    .uie-table th,
+    .uie-table td {
+        max-width: 160px;
+    }
+}

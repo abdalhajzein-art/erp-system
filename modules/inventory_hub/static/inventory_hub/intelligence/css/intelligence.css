@@ -1,0 +1,181 @@
+/* ============================================================
+   Intelligence — Dark Matte Enterprise
+   Matches UIE Modal Engine
+============================================================ */
+
+/* خلفية المحتوى داخل المودال */
+.int-container {
+    padding: 16px;
+    background: #1b1c1f;
+    color: #e5e5e7;
+    font-family: "Inter", sans-serif;
+}
+
+/* ============================================================
+   Tabs — نفس ستايل UIE (داكن صلب)
+============================================================ */
+
+.int-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+}
+
+.int-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.int-tab-btn {
+    white-space: nowrap;
+    padding: 8px 16px;
+    background: #202124;
+    border: 1px solid #2c2d31;
+    border-radius: 18px;
+    font-size: 14px;
+    color: #c7c7c9;
+    transition: 0.2s ease;
+}
+
+.int-tab-btn.active {
+    background: #0d6efd;
+    border-color: #0d6efd;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+}
+
+/* ============================================================
+   Section Title
+============================================================ */
+
+.int-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #f3f3f4;
+}
+
+/* ============================================================
+   Buttons — نفس روح UIE
+============================================================ */
+
+.int-btn {
+    width: 100%;
+    padding: 12px;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    margin-top: 10px;
+    transition: 0.2s ease;
+}
+
+.int-btn:hover {
+    background: #0b5ed7;
+}
+
+/* ============================================================
+   Cards — نفس الـ matte الداكن
+============================================================ */
+
+.ov-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.ov-card {
+    background: #202124;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid #2c2d31;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    transition: 0.2s ease;
+}
+
+.ov-card:hover {
+    transform: translateY(-2px);
+}
+
+.ov-card h4 {
+    font-size: 13px;
+    color: #9a9a9c;
+    margin-bottom: 6px;
+}
+
+.ov-card p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #f3f3f4;
+}
+
+/* ============================================================
+   Inputs — داكن صلب
+============================================================ */
+
+.int-input {
+    width: 100%;
+    padding: 12px;
+    background: #202124;
+    border: 1px solid #2c2d31;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    color: #e5e5e7;
+}
+
+.int-input::placeholder {
+    color: #777;
+}
+
+/* ============================================================
+   Tables — داكن صلب
+============================================================ */
+
+.int-table-wrapper {
+    overflow-x: auto;
+}
+
+.int-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+    background: #1b1c1f;
+}
+
+.int-table th,
+.int-table td {
+    padding: 12px;
+    border-bottom: 1px solid #2c2d31;
+    color: #ddd;
+}
+
+.int-table th {
+    background: #202124;
+    font-weight: 600;
+}
+
+/* ============================================================
+   Loader — نفس روح UIE
+============================================================ */
+
+.int-loader {
+    width: 38px;
+    height: 38px;
+    border: 4px solid #2c2d31;
+    border-top-color: #0d6efd;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 24px auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none !important;
+}

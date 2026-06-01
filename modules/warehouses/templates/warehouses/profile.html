@@ -1,0 +1,48 @@
+<div class="warehouse-profile-header">
+    <div class="warehouse-profile-icon">🏭</div>
+
+    <div class="warehouse-profile-info">
+        <div class="warehouse-profile-name">
+            {{ warehouse.name }}
+        </div>
+
+        <div class="warehouse-profile-status">
+            {% if warehouse.is_archived %}
+                <span class="tag gray">مؤرشف</span>
+            {% else %}
+                <span class="tag green">نشط</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<hr class="divider">
+
+<div class="form-group">
+    <label>الموقع</label>
+    <div class="form-value">{{ warehouse.location or "-" }}</div>
+</div>
+
+<hr class="divider">
+
+<!-- ============================= -->
+<!--   الأصناف داخل المستودع       -->
+<!-- ============================= -->
+<div class="warehouse-items-section">
+    <div class="section-title">الأصناف داخل المستودع</div>
+
+    <!-- حالة التحميل -->
+    <div id="warehouse-items-loading" class="loading-state">
+        جاري تحميل الأصناف...
+    </div>
+
+    <!-- حالة عدم وجود أصناف -->
+    <div id="warehouse-items-empty" class="empty-state" style="display:none;">
+        لا يوجد أصناف في هذا المستودع.
+    </div>
+
+    <!-- قائمة الأصناف -->
+    <div id="warehouse-items-list" class="items-list">
+        <!-- يتم تعبئتها عبر JS -->
+    </div>
+</div>

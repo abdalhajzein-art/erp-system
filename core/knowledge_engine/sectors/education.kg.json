@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "sector": "education",
+    "version": "1.0.0",
+    "description": "Knowledge graph for schools, institutes, training centers, language centers, academies, and educational organizations.",
+    "description_ar": "موسوعة قطاع التعليم: المدارس، المعاهد، مراكز التدريب، مراكز اللغات، الأكاديميات، والمؤسسات التعليمية."
+  },
+
+  "keywords": [
+    "education",
+    "school",
+    "training",
+    "courses",
+    "learning",
+    "academy",
+    "institute",
+    "university",
+    "students",
+    "teachers",
+    "classes",
+    "lessons",
+    "language center",
+    "training center",
+    "computer center",
+    "skills academy",
+    "تعليم",
+    "مدرسة",
+    "معهد",
+    "جامعة",
+    "دورات",
+    "تدريب",
+    "مؤسسة",
+    "أكاديمية"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "school", "label": "School", "label_ar": "مدرسة" },
+    { "value": "kindergarten", "label": "Kindergarten", "label_ar": "روضة" },
+    { "value": "language_center", "label": "Language Center", "label_ar": "مركز لغات" },
+    { "value": "training_center", "label": "Training Center", "label_ar": "مركز تدريب" },
+    { "value": "computer_center", "label": "Computer Center", "label_ar": "مركز كمبيوتر" },
+    { "value": "university_program", "label": "University Program", "label_ar": "برنامج جامعي" },
+    { "value": "private_tutoring", "label": "Private Tutoring", "label_ar": "دروس خصوصية" },
+    { "value": "skills_academy", "label": "Skills Academy", "label_ar": "أكاديمية مهارات" }
+  ],
+
+  "education_levels": [
+    { "value": "kindergarten", "label": "Kindergarten", "label_ar": "روضة" },
+    { "value": "primary", "label": "Primary", "label_ar": "ابتدائي" },
+    { "value": "middle", "label": "Middle", "label_ar": "إعدادي" },
+    { "value": "high_school", "label": "High School", "label_ar": "ثانوي" },
+    { "value": "diploma", "label": "Diploma", "label_ar": "دبلوم" },
+    { "value": "bachelor", "label": "Bachelor", "label_ar": "بكالوريوس" },
+    { "value": "training_course", "label": "Training Course", "label_ar": "دورة تدريبية" }
+  ],
+
+  "course_categories": [
+    { "value": "languages", "label": "Languages", "label_ar": "لغات" },
+    { "value": "computer_skills", "label": "Computer Skills", "label_ar": "مهارات كمبيوتر" },
+    { "value": "programming", "label": "Programming", "label_ar": "برمجة" },
+    { "value": "business", "label": "Business", "label_ar": "أعمال" },
+    { "value": "marketing", "label": "Marketing", "label_ar": "تسويق" },
+    { "value": "design", "label": "Design", "label_ar": "تصميم" },
+    { "value": "engineering", "label": "Engineering", "label_ar": "هندسة" },
+    { "value": "school_subjects", "label": "School Subjects", "label_ar": "مواد مدرسية" },
+    { "value": "soft_skills", "label": "Soft Skills", "label_ar": "مهارات ناعمة" },
+    { "value": "test_preparation", "label": "Test Preparation", "label_ar": "تحضير اختبارات" }
+  ],
+
+  "fields": [
+    { "name": "institution_name", "label": "اسم المؤسسة", "label_ar": "اسم المؤسسة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع المؤسسة", "label_ar": "نوع المؤسسة", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "student_name", "label": "اسم الطالب", "label_ar": "اسم الطالب", "type": "text", "group": "student" },
+    { "name": "student_phone", "label": "هاتف الطالب", "label_ar": "هاتف الطالب", "type": "text", "group": "student" },
+    { "name": "guardian_name", "label": "اسم ولي الأمر", "label_ar": "اسم ولي الأمر", "type": "text", "group": "student" },
+    { "name": "guardian_phone", "label": "هاتف ولي الأمر", "label_ar": "هاتف ولي الأمر", "type": "text", "group": "student" },
+    { "name": "education_level", "label": "المرحلة التعليمية", "label_ar": "المرحلة التعليمية", "type": "select", "options_ref": "education_levels", "group": "student" },
+
+    { "name": "course_name", "label": "اسم الدورة / المادة", "label_ar": "اسم الدورة / المادة", "type": "text", "group": "course" },
+    { "name": "course_category", "label": "فئة الدورة", "label_ar": "فئة الدورة", "type": "select", "options_ref": "course_categories", "group": "course" },
+    { "name": "instructor_name", "label": "اسم المدرّس", "label_ar": "اسم المدرّس", "type": "text", "group": "course" },
+    { "name": "duration_hours", "label": "عدد الساعات", "label_ar": "عدد الساعات", "type": "number", "group": "course" },
+    { "name": "schedule", "label": "الجدول الزمني", "label_ar": "الجدول الزمني", "type": "textarea", "group": "course" },
+
+    {
+      "name": "attendance",
+      "label": "الحضور",
+      "label_ar": "الحضور",
+      "type": "table",
+      "group": "attendance",
+      "columns": [
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        { "name": "status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["حاضر", "غائب", "متأخر"] }
+      ]
+    },
+
+    {
+      "name": "grades",
+      "label": "العلامات",
+      "label_ar": "العلامات",
+      "type": "table",
+      "group": "grades",
+      "columns": [
+        { "name": "exam_name", "label": "اسم الاختبار", "label_ar": "اسم الاختبار", "type": "text" },
+        { "name": "score", "label": "العلامة", "label_ar": "العلامة", "type": "number" },
+        { "name": "max_score", "label": "العلامة الكاملة", "label_ar": "العلامة الكاملة", "type": "number" }
+      ]
+    },
+
+    { "name": "payment_method", "label": "طريقة الدفع", "label_ar": "طريقة الدفع", "type": "select", "options": ["نقدًا", "بطاقة", "تحويل"], "group": "payment" },
+    { "name": "course_fee", "label": "رسوم الدورة", "label_ar": "رسوم الدورة", "type": "number", "group": "payment" },
+    { "name": "discount", "label": "الخصم", "label_ar": "الخصم", "type": "number", "group": "payment" },
+
+    {
+      "name": "final_amount",
+      "label": "المبلغ النهائي",
+      "label_ar": "المبلغ النهائي",
+      "type": "number",
+      "formula": "course_fee - discount",
+      "group": "payment"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "material_type", "label": "نوع المواد التعليمية", "label_ar": "نوع المواد التعليمية", "type": "text" },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "education",
+    "color": "#3949ab",
+    "icons": {
+      "general": "school",
+      "student": "user-graduate",
+      "course": "book",
+      "attendance": "calendar-check",
+      "grades": "clipboard-list",
+      "payment": "credit-card",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "student": "بيانات الطالب",
+      "course": "الدورة / المادة",
+      "attendance": "الحضور",
+      "grades": "العلامات",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "attendance_report": true,
+    "grades_report": true,
+    "top_courses": true,
+    "instructor_performance": true,
+    "revenue_by_course": true
+  },
+
+  "workflows": {
+    "education_flow": [
+      "تسجيل الطالب",
+      "تحديد الدورة",
+      "الحضور",
+      "الاختبارات",
+      "الدفع",
+      "إصدار الشهادة"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "school": ["general", "student", "course", "attendance", "grades", "payment", "meta"],
+      "training_center": ["general", "student", "course", "attendance", "payment", "meta"],
+      "language_center": ["general", "student", "course", "attendance", "payment", "meta"]
+    }
+  }
+}

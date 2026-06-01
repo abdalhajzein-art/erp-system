@@ -1,0 +1,85 @@
+<div class="uie-modal-title">
+    {{ 'تعديل مستخدم' if user else 'إضافة مستخدم' }}
+</div>
+
+<form method="POST" action="{{ form_action }}" class="uie-form">
+
+    <!-- اسم المستخدم -->
+    <div class="form-group">
+        <label>اسم المستخدم</label>
+        <input type="text" name="username" value="{{ user.username if user else '' }}" required>
+
+        {% if username_error %}
+        <div class="uie-error-text">
+            اسم المستخدم مستخدم من قبل مستخدم آخر، يرجى اختيار اسم مختلف
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- البريد -->
+    <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" name="email" value="{{ user.email if user else '' }}">
+
+        {% if email_error %}
+        <div class="uie-error-text">
+            هذا البريد مستخدم من قبل مستخدم آخر
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- كلمة المرور -->
+    {% if user %}
+    <div class="form-group">
+        <label>كلمة المرور (اختياري)</label>
+        <input type="password" name="password" placeholder="اتركه فارغًا للإبقاء على القديم">
+
+        {% if password_error %}
+        <div class="uie-error-text">
+            كلمة المرور مستخدمة من قبل مستخدم آخر، يرجى اختيار كلمة مرور مختلفة
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" name="password" required>
+
+        {% if password_error %}
+        <div class="uie-error-text">
+            كلمة المرور مستخدمة من قبل مستخدم آخر، يرجى اختيار كلمة مرور مختلفة
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- الدور -->
+    {% if user and user.is_owner %}
+    <div class="uie-alert warning">
+        لا يمكن تغيير دور مالك النظام.
+    </div>
+    {% else %}
+    <div class="form-group">
+        <label>الدور</label>
+        <select name="role_id" required>
+            {% for r in roles %}
+            <option value="{{ r.id }}"
+                {% if user and r.id == current_role_id %}selected{% endif %}>
+                {{ ROLE_ARABIC_MAP.get(r.name, r.name) }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    {% endif %}
+
+    <!-- زر الحفظ -->
+    <button class="uie-btn primary" style="width:100%;">
+        {{ 'حفظ التعديلات' if user else 'إضافة المستخدم' }}
+    </button>
+</form>
+
+{% if user %}
+<form method="POST" action="{{ url_for('users.delete', id=user.id) }}" style="margin-top:12px;">
+    <button class="uie-btn danger" style="width:100%;">حذف المستخدم</button>
+</form>
+{% endif %}

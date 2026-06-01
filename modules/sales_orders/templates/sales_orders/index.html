@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block page_title %}أوامر البيع{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='sales_orders/css/sales_orders_filters.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='sales_orders/css/sales_orders_smart_card.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='sales_orders/css/sales_orders_listing.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='sales_orders/css/view_full.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/item.add.modal.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='sales_orders/css/uie_confirm.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='sales_orders/css/sales_orders_modal.css') }}">
+{% endblock %}
+
+{% block item_modal_template %}
+    {% include "modal.html" %}
+    <template id="item-fullview-template">
+        <div id="item-fullview-body"></div>
+    </template>
+{% endblock %}
+
+{% block content %}
+<div class="uie-page uie-page-sales-orders">
+
+    <div class="uie-header">
+        <h1 class="uie-title">🧾 أوامر البيع</h1>
+        <p class="uie-subtitle">إدارة أوامر البيع — بحث + فلاتر ديناميكية</p>
+    </div>
+
+    <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
+        <input 
+            id="so_search"
+            type="text"
+            class="uie-input uie-search"
+            placeholder="ابحث باسم العميل، رقم SO، أو الصنف…"
+        >
+        <button class="uie-btn accent" id="btn_add_so">➕ عملية بيع</button>
+    </div>
+
+    <div class="uie-filter-bar">
+        <button class="uie-btn light filter-btn" data-filter="customer">العميل</button>
+        <button class="uie-btn light filter-btn" data-filter="warehouse">المستودع</button>
+        <button class="uie-btn light filter-btn" data-filter="status">الحالة</button>
+        <button class="uie-btn light filter-btn" data-filter="date">التاريخ</button>
+        <button class="uie-btn light filter-btn" data-filter="totals">الإجمالي</button>
+    </div>
+
+    <div id="filter_panels_container">
+        {% include "sales_orders/filter_panels.html" %}
+    </div>
+
+    <div id="so_list" class="uie-list"></div>
+
+</div>
+
+<!-- FullView -->
+<div id="fullview-modal" class="fv-modal">
+    <div class="fv-window">
+
+        <div class="fv-header">
+            <div class="fv-header-title"></div>
+            <div class="fv-header-subtitle"></div>
+            <button class="fv-close" onclick="FullView.close()">×</button>
+        </div>
+
+        <div id="fv-actions"></div>
+        <div class="fv-tabs"></div>
+
+        <div id="fullview-panel">
+            <div class="fv-tab-content"></div>
+        </div>
+
+    </div>
+</div>
+
+{% include "sales_orders/add.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='items/modules/items.modal.js') }}"></script>
+
+<!-- ============================
+     FULLVIEW — CORE
+============================ -->
+<script src="{{ url_for('sales_orders.static', filename='js/fullview.core.js') }}"></script>
+
+<!-- ============================
+     FULLVIEW — SALES MODULES
+============================ -->
+
+<!-- 1) RETURN (لا يعتمد على شيء) -->
+<script src="{{ url_for('sales_orders.static', filename='js/fullview.sales.return.js') }}"></script>
+
+<!-- 2) REVIEW (لا يعتمد على شيء من sales.js) -->
+<script src="{{ url_for('sales_orders.static', filename='js/fullview.sales.review.js') }}"></script>
+
+<!-- 3) SALES FULLVIEW (يجب أن يأتي بعد return/review) -->
+<script src="{{ url_for('sales_orders.static', filename='js/fullview.sales.js') }}"></script>
+
+<!-- 4) باقي وحدات FullView العامة -->
+<script src="{{ url_for('sales_orders.static', filename='js/fullview.item.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/fullview.customer.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/fullview.warehouse.js') }}"></script>
+
+<!-- ============================
+     SO LISTING MODULES
+============================ -->
+<script src="{{ url_for('sales_orders.static', filename='js/so_listing.core.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/so_listing.sales.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/so_listing.rows.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/so_listing.expand.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/so_listing.customer.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/so_listing.item.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/so_listing.warehouse.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/so_listing.actions.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/so_listing.bootstrap.js') }}"></script>
+
+<!-- ============================
+     باقي سكربتات المبيعات
+============================ -->
+<script src="{{ url_for('sales_orders.static', filename='js/sales_orders_filters.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/uie_confirm.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/uie_type_search_popup.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/warehouse_select_modal.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/customer_select_modal.js') }}"></script>
+<script src="{{ url_for('sales_orders.static', filename='js/so_add_modal.js') }}"></script>
+
+<!-- ============================
+     INIT
+============================ -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("btn_add_so");
+    if (btn) btn.onclick = () => SOAddModal.open();
+});
+</script>
+
+<script>
+window.addEventListener("load", () => {
+    SOListing.init();
+    SOListing.orchestrate();
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const url = new URL(window.location.href);
+
+    const openId = url.searchParams.get("open");
+    if (openId && window.FullView) {
+        setTimeout(() => FullView.open("so", openId), 300);
+        return;
+    }
+
+    const title = url.searchParams.get("title");
+    if (title) {
+        const match = title.match(/#(\d+)/);
+        if (match && window.FullView) {
+            const soId = match[1];
+            setTimeout(() => FullView.open("so", soId), 300);
+        }
+    }
+});
+</script>
+{% endblock %}

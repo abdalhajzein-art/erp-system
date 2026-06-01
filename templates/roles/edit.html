@@ -5,16 +5,56 @@
 
 <div class="page-title space-md">تعديل الدور</div>
 
+<!-- معلومات الدور -->
+<div class="smart-line-list space-md">
+
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">🛡️</div>
+        <div class="smart-line-title">اسم الدور</div>
+        <div class="smart-line-number">—</div>
+        <div class="smart-line-note">{{ role.name }}</div>
+    </div>
+
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">👥</div>
+        <div class="smart-line-title">عدد المستخدمين</div>
+        <div class="smart-line-number">{{ role.users.count() }}</div>
+        <div class="smart-line-note">المستخدمون المرتبطون بهذا الدور</div>
+    </div>
+
+    <div class="smart-line smart-gray">
+        <div class="smart-line-side"></div>
+        <div class="smart-line-icon">🔐</div>
+        <div class="smart-line-title">عدد الصلاحيات</div>
+        <div class="smart-line-number">{{ role.permissions|length }}</div>
+        <div class="smart-line-note">الصلاحيات المرتبطة بالدور</div>
+    </div>
+
+</div>
+
 <div class="card space-lg">
     <div class="card-content">
 
         <div class="card-title">بيانات الدور</div>
 
-        <form action="{{ url_for('roles.edit', id=role.id) }}" method="POST">
+        {% if role.id == 1 %}
+            <div class="alert alert-warning">
+                هذا الدور محمي — لا يمكن تعديل بيانات مالك النظام.
+            </div>
+
+        {% else %}
+
+        <form action="{{ url_for('roles.edit', role_id=role.id) }}" method="POST">
 
             <div class="form-group">
                 <label>اسم الدور</label>
-                <input type="text" name="name" value="{{ role.name }}" required>
+                <input type="text"
+                       name="name"
+                       value="{{ role.name }}"
+                       required
+                       oninput="preventOwnerName(this)">
             </div>
 
             <div class="form-group">
@@ -26,7 +66,26 @@
 
         </form>
 
+        {% if can('ROLEPERMISSIONS_VIEW') %}
+        <a href="{{ url_for('rolepermissions.assign', role_id=role.id) }}"
+           class="uie-btn secondary space-md"
+           style="width:100%;">
+            إدارة صلاحيات هذا الدور
+        </a>
+        {% endif %}
+
+        {% endif %}
+
     </div>
 </div>
+
+<script>
+function preventOwnerName(input) {
+    if (input.value.trim().toLowerCase() === "owner") {
+        alert("لا يمكن تسمية الدور باسم Owner — هذا الاسم محجوز.");
+        input.value = "";
+    }
+}
+</script>
 
 {% endblock %}

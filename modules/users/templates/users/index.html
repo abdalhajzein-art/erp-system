@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block page_title %}المستخدمون{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='users/css/users.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='users/css/user_permissions_modal.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='users/css/user_sessions_modal.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="uie-page uie-page-users">
+
+    <!-- HEADER -->
+    <div class="uie-header">
+        <h1 class="uie-title">👥 المستخدمون</h1>
+        <p class="uie-subtitle">إدارة المستخدمين — عرض، تعديل، صلاحيات، وتعطيل الحسابات</p>
+    </div>
+
+    <!-- SEARCH + ACTIONS -->
+    <div class="uie-flex-between" style="gap:10px; margin-bottom:12px; align-items:center;">
+
+        <!-- SEARCH -->
+        <input 
+            id="user_search"
+            type="text"
+            class="uie-input uie-search"
+            placeholder="ابحث بالاسم أو البريد…"
+            style="flex:1;"
+        >
+
+        <!-- ACTION BUTTONS -->
+        <div style="display:flex; gap:8px;">
+
+            {% if can("users.add") %}
+            <button class="uie-btn primary" style="height:40px;" onclick="UserModal.open()">
+                ➕ إضافة مستخدم
+            </button>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- USERS LIST -->
+    <div id="users_list" class="smart-line-list">
+
+        {# ============================
+           ROLE BADGE CLASS MAPPING
+        ============================ #}
+        {% set role_classes = {
+            "Owner": "role-owner",
+            "General Manager": "role-gm",
+            "Sales Manager": "role-sales",
+            "Sales Officer": "role-sales",
+            "Procurement Manager": "role-procurement",
+            "Procurement Officer": "role-procurement",
+            "Warehouse Manager": "role-warehouse",
+            "Warehouse Keeper": "role-warehouse",
+            "Accountant": "role-accountant",
+            "HR": "role-hr",
+            "Viewer": "role-viewer"
+        } %}
+
+        {% for u in users %}
+        <div 
+            class="smart-line user-row"
+            data-id="{{ u.id }}"
+            data-active="{{ 1 if u.is_active else 0 }}"
+            data-owner="{{ 1 if u.is_owner else 0 }}"
+        >
+
+            <!-- الاسم -->
+            <div class="col-name">
+                <span class="name-icon">👤</span>
+                <span>{{ u.username }}</span>
+            </div>
+
+            <!-- الدور -->
+            <div class="col-type">
+                <span class="role-badge {{ role_classes.get(u.role_name, 'role-viewer') }}">
+                    {{ ROLE_ARABIC_MAP.get(u.role_name, u.role_name) }}
+                </span>
+            </div>
+
+            <!-- البريد -->
+            <div class="col-phone">
+                <span class="phone-icon">📧</span>
+                <span>{{ u.email or "-" }}</span>
+            </div>
+
+        </div>
+        {% else %}
+            <div class="customer-details-box empty-info">لا يوجد مستخدمون بعد</div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- ================================
+     مودال إدارة الجلسات
+================================ -->
+<div id="user-sessions-modal" class="uie-modal" style="display:none;">
+    <div class="uie-modal-content uie-modal-medium">
+
+        <div class="uie-modal-header">
+            <h3>📱 جلسات المستخدم</h3>
+            <button class="uie-modal-close" onclick="UserSessionsModal.close()">✖</button>
+        </div>
+
+        <div class="uie-modal-body" id="user-sessions-body">
+            <!-- يتم تعبئته ديناميكياً عبر JS -->
+        </div>
+
+        <div class="uie-modal-footer">
+            <button class="uie-btn danger" onclick="UserSessionsModal.terminateAll()">
+                🔒 إنهاء كل الجلسات
+            </button>
+            <button class="uie-btn" onclick="UserSessionsModal.close()">إغلاق</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="{{ url_for('static', filename='users/js/user_modal.js') }}"></script>
+<script src="{{ url_for('static', filename='users/js/user_listing.js') }}"></script>
+<script src="{{ url_for('static', filename='users/js/user_sessions_modal.js') }}"></script>
+
+{% endblock %}

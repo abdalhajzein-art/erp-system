@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "sector": "government",
+    "version": "1.0.0",
+    "description": "Knowledge graph for government offices, ministries, public services, permits, licensing, and administrative processes.",
+    "description_ar": "موسوعة قطاع الحكومة: الوزارات، البلديات، الخدمات العامة، التراخيص، المعاملات الإدارية."
+  },
+
+  "keywords": [
+    "government",
+    "public services",
+    "ministries",
+    "municipalities",
+    "permits",
+    "licenses",
+    "registration",
+    "civil registry",
+    "tax authority",
+    "customs",
+    "transport authority",
+    "جهة",
+    "حكومة",
+    "حكومية",
+    "رسمية",
+    "عام",
+    "مؤسسة"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "ministry", "label": "Ministry", "label_ar": "وزارة" },
+    { "value": "municipality", "label": "Municipality", "label_ar": "بلدية" },
+    { "value": "public_service_center", "label": "Public Service Center", "label_ar": "مركز خدمات عامة" },
+    { "value": "licensing_department", "label": "Licensing Department", "label_ar": "دائرة التراخيص" },
+    { "value": "civil_registry", "label": "Civil Registry", "label_ar": "السجل المدني" },
+    { "value": "tax_authority", "label": "Tax Authority", "label_ar": "الهيئة الضريبية" },
+    { "value": "customs_department", "label": "Customs Department", "label_ar": "دائرة الجمارك" },
+    { "value": "transport_authority", "label": "Transport Authority", "label_ar": "هيئة النقل" }
+  ],
+
+  "service_types": [
+    { "value": "permit", "label": "Permit", "label_ar": "تصريح" },
+    { "value": "license", "label": "License", "label_ar": "رخصة" },
+    { "value": "registration", "label": "Registration", "label_ar": "تسجيل" },
+    { "value": "renewal", "label": "Renewal", "label_ar": "تجديد" },
+    { "value": "inspection", "label": "Inspection", "label_ar": "تفتيش" },
+    { "value": "certificate", "label": "Certificate", "label_ar": "شهادة" },
+    { "value": "public_request", "label": "Public Request", "label_ar": "طلب خدمة عامة" }
+  ],
+
+  "fields": [
+    { "name": "office_name", "label": "اسم الجهة", "label_ar": "اسم الجهة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع الجهة", "label_ar": "نوع الجهة", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "service_type", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "select", "options_ref": "service_types", "group": "service" },
+    { "name": "request_number", "label": "رقم الطلب", "label_ar": "رقم الطلب", "type": "text", "group": "service" },
+    { "name": "submission_date", "label": "تاريخ التقديم", "label_ar": "تاريخ التقديم", "type": "date", "group": "service" },
+    { "name": "status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["قيد المراجعة", "مقبول", "مرفوض", "مكتمل"], "group": "service" },
+
+    { "name": "citizen_name", "label": "اسم المواطن", "label_ar": "اسم المواطن", "type": "text", "group": "citizen" },
+    { "name": "citizen_id", "label": "الرقم الوطني", "label_ar": "الرقم الوطني", "type": "text", "group": "citizen" },
+    { "name": "citizen_phone", "label": "هاتف المواطن", "label_ar": "هاتف المواطن", "type": "text", "group": "citizen" },
+
+    { "name": "fees", "label": "الرسوم", "label_ar": "الرسوم", "type": "number", "group": "payment" },
+    { "name": "payment_status", "label": "حالة الدفع", "label_ar": "حالة الدفع", "type": "select", "options": ["غير مدفوع", "مدفوع"], "group": "payment" },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "government",
+    "color": "#1565c0",
+    "groups": {
+      "general": "بيانات عامة",
+      "service": "الخدمة",
+      "citizen": "بيانات المواطن",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "service_status_report": true,
+    "payment_report": true,
+    "citizen_activity": true
+  },
+
+  "workflows": {
+    "government_flow": [
+      "استلام الطلب",
+      "مراجعة البيانات",
+      "إجراء المعاملة",
+      "الدفع",
+      "إغلاق الطلب"
+    ]
+  },
+
+  "rules": {}
+}

@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block page_title %}لوحة التحكم{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <!-- ============================
+         عنوان الصفحة
+    ============================= -->
+    <header class="dashboard-header">
+        <h2 class="page-title">لوحة التحكم</h2>
+        <p class="page-subtitle">نظرة سريعة على حالة النظام والأعمال.</p>
+    </header>
+
+    <!-- ============================
+         مؤشرات الأعمال (كرت واحد فقط)
+    ============================= -->
+    <div class="card dashboard-box">
+        <div class="box-title">مؤشرات الأعمال والمخزون</div>
+        <div class="box-subtitle">أهم الأرقام التشغيلية في لمحة واحدة.</div>
+
+        <div class="box-list">
+
+            <div class="box-row">
+                <span class="box-icon">👥</span>
+                <span class="box-label">العملاء</span>
+                <span class="box-badge" id="kpi-customers">—</span>
+            </div>
+
+            <div class="box-row">
+                <span class="box-icon">🏭</span>
+                <span class="box-label">الموردون</span>
+                <span class="box-badge" id="kpi-suppliers">—</span>
+            </div>
+
+            <div class="box-row">
+                <span class="box-icon">📦</span>
+                <span class="box-label">المنتجات</span>
+                <span class="box-badge" id="kpi-items">—</span>
+            </div>
+
+            <div class="box-row">
+                <span class="box-icon">📊</span>
+                <span class="box-label">عناصر المخزون</span>
+                <span class="box-badge" id="kpi-inventory">—</span>
+            </div>
+
+            <div class="box-row">
+                <span class="box-icon">💰</span>
+                <span class="box-label">قيمة المخزون</span>
+                <span class="box-badge" id="kpi-value">—</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============================
+         سلوك المستخدمين
+    ============================= -->
+    <section class="dashboard-section space-lg">
+        <div class="smart-collapse">
+            <div class="smart-collapse-header"
+                 onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open')">
+                <span class="smart-collapse-title">
+                    <span class="collapse-icon">🧭</span>
+                    سلوك المستخدمين
+                </span>
+                <span class="smart-collapse-toggle">+</span>
+            </div>
+
+            <div class="smart-collapse-body">
+
+                <div class="card-grid" id="behavior-section">
+
+                    <!-- أعلى المستخدمين خطورة -->
+                    <div class="card">
+                        <div class="card-title">أعلى المستخدمين خطورة</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>المستخدم</th>
+                                        <th>درجة الخطورة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bhv-risky-users">
+                                    <tr><td colspan="2">جاري التحميل…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- أكثر الصلاحيات الحساسة استخدامًا -->
+                    <div class="card">
+                        <div class="card-title">أكثر الصلاحيات الحساسة استخدامًا</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>الصلاحية</th>
+                                        <th>عدد الاستخدامات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bhv-sensitive-usage">
+                                    <tr><td colspan="2">جاري التحميل…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- محاولات الوصول المرفوضة -->
+                    <div class="card">
+                        <div class="card-title">محاولات الوصول المرفوضة</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>المستخدم</th>
+                                        <th>الصلاحية</th>
+                                        <th>الوقت</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bhv-denied-attempts">
+                                    <tr><td colspan="3">جاري التحميل…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- تحليل حسب القناة -->
+                    <div class="card">
+                        <div class="card-title">تحليل حسب القناة</div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>القناة</th>
+                                        <th>عدد العمليات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bhv-channel-stats">
+                                    <tr><td colspan="2">جاري التحميل…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

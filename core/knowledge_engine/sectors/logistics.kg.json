@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "sector": "logistics",
+    "version": "1.0.0",
+    "description": "Knowledge graph for logistics, shipping, delivery, freight, warehousing, and transportation companies.",
+    "description_ar": "موسوعة قطاع اللوجستيك والشحن والتوصيل والتخزين والنقل."
+  },
+
+  "keywords": [
+    "logistics",
+    "shipping",
+    "delivery",
+    "freight",
+    "transport",
+    "warehousing",
+    "distribution",
+    "courier",
+    "cargo",
+    "customs",
+    "tracking",
+    "routes",
+    "drivers",
+    "supply chain",
+    "لوجستيات",
+    "شحن",
+    "توصيل",
+    "نقل",
+    "تخزين",
+    "جمرك",
+    "شركات",
+    "دولي"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "local_delivery", "label": "Local Delivery", "label_ar": "توصيل محلي" },
+    { "value": "courier_service", "label": "Courier Service", "label_ar": "خدمة بريد سريع" },
+    { "value": "freight_trucking", "label": "Freight Trucking", "label_ar": "نقل بضائع بالشاحنات" },
+    { "value": "cold_transport", "label": "Cold Transport", "label_ar": "نقل مبرد" },
+    { "value": "heavy_transport", "label": "Heavy Transport", "label_ar": "نقل ثقيل" },
+    { "value": "maritime_shipping", "label": "Maritime Shipping", "label_ar": "شحن بحري" },
+    { "value": "air_cargo", "label": "Air Cargo", "label_ar": "شحن جوي" },
+    { "value": "customs_clearance", "label": "Customs Clearance", "label_ar": "تخليص جمركي" },
+    { "value": "warehousing", "label": "Warehousing", "label_ar": "خدمات مستودعات" },
+    { "value": "distribution", "label": "Distribution", "label_ar": "توزيع" },
+    { "value": "express_delivery", "label": "Express Delivery", "label_ar": "توصيل سريع" }
+  ],
+
+  "transport_modes": [
+    { "value": "road", "label": "Road", "label_ar": "نقل بري" },
+    { "value": "air", "label": "Air", "label_ar": "نقل جوي" },
+    { "value": "sea", "label": "Sea", "label_ar": "نقل بحري" },
+    { "value": "rail", "label": "Rail", "label_ar": "نقل سككي" }
+  ],
+
+  "package_types": [
+    { "value": "document", "label": "Document", "label_ar": "مستند" },
+    { "value": "parcel", "label": "Parcel", "label_ar": "طرد صغير" },
+    { "value": "box", "label": "Box", "label_ar": "صندوق" },
+    { "value": "pallet", "label": "Pallet", "label_ar": "طبالي" },
+    { "value": "container", "label": "Container", "label_ar": "حاوية" },
+    { "value": "refrigerated", "label": "Refrigerated", "label_ar": "مبرد" },
+    { "value": "fragile", "label": "Fragile", "label_ar": "قابل للكسر" },
+    { "value": "hazardous", "label": "Hazardous", "label_ar": "مواد خطرة" }
+  ],
+
+  "vehicle_types": [
+    { "value": "motorcycle", "label": "Motorcycle", "label_ar": "دراجة نارية" },
+    { "value": "van", "label": "Van", "label_ar": "فان" },
+    { "value": "pickup", "label": "Pickup", "label_ar": "بيك أب" },
+    { "value": "light_truck", "label": "Light Truck", "label_ar": "شاحنة خفيفة" },
+    { "value": "heavy_truck", "label": "Heavy Truck", "label_ar": "شاحنة ثقيلة" },
+    { "value": "trailer", "label": "Trailer", "label_ar": "مقطورة" },
+    { "value": "reefer_truck", "label": "Reefer Truck", "label_ar": "شاحنة مبردة" },
+    { "value": "container_truck", "label": "Container Truck", "label_ar": "شاحنة حاويات" }
+  ],
+
+  "fields": [
+    { "name": "shipment_number", "label": "رقم الشحنة", "label_ar": "رقم الشحنة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع الخدمة اللوجستية", "label_ar": "نوع الخدمة اللوجستية", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "transport_mode", "label": "وسيلة النقل", "label_ar": "وسيلة النقل", "type": "select", "options_ref": "transport_modes", "group": "general" },
+
+    { "name": "sender_name", "label": "اسم المرسل", "label_ar": "اسم المرسل", "type": "text", "group": "sender" },
+    { "name": "sender_phone", "label": "هاتف المرسل", "label_ar": "هاتف المرسل", "type": "text", "group": "sender" },
+    { "name": "sender_address", "label": "عنوان المرسل", "label_ar": "عنوان المرسل", "type": "textarea", "group": "sender" },
+
+    { "name": "receiver_name", "label": "اسم المستلم", "label_ar": "اسم المستلم", "type": "text", "group": "receiver" },
+    { "name": "receiver_phone", "label": "هاتف المستلم", "label_ar": "هاتف المستلم", "type": "text", "group": "receiver" },
+    { "name": "receiver_address", "label": "عنوان المستلم", "label_ar": "عنوان المستلم", "type": "textarea", "group": "receiver" },
+
+    { "name": "package_type", "label": "نوع الطرد", "label_ar": "نوع الطرد", "type": "select", "options_ref": "package_types", "group": "package" },
+    { "name": "weight", "label": "الوزن (كغ)", "label_ar": "الوزن (كغ)", "type": "number", "group": "package" },
+    { "name": "dimensions", "label": "الأبعاد (طول × عرض × ارتفاع)", "label_ar": "الأبعاد (طول × عرض × ارتفاع)", "type": "text", "group": "package" },
+    { "name": "declared_value", "label": "القيمة المصرّح بها", "label_ar": "القيمة المصرّح بها", "type": "number", "group": "package" },
+    { "name": "fragile", "label": "قابل للكسر", "label_ar": "قابل للكسر", "type": "boolean", "group": "package" },
+
+    { "name": "pickup_date", "label": "تاريخ الاستلام", "label_ar": "تاريخ الاستلام", "type": "datetime", "group": "timeline" },
+    { "name": "expected_delivery_date", "label": "تاريخ التسليم المتوقع", "label_ar": "تاريخ التسليم المتوقع", "type": "datetime", "group": "timeline" },
+    { "name": "actual_delivery_date", "label": "تاريخ التسليم الفعلي", "label_ar": "تاريخ التسليم الفعلي", "type": "datetime", "group": "timeline" },
+
+    { "name": "vehicle_type", "label": "نوع المركبة", "label_ar": "نوع المركبة", "type": "select", "options_ref": "vehicle_types", "group": "transport" },
+    { "name": "driver_name", "label": "اسم السائق", "label_ar": "اسم السائق", "type": "text", "group": "transport" },
+    { "name": "tracking_number", "label": "رقم التتبع", "label_ar": "رقم التتبع", "type": "text", "group": "transport" },
+
+    { "name": "customs_required", "label": "يحتاج تخليص جمركي", "label_ar": "يحتاج تخليص جمركي", "type": "boolean", "group": "customs" },
+    { "name": "customs_status", "label": "حالة التخليص", "label_ar": "حالة التخليص", "type": "select", "options": ["غير مطلوب", "قيد التخليص", "مكتمل"], "group": "customs" },
+    { "name": "customs_fees", "label": "الرسوم الجمركية", "label_ar": "الرسوم الجمركية", "type": "number", "group": "customs" },
+
+    { "name": "warehouse_location", "label": "موقع المستودع", "label_ar": "موقع المستودع", "type": "text", "group": "warehouse" },
+    { "name": "storage_days", "label": "عدد أيام التخزين", "label_ar": "عدد أيام التخزين", "type": "number", "group": "warehouse" },
+    { "name": "storage_fees", "label": "رسوم التخزين", "label_ar": "رسوم التخزين", "type": "number", "group": "warehouse" },
+
+    { "name": "shipping_cost", "label": "تكلفة الشحن", "label_ar": "تكلفة الشحن", "type": "number", "group": "payment" },
+    { "name": "additional_fees", "label": "رسوم إضافية", "label_ar": "رسوم إضافية", "type": "number", "group": "payment" },
+
+    {
+      "name": "total_amount",
+      "label": "الإجمالي النهائي",
+      "label_ar": "الإجمالي النهائي",
+      "type": "number",
+      "formula": "shipping_cost + additional_fees + customs_fees + storage_fees",
+      "group": "payment"
+    },
+
+    {
+      "name": "shipment_status",
+      "label": "حالة الشحنة",
+      "label_ar": "حالة الشحنة",
+      "type": "select",
+      "options": ["جديدة", "قيد النقل", "في المستودع", "قيد التخليص", "خارجة للتسليم", "مسلّمة", "ملغاة"],
+      "group": "workflow"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "carrier_name", "label": "اسم شركة النقل", "label_ar": "اسم شركة النقل", "type": "text" },
+    { "name": "transport_mode", "label": "وسيلة النقل", "label_ar": "وسيلة النقل", "type": "select", "options_ref": "transport_modes" },
+    { "name": "coverage_area", "label": "نطاق التغطية", "label_ar": "نطاق التغطية", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوصيل (أيام)", "label_ar": "مدة التوصيل (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "logistics",
+    "color": "#0277bd",
+    "icons": {
+      "general": "truck",
+      "sender": "user",
+      "receiver": "user-check",
+      "package": "box",
+      "transport": "truck-fast",
+      "customs": "shield",
+      "warehouse": "warehouse",
+      "payment": "credit-card",
+      "workflow": "route",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "sender": "بيانات المرسل",
+      "receiver": "بيانات المستلم",
+      "package": "بيانات الطرد",
+      "timeline": "الجدول الزمني",
+      "transport": "النقل",
+      "customs": "التخليص الجمركي",
+      "warehouse": "المستودع",
+      "payment": "الدفع",
+      "workflow": "سير العمل",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "delivery_performance": true,
+    "delayed_shipments": true,
+    "customs_pending": true,
+    "warehouse_load": true,
+    "top_routes": true,
+    "driver_performance": true,
+    "shipping_cost_analysis": true
+  },
+
+  "workflows": {
+    "shipment_flow": [
+      "استلام الشحنة",
+      "النقل",
+      "الوصول للمستودع",
+      "التخليص الجمركي",
+      "الخروج للتسليم",
+      "مسلّمة"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "local_delivery": ["general", "sender", "receiver", "package", "transport", "payment", "workflow", "meta"],
+      "freight_trucking": ["general", "sender", "receiver", "package", "transport", "warehouse", "payment", "workflow", "meta"],
+      "maritime_shipping": ["general", "sender", "receiver", "package", "customs", "warehouse", "payment", "workflow", "meta"]
+    }
+  }
+}

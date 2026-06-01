@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "sector": "finance",
+    "version": "1.0.0",
+    "description": "Knowledge graph for financial services, accounting, bookkeeping, auditing, taxation, and financial management.",
+    "description_ar": "موسوعة قطاع المالية: المحاسبة، مسك الدفاتر، التدقيق، الضرائب، والاستشارات المالية."
+  },
+
+  "keywords": [
+    "finance",
+    "accounting",
+    "bookkeeping",
+    "auditing",
+    "tax",
+    "financial consulting",
+    "investment",
+    "microfinance",
+    "loans",
+    "banking",
+    "statements",
+    "reports",
+    "ledger",
+    "فاتورة",
+    "مالي",
+    "محاسبة",
+    "ضرائب",
+    "تدقيق",
+    "استثمار",
+    "قروض",
+    "بنوك",
+    "حوالات",
+    "حسابات"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "accounting_firm", "label": "Accounting Firm", "label_ar": "شركة محاسبة" },
+    { "value": "bookkeeping_service", "label": "Bookkeeping Service", "label_ar": "خدمة مسك دفاتر" },
+    { "value": "tax_filing", "label": "Tax Filing", "label_ar": "تقديم إقرارات ضريبية" },
+    { "value": "financial_consulting", "label": "Financial Consulting", "label_ar": "استشارات مالية" },
+    { "value": "audit_firm", "label": "Audit Firm", "label_ar": "شركة تدقيق" },
+    { "value": "investment_advisory", "label": "Investment Advisory", "label_ar": "استشارات استثمارية" },
+    { "value": "microfinance", "label": "Microfinance", "label_ar": "تمويل صغير" },
+    { "value": "loan_services", "label": "Loan Services", "label_ar": "خدمات قروض" }
+  ],
+
+  "transaction_types": [
+    { "value": "income", "label": "Income", "label_ar": "إيراد" },
+    { "value": "expense", "label": "Expense", "label_ar": "مصروف" },
+    { "value": "asset", "label": "Asset", "label_ar": "أصل" },
+    { "value": "liability", "label": "Liability", "label_ar": "التزام" },
+    { "value": "equity", "label": "Equity", "label_ar": "حقوق ملكية" }
+  ],
+
+  "fields": [
+    { "name": "account_name", "label": "اسم الحساب", "label_ar": "اسم الحساب", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع الخدمة المالية", "label_ar": "نوع الخدمة المالية", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "transaction_date", "label": "تاريخ العملية", "label_ar": "تاريخ العملية", "type": "date", "group": "transaction" },
+    { "name": "transaction_type", "label": "نوع العملية", "label_ar": "نوع العملية", "type": "select", "options_ref": "transaction_types", "group": "transaction" },
+    { "name": "amount", "label": "المبلغ", "label_ar": "المبلغ", "type": "number", "group": "transaction" },
+    { "name": "description", "label": "الوصف", "label_ar": "الوصف", "type": "textarea", "group": "transaction" },
+
+    { "name": "client_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "client" },
+    { "name": "client_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "client" },
+
+    { "name": "tax_type", "label": "نوع الضريبة", "label_ar": "نوع الضريبة", "type": "select", "options": ["دخل", "مبيعات", "قيمة مضافة"], "group": "tax" },
+    { "name": "tax_amount", "label": "قيمة الضريبة", "label_ar": "قيمة الضريبة", "type": "number", "group": "tax" },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "finance",
+    "color": "#2e7d32",
+    "groups": {
+      "general": "بيانات عامة",
+      "transaction": "العملية المالية",
+      "client": "بيانات العميل",
+      "tax": "الضرائب",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "financial_summary": true,
+    "transaction_breakdown": true,
+    "tax_report": true,
+    "client_activity": true
+  },
+
+  "workflows": {
+    "finance_flow": [
+      "تسجيل العملية",
+      "مراجعة البيانات",
+      "احتساب الضرائب",
+      "إصدار التقرير",
+      "إغلاق العملية"
+    ]
+  },
+
+  "rules": {}
+}

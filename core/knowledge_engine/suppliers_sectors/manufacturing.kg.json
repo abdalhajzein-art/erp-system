@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "sector": "manufacturing_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers of raw materials, industrial components, machinery, tools, chemicals, electronics parts, packaging materials, and manufacturing inputs.",
+    "description_ar": "موسوعة قطاع موردي التصنيع: المواد الخام، المكونات الصناعية، الآلات، الأدوات، المواد الكيميائية، مكونات الإلكترونيات، مواد التغليف، ومدخلات الإنتاج."
+  },
+
+  "keywords": [
+    "manufacturing supplier",
+    "raw materials",
+    "industrial components",
+    "machinery",
+    "tools",
+    "chemicals",
+    "electronics parts",
+    "packaging materials",
+    "توريد تصنيع",
+    "مواد خام",
+    "مكونات صناعية",
+    "توريد آلات",
+    "توريد كيميائيات",
+    "توريد إلكترونيات"
+  ],
+
+  "sub_sectors": [
+    { "value": "raw_materials", "label": "Raw Materials", "label_ar": "مواد خام" },
+    { "value": "industrial_components", "label": "Industrial Components", "label_ar": "مكونات صناعية" },
+    { "value": "machinery", "label": "Machinery", "label_ar": "آلات" },
+    { "value": "chemicals", "label": "Chemicals", "label_ar": "مواد كيميائية" },
+    { "value": "electronics_parts", "label": "Electronics Parts", "label_ar": "مكونات إلكترونية" },
+    { "value": "packaging_materials", "label": "Packaging Materials", "label_ar": "مواد تغليف" },
+    { "value": "tools_and_equipment", "label": "Tools & Equipment", "label_ar": "أدوات ومعدات" }
+  ],
+
+  "material_categories": [
+    { "value": "raw_material", "label": "Raw Material", "label_ar": "مواد خام" },
+    { "value": "semi_finished", "label": "Semi Finished", "label_ar": "نصف مصنّع" },
+    { "value": "metal", "label": "Metal", "label_ar": "معدن" },
+    { "value": "plastic", "label": "Plastic", "label_ar": "بلاستيك" },
+    { "value": "wood", "label": "Wood", "label_ar": "خشب" },
+    { "value": "textile", "label": "Textile", "label_ar": "نسيج" },
+    { "value": "chemical", "label": "Chemical", "label_ar": "مادة كيميائية" },
+    { "value": "electronic_component", "label": "Electronic Component", "label_ar": "مكوّن إلكتروني" },
+    { "value": "packaging", "label": "Packaging Material", "label_ar": "مواد تغليف" }
+  ],
+
+  "units": [
+    "قطعة",
+    "كغ",
+    "غ",
+    "لتر",
+    "متر",
+    "متر مربع",
+    "متر مكعب",
+    "علبة",
+    "كرتونة",
+    "رول",
+    "طقم",
+    "زوج"
+  ],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_materials",
+      "label": "المواد / المكونات الموردة",
+      "label_ar": "المواد / المكونات الموردة",
+      "type": "table",
+      "group": "materials",
+      "columns": [
+        { "name": "material_name", "label": "اسم المادة", "label_ar": "اسم المادة", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "material_categories" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" }
+      ]
+    },
+
+    {
+      "name": "supplied_machinery",
+      "label": "الآلات والمعدات",
+      "label_ar": "الآلات والمعدات",
+      "type": "table",
+      "group": "machinery",
+      "columns": [
+        { "name": "machine_name", "label": "اسم الآلة", "label_ar": "اسم الآلة", "type": "text" },
+        { "name": "machine_type", "label": "نوع الآلة", "label_ar": "نوع الآلة", "type": "text" },
+        { "name": "capacity", "label": "القدرة / السعة", "label_ar": "القدرة / السعة", "type": "text" },
+        { "name": "power_rating", "label": "الاستطاعة (W)", "label_ar": "الاستطاعة (W)", "type": "number" },
+        { "name": "voltage", "label": "الجهد (V)", "label_ar": "الجهد (V)", "type": "number" },
+        { "name": "warranty_months", "label": "الضمان (أشهر)", "label_ar": "الضمان (أشهر)", "type": "number" }
+      ]
+    },
+
+    {
+      "name": "supplied_components",
+      "label": "المكونات الصناعية",
+      "label_ar": "المكونات الصناعية",
+      "type": "table",
+      "group": "components",
+      "columns": [
+        { "name": "component_name", "label": "اسم المكوّن", "label_ar": "اسم المكوّن", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "material_categories" },
+        { "name": "specifications", "label": "المواصفات", "label_ar": "المواصفات", "type": "textarea" },
+        { "name": "unit_price", "label": "سعر الوحدة", "label_ar": "سعر الوحدة", "type": "number" }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "delivery_method", "label": "طريقة التسليم", "label_ar": "طريقة التسليم", "type": "select", "options": ["بحري","جوي","بري","محلي"], "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","دفعة مقدمة"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "quality_standards", "label": "معايير الجودة", "label_ar": "معايير الجودة", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"] },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "manufacturing",
+    "color": "#1565c0",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "materials": "boxes",
+      "machinery": "industry",
+      "components": "microchip",
+      "logistics": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "materials": "المواد",
+      "machinery": "الآلات",
+      "components": "المكونات",
+      "logistics": "اللوجستيات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "materials",
+      "machinery",
+      "components",
+      "logistics",
+      "finance",
+      "compliance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_materials": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true,
+    "quality_compliance": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة المواد / المكونات / الآلات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "raw_materials": ["general","company","materials","logistics","finance","communication","documents","meta"],
+      "industrial_components": ["general","company","components","logistics","finance","communication","documents","meta"],
+      "machinery": ["general","company","machinery","logistics","finance","communication","documents","meta"],
+      "chemicals": ["general","company","materials","logistics","finance","communication","documents","meta"],
+      "electronics_parts": ["general","company","components","logistics","finance","communication","documents","meta"],
+      "packaging_materials": ["general","company","materials","logistics","finance","communication","documents","meta"],
+      "tools_and_equipment": ["general","company","machinery","materials","logistics","finance","communication","documents","meta"]
+    }
+  }
+}

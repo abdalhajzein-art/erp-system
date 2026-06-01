@@ -1,8 +1,11 @@
 /* ============================================================
-   UIE TYPE SELECTOR BUTTON — DARK MATTE THEME (Unified)
+   UIE TYPE SELECTOR — DARK MATTE THEME (Unified)
+   Button • Popup • Sector List • Type List
 ============================================================ */
 
-/* BUTTON */
+/* ============================================================
+   BUTTON
+============================================================ */
 .uie-type-btn {
     width: 100%;
     text-align: left;
@@ -15,7 +18,8 @@
     color: var(--text);
     font-size: 14px;
     cursor: pointer;
-    transition: 0.2s ease;
+
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .uie-type-btn:hover {
@@ -29,7 +33,6 @@
 /* ============================================================
    POPUP
 ============================================================ */
-
 .uie-type-popup {
     position: absolute;
     margin-top: 6px;
@@ -61,12 +64,12 @@
 /* ============================================================
    SECTOR + TYPE LISTS
 ============================================================ */
-
 .uie-sector-box,
 .uie-type-box {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
+
     padding: 10px;
     margin-bottom: 12px;
 }
@@ -96,11 +99,11 @@
     color: var(--text);
 
     cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
-
     display: flex;
     align-items: center;
     gap: 10px;
+
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .uie-sector-option:hover,
@@ -118,7 +121,6 @@
 /* ============================================================
    TYPE OPTION CONTENT
 ============================================================ */
-
 .uie-type-icon {
     font-size: 18px;
     width: 24px;
@@ -144,7 +146,6 @@
 /* ============================================================
    ANIMATION
 ============================================================ */
-
 @keyframes uieFadeIn {
     from { opacity: 0; transform: translateY(4px); }
     to   { opacity: 1; transform: translateY(0); }

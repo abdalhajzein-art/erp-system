@@ -1,0 +1,46 @@
+/* ============================================================
+   SUPPLIER DELETE MODAL — DARK THEME (UIE CORE)
+============================================================ */
+
+/* نطبّق الستايل فقط على مودال الحذف */
+.uie-modal-card.supplier-delete {
+    max-width: 360px;
+    background: rgba(22, 22, 28, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.45);
+    animation: fadeIn 0.25s ease;
+}
+
+/* نص رسالة الحذف */
+.supplier-delete .uie-delete-text {
+    font-size: 15px;
+    color: var(--text);
+    text-align: center;
+    padding: 10px 0 4px 0;
+    line-height: 1.7;
+}
+
+/* زر الإغلاق */
+.supplier-delete .uie-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: 0.2s;
+}
+
+.supplier-delete .uie-modal-close:hover {
+    opacity: 1;
+}
+
+/* أنيميشن */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

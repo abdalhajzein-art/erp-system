@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "sector": "energy",
+    "version": "1.0.0",
+    "description": "Knowledge graph for solar energy, electricity providers, water companies, and utility services.",
+    "description_ar": "موسوعة قطاع الطاقة: الطاقة الشمسية، الكهرباء، المياه، الغاز، وخدمات المرافق."
+  },
+
+  "keywords": [
+    "energy",
+    "solar",
+    "electricity",
+    "water",
+    "gas",
+    "utilities",
+    "power",
+    "renewable",
+    "solar panels",
+    "batteries",
+    "inverters",
+    "cables",
+    "generators",
+    "systems",
+    "طاقة",
+    "طاقة شمسية",
+    "كهرباء",
+    "مياه",
+    "غاز",
+    "ألواح",
+    "بطاريات",
+    "محولات",
+    "مولدات",
+    "متجددة"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "solar_energy", "label": "Solar Energy", "label_ar": "طاقة شمسية" },
+    { "value": "electricity_provider", "label": "Electricity Provider", "label_ar": "مزود كهرباء" },
+    { "value": "water_company", "label": "Water Company", "label_ar": "شركة مياه" },
+    { "value": "gas_company", "label": "Gas Company", "label_ar": "شركة غاز" },
+    { "value": "energy_installation", "label": "Energy Installation", "label_ar": "تركيب أنظمة طاقة" }
+  ],
+
+  "fields": [
+    { "name": "provider_name", "label": "اسم المزود", "label_ar": "اسم المزود", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "meter_number", "label": "رقم العداد", "label_ar": "رقم العداد", "type": "text", "group": "meter" },
+    { "name": "reading", "label": "القراءة", "label_ar": "القراءة", "type": "number", "group": "meter" },
+    { "name": "reading_date", "label": "تاريخ القراءة", "label_ar": "تاريخ القراءة", "type": "date", "group": "meter" },
+
+    { "name": "consumption", "label": "الاستهلاك", "label_ar": "الاستهلاك", "type": "number", "group": "billing" },
+    { "name": "bill_amount", "label": "قيمة الفاتورة", "label_ar": "قيمة الفاتورة", "type": "number", "group": "billing" },
+    { "name": "payment_status", "label": "حالة الدفع", "label_ar": "حالة الدفع", "type": "select", "options": ["مدفوع", "غير مدفوع"], "group": "billing" },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [],
+
+  "ui": {
+    "theme": "energy",
+    "color": "#f9a825",
+    "icons": {
+      "general": "bolt",
+      "meter": "gauge",
+      "billing": "file-invoice-dollar",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "meter": "العداد",
+      "billing": "الفوترة",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "consumption_report": true,
+    "billing_report": true,
+    "payment_status_report": true
+  },
+
+  "workflows": {
+    "energy_flow": [
+      "تسجيل القراءة",
+      "حساب الاستهلاك",
+      "إصدار الفاتورة",
+      "الدفع",
+      "إغلاق الطلب"
+    ]
+  },
+
+  "rules": {}
+}

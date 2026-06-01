@@ -1,0 +1,234 @@
+/* ============================================================
+   SERVICE MODAL — MATCHING CDM STYLE
+============================================================ */
+
+.service-modal-wrapper {
+    padding: 10px 5px;
+    font-family: "Cairo", sans-serif;
+    color: var(--text);
+}
+
+/* ============================================================
+   TABS (نفس cdm-tabs)
+============================================================ */
+
+.sm-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.sm-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.sm-tab {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-soft);
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: 0.2s ease;
+}
+
+.sm-tab:hover {
+    color: var(--text);
+}
+
+.sm-tab.active {
+    color: var(--text);
+    font-weight: 600;
+    border-bottom: 2px solid var(--accent);
+}
+
+/* ============================================================
+   TAB PANELS
+============================================================ */
+
+.sm-pane {
+    display: none;
+    animation: fadeIn 0.2s ease;
+}
+
+.sm-pane.active {
+    display: block;
+}
+
+/* ============================================================
+   GROUPS (نفس cdm-field style)
+============================================================ */
+
+.sm-group {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.sm-group-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+/* ============================================================
+   INPUTS
+============================================================ */
+
+.sm-field {
+    margin-bottom: 12px;
+}
+
+.sm-field label {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+    display: block;
+}
+
+.sm-field input,
+.sm-field select {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+}
+
+/* ============================================================
+   HISTORY TABLE (نفس روح cdm-table)
+============================================================ */
+
+.sm-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.sm-table th {
+    background: var(--bg-soft);
+    padding: 10px;
+    font-size: 12px;
+    color: var(--text-soft);
+    border-bottom: 1px solid var(--border);
+}
+
+.sm-table td {
+    padding: 10px;
+    font-size: 13px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+}
+
+.sm-table tr:hover {
+    background: var(--bg-soft);
+}
+
+/* ============================================================
+   SUMMARY CARDS (مطابقة لcdm-field)
+============================================================ */
+
+.sm-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.sm-summary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.sm-summary-card .label {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+}
+
+.sm-summary-card .value {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+    .sm-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ============================================================
+   SCROLL ONLY FOR DYNAMIC ARRAY TABLES
+============================================================ */
+
+.dynamic-array-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+}
+
+/* منع انكسار الأعمدة */
+.dynamic-array-table > div {
+    white-space: nowrap;
+}
+
+/* تحسين شكل التمرير */
+.dynamic-array-table::-webkit-scrollbar {
+    height: 6px;
+}
+
+.dynamic-array-table::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+}
+/* ============================================================
+   WORKFLOW BLOCKS (Enterprise Style)
+============================================================ */
+
+.wf-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.wf-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.wf-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.wf-steps {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.wf-steps li {
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--text-soft);
+}

@@ -1,0 +1,122 @@
+<div id="forecast-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="fc-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="fc-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="fc-item-results" class="smart-results hidden"></div>
+        </div>
+
+        <!-- Date From -->
+        <div class="uie-form-group">
+            <label>من تاريخ</label>
+            <input type="date" id="fc-date-from" class="uie-input">
+        </div>
+
+        <!-- Date To -->
+        <div class="uie-form-group">
+            <label>إلى تاريخ</label>
+            <input type="date" id="fc-date-to" class="uie-input">
+        </div>
+
+        <!-- Forecast Horizon -->
+        <div class="uie-form-group">
+            <label>فترة التنبؤ</label>
+            <select id="fc-horizon" class="uie-input">
+                <option value="30">30 يوم</option>
+                <option value="60">60 يوم</option>
+                <option value="90">90 يوم</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="fc-run" class="uie-btn primary" style="width: 100%;">
+            تشغيل التنبؤ
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="fc-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">متوسط الطلب</div>
+                <div class="uie-kpi-value" id="fc-avg">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">الانحراف المعياري</div>
+                <div class="uie-kpi-value" id="fc-std">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">معامل التذبذب (CV)</div>
+                <div class="uie-kpi-value" id="fc-cv">0%</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">اتجاه الطلب</div>
+                <div class="uie-kpi-value" id="fc-trend">-</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">قوة الموسمية</div>
+                <div class="uie-kpi-value" id="fc-seasonality">-</div>
+            </div>
+
+        </div>
+
+        <!-- GRAPH -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">منحنى التنبؤ</h3>
+            <canvas id="fc-chart" height="120"></canvas>
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">التحليلات الذكية</h3>
+            <div id="fc-insights" class="insights-grid"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">البيانات التفصيلية</h3>
+            <div class="table-wrapper">
+                <table id="fc-table">
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>الطلب الفعلي</th>
+                            <th>التوقع</th>
+                            <th>الحد الأعلى</th>
+                            <th>الحد الأدنى</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fc-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -23,18 +23,12 @@
     <!-- UIE TOAST -->
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_toast.css') }}">
 
-    <!-- GLOBAL EDIT MODAL CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/global_edit_modal.css') }}">
-
     {% block styles %}{% endblock %}
 </head>
 
 <body>
 
-    <!-- ============================================================
-         UIE MODAL ROOT
-    ============================================================ -->
-
+    <!-- MODAL ROOT (UIE) -->
     <div id="uie-modal-overlay" class="uie-modal-overlay hidden"></div>
 
     <div id="uie-modal" class="uie-modal hidden">
@@ -46,18 +40,8 @@
             </div>
 
             <div id="uie-modal-body" class="uie-modal-body"></div>
-
             <div id="uie-modal-footer" class="uie-modal-footer"></div>
 
-        </div>
-    </div>
-
-    <!-- ============================================================
-         GLOBAL EDIT MODAL
-    ============================================================ -->
-    <div id="globalEditModal" class="global-edit-modal" style="display:none;">
-        <div id="globalEditModalContent" class="global-edit-modal-content">
-            <div class="loading">جاري التحميل...</div>
         </div>
     </div>
 
@@ -77,6 +61,16 @@
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
+
+        {% if session.get("impersonate_original_user_id") %}
+        <div class="alert alert-warning text-center m-2 p-2" style="font-weight: bold;">
+            ⚠️ أنت الآن داخل الشركة كـ {{ impersonated_role_name }} —
+            <a href="/system-owner/exit-impersonation" class="btn btn-sm btn-danger">
+                الخروج والعودة كـ SystemOwner
+            </a>
+        </div>
+        {% endif %}
+
         {% block content %}{% endblock %}
     </main>
 
@@ -85,14 +79,13 @@
 
     {% block modals %}{% endblock %}
 
-    <!-- ============================================================
-         UIE CORE JS
-    ============================================================ -->
-
+    <!-- UIE CORE JS -->
     <script src="{{ url_for('static', filename='uie/uie_core.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_layout.js') }}"></script>
-    <script src="{{ url_for('static', filename='uie/uie_dropdown_core.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_modal_core.js') }}"></script>
+
+    <!-- UIE TABS ENGINE -->
+    <script src="{{ url_for('static', filename='uie/uie_tabs.js') }}"></script>
 
     <!-- ExcelJS -->
     <script src="{{ url_for('static', filename='libs/exceljs.min.js') }}"></script>
@@ -100,41 +93,52 @@
     <!-- REPORT ENGINE -->
     <script src="{{ url_for('static', filename='export/report_engine.js') }}"></script>
 
+    <!-- USER PERMISSIONS -->
+    <script src="{{ url_for('static', filename='users/js/user_permissions.js') }}"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Plugin: DataLabels -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+    
+
     {% block scripts %}{% endblock %}
     {% block report_scripts %}{% endblock %}
 
-    <!-- GLOBAL EDIT MODAL JS -->
-    <script src="{{ url_for('static', filename='js/global_edit_modal.js') }}"></script>
+    <!-- ITEMS MODULES -->
+    <script type="module" src="{{ url_for('static', filename='items/modules/items.api.js') }}"></script>
 
-    <!-- ============================================================
-         🔥 سكربت السايدبار — النسخة النهائية
-    ============================================================ -->
+    <!-- SIDEBAR SCRIPT -->
     <script>
         const sidebar = document.getElementById("sidebar");
         const toggle = document.getElementById("sidebarToggle");
 
-        // فتح/إغلاق عند الضغط على زر القائمة
         if (toggle) {
             toggle.addEventListener("click", () => {
                 document.body.classList.toggle("sidebar-open");
             });
         }
 
-        // إغلاق السايدبار عند الضغط خارجها
         document.addEventListener("click", function (e) {
-            // إذا السايدبار غير مفتوحة → تجاهل
             if (!document.body.classList.contains("sidebar-open")) return;
-
-            // إذا الضغط داخل السايدبار → تجاهل
             if (sidebar.contains(e.target)) return;
-
-            // إذا الضغط على زر الفتح → تجاهل
             if (toggle.contains(e.target)) return;
-
-            // إغلاق السايدبار
             document.body.classList.remove("sidebar-open");
         });
     </script>
+
+    {% include "components/force_logout_modal.html" %}
+
+    <script>
+        {% if current_user.is_authenticated %}
+            window.CURRENT_USER_ID = {{ current_user.id }};
+        {% else %}
+            window.CURRENT_USER_ID = null;
+        {% endif %}
+    </script>
+
+    <script src="{{ url_for('static', filename='js/force_logout_sse.js') }}"></script>
 
 </body>
 </html>

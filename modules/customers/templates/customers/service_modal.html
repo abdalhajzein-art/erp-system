@@ -1,0 +1,58 @@
+<!-- modules/customers/templates/customers/service_modal.html -->
+
+<div id="service-modal" class="uie-modal" style="display:none;">
+    
+    <!-- HEADER -->
+    <div class="uie-modal-header">
+        <h3 id="service-modal-title">🛠️ مركز خدمات العميل</h3>
+        <button class="uie-close-btn" onclick="ServiceModal.close()">✖</button>
+    </div>
+
+    <!-- TABS -->
+    <div class="uie-tabs">
+        <button class="uie-tab active" data-tab="new-service" onclick="ServiceModal.switchTab('new-service')">
+            تسجيل خدمة جديدة
+        </button>
+
+        <button class="uie-tab" data-tab="history" onclick="ServiceModal.switchTab('history')">
+            سجل الصيانات
+        </button>
+
+        <button class="uie-tab" data-tab="summary" onclick="ServiceModal.switchTab('summary')">
+            ملخص سريع
+        </button>
+    </div>
+
+    <!-- BODY -->
+    <div class="uie-modal-body">
+
+        <!-- TAB 1: تسجيل خدمة -->
+        <div id="tab-new-service" class="service-tab active">
+            <div id="service-form-container">
+                <!-- سيتم حقن الفورم الديناميكي هنا -->
+            </div>
+        </div>
+
+        <!-- TAB 2: سجل الصيانات -->
+        <div id="tab-history" class="service-tab" style="display:none;">
+            <div id="service-history-container" class="service-history">
+                <!-- سيتم حقن جدول السجل -->
+            </div>
+        </div>
+
+        <!-- TAB 3: ملخص سريع -->
+        <div id="tab-summary" class="service-tab" style="display:none;">
+            <div id="service-summary-container" class="service-summary">
+                <!-- سيتم حقن الملخص -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="uie-modal-footer">
+        <button class="uie-btn uie-btn-light" onclick="ServiceModal.close()">إغلاق</button>
+        <button class="uie-btn uie-btn-primary" onclick="ServiceModal.submit()">حفظ الخدمة</button>
+    </div>
+
+</div>

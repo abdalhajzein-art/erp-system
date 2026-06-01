@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block page_title %}عرض الإشعار{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">عرض الإشعار</div>
+
+<div class="card space-md" style="padding:20px; border-radius:10px;">
+
+    <!-- العنوان -->
+    <h3 style="margin-bottom:10px;">
+        {{ notif.title }}
+        {% if not notif.is_read %}
+            <span class="badge-new">جديد</span>
+        {% endif %}
+    </h3>
+
+    <!-- التاريخ -->
+    <div class="text-muted" style="margin-bottom:15px;">
+        {{ notif.created_at }}
+    </div>
+
+    <!-- الرسالة -->
+    <p style="font-size:16px; line-height:1.6;">
+        {{ notif.message }}
+    </p>
+
+    <!-- الرابط -->
+    {% if notif.link %}
+        <div class="space-md">
+            <a href="{{ notif.link }}" class="uie-btn primary" style="width:100%;">
+                🔗 فتح الرابط المرتبط
+            </a>
+        </div>
+    {% endif %}
+
+    <!-- زر الحذف -->
+    <form action="{{ url_for('notifications.delete', id=notif.id) }}" method="POST" class="space-md">
+        <button class="uie-btn danger" style="width:100%;" onclick="return confirm('هل أنت متأكد من الحذف؟');">
+            🗑 حذف الإشعار
+        </button>
+    </form>
+
+    <!-- العودة -->
+    <a href="{{ url_for('notifications.index') }}" class="uie-btn light" style="width:100%;">
+        ← العودة إلى الإشعارات
+    </a>
+
+</div>
+
+<style>
+    .badge-new {
+        background: #3b82f6;
+        color: white;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 11px;
+        margin-right: 4px;
+    }
+</style>
+
+{% endblock %}

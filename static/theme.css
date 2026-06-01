@@ -1,4 +1,4 @@
-@layer base;
+
 /* ============================================
    Colors — Matte Dark Palette
 ============================================ */
@@ -16,7 +16,7 @@
 
     --border: #333333;
 
-    /* ✅ إضافات للمودال */
+    /* Modal / System Tokens */
     --background-dark: var(--bg);
     --secondary-color: var(--bg-soft);
     --text-color: var(--text);
@@ -50,8 +50,13 @@ body {
     font-family: "Cairo", system-ui, sans-serif;
 }
 
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
 /* ============================================================
-   LAYER 1 — LAYOUT (Sidebar + Toggle + Submenu)
+   LAYOUT — Sidebar + Toggle + Overlay + Main Content
 ============================================================ */
 
 /* Sidebar container */
@@ -207,10 +212,7 @@ body {
     }
 }
 
-/* ============================================
-   Overlay
-============================================ */
-
+/* Overlay */
 .overlay {
     position: fixed;
     inset: 0;
@@ -232,10 +234,7 @@ body {
     }
 }
 
-/* ============================================
-   Header
-============================================ */
-
+/* Header */
 .header {
     position: sticky;
     top: 0;
@@ -317,32 +316,24 @@ body {
     }
 }
 
-/* ============================================================
-   LAYER 1 — LAYOUT (Main Content)
-   Defines page spacing and relation to sidebar
-============================================================ */
-
-/* Desktop layout */
+/* Main Content */
 .main-content {
     margin-right: 240px;
     padding: 20px;
     transition: 0.25s ease;
 }
 
-/* Mobile layout */
 @media (max-width: 768px) {
     .main-content {
         margin-right: 0;
-        padding-top: 0px;
+        padding-top: 0;
     }
 }
 
 /* ============================================================
-   COMPONENTS — CARDS SYSTEM
-   Reusable card blocks for dashboards and pages
+   CARDS SYSTEM
 ============================================================ */
 
-/* Base card */
 .card {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -356,7 +347,6 @@ body {
     background: #2e2e2e;
 }
 
-/* Titles & subtitles */
 .card-title {
     font-size: 16px;
     font-weight: 600;
@@ -370,13 +360,11 @@ body {
     margin-bottom: 14px;
 }
 
-/* Content */
 .card-content {
     font-size: 14px;
     color: var(--text);
 }
 
-/* Rows inside cards */
 .card-row {
     display: flex;
     justify-content: space-between;
@@ -388,7 +376,6 @@ body {
     margin-bottom: 0;
 }
 
-/* Numbers */
 .card-number {
     font-size: 20px;
     font-weight: 700;
@@ -400,7 +387,6 @@ body {
     font-weight: 600;
 }
 
-/* Grid layout for cards */
 .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -408,7 +394,7 @@ body {
 }
 
 /* ============================================================
-   UIE BUTTONS — PREMIUM STYLE (ABD SIGNATURE)
+   UIE BUTTONS — PREMIUM STYLE
 ============================================================ */
 
 .uie-btn {
@@ -431,15 +417,13 @@ body {
 
     background: var(--bg-card);
     color: var(--text);
-
-    /* ⭐ الإضافة الجديدة */
     text-decoration: none;
 }
 
-/* PRIMARY — Abd Signature */
+/* PRIMARY */
 .uie-btn.primary {
     background: linear-gradient(135deg, var(--accent), #4a8ad4);
-    color: white;
+    color: #fff;
     border: none;
     box-shadow: 0 3px 10px rgba(0,0,0,0.25);
 }
@@ -466,7 +450,7 @@ body {
 /* DANGER */
 .uie-btn.danger {
     background: linear-gradient(135deg, #b84a4a, #d65c5c);
-    color: white;
+    color: #fff;
     border: none;
     box-shadow: 0 3px 10px rgba(0,0,0,0.25);
 }
@@ -485,26 +469,25 @@ body {
 
 .uie-btn.outline:hover {
     background: var(--accent);
-    color: white;
+    color: #fff;
 }
 
-/* SMALL */
+/* Sizes */
 .uie-btn.small {
     padding: 6px 12px;
     font-size: 13px;
     border-radius: 8px;
 }
 
-/* LARGE */
 .uie-btn.large {
     padding: 14px 22px;
     font-size: 15px;
     border-radius: 12px;
 }
 
-/* ============================================
-   Tables System
-============================================ */
+/* ============================================================
+   TABLES SYSTEM
+============================================================ */
 
 .table-wrapper {
     background: var(--bg-card);
@@ -550,51 +533,11 @@ tr:hover td {
     color: var(--text-soft);
 }
 
-/* Mobile Tables */
-
-@media (max-width: 600px) {
-    table,
-    thead,
-    tbody,
-    th,
-    td,
-    tr {
-        display: block;
-    }
-
-    thead {
-        display: none;
-    }
-
-    tr {
-        margin-bottom: 12px;
-        background: var(--bg-card);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 10px;
-    }
-
-    td {
-        border: none;
-        padding: 6px 0;
-        display: flex;
-        justify-content: space-between;
-        color: var(--text);
-    }
-
-    td::before {
-        content: attr(data-label);
-        color: var(--text-soft);
-        font-size: 13px;
-    }
-}
 
 /* ============================================================
-   COMPONENTS — FORMS SYSTEM
-   Inputs, labels, groups, validation messages
+   FORMS SYSTEM
 ============================================================ */
 
-/* Form group wrapper */
 .form-group {
     display: flex;
     flex-direction: column;
@@ -602,13 +545,11 @@ tr:hover td {
     margin-bottom: 16px;
 }
 
-/* Labels */
 .form-group label {
     font-size: 14px;
     color: var(--text-soft);
 }
 
-/* Base input */
 input[type="text"],
 input[type="number"],
 input[type="email"],
@@ -627,7 +568,6 @@ textarea {
     transition: 0.2s ease;
 }
 
-/* Focus */
 input:focus,
 select:focus,
 textarea:focus {
@@ -636,7 +576,6 @@ textarea:focus {
     outline: none;
 }
 
-/* Disabled */
 input:disabled,
 select:disabled,
 textarea:disabled {
@@ -644,20 +583,17 @@ textarea:disabled {
     cursor: not-allowed;
 }
 
-/* Textarea */
 textarea {
     min-height: 90px;
     resize: vertical;
 }
 
-/* Validation message */
 .form-error {
     font-size: 13px;
     color: #dc3545;
     margin-top: -4px;
 }
 
-/* Inline form rows */
 .form-row {
     display: flex;
     gap: 16px;
@@ -667,16 +603,15 @@ textarea {
     flex: 1;
 }
 
-/* Mobile behavior */
 @media (max-width: 768px) {
     .form-row {
         flex-direction: column;
     }
 }
 
-/* ============================================
-   Spacing System
-============================================ */
+/* ============================================================
+   SPACING SYSTEM
+============================================================ */
 
 .space-xs { margin-bottom: 6px; }
 .space-sm { margin-bottom: 12px; }
@@ -690,9 +625,9 @@ textarea {
 .p-lg { padding: 26px; }
 .p-xl { padding: 40px; }
 
-/* ============================================
-   Icons System
-============================================ */
+/* ============================================================
+   ICONS SYSTEM
+============================================================ */
 
 .icon {
     font-size: 18px;
@@ -707,9 +642,9 @@ textarea {
 .icon-lg { font-size: 22px; }
 .icon-sm { font-size: 14px; }
 
-/* ============================================
-   Alerts & Toasts
-============================================ */
+/* ============================================================
+   ALERTS & TOASTS
+============================================================ */
 
 .alert {
     padding: 12px 16px;
@@ -757,9 +692,9 @@ textarea {
     transform: translateY(0);
 }
 
-/* ============================================
-   Smart Collapse (Slide + Lift)
-============================================ */
+/* ============================================================
+   UIE SMART COLLAPSE — CALM PRO UNIFIED
+============================================================ */
 
 .smart-collapse {
     margin-top: 20px;
@@ -770,15 +705,18 @@ textarea {
     border: 1px solid var(--border);
     padding: 16px;
     border-radius: 12px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: background 0.25s ease, transform 0.25s ease;
 }
 
 .smart-collapse-header:hover {
     background: var(--bg-soft);
+    transform: translateY(-1px);
 }
 
 .smart-collapse-title {
@@ -790,22 +728,28 @@ textarea {
     font-size: 22px;
     font-weight: bold;
     color: var(--accent);
-    transition: 0.25s ease;
+    transition: transform 0.35s ease;
+}
+
+.smart-collapse-header.open .smart-collapse-toggle {
+    transform: rotate(45deg);
 }
 
 .smart-collapse-body {
     max-height: 0;
     overflow: hidden;
+
     opacity: 0;
     transform: translateY(10px);
+
     transition:
         max-height 0.45s cubic-bezier(0.25, 0.8, 0.25, 1),
-        transform 0.35s ease,
-        opacity 0.35s.ease;
+        opacity 0.35s ease,
+        transform 0.35s ease;
 }
 
 .smart-collapse-body.open {
-    max-height: 600px;
+    max-height: 1000px;
     opacity: 1;
     transform: translateY(0);
 }
@@ -816,9 +760,9 @@ textarea {
     padding: 16px;
 }
 
-/* ============================================
-   Smart KPI — One Line Intelligent Cards (Flex)
-============================================ */
+/* ============================================================
+   SMART LINE KPI — ONE LINE CARDS
+============================================================ */
 
 .smart-line-list {
     display: flex;
@@ -890,7 +834,6 @@ textarea {
 }
 
 /* Colors */
-
 .smart-green { border-color: #2e7d32; }
 .smart-green .smart-line-side { background: #2e7d32; }
 .smart-dot-green { background: #4caf50; }
@@ -915,13 +858,11 @@ textarea {
 }
 
 /* ============================================================
-   RESPONSIVE — CONSOLIDATED MOBILE LAYER (SAFE MODE)
-   All mobile overrides merged without changing behavior
+   RESPONSIVE — CONSOLIDATED MOBILE LAYER
 ============================================================ */
 
 @media (max-width: 768px) {
 
-    /* Main Content */
     .main-content {
         padding: 14px !important;
         margin-right: 0 !important;
@@ -934,7 +875,6 @@ textarea {
         margin-bottom: 14px !important;
     }
 
-    /* Cards Grid */
     .card-grid,
     .cards-grid,
     .stats-grid {
@@ -956,7 +896,6 @@ textarea {
         font-size: 18px !important;
     }
 
-    /* Smart Line */
     .smart-line {
         padding: 10px 12px;
     }
@@ -969,7 +908,6 @@ textarea {
         font-size: 16px;
     }
 
-    /* Collapse */
     .collapsible-header,
     .smart-collapse-header {
         padding: 12px !important;
@@ -980,12 +918,10 @@ textarea {
         padding: 12px !important;
     }
 
-    /* Dashboard Table Limit */
     .dashboard-table-limit tbody tr:nth-child(n+4) {
         display: none;
     }
 
-    /* Buttons */
     .btn-more,
     .btn-primary.btn-lg {
         width: 100% !important;
@@ -995,7 +931,6 @@ textarea {
         margin-top: 10px !important;
     }
 
-    /* Sidebar Adjustments */
     .menu-arrow {
         display: none !important;
     }
@@ -1054,32 +989,28 @@ textarea {
         margin-top: 0 !important;
     }
 }
+
 /* ============================================================
-   FORCE DESKTOP LAYOUT ON MOBILE — PURCHASE ORDER EDIT PAGE
+   FORCE DESKTOP LAYOUT ON MOBILE — PURCHASE ORDER EDIT
 ============================================================ */
 
-/* إجبار الشبكة على البقاء عمودين حتى على الموبايل */
 @media (max-width: 768px) {
     .po-edit-grid {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) !important;
     }
 
-    /* بطاقة العناصر تبقى ممتدة على العمودين */
     .po-edit-grid .card-items {
         grid-column: 1 / -1 !important;
     }
 }
 
-/* بطاقة العناصر فقط تعمل Scroll داخلي */
 .card-items .items-list {
     max-height: 400px;
     overflow-y: auto;
 }
 
-/* Smart Blocks تصير Full Width على الموبايل */
 @media (max-width: 768px) {
     .smart-block {
         width: 100%;
     }
 }
-

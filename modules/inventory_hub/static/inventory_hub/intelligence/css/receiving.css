@@ -1,0 +1,180 @@
+/* ============================================================
+   RECEIVING — UIE NATIVE WRAPPER (MATCHING FORECAST STYLE)
+============================================================ */
+
+#receiving-section {
+    direction: rtl;
+    font-family: "Tajawal", sans-serif;
+    color: #f2f2f2;
+    padding-bottom: 40px;
+}
+
+/* ============================================================
+   FILTER GRID
+============================================================ */
+
+.int-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.int-field {
+    position: relative;
+}
+
+.int-field label {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.int-input {
+    width: 100%;
+    padding: 10px 12px;
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.int-input:focus {
+    border-color: #4fc3f7;
+    outline: none;
+}
+
+/* ============================================================
+   BUTTON
+============================================================ */
+
+.int-btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: #4fc3f7;
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.int-btn-primary:hover {
+    background: #81d4fa;
+}
+
+/* ============================================================
+   SMART SEARCH — EXACT MATCH TO FORECAST
+============================================================ */
+
+.smart-results {
+    position: absolute;
+    top: 42px;
+    left: 0;
+    right: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 6px 0;
+    z-index: 99999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.smart-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.smart-item:hover,
+.smart-item.active {
+    background: #2c2c2c;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ============================================================
+   KPI GRID — MATCH FORECAST
+============================================================ */
+
+.int-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.kpi-card {
+    background: #1f1f1f;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    text-align: center;
+}
+
+.kpi-label {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 6px;
+}
+
+.kpi-value {
+    font-size: 20px;
+    font-weight: bold;
+    color: #4fc3f7;
+}
+
+/* ============================================================
+   TABLE — MATCH FORECAST
+============================================================ */
+
+.int-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #333;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.int-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.int-table th {
+    background: #222;
+    color: #fff;
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    white-space: nowrap;
+}
+
+.int-table td {
+    padding: 10px;
+    border-bottom: 1px solid #2a2a2a;
+    white-space: nowrap;
+    color: #b5b5b5;
+    text-align: center;
+}
+
+.int-table tr:hover td {
+    background: #2a2a2a;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 768px) {
+    .int-kpis {
+        grid-template-columns: 1fr 1fr;
+    }
+}

@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "sector": "wholesale",
+    "version": "1.0.0",
+    "description": "Knowledge graph for wholesale distributors, bulk suppliers, warehouses, and B2B trading.",
+    "description_ar": "موسوعة قطاع الجملة: الموزعون، مورّدو الجملة، المستودعات، وتجارة الشركات B2B."
+  },
+
+  "keywords": [
+    "wholesale",
+    "distributor",
+    "supplier",
+    "bulk",
+    "b2b",
+    "warehouse",
+    "trading",
+    "جملة",
+    "توزيع",
+    "توريد",
+    "مستودعات",
+    "موزع",
+    "تجارة"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "food_wholesale", "label": "Food Wholesale", "label_ar": "جملة مواد غذائية" },
+    { "value": "electronics_wholesale", "label": "Electronics Wholesale", "label_ar": "جملة إلكترونيات" },
+    { "value": "clothing_wholesale", "label": "Clothing Wholesale", "label_ar": "جملة ألبسة" },
+    { "value": "household_wholesale", "label": "Household Wholesale", "label_ar": "جملة أدوات منزلية" },
+    { "value": "industrial_supplies", "label": "Industrial Supplies", "label_ar": "مستلزمات صناعية" },
+    { "value": "raw_materials", "label": "Raw Materials", "label_ar": "مواد أولية" },
+    { "value": "general_wholesale", "label": "General Wholesale", "label_ar": "جملة عامة" }
+  ],
+
+  "fields": [
+    { "name": "company_name", "label": "اسم الشركة", "label_ar": "اسم الشركة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع الجملة", "label_ar": "نوع الجملة", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "product_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text", "group": "product" },
+    { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "text", "group": "product" },
+    { "name": "unit_price", "label": "سعر الوحدة", "label_ar": "سعر الوحدة", "type": "number", "group": "product" },
+    { "name": "min_order_qty", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number", "group": "product" },
+
+    {
+      "name": "stock_movements",
+      "label": "حركات المخزون",
+      "label_ar": "حركات المخزون",
+      "type": "table",
+      "group": "inventory",
+      "columns": [
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        {
+          "name": "movement_type",
+          "label": "النوع",
+          "label_ar": "النوع",
+          "type": "select",
+          "options": ["وارد", "صادر"]
+        },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+      ]
+    },
+
+    { "name": "client_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "client" },
+    { "name": "client_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "client" },
+
+    {
+      "name": "order_items",
+      "label": "الأصناف المطلوبة",
+      "label_ar": "الأصناف المطلوبة",
+      "type": "table",
+      "group": "order",
+      "columns": [
+        { "name": "item_name", "label": "الصنف", "label_ar": "الصنف", "type": "text" },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" },
+        { "name": "unit_price", "label": "سعر الوحدة", "label_ar": "سعر الوحدة", "type": "number" },
+        {
+          "name": "total",
+          "label": "الإجمالي",
+          "label_ar": "الإجمالي",
+          "type": "number",
+          "formula": "quantity * unit_price"
+        }
+      ]
+    },
+
+    { "name": "total_amount", "label": "الإجمالي النهائي", "label_ar": "الإجمالي النهائي", "type": "number", "group": "payment" },
+    {
+      "name": "payment_method",
+      "label": "طريقة الدفع",
+      "label_ar": "طريقة الدفع",
+      "type": "select",
+      "options": ["نقدًا", "تحويل", "شيك"],
+      "group": "payment"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    {
+      "name": "supply_type",
+      "label": "نوع التوريد",
+      "label_ar": "نوع التوريد",
+      "type": "select",
+      "options": [
+        "مواد غذائية",
+        "إلكترونيات",
+        "ألبسة",
+        "أدوات منزلية",
+        "مستلزمات صناعية",
+        "مواد أولية",
+        "توريد عام"
+      ]
+    },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "wholesale",
+    "color": "#6d4c41",
+    "icons": {
+      "general": "warehouse",
+      "product": "box",
+      "inventory": "boxes",
+      "client": "user",
+      "order": "cart",
+      "payment": "credit-card",
+      "meta": "note"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "product": "المنتج",
+      "inventory": "المخزون",
+      "client": "العميل",
+      "order": "الطلب",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "top_products": true,
+    "top_clients": true,
+    "inventory_movements": true,
+    "daily_sales": true,
+    "supplier_performance": true
+  },
+
+  "workflows": {
+    "wholesale_flow": [
+      "استلام البضاعة",
+      "تسجيل المخزون",
+      "استلام الطلب",
+      "تحضير الطلب",
+      "تسليم الطلب",
+      "الفوترة"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "food_wholesale": ["general", "product", "inventory", "client", "order", "payment", "meta"],
+      "electronics_wholesale": ["general", "product", "inventory", "client", "order", "payment", "meta"],
+      "clothing_wholesale": ["general", "product", "inventory", "client", "order", "payment", "meta"],
+      "household_wholesale": ["general", "product", "inventory", "client", "order", "payment", "meta"],
+      "industrial_supplies": ["general", "product", "inventory", "client", "order", "payment", "meta"],
+      "raw_materials": ["general", "product", "inventory", "client", "order", "payment", "meta"],
+      "general_wholesale": ["general", "product", "inventory", "client", "order", "payment", "meta"]
+    }
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "agriculture": {
+    "code": "agriculture",
+    "file": "sectors/agriculture.kg.json",
+    "supplier_file": "suppliers_sectors/agriculture.kg.json",
+    "name_ar": "الزراعة",
+    "name_en": "Agriculture",
+    "icon": "wheat",
+    "color": "#558b2f",
+    "enabled": true
+  },
+
+  "automotive": {
+    "code": "automotive",
+    "file": "sectors/automotive.kg.json",
+    "supplier_file": "suppliers_sectors/automotive.kg.json",
+    "name_ar": "السيارات",
+    "name_en": "Automotive",
+    "icon": "car",
+    "color": "#1565c0",
+    "enabled": true
+  },
+
+  "beauty": {
+    "code": "beauty",
+    "file": "sectors/beauty.kg.json",
+    "supplier_file": "suppliers_sectors/beauty.kg.json",
+    "name_ar": "التجميل",
+    "name_en": "Beauty",
+    "icon": "spa",
+    "color": "#d81b60",
+    "enabled": true
+  },
+
+  "cold_storage": {
+    "code": "cold_storage",
+    "file": "sectors/cold_storage.kg.json",
+    "supplier_file": "suppliers_sectors/cold_storage.kg.json",
+    "name_ar": "التخزين البارد",
+    "name_en": "Cold Storage",
+    "icon": "ac_unit",
+    "color": "#00acc1",
+    "enabled": true
+  },
+
+  "community": {
+    "code": "community",
+    "file": "sectors/community.kg.json",
+    "supplier_file": "suppliers_sectors/community.kg.json",
+    "name_ar": "المجتمع",
+    "name_en": "Community",
+    "icon": "groups",
+    "color": "#8e24aa",
+    "enabled": true
+  },
+
+  "construction": {
+    "code": "construction",
+    "file": "sectors/construction.kg.json",
+    "supplier_file": "suppliers_sectors/construction.kg.json",
+    "name_ar": "البناء",
+    "name_en": "Construction",
+    "icon": "construction",
+    "color": "#6d4c41",
+    "enabled": true
+  },
+
+  "education": {
+    "code": "education",
+    "file": "sectors/education.kg.json",
+    "supplier_file": "suppliers_sectors/education.kg.json",
+    "name_ar": "التعليم",
+    "name_en": "Education",
+    "icon": "school",
+    "color": "#283593",
+    "enabled": true
+  },
+
+  "electronics": {
+    "code": "electronics",
+    "file": "sectors/electronics.kg.json",
+    "supplier_file": "suppliers_sectors/electronics.kg.json",
+    "name_ar": "الإلكترونيات",
+    "name_en": "Electronics",
+    "icon": "memory",
+    "color": "#3949ab",
+    "enabled": true
+  },
+
+  "energy": {
+    "code": "energy",
+    "file": "sectors/energy.kg.json",
+    "supplier_file": "suppliers_sectors/energy.kg.json",
+    "name_ar": "الطاقة",
+    "name_en": "Energy",
+    "icon": "bolt",
+    "color": "#fbc02d",
+    "enabled": true
+  },
+
+  "entertainment": {
+    "code": "entertainment",
+    "file": "sectors/entertainment.kg.json",
+    "supplier_file": "suppliers_sectors/entertainment.kg.json",
+    "name_ar": "الترفيه",
+    "name_en": "Entertainment",
+    "icon": "celebration",
+    "color": "#8e24aa",
+    "enabled": true
+  },
+
+  "finance": {
+    "code": "finance",
+    "file": "sectors/finance.kg.json",
+    "supplier_file": "suppliers_sectors/finance.kg.json",
+    "name_ar": "المالية",
+    "name_en": "Finance",
+    "icon": "account_balance",
+    "color": "#1e88e5",
+    "enabled": true
+  },
+
+  "government": {
+    "code": "government",
+    "file": "sectors/government.kg.json",
+    "supplier_file": "suppliers_sectors/government.kg.json",
+    "name_ar": "الحكومة",
+    "name_en": "Government",
+    "icon": "gavel",
+    "color": "#5d4037",
+    "enabled": true
+  },
+
+  "healthcare": {
+    "code": "healthcare",
+    "file": "sectors/healthcare.kg.json",
+    "supplier_file": "suppliers_sectors/healthcare.kg.json",
+    "name_ar": "الرعاية الصحية",
+    "name_en": "Healthcare",
+    "icon": "stethoscope",
+    "color": "#00838f",
+    "enabled": true
+  },
+
+  "hospitality": {
+    "code": "hospitality",
+    "file": "sectors/hospitality.kg.json",
+    "supplier_file": "suppliers_sectors/hospitality.kg.json",
+    "name_ar": "الضيافة",
+    "name_en": "Hospitality",
+    "icon": "hotel",
+    "color": "#6a1b9a",
+    "enabled": true
+  },
+
+  "insurance": {
+    "code": "insurance",
+    "file": "sectors/insurance.kg.json",
+    "supplier_file": "suppliers_sectors/insurance.kg.json",
+    "name_ar": "التأمين",
+    "name_en": "Insurance",
+    "icon": "shield",
+    "color": "#00897b",
+    "enabled": true
+  },
+
+  "logistics": {
+    "code": "logistics",
+    "file": "sectors/logistics.kg.json",
+    "supplier_file": "suppliers_sectors/logistics.kg.json",
+    "name_ar": "اللوجستيات",
+    "name_en": "Logistics",
+    "icon": "local_shipping",
+    "color": "#5e35b1",
+    "enabled": true
+  },
+
+  "manufacturing": {
+    "code": "manufacturing",
+    "file": "sectors/manufacturing.kg.json",
+    "supplier_file": "suppliers_sectors/manufacturing.kg.json",
+    "name_ar": "التصنيع",
+    "name_en": "Manufacturing",
+    "icon": "factory",
+    "color": "#424242",
+    "enabled": true
+  },
+
+  "media": {
+    "code": "media",
+    "file": "sectors/media.kg.json",
+    "supplier_file": "suppliers_sectors/media.kg.json",
+    "name_ar": "الإعلام",
+    "name_en": "Media",
+    "icon": "mic",
+    "color": "#c62828",
+    "enabled": true
+  },
+
+  "medical": {
+    "code": "medical",
+    "file": "sectors/medical.kg.json",
+    "supplier_file": "suppliers_sectors/medical.kg.json",
+    "name_ar": "الطبي",
+    "name_en": "Medical",
+    "icon": "healing",
+    "color": "#0097a7",
+    "enabled": true
+  },
+
+  "mining": {
+    "code": "mining",
+    "file": "sectors/mining.kg.json",
+    "supplier_file": "suppliers_sectors/mining.kg.json",
+    "name_ar": "التعدين",
+    "name_en": "Mining",
+    "icon": "terrain",
+    "color": "#5d4037",
+    "enabled": true
+  },
+
+  "nonprofit": {
+    "code": "nonprofit",
+    "file": "sectors/nonprofit.kg.json",
+    "supplier_file": "suppliers_sectors/nonprofit.kg.json",
+    "name_ar": "المنظمات غير الربحية",
+    "name_en": "Nonprofit",
+    "icon": "volunteer_activism",
+    "color": "#8e24aa",
+    "enabled": true
+  },
+
+  "pharmacy": {
+    "code": "pharmacy",
+    "file": "sectors/pharmacy.kg.json",
+    "supplier_file": "suppliers_sectors/pharmacy.kg.json",
+    "name_ar": "الصيدلة",
+    "name_en": "Pharmacy",
+    "icon": "medication",
+    "color": "#00acc1",
+    "enabled": true
+  },
+
+  "professional": {
+    "code": "professional",
+    "file": "sectors/professional.kg.json",
+    "supplier_file": "suppliers_sectors/professional.kg.json",
+    "name_ar": "الخدمات المهنية",
+    "name_en": "Professional Services",
+    "icon": "work",
+    "color": "#6d4c41",
+    "enabled": true
+  },
+
+  "real_estate": {
+    "code": "real_estate",
+    "file": "sectors/real_estate.kg.json",
+    "supplier_file": "suppliers_sectors/real_estate.kg.json",
+    "name_ar": "العقارات",
+    "name_en": "Real Estate",
+    "icon": "home",
+    "color": "#8d6e63",
+    "enabled": true
+  },
+
+  "restaurant": {
+    "code": "restaurant",
+    "file": "sectors/restaurant.kg.json",
+    "supplier_file": "suppliers_sectors/restaurant.kg.json",
+    "name_ar": "المطاعم",
+    "name_en": "Restaurant",
+    "icon": "restaurant",
+    "color": "#d84315",
+    "enabled": true
+  },
+
+  "retail": {
+    "code": "retail",
+    "file": "sectors/retail.kg.json",
+    "supplier_file": "suppliers_sectors/retail.kg.json",
+    "name_ar": "التجزئة",
+    "name_en": "Retail",
+    "icon": "store",
+    "color": "#ef6c00",
+    "enabled": true
+  },
+
+  "services": {
+    "code": "services",
+    "file": "sectors/services.kg.json",
+    "supplier_file": "suppliers_sectors/services.kg.json",
+    "name_ar": "الخدمات",
+    "name_en": "Services",
+    "icon": "handyman",
+    "color": "#7cb342",
+    "enabled": true
+  },
+
+  "sports": {
+    "code": "sports",
+    "file": "sectors/sports.kg.json",
+    "supplier_file": "suppliers_sectors/sports.kg.json",
+    "name_ar": "الرياضة",
+    "name_en": "Sports",
+    "icon": "sports_soccer",
+    "color": "#2e7d32",
+    "enabled": true
+  },
+
+  "tech": {
+    "code": "tech",
+    "file": "sectors/tech.kg.json",
+    "supplier_file": "suppliers_sectors/tech.kg.json",
+    "name_ar": "التكنولوجيا",
+    "name_en": "Technology",
+    "icon": "computer",
+    "color": "#1976d2",
+    "enabled": true
+  },
+
+  "telecom": {
+    "code": "telecom",
+    "file": "sectors/telecom.kg.json",
+    "supplier_file": "suppliers_sectors/telecom.kg.json",
+    "name_ar": "الاتصالات",
+    "name_en": "Telecommunications",
+    "icon": "wifi",
+    "color": "#0288d1",
+    "enabled": true
+  },
+
+  "tourism": {
+    "code": "tourism",
+    "file": "sectors/tourism.kg.json",
+    "supplier_file": "suppliers_sectors/tourism.kg.json",
+    "name_ar": "السياحة",
+    "name_en": "Tourism",
+    "icon": "flight",
+    "color": "#00897b",
+    "enabled": true
+  },
+
+  "trade": {
+    "code": "trade",
+    "file": "sectors/trade.kg.json",
+    "supplier_file": "suppliers_sectors/trade.kg.json",
+    "name_ar": "التجارة",
+    "name_en": "Trade",
+    "icon": "shopping_cart",
+    "color": "#6d4c41",
+    "enabled": true
+  },
+
+  "transport_public": {
+    "code": "transport_public",
+    "file": "sectors/transport_public.kg.json",
+    "supplier_file": "suppliers_sectors/transport_public.kg.json",
+    "name_ar": "النقل العام",
+    "name_en": "Public Transport",
+    "icon": "directions_bus",
+    "color": "#455a64",
+    "enabled": true
+  },
+  
+  "water_filters": {
+    "code": "water_filters",
+    "file": "sectors/water_filters.kg.json",
+    "supplier_file": "suppliers_sectors/water_filters.kg.json",
+    "name_ar": "فلاتر المياه",
+    "name_en": "Water Filters",
+    "icon": "water_drop",
+    "color": "#2196f3",
+    "enabled": true
+  },
+
+  "wholesale": {
+    "code": "wholesale",
+    "file": "sectors/wholesale.kg.json",
+    "supplier_file": "suppliers_sectors/wholesale.kg.json",
+    "name_ar": "الجملة",
+    "name_en": "Wholesale",
+    "icon": "warehouse",
+    "color": "#8d6e63",
+    "enabled": true
+  }
+}

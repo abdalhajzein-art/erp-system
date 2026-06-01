@@ -10,8 +10,13 @@
 
 <div class="welcome-center">
 
-    <h1 class="welcome-title">مرحبًا {{ session['user_name'] }} 👋</h1>
-    <p class="welcome-subtitle">نتمنى لك يومًا مليئًا بالإنتاجية</p>
+    <h1 class="welcome-title">
+        مرحبًا {{ session['user_name'] }} 👋
+    </h1>
+
+    <p class="welcome-subtitle">
+        نتمنى لك يومًا مليئًا بالإنتاجية
+    </p>
 
     <!-- WRAPPER + LENS -->
     <div class="dynamic-lens-wrapper">
@@ -30,20 +35,20 @@
             </div>
 
             <div class="lens-item">
-                🕒 {{ last_activity }}
+                🕒 آخر نشاط: {{ last_activity }}
             </div>
 
         </div>
     </div>
 
-    <!-- الزر تحت العدسة -->
+    <!-- CTA Button -->
     <a href="/dashboard" class="uie-btn primary" style="margin-top: 25px;">
         ابدأ يومك
     </a>
 
 </div>
 
-<!-- سكربت التبديل بين المحتويات -->
+<!-- Lens Rotation Script -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const items = document.querySelectorAll(".lens-item");

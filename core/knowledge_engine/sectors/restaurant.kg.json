@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "sector": "restaurant",
+    "version": "1.0.0",
+    "description": "Knowledge graph for restaurants, cafés, bakeries, kitchens, and food service businesses.",
+    "description_ar": "موسوعة قطاع المطاعم: المطاعم، المقاهي، المخابز، المطابخ، وخدمات الطعام."
+  },
+
+  "sub_sectors": [
+    { "value": "restaurant", "label": "Restaurant", "label_ar": "مطعم" },
+    { "value": "fast_food", "label": "Fast Food", "label_ar": "وجبات سريعة" },
+    { "value": "cafe", "label": "Café", "label_ar": "مقهى" },
+    { "value": "bakery", "label": "Bakery", "label_ar": "مخبز" },
+    { "value": "sweet_shop", "label": "Sweet Shop", "label_ar": "محل حلويات" },
+    { "value": "juice_bar", "label": "Juice Bar", "label_ar": "عصائر" },
+    { "value": "food_truck", "label": "Food Truck", "label_ar": "عربة طعام" },
+    { "value": "catering", "label": "Catering", "label_ar": "تموين غذائي" },
+    { "value": "cloud_kitchen", "label": "Cloud Kitchen", "label_ar": "مطبخ سحابي" }
+  ],
+
+  "menu_categories": [
+    { "value": "main_dishes", "label": "Main Dishes", "label_ar": "الأطباق الرئيسية" },
+    { "value": "appetizers", "label": "Appetizers", "label_ar": "المقبلات" },
+    { "value": "salads", "label": "Salads", "label_ar": "السلطات" },
+    { "value": "sandwiches", "label": "Sandwiches", "label_ar": "السندويشات" },
+    { "value": "burgers", "label": "Burgers", "label_ar": "البرغر" },
+    { "value": "pizza", "label": "Pizza", "label_ar": "البيتزا" },
+    { "value": "pasta", "label": "Pasta", "label_ar": "المعكرونة" },
+    { "value": "grills", "label": "Grills", "label_ar": "المشاوي" },
+    { "value": "seafood", "label": "Seafood", "label_ar": "المأكولات البحرية" },
+    { "value": "desserts", "label": "Desserts", "label_ar": "الحلويات" },
+    { "value": "drinks", "label": "Drinks", "label_ar": "المشروبات" },
+    { "value": "hot_drinks", "label": "Hot Drinks", "label_ar": "مشروبات ساخنة" },
+    { "value": "cold_drinks", "label": "Cold Drinks", "label_ar": "مشروبات باردة" },
+    { "value": "fresh_juices", "label": "Fresh Juices", "label_ar": "عصائر طازجة" },
+    { "value": "cocktails", "label": "Cocktails", "label_ar": "كوكتيلات" },
+    { "value": "ice_cream", "label": "Ice Cream", "label_ar": "بوظة" }
+  ],
+
+  "order_types": [
+    { "value": "dine_in", "label": "Dine In", "label_ar": "داخل المطعم" },
+    { "value": "takeaway", "label": "Takeaway", "label_ar": "سفري" },
+    { "value": "delivery", "label": "Delivery", "label_ar": "توصيل" },
+    { "value": "drive_thru", "label": "Drive Thru", "label_ar": "درايف ثرو" },
+    { "value": "online_order", "label": "Online Order", "label_ar": "طلب إلكتروني" }
+  ],
+
+  "kitchen_stations": [
+    { "value": "hot_kitchen", "label": "Hot Kitchen", "label_ar": "المطبخ الساخن" },
+    { "value": "cold_kitchen", "label": "Cold Kitchen", "label_ar": "المطبخ البارد" },
+    { "value": "grill", "label": "Grill", "label_ar": "الشواية" },
+    { "value": "fryer", "label": "Fryer", "label_ar": "القلاية" },
+    { "value": "pastry", "label": "Pastry", "label_ar": "المعجنات" },
+    { "value": "pizza_station", "label": "Pizza Station", "label_ar": "قسم البيتزا" },
+    { "value": "barista", "label": "Barista", "label_ar": "الباريستا" },
+    { "value": "juice_station", "label": "Juice Station", "label_ar": "قسم العصائر" }
+  ],
+
+  "fields": [
+    { "name": "branch_name", "label": "اسم الفرع", "label_ar": "اسم الفرع", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع النشاط", "label_ar": "نوع النشاط", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "table_number", "label": "رقم الطاولة", "label_ar": "رقم الطاولة", "type": "text", "group": "dine_in" },
+    { "name": "guest_count", "label": "عدد الضيوف", "label_ar": "عدد الضيوف", "type": "number", "group": "dine_in" },
+
+    { "name": "order_type", "label": "نوع الطلب", "label_ar": "نوع الطلب", "type": "select", "options_ref": "order_types", "group": "order" },
+    { "name": "order_source", "label": "مصدر الطلب", "label_ar": "مصدر الطلب", "type": "select", "options": ["داخل المطعم", "هاتف", "واتساب", "تطبيق خارجي", "موقع إلكتروني"], "group": "order" },
+    { "name": "delivery_address", "label": "عنوان التوصيل", "label_ar": "عنوان التوصيل", "type": "textarea", "group": "delivery" },
+    { "name": "delivery_driver", "label": "اسم السائق", "label_ar": "اسم السائق", "type": "text", "group": "delivery" },
+    { "name": "delivery_time_estimate", "label": "الوقت المتوقع للتوصيل", "label_ar": "الوقت المتوقع للتوصيل", "type": "number", "group": "delivery" },
+
+    {
+      "name": "menu_items",
+      "label": "الأصناف المطلوبة",
+      "label_ar": "الأصناف المطلوبة",
+      "type": "table",
+      "group": "items",
+      "columns": [
+        { "name": "item_name", "label": "اسم الصنف", "label_ar": "اسم الصنف", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "menu_categories" },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" },
+        { "name": "unit_price", "label": "سعر الوحدة", "label_ar": "سعر الوحدة", "type": "number" },
+        { "name": "total_price", "label": "الإجمالي", "label_ar": "الإجمالي", "type": "number", "formula": "quantity * unit_price" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "text" }
+      ]
+    },
+
+    { "name": "kitchen_station", "label": "قسم التحضير", "label_ar": "قسم التحضير", "type": "select", "options_ref": "kitchen_stations", "group": "kitchen" },
+    { "name": "chef_name", "label": "اسم الطاهي", "label_ar": "اسم الطاهي", "type": "text", "group": "kitchen" },
+    { "name": "preparation_time", "label": "وقت التحضير (دقائق)", "label_ar": "وقت التحضير (دقائق)", "type": "number", "group": "kitchen" },
+
+    { "name": "payment_method", "label": "طريقة الدفع", "label_ar": "طريقة الدفع", "type": "select", "options": ["نقدًا", "بطاقة", "تحويل", "دفع إلكتروني"], "group": "payment" },
+    { "name": "discount", "label": "الخصم", "label_ar": "الخصم", "type": "number", "group": "payment" },
+    { "name": "service_charge", "label": "رسوم الخدمة", "label_ar": "رسوم الخدمة", "type": "number", "group": "payment" },
+    { "name": "tax", "label": "الضريبة", "label_ar": "الضريبة", "type": "number", "group": "payment" },
+    { "name": "total_amount", "label": "الإجمالي النهائي", "label_ar": "الإجمالي النهائي", "type": "number", "group": "payment" },
+
+    { "name": "customer_notes", "label": "ملاحظات العميل", "label_ar": "ملاحظات العميل", "type": "textarea", "group": "meta" },
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "ingredient_name", "label": "اسم المكوّن", "label_ar": "اسم المكوّن", "type": "text" },
+    { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options": ["خضار", "لحوم", "أجبان", "مشروبات", "مواد أولية", "بهارات", "مجمّدات"] },
+    { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options": ["كغ", "غ", "لتر", "قطعة", "علبة"] },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "storage_type", "label": "نوع التخزين", "label_ar": "نوع التخزين", "type": "select", "options": ["تبريد", "تجميد", "جاف"] }
+  ],
+
+  "ui": {
+    "theme": "restaurant",
+    "color": "#e53935",
+    "icons": {
+      "customer": "utensils",
+      "supplier": "truck",
+      "order": "receipt",
+      "kitchen": "fire",
+      "reports": "chart-pie"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "dine_in": "طلبات داخل المطعم",
+      "order": "تفاصيل الطلب",
+      "delivery": "التوصيل",
+      "items": "الأصناف",
+      "kitchen": "المطبخ",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "top_selling_items": true,
+    "sales_by_category": true,
+    "sales_by_order_type": true,
+    "delivery_performance": true,
+    "kitchen_load": true,
+    "daily_revenue": true,
+    "waste_report": true
+  },
+
+  "workflows": {
+    "order_flow": [
+      "استلام الطلب",
+      "قيد التحضير",
+      "جاهز للتقديم",
+      "جاهز للتوصيل",
+      "مسلّم"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_order_type": {
+      "dine_in": ["general", "dine_in", "items", "kitchen", "payment", "meta"],
+      "takeaway": ["general", "items", "kitchen", "payment", "meta"],
+      "delivery": ["general", "delivery", "items", "kitchen", "payment", "meta"]
+    }
+  }
+}

@@ -1,0 +1,124 @@
+<div id="demand-planning-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="dp-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="dp-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="dp-item-results" class="smart-results hidden"></div>
+        </div>
+
+        <!-- Period -->
+        <div class="uie-form-group">
+            <label>فترة التحليل (أيام)</label>
+            <select id="dp-period" class="uie-input">
+                <option value="30">30 يوم</option>
+                <option value="60">60 يوم</option>
+                <option value="90">90 يوم</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="dp-run" class="uie-btn primary" style="width: 100%;">
+            تشغيل تخطيط الطلب
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="dp-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">الطلب المتوقع للفترة</div>
+                <div class="uie-kpi-value" id="dp-forecast">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">المتاح حالياً</div>
+                <div class="uie-kpi-value" id="dp-available">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">المحجوز</div>
+                <div class="uie-kpi-value" id="dp-reserved">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">مخزون الأمان</div>
+                <div class="uie-kpi-value" id="dp-safety">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">نقطة إعادة الطلب (ROP)</div>
+                <div class="uie-kpi-value" id="dp-rop">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">الفجوة (Gap)</div>
+                <div class="uie-kpi-value" id="dp-gap">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">الكمية المقترحة للشراء</div>
+                <div class="uie-kpi-value" id="dp-suggested">0</div>
+            </div>
+
+        </div>
+
+        <!-- GRAPH -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">صورة عامة لتخطيط الطلب</h3>
+            <canvas id="dp-chart" height="120"></canvas>
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">التحليلات الذكية</h3>
+            <div id="dp-insights" class="insights-grid"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">البيانات التفصيلية</h3>
+            <div class="table-wrapper">
+                <table id="dp-table">
+                    <thead>
+                        <tr>
+                            <th>الصنف</th>
+                            <th>المستودع</th>
+                            <th>الطلب المتوقع</th>
+                            <th>المتاح</th>
+                            <th>المحجوز</th>
+                            <th>مخزون الأمان</th>
+                            <th>ROP</th>
+                            <th>الفجوة</th>
+                            <th>المقترح للشراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dp-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>

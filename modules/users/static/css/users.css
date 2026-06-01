@@ -1,0 +1,346 @@
+/* ============================================================
+   SMART LINE — تصميم السطر الرئيسي
+============================================================ */
+
+.smart-line {
+    display: grid;
+    grid-template-columns: 1fr 120px 1fr;
+    align-items: center;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.smart-line:hover {
+    background: var(--bg-card);
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+/* ============================================================
+   الأعمدة
+============================================================ */
+
+.col-name,
+.col-type,
+.col-phone {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.col-name {
+    font-weight: 700;
+}
+
+.col-type .type-label {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.col-phone span:last-child {
+    color: var(--text-soft);
+}
+
+/* ============================================================
+   DETAILS BOX — الصندوق المنسدل
+============================================================ */
+
+.customer-details-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    animation: fadeIn 0.25s ease;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);   /* تمييز ألطف */
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;           /* أكبر شوي */
+    font-size: 14px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border-soft); /* خط فاصل خفيف */
+}
+
+.detail-row:last-child {
+    border-bottom: none;       /* آخر واحد بدون خط */
+}
+
+/* ============================================================
+   ICON BUTTONS
+============================================================ */
+
+.details-icons {
+    display: flex;
+    flex-wrap: nowrap;        /* كلهم على نفس الصف */
+    gap: 10px;
+    margin-top: 16px;
+    overflow-x: auto;         /* لو زادوا، يصير Scroll أفقي */
+    padding-bottom: 4px;      /* مساحة صغيرة للتمرير */
+}
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;        /* أصغر وألطف */
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-size: 13px;          /* أخف */
+    white-space: nowrap;      /* ما يلف النص */
+}
+
+.icon-btn:hover {
+    background: var(--bg-card);
+    border-color: var(--accent);
+}
+
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+
+.empty-info {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-soft);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+/* زر إضافة المستخدم — نسخة مضبوطة */
+.uie-page-users .uie-btn.primary {
+    height: 40px;                 /* نفس ارتفاع خانة البحث */
+    padding: 0 14px;              /* حواف جانبية فقط */
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;          /* no-wrap */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+
+/* ============================================================
+   ENTER-AS MODAL — مودال اختيار الدور
+============================================================ */
+
+#enter-as-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.25s ease;
+}
+
+#enter-as-modal .uie-modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    width: 360px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    animation: scaleIn 0.25s ease;
+}
+
+/* HEADER */
+#enter-as-modal .uie-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+#enter-as-modal .uie-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+#enter-as-modal .uie-modal-close {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--text-soft);
+    transition: 0.2s ease;
+}
+
+#enter-as-modal .uie-modal-close:hover {
+    color: var(--accent);
+}
+
+/* BODY */
+#enter-as-modal .uie-modal-body {
+    margin-bottom: 18px;
+}
+
+#enter-as-modal .uie-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--text-soft);
+}
+
+#enter-as-modal select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+#enter-as-modal select:focus {
+    border-color: var(--accent);
+    background: var(--bg-card);
+}
+
+/* FOOTER */
+#enter-as-modal .uie-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+#enter-as-modal .uie-btn {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#enter-as-modal .uie-btn.primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+}
+
+#enter-as-modal .uie-btn.primary:hover {
+    opacity: 0.9;
+}
+
+#enter-as-modal .uie-btn {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+#enter-as-modal .uie-btn:hover {
+    background: var(--bg-card);
+    border-color: var(--accent);
+}
+
+.uie-page-users .uie-header {
+    margin-bottom: 24px;   /* زوّد الرقم حسب ما بدك */
+}
+
+/* ANIMATIONS */
+@keyframes scaleIn {
+    from { transform: scale(0.92); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+/* زر دخول كـ — نفس ستايل زر إضافة مستخدم */
+.uie-page-users .btn-enter-as {
+    height: 40px;                 /* نفس ارتفاع خانة البحث */
+    padding: 0 14px;              /* حواف جانبية فقط */
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;          /* أهم شي: يمنع السطرين */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.uie-page-users .btn-enter-as:hover {
+    background: var(--bg-card);
+    border-color: var(--accent);
+}
+
+/* ============================================================
+   ROLE BADGES — Official Pill Style
+============================================================ */
+
+.role-badge {
+    padding: 4px 12px;
+    border-radius: 999px;        /* كبسولة */
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    transition: 0.2s ease;
+}
+
+/* ألوان رسمية حسب الدور — Dark Mode Friendly */
+.role-owner        { background: #3b1f1f; color: #ffb3b3; border-color: #5a2a2a; }
+.role-gm           { background: #1f2a3b; color: #b3d1ff; border-color: #2a3e5a; }
+.role-sales        { background: #1f3b36; color: #b3fff0; border-color: #2a5a52; }
+.role-procurement  { background: #3b2f1f; color: #ffe0b3; border-color: #5a442a; }
+.role-warehouse    { background: #3b331f; color: #ffe9b3; border-color: #5a4c2a; }
+.role-accountant   { background: #1f3b21; color: #b3ffbf; border-color: #2a5a31; }
+.role-hr           { background: #2f1f3b; color: #e0b3ff; border-color: #442a5a; }
+.role-viewer       { background: #2b2b2b; color: #d0d0d0; border-color: #444; }
+
+/* ============================================================
+   ROLE BADGE HEARTBEAT — نبضة رسمية ناعمة
+============================================================ */
+
+@keyframes rolePulse {
+    0%   { transform: scale(1); opacity: 1; }
+    20%  { transform: scale(1.04); opacity: 0.92; }
+    35%  { transform: scale(1); opacity: 0.85; }
+    55%  { transform: scale(1.06); opacity: 0.95; }
+    70%  { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.role-badge {
+    animation: rolePulse 2.2s ease-in-out infinite;
+    transform-origin: center;
+}
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

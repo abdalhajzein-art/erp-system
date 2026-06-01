@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}إنشاء شركة جديدة{% endblock %}
+
+{% block styles %}
+<style>
+    body {
+        background: #1c1c1c !important;
+    }
+
+    .public-card {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 28px;
+        background: #2a2a2a;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        color: #e6e6e6;
+    }
+
+    .public-input,
+    .public-textarea,
+    .public-select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #444;
+        background: #1f1f1f;
+        color: #e6e6e6;
+        margin-top: 6px;
+    }
+
+    .public-input::placeholder,
+    .public-textarea::placeholder {
+        color: #888;
+    }
+
+    .public-section-title {
+        font-weight: bold;
+        margin-top: 25px;
+        margin-bottom: 10px;
+        font-size: 17px;
+        color: #f0f0f0;
+    }
+
+    label {
+        margin-top: 12px;
+        display: block;
+        color: #dcdcdc;
+    }
+
+    .uie-btn.primary {
+        background: #4a90e2;
+        border: none;
+        color: white;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .uie-btn.primary:hover {
+        background: #3b7ac0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="public-card">
+
+    <h2 style="text-align:center; margin-bottom:10px; color:#fff;">إنشاء شركة جديدة</h2>
+    <p style="text-align:center; margin-bottom:25px; color:#bbb;">
+        قم بإنشاء شركتك الجديدة عبر إدخال المعلومات الأساسية فقط.
+        سيقوم النظام بتحليل النشاط (DNA) وتوليد الإعدادات تلقائيًا.
+    </p>
+
+    <form action="/register-company" method="POST">
+
+        <!-- SECTION 1: Legal Identity -->
+        <div class="public-section-title">الهوية الأساسية</div>
+
+        <label>اسم الشركة القانوني</label>
+        <input type="text" name="legal_name" class="public-input" required>
+
+        <label>الاسم التجاري (الظاهر بالنظام)</label>
+        <input type="text" name="display_name" class="public-input" required>
+
+        <label>الدولة</label>
+        <select name="country" class="public-input" required>
+            <option value="">اختر الدولة</option>
+            <option value="SY">سوريا</option>
+        </select>
+
+        <label>العملة</label>
+        <input type="text" name="currency" class="public-input" placeholder="SYP - USD - EUR ..." required>
+
+        <!-- SECTION 2: Business DNA -->
+        <div class="public-section-title">وصف النشاط (DNA)</div>
+
+        <label>وصف النشاط</label>
+        <textarea name="business_description" class="public-textarea"
+                  placeholder="مثال: نعمل في تجارة الأجهزة الكهربائية المنزلية وقطع الغيار."
+                  required></textarea>
+
+        <!-- SECTION 3: Owner Account -->
+        <div class="public-section-title">حساب مالك الشركة</div>
+
+        <label>البريد الإلكتروني للمالك</label>
+        <input type="email" name="owner_email" class="public-input" required>
+
+        <label>كلمة سر المالك</label>
+        <input type="password" name="owner_password" class="public-input" required>
+
+        <button class="uie-btn primary" style="width:100%; margin-top:25px;">
+            إنشاء الشركة
+        </button>
+
+    </form>
+
+</div>
+
+<script src="/static/users/js/create_company_public.js"></script>
+
+{% endblock %}

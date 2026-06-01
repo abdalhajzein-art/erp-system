@@ -1,0 +1,318 @@
+/* ============================================================
+   ITEM MODAL — MATTE DARK ENTERPRISE (FINAL POLISHED EDITION)
+   Scoped styling — applies ONLY inside the modal
+============================================================ */
+
+#uie-modal-body {
+    background: #1a1a1a;
+    color: #e5e5e5;
+    padding: 22px;
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+    border-radius: 0 0 14px 14px;
+    font-family: "Inter", sans-serif;
+    border-top: 1px solid #2a2a2a;
+
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+/* ============================================================
+   FIELD WRAPPER — IMPORTANT FOR AUTOCOMPLETE/WARNINGS
+============================================================ */
+#uie-modal-body .uie-field {
+    position: relative;
+}
+
+/* ============================================================
+   TABS
+============================================================ */
+#uie-modal-body .uie-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #2f2f2f;
+    padding-bottom: 6px;
+
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #444 transparent;
+}
+
+#uie-modal-body .uie-tabs::-webkit-scrollbar {
+    height: 6px;
+}
+
+#uie-modal-body .uie-tabs::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+#uie-modal-body .uie-tab {
+    white-space: nowrap;
+    padding: 8px 14px;
+    background: #262626;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 14px;
+    transition: 0.18s ease;
+    backdrop-filter: blur(4px);
+}
+
+#uie-modal-body .uie-tab:hover {
+    background: #303030;
+}
+
+#uie-modal-body .uie-tab.active {
+    background: #0d6efd;
+    border-color: #0d6efd;
+    color: white;
+    box-shadow: 0 0 8px rgba(13,110,253,0.4);
+}
+
+/* ============================================================
+   SECTIONS
+============================================================ */
+#uie-modal-body .uie-tab-section {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+
+#uie-modal-body .uie-tab-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+#uie-modal-body .uie-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 20px 0 12px;
+    color: #f0f0f0;
+}
+
+/* ============================================================
+   GRID SYSTEM
+============================================================ */
+#uie-modal-body .uie-grid-1,
+#uie-modal-body .uie-grid-2,
+#uie-modal-body .uie-grid-3 {
+    display: grid;
+    gap: 14px;
+}
+
+#uie-modal-body .uie-grid-1 {
+    grid-template-columns: 1fr;
+}
+
+#uie-modal-body .uie-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+#uie-modal-body .uie-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+#uie-modal-body .uie-field.full {
+    grid-column: 1 / -1;
+}
+
+/* ============================================================
+   INPUTS & SELECTS
+============================================================ */
+#uie-modal-body .uie-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #bdbdbd;
+}
+
+#uie-modal-body input,
+#uie-modal-body select {
+    width: 100%;
+    padding: 10px 12px;
+    background: #222;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    color: #eaeaea;
+    font-size: 14px;
+    transition: 0.18s ease;
+}
+
+#uie-modal-body input:focus,
+#uie-modal-body select:focus {
+    border-color: #0d6efd;
+    outline: none;
+    box-shadow: 0 0 6px rgba(13,110,253,0.4);
+}
+
+/* ============================================================
+   TOGGLES
+============================================================ */
+#uie-modal-body .uie-toggle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#uie-modal-body .uie-toggle {
+    font-size: 14px;
+    color: #ddd;
+    cursor: pointer;
+}
+
+/* ============================================================
+   UNITS & ATTRIBUTES
+============================================================ */
+#uie-modal-body #units-list .unit-row,
+#uie-modal-body #attributes-list .attr-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+
+    background: rgba(255,255,255,0.03);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+#uie-modal-body #attributes-list .attr-row {
+    grid-template-columns: 1fr 1fr 1fr auto;
+}
+
+#uie-modal-body .btn-delete-unit,
+#uie-modal-body .btn-delete-attr {
+    padding: 6px 10px;
+    background: #3a1f1f;
+    border: 1px solid #5a2a2a;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #ffcccc;
+    transition: 0.18s ease;
+}
+
+#uie-modal-body .btn-delete-unit:hover,
+#uie-modal-body .btn-delete-attr:hover {
+    background: #4a2626;
+}
+
+/* ============================================================
+   AUTOCOMPLETE & WARNINGS
+============================================================ */
+#uie-modal-body .autocomplete-box,
+#uie-modal-body .warning-box {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #222;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    margin-top: 4px;
+    padding: 8px;
+    font-size: 13px;
+    z-index: 20;
+    display: none;
+    color: #ddd;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+#uie-modal-body .autocomplete-box.active,
+#uie-modal-body .warning-box.active {
+    display: block;
+}
+
+#uie-modal-body .auto-item {
+    padding: 6px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#uie-modal-body .auto-item:hover {
+    background: #333;
+}
+
+#uie-modal-body .auto-ai-suggestion {
+    padding: 6px 8px;
+    background: #0d6efd22;
+    border: 1px solid #0d6efd55;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    cursor: pointer;
+}
+
+#uie-modal-body .warn-item {
+    padding: 6px 8px;
+    margin: 4px 0;
+    background: #402020;
+    border: 1px solid #703030;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+#uie-modal-body .uie-btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.18s ease;
+}
+
+#uie-modal-body .uie-btn.light {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: #ddd;
+}
+
+#uie-modal-body .uie-btn.light:hover {
+    background: #333;
+}
+
+#uie-modal-body .uie-btn.primary {
+    background: #0d6efd;
+    border: 1px solid #0d6efd;
+    color: white;
+}
+
+#uie-modal-body .uie-btn.primary:hover {
+    background: #0b5ed7;
+}
+
+/* ============================================================
+   FIX — Force Inputs to Match Dark Theme
+============================================================ */
+
+#uie-modal-body input,
+#uie-modal-body select,
+#uie-modal-body textarea {
+    background: #222 !important;
+    color: #eaeaea !important;
+    border: 1px solid #3a3a3a !important;
+}
+
+#uie-modal-body input::placeholder,
+#uie-modal-body textarea::placeholder {
+    color: #888 !important;
+}
+/* ============================================================
+   RESPONSIVE — MOBILE
+============================================================ */
+@media (max-width: 600px) {
+    #uie-modal-body .uie-grid-2,
+    #uie-modal-body .uie-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    #uie-modal-body {
+        padding: 16px;
+    }
+}

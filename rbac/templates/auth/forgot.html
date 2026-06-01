@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="main-content" style="display:flex; justify-content:center; align-items:center; min-height:70vh;">
+
+    <div class="card" style="max-width:420px; width:100%; padding:26px;">
+
+        <h2 class="card-title" style="text-align:center; margin-bottom:20px;">
+            استعادة كلمة المرور
+        </h2>
+
+        {% if error %}
+            <div class="alert alert-error" style="margin-bottom:16px;">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if success %}
+            <div class="alert alert-success" style="margin-bottom:16px;">
+                {{ success }}
+            </div>
+        {% endif %}
+
+        <form method="POST" autocomplete="off">
+
+            <div class="form-group">
+                <label>البريد الإلكتروني أو اسم المستخدم</label>
+                <input type="text"
+                       name="identifier"
+                       class="uie-input"
+                       required
+                       autofocus
+                       placeholder="example@mail.com أو اسم المستخدم">
+            </div>
+
+            <button type="submit" class="uie-btn primary" style="width:100%; margin-top:10px;">
+                إرسال رابط الاستعادة
+            </button>
+        </form>
+
+        <div style="margin-top:20px; text-align:center; display:flex; justify-content:center; gap:16px;">
+            <a href="/auth/login" class="uie-btn light small">تسجيل الدخول</a>
+            <!-- التسجيل مغلق → نخفي الزر -->
+            <!-- <a href="/auth/register" class="uie-btn outline small">إنشاء حساب جديد</a> -->
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

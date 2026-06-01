@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "sector": "media_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers of media equipment, production tools, studio gear, lighting, sound systems, editing software, and content production resources.",
+    "description_ar": "موسوعة قطاع موردي الإعلام: معدات التصوير، أدوات الإنتاج، تجهيزات الاستوديو، الإضاءة، أنظمة الصوت، برامج المونتاج، وموارد صناعة المحتوى."
+  },
+
+  "keywords": [
+    "media supplier",
+    "production equipment",
+    "studio gear",
+    "lighting",
+    "sound systems",
+    "editing software",
+    "cameras",
+    "microphones",
+    "توريد إعلام",
+    "توريد تصوير",
+    "توريد معدات استوديو",
+    "توريد إضاءة",
+    "توريد صوت",
+    "توريد مونتاج"
+  ],
+
+  "sub_sectors": [
+    { "value": "camera_equipment", "label": "Camera Equipment", "label_ar": "معدات تصوير" },
+    { "value": "lighting_equipment", "label": "Lighting Equipment", "label_ar": "معدات إضاءة" },
+    { "value": "sound_equipment", "label": "Sound Equipment", "label_ar": "معدات صوت" },
+    { "value": "studio_setup", "label": "Studio Setup", "label_ar": "تجهيز استوديو" },
+    { "value": "editing_software", "label": "Editing Software", "label_ar": "برامج مونتاج" },
+    { "value": "production_accessories", "label": "Production Accessories", "label_ar": "إكسسوارات إنتاج" }
+  ],
+
+  "product_categories": [
+    { "value": "camera", "label": "Camera", "label_ar": "كاميرا" },
+    { "value": "lens", "label": "Lens", "label_ar": "عدسة" },
+    { "value": "tripod", "label": "Tripod", "label_ar": "حامل ثلاثي" },
+    { "value": "light_panel", "label": "Light Panel", "label_ar": "لوح إضاءة" },
+    { "value": "softbox", "label": "Softbox", "label_ar": "سوفت بوكس" },
+    { "value": "microphone", "label": "Microphone", "label_ar": "ميكروفون" },
+    { "value": "audio_interface", "label": "Audio Interface", "label_ar": "واجهة صوت" },
+    { "value": "studio_background", "label": "Studio Background", "label_ar": "خلفيات استوديو" },
+    { "value": "editing_license", "label": "Editing Software License", "label_ar": "ترخيص برنامج مونتاج" },
+    { "value": "production_accessory", "label": "Production Accessory", "label_ar": "إكسسوار إنتاج" }
+  ],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_products",
+      "label": "المنتجات الموردة",
+      "label_ar": "المنتجات الموردة",
+      "type": "table",
+      "group": "products",
+      "columns": [
+        { "name": "product_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "product_categories" },
+        { "name": "brand", "label": "الماركة", "label_ar": "الماركة", "type": "text" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options": ["قطعة","مجموعة","علبة"] },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "warranty_months", "label": "الضمان (أشهر)", "label_ar": "الضمان (أشهر)", "type": "number" }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "delivery_method", "label": "طريقة التسليم", "label_ar": "طريقة التسليم", "type": "select", "options": ["محلي","بري","جوي","بحري"], "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","دفعة مقدمة"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "quality_standards", "label": "معايير الجودة", "label_ar": "معايير الجودة", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"] },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "media",
+    "color": "#8e24aa",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "products": "boxes",
+      "logistics": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "products": "المنتجات الموردة",
+      "logistics": "اللوجستيات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "products",
+      "logistics",
+      "finance",
+      "compliance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_products": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة المنتجات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "camera_equipment": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "lighting_equipment": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "sound_equipment": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "studio_setup": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "editing_software": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "production_accessories": ["general","company","products","logistics","finance","communication","documents","meta"]
+    }
+  }
+}

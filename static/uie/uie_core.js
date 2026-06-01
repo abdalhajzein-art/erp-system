@@ -1,13 +1,13 @@
 /* ============================================================
-   UIE Core – Unified Interface Engine
-   نسخة عبد الرسمية
-   ============================================================ */
+   UIE Core — Unified Interface Engine
+   النسخة الرسمية (Refined by Abd & Copilot)
+============================================================ */
 
 window.UIE = {
 
-    /* ============================
-       1) Modal Engine Integration
-       ============================ */
+    /* ============================================================
+       1) MODAL ENGINE (UIEModal Integration)
+    ============================================================= */
     open(id, options = {}) {
         if (window.UIEModal) {
             UIEModal.open(id, options);
@@ -34,9 +34,9 @@ window.UIE = {
         if (window.UIEModal) UIEModal.setFooter(html);
     },
 
-    /* ============================
-       2) Dropdown Engine
-       ============================ */
+    /* ============================================================
+       2) DROPDOWN ENGINE
+    ============================================================= */
     toggleDropdown(id) {
         if (window.UIEDropdown) {
             UIEDropdown.toggle(id);
@@ -51,9 +51,9 @@ window.UIE = {
         }
     },
 
-    /* ============================
-       3) Lens Engine
-       ============================ */
+    /* ============================================================
+       3) LENS ENGINE
+    ============================================================= */
     lens: {
         open(id) {
             const el = document.getElementById(id);
@@ -71,9 +71,9 @@ window.UIE = {
         }
     },
 
-    /* ============================
-       4) Toast Engine (Advanced)
-       ============================ */
+    /* ============================================================
+       4) TOAST ENGINE (Advanced)
+    ============================================================= */
     toast: {
 
         _ensureContainer() {
@@ -104,8 +104,10 @@ window.UIE = {
 
             container.appendChild(toast);
 
+            // Show animation
             setTimeout(() => toast.classList.add("show"), 10);
 
+            // Auto-remove
             setTimeout(() => {
                 toast.classList.remove("show");
                 setTimeout(() => toast.remove(), 250);
@@ -118,11 +120,12 @@ window.UIE = {
         warning(msg) { this._create("warning", msg); }
     },
 
-    /* ============================
-       5) Animations
-       ============================ */
+    /* ============================================================
+       5) ANIMATIONS
+    ============================================================= */
     animate: {
         fadeIn(el, duration = 200) {
+            if (!el) return;
             el.style.opacity = 0;
             el.style.display = "block";
             setTimeout(() => el.style.transition = `opacity ${duration}ms`, 10);
@@ -130,12 +133,14 @@ window.UIE = {
         },
 
         fadeOut(el, duration = 200) {
+            if (!el) return;
             el.style.transition = `opacity ${duration}ms`;
             el.style.opacity = 0;
             setTimeout(() => el.style.display = "none", duration);
         },
 
         slideDown(el, duration = 200) {
+            if (!el) return;
             el.style.height = "0px";
             el.style.overflow = "hidden";
             el.style.display = "block";
@@ -147,15 +152,16 @@ window.UIE = {
         },
 
         slideUp(el, duration = 200) {
+            if (!el) return;
             el.style.transition = `height ${duration}ms`;
             el.style.height = "0px";
             setTimeout(() => el.style.display = "none", duration);
         }
     },
 
-    /* ============================
-       6) Forms
-       ============================ */
+    /* ============================================================
+       6) FORMS
+    ============================================================= */
     form: {
         serialize(form) {
             const data = {};
@@ -164,17 +170,17 @@ window.UIE = {
         },
 
         reset(form) {
-            form.reset();
+            if (form) form.reset();
         },
 
         validate(form) {
-            return form.checkValidity();
+            return form ? form.checkValidity() : false;
         }
     },
 
-    /* ============================
-       7) Utils
-       ============================ */
+    /* ============================================================
+       7) UTILS
+    ============================================================= */
     utils: {
         qs(s) { return document.querySelector(s); },
         qsa(s) { return document.querySelectorAll(s); },
@@ -200,9 +206,9 @@ window.UIE = {
         }
     },
 
-    /* ============================
-       8) Events
-       ============================ */
+    /* ============================================================
+       8) EVENTS (Hooks)
+    ============================================================= */
     events: {
         onModalOpen: null,
         onModalClose: null,
@@ -210,9 +216,9 @@ window.UIE = {
         onDropdownClose: null
     },
 
-    /* ============================
-       9) Layout
-       ============================ */
+    /* ============================================================
+       9) LAYOUT ENGINE (UIELayout Integration)
+    ============================================================= */
     layout: {
         toggleSidebar() {
             if (window.UIELayout) UIELayout.toggleSidebar();

@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "sector": "hospitality_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers of hotel equipment, room supplies, housekeeping materials, maintenance tools, hospitality technology, and facility management.",
+    "description_ar": "موسوعة قطاع موردي الضيافة: تجهيزات الفنادق، مستلزمات الغرف، مواد التدبير الفندقي، أدوات الصيانة، تقنيات الضيافة، وإدارة المرافق."
+  },
+
+  "keywords": [
+    "hospitality supplier",
+    "hotel supplies",
+    "room supplies",
+    "housekeeping supplies",
+    "maintenance tools",
+    "hospitality technology",
+    "توريد فنادق",
+    "توريد ضيافة",
+    "توريد تجهيزات غرف",
+    "توريد أدوات تنظيف",
+    "توريد صيانة",
+    "توريد أنظمة فنادق"
+  ],
+
+  "sub_sectors": [
+    { "value": "room_supplies", "label": "Room Supplies", "label_ar": "مستلزمات الغرف" },
+    { "value": "housekeeping_supplies", "label": "Housekeeping Supplies", "label_ar": "مستلزمات التدبير الفندقي" },
+    { "value": "maintenance_tools", "label": "Maintenance Tools", "label_ar": "أدوات الصيانة" },
+    { "value": "hospitality_technology", "label": "Hospitality Technology", "label_ar": "تقنيات الضيافة" },
+    { "value": "furniture_and_fixtures", "label": "Furniture & Fixtures", "label_ar": "أثاث وتجهيزات" },
+    { "value": "kitchen_and_catering", "label": "Kitchen & Catering", "label_ar": "مطبخ وتجهيزات مطاعم" }
+  ],
+
+  "product_categories": [
+    { "value": "linens", "label": "Linens", "label_ar": "أغطية وأسرة" },
+    { "value": "towels", "label": "Towels", "label_ar": "مناشف" },
+    { "value": "toiletries", "label": "Toiletries", "label_ar": "مستلزمات حمام" },
+    { "value": "cleaning_materials", "label": "Cleaning Materials", "label_ar": "مواد تنظيف" },
+    { "value": "cleaning_equipment", "label": "Cleaning Equipment", "label_ar": "معدات تنظيف" },
+    { "value": "maintenance_tools", "label": "Maintenance Tools", "label_ar": "أدوات صيانة" },
+    { "value": "hvac_parts", "label": "HVAC Parts", "label_ar": "قطع تكييف" },
+    { "value": "furniture", "label": "Furniture", "label_ar": "أثاث" },
+    { "value": "kitchen_equipment", "label": "Kitchen Equipment", "label_ar": "معدات مطبخ" },
+    { "value": "catering_supplies", "label": "Catering Supplies", "label_ar": "مستلزمات مطاعم" },
+    { "value": "hospitality_software", "label": "Hospitality Software", "label_ar": "برامج ضيافة" }
+  ],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_products",
+      "label": "المنتجات الموردة",
+      "label_ar": "المنتجات الموردة",
+      "type": "table",
+      "group": "products",
+      "columns": [
+        { "name": "product_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "product_categories" },
+        { "name": "brand", "label": "الماركة", "label_ar": "الماركة", "type": "text" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options": ["قطعة","مجموعة","علبة"] },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "warranty_months", "label": "الضمان (أشهر)", "label_ar": "الضمان (أشهر)", "type": "number" }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "warehouse_locations", "label": "مواقع المستودعات", "label_ar": "مواقع المستودعات", "type": "textarea", "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","دفعة مقدمة"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "quality_standards", "label": "معايير الجودة", "label_ar": "معايير الجودة", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"] },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "hospitality",
+    "color": "#8d6e63",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "products": "boxes",
+      "logistics": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "products": "المنتجات الموردة",
+      "logistics": "اللوجستيات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "products",
+      "logistics",
+      "finance",
+      "compliance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_products": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة المنتجات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "room_supplies": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "housekeeping_supplies": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "maintenance_tools": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "hospitality_technology": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "furniture_and_fixtures": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "kitchen_and_catering": ["general","company","products","logistics","finance","communication","documents","meta"]
+    }
+  }
+}

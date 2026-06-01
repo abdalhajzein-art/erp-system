@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "sector": "telecom",
+    "version": "1.0.0",
+    "description": "Knowledge graph for telecom services: mobile lines, internet, fiber, routers, SIM cards, and telecom customer operations.",
+    "description_ar": "موسوعة قطاع الاتصالات: خطوط الموبايل، الإنترنت، الفايبر، الراوترات، شرائح SIM، وخدمات العملاء."
+  },
+
+  "keywords": [
+    "telecom",
+    "mobile",
+    "internet",
+    "fiber",
+    "router",
+    "sim",
+    "isp",
+    "network",
+    "اتصالات",
+    "شبكات",
+    "ألياف",
+    "ضوئية",
+    "موبايل",
+    "إنترنت"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "mobile_operator", "label": "Mobile Operator", "label_ar": "شركة اتصالات موبايل" },
+    { "value": "internet_provider", "label": "Internet Provider", "label_ar": "مزود إنترنت" },
+    { "value": "fiber_provider", "label": "Fiber Provider", "label_ar": "مزود فايبر" },
+    { "value": "satellite_internet", "label": "Satellite Internet", "label_ar": "إنترنت فضائي" },
+    { "value": "telecom_shop", "label": "Telecom Shop", "label_ar": "متجر اتصالات" }
+  ],
+
+  "line_types": [
+    { "value": "prepaid", "label": "Prepaid", "label_ar": "خط مسبق" },
+    { "value": "postpaid", "label": "Postpaid", "label_ar": "خط لاحق" },
+    { "value": "data_only", "label": "Data Only", "label_ar": "بيانات فقط" },
+    { "value": "fiber", "label": "Fiber", "label_ar": "فايبر" }
+  ],
+
+  "device_types": [
+    { "value": "router", "label": "Router", "label_ar": "راوتر" },
+    { "value": "modem", "label": "Modem", "label_ar": "مودم" },
+    { "value": "sim_card", "label": "SIM Card", "label_ar": "شريحة SIM" },
+    { "value": "fiber_ont", "label": "Fiber ONT", "label_ar": "جهاز فايبر ONT" }
+  ],
+
+  "issue_types": [
+    { "value": "slow_internet", "label": "Slow Internet", "label_ar": "بطء إنترنت" },
+    { "value": "no_signal", "label": "No Signal", "label_ar": "لا توجد إشارة" },
+    { "value": "billing_issue", "label": "Billing Issue", "label_ar": "مشكلة فواتير" },
+    { "value": "device_issue", "label": "Device Issue", "label_ar": "مشكلة جهاز" },
+    { "value": "activation_issue", "label": "Activation Issue", "label_ar": "مشكلة تفعيل" }
+  ],
+
+  "fields": [
+    { "name": "customer_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "general" },
+    { "name": "customer_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "general" },
+    { "name": "national_id", "label": "الرقم الوطني / الهوية", "label_ar": "الرقم الوطني / الهوية", "type": "text", "group": "general" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "general" },
+
+    { "name": "sub_sector", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "select", "options_ref": "sub_sectors", "group": "service" },
+    { "name": "line_type", "label": "نوع الخط", "label_ar": "نوع الخط", "type": "select", "options_ref": "line_types", "group": "service" },
+    { "name": "device_type", "label": "نوع الجهاز", "label_ar": "نوع الجهاز", "type": "select", "options_ref": "device_types", "group": "service" },
+    { "name": "device_serial", "label": "الرقم التسلسلي للجهاز", "label_ar": "الرقم التسلسلي للجهاز", "type": "text", "group": "service" },
+    { "name": "sim_number", "label": "رقم الشريحة", "label_ar": "رقم الشريحة", "type": "text", "group": "service" },
+    { "name": "activation_date", "label": "تاريخ التفعيل", "label_ar": "تاريخ التفعيل", "type": "date", "group": "service" },
+
+    {
+      "name": "support_logs",
+      "label": "سجل الدعم الفني",
+      "label_ar": "سجل الدعم الفني",
+      "type": "table",
+      "group": "support",
+      "columns": [
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        { "name": "issue_type", "label": "نوع المشكلة", "label_ar": "نوع المشكلة", "type": "select", "options_ref": "issue_types" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+      ]
+    },
+
+    { "name": "monthly_fee", "label": "الاشتراك الشهري", "label_ar": "الاشتراك الشهري", "type": "number", "group": "billing" },
+    { "name": "installation_fee", "label": "رسوم التركيب", "label_ar": "رسوم التركيب", "type": "number", "group": "billing" },
+    { "name": "discount", "label": "الخصم", "label_ar": "الخصم", "type": "number", "group": "billing" },
+    { "name": "tax", "label": "الضريبة", "label_ar": "الضريبة", "type": "number", "group": "billing" },
+    {
+      "name": "total_amount",
+      "label": "الإجمالي",
+      "label_ar": "الإجمالي",
+      "type": "number",
+      "formula": "monthly_fee + installation_fee - discount + tax",
+      "group": "billing"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [],
+
+  "ui": {
+    "theme": "telecom",
+    "color": "#1976d2",
+    "icons": {
+      "general": "user",
+      "service": "signal",
+      "support": "headset",
+      "billing": "file-invoice-dollar",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "service": "الخدمة",
+      "support": "الدعم الفني",
+      "billing": "الفوترة",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "active_lines": true,
+    "billing_summary": true,
+    "support_issues": true,
+    "device_statistics": true
+  },
+
+  "workflows": {
+    "telecom_flow": [
+      "استقبال العميل",
+      "تحديد نوع الخدمة",
+      "تفعيل الخط / الجهاز",
+      "الدعم الفني",
+      "الفوترة"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "mobile_operator": ["general", "service", "support", "billing", "meta"],
+      "internet_provider": ["general", "service", "support", "billing", "meta"],
+      "fiber_provider": ["general", "service", "support", "billing", "meta"],
+      "telecom_shop": ["general", "service", "billing", "meta"]
+    }
+  }
+}

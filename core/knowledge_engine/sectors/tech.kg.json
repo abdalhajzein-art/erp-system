@@ -1,0 +1,285 @@
+{
+    "meta": {
+        "sector": "tech",
+        "version": "1.0.1",
+        "description": "Knowledge graph for software companies, IT services, cybersecurity, cloud, AI, development, and technology businesses.",
+        "description_ar": "موسوعة قطاع التقنية: شركات البرمجة، خدمات IT، الأمن السيبراني، السحابة، الذكاء الاصطناعي، التطوير، والتقنيات الحديثة."
+    },
+
+    "keywords": [
+        "technology",
+        "software",
+        "development",
+        "cloud",
+        "cybersecurity",
+        "ai",
+        "machine learning",
+        "data",
+        "servers",
+        "networks",
+        "devops",
+        "coding",
+        "برمجة",
+        "تقنية",
+        "ذكاء اصطناعي",
+        "سيرفرات",
+        "شبكات",
+        "أنظمة",
+        "سوفتوير",
+        "هاردوير"
+    ],
+
+    "synonyms": [],
+
+    "sub_sectors": [
+        { "value": "software_development", "label": "Software Development", "label_ar": "تطوير برمجيات" },
+        { "value": "mobile_development", "label": "Mobile Development", "label_ar": "تطوير تطبيقات موبايل" },
+        { "value": "web_development", "label": "Web Development", "label_ar": "تطوير مواقع" },
+        { "value": "saas_company", "label": "SaaS Company", "label_ar": "شركة SaaS" },
+        { "value": "cloud_services", "label": "Cloud Services", "label_ar": "خدمات سحابية" },
+        { "value": "cybersecurity", "label": "Cybersecurity", "label_ar": "أمن سيبراني" },
+        { "value": "it_support", "label": "IT Support", "label_ar": "دعم تقني" },
+        { "value": "networking", "label": "Networking", "label_ar": "شبكات" },
+        { "value": "data_analytics", "label": "Data Analytics", "label_ar": "تحليل بيانات" },
+        { "value": "ai_company", "label": "AI Company", "label_ar": "شركة ذكاء اصطناعي" },
+        { "value": "robotics", "label": "Robotics", "label_ar": "روبوتات" },
+        { "value": "iot_solutions", "label": "IoT Solutions", "label_ar": "حلول إنترنت الأشياء" },
+        { "value": "devops_services", "label": "DevOps Services", "label_ar": "خدمات DevOps" },
+        { "value": "digital_marketing", "label": "Digital Marketing", "label_ar": "تسويق رقمي" },
+        { "value": "tech_consulting", "label": "Tech Consulting", "label_ar": "استشارات تقنية" }
+    ],
+
+    "service_categories": [
+        { "value": "website_development", "label": "Website Development", "label_ar": "تطوير مواقع" },
+        { "value": "mobile_app_development", "label": "Mobile App Development", "label_ar": "تطوير تطبيقات موبايل" },
+        { "value": "custom_software", "label": "Custom Software", "label_ar": "برمجيات مخصصة" },
+        { "value": "api_integration", "label": "API Integration", "label_ar": "ربط API" },
+        { "value": "cloud_migration", "label": "Cloud Migration", "label_ar": "نقل للسحابة" },
+        { "value": "penetration_testing", "label": "Penetration Testing", "label_ar": "اختبار اختراق" },
+        { "value": "network_setup", "label": "Network Setup", "label_ar": "إعداد شبكات" },
+        { "value": "server_management", "label": "Server Management", "label_ar": "إدارة خوادم" },
+        { "value": "data_analysis", "label": "Data Analysis", "label_ar": "تحليل بيانات" },
+        { "value": "machine_learning", "label": "Machine Learning", "label_ar": "تعلم الآلة" },
+        { "value": "ai_models", "label": "AI Models", "label_ar": "نماذج ذكاء اصطناعي" },
+        { "value": "iot_installation", "label": "IoT Installation", "label_ar": "تركيب IoT" },
+        { "value": "robotics_programming", "label": "Robotics Programming", "label_ar": "برمجة روبوتات" },
+        { "value": "ui_ux_design", "label": "UI/UX Design", "label_ar": "تصميم UI/UX" },
+        { "value": "devops_pipeline", "label": "DevOps Pipeline", "label_ar": "خط DevOps" },
+        { "value": "technical_support", "label": "Technical Support", "label_ar": "دعم فني" },
+        { "value": "digital_marketing_services", "label": "Digital Marketing Services", "label_ar": "خدمات تسويق رقمي" }
+    ],
+
+    "tech_stack": [
+        { "value": "javascript", "label": "JavaScript", "label_ar": "جافاسكربت" },
+        { "value": "python", "label": "Python", "label_ar": "بايثون" },
+        { "value": "java", "label": "Java", "label_ar": "جافا" },
+        { "value": "php", "label": "PHP", "label_ar": "بي إتش بي" },
+        { "value": "csharp", "label": "C#", "label_ar": "سي شارب" },
+        { "value": "flutter", "label": "Flutter", "label_ar": "فلاتر" },
+        { "value": "react", "label": "React", "label_ar": "ريأكت" },
+        { "value": "vue", "label": "Vue", "label_ar": "فيو" },
+        { "value": "angular", "label": "Angular", "label_ar": "أنغولار" },
+        { "value": "nodejs", "label": "Node.js", "label_ar": "نود" },
+        { "value": "django", "label": "Django", "label_ar": "جانغو" },
+        { "value": "laravel", "label": "Laravel", "label_ar": "لارافيل" },
+        { "value": "dotnet", "label": ".NET", "label_ar": "دوت نت" },
+        { "value": "aws", "label": "AWS", "label_ar": "أمازون AWS" },
+        { "value": "azure", "label": "Azure", "label_ar": "مايكروسوفت Azure" },
+        { "value": "gcp", "label": "Google Cloud", "label_ar": "سحابة Google" },
+        { "value": "docker", "label": "Docker", "label_ar": "دوكر" },
+        { "value": "kubernetes", "label": "Kubernetes", "label_ar": "كوبرنيتس" },
+        { "value": "mysql", "label": "MySQL", "label_ar": "ماي إس كيو إل" },
+        { "value": "postgresql", "label": "PostgreSQL", "label_ar": "بوستجريس" },
+        { "value": "mongodb", "label": "MongoDB", "label_ar": "مونغو دي بي" }
+    ],
+
+    "customer_fields": [],
+    "customer_types": [],
+    "customer_rules": {},
+
+    "fields": [
+        { "name": "company_name", "label": "اسم الشركة", "label_ar": "اسم الشركة", "type": "text", "group": "general" },
+        { "name": "sub_sector", "label": "نوع الشركة التقنية", "label_ar": "نوع الشركة التقنية", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+        { "name": "project_name", "label": "اسم المشروع", "label_ar": "اسم المشروع", "type": "text", "group": "general" },
+        { "name": "project_description", "label": "وصف المشروع", "label_ar": "وصف المشروع", "type": "textarea", "group": "general" },
+
+        { "name": "client_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "client" },
+        { "name": "client_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "client" },
+        { "name": "client_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text", "group": "client" },
+
+        { "name": "service_category", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "select", "options_ref": "service_categories", "group": "service" },
+        { "name": "start_date", "label": "تاريخ البدء", "label_ar": "تاريخ البدء", "type": "date", "group": "service" },
+        { "name": "expected_end_date", "label": "تاريخ الانتهاء المتوقع", "label_ar": "تاريخ الانتهاء المتوقع", "type": "date", "group": "service" },
+        { "name": "actual_end_date", "label": "تاريخ الانتهاء الفعلي", "label_ar": "تاريخ الانتهاء الفعلي", "type": "date", "group": "service" },
+
+        { "name": "tech_stack", "label": "التقنيات المستخدمة", "label_ar": "التقنيات المستخدمة", "type": "multiselect", "options_ref": "tech_stack", "group": "development" },
+        { "name": "repository_url", "label": "رابط المستودع", "label_ar": "رابط المستودع", "type": "text", "group": "development" },
+        {
+            "name": "environment",
+            "label": "بيئة التشغيل",
+            "label_ar": "بيئة التشغيل",
+            "type": "select",
+            "options": ["Development", "Staging", "Production"],
+            "group": "development"
+        },
+
+        {
+            "name": "tasks",
+            "label": "المهام",
+            "label_ar": "المهام",
+            "type": "table",
+            "group": "tasks",
+            "columns": [
+                { "name": "task_name", "label": "اسم المهمة", "label_ar": "اسم المهمة", "type": "text" },
+                { "name": "assigned_to", "label": "المسؤول", "label_ar": "المسؤول", "type": "text" },
+                {
+                    "name": "status",
+                    "label": "الحالة",
+                    "label_ar": "الحالة",
+                    "type": "select",
+                    "options": ["جديد", "قيد التنفيذ", "مكتمل", "ملغي"]
+                },
+                { "name": "deadline", "label": "الموعد النهائي", "label_ar": "الموعد النهائي", "type": "date" }
+            ]
+        },
+
+        {
+            "name": "deployment_logs",
+            "label": "سجل النشر",
+            "label_ar": "سجل النشر",
+            "type": "table",
+            "group": "devops",
+            "columns": [
+                { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "datetime" },
+                { "name": "environment", "label": "البيئة", "label_ar": "البيئة", "type": "text" },
+                { "name": "version", "label": "الإصدار", "label_ar": "الإصدار", "type": "text" },
+                { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+            ]
+        },
+
+        {
+            "name": "payment_method",
+            "label": "طريقة الدفع",
+            "label_ar": "طريقة الدفع",
+            "type": "select",
+            "options": ["نقدًا", "تحويل", "بطاقة", "دفعات"],
+            "group": "payment"
+        },
+        { "name": "project_cost", "label": "تكلفة المشروع", "label_ar": "تكلفة المشروع", "type": "number", "group": "payment" },
+        { "name": "paid_amount", "label": "المدفوع", "label_ar": "المدفوع", "type": "number", "group": "payment" },
+        {
+            "name": "remaining_amount",
+            "label": "المتبقي",
+            "label_ar": "المتبقي",
+            "type": "number",
+            "formula": "project_cost - paid_amount",
+            "group": "payment"
+        },
+
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+    ],
+
+    "supplier_fields": [
+        { "name": "provider_name", "label": "مزود الخدمة", "label_ar": "مزود الخدمة", "type": "text" },
+        { "name": "service_type", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "text" },
+        { "name": "lead_time_days", "label": "مدة التنفيذ (أيام)", "label_ar": "مدة التنفيذ (أيام)", "type": "number" }
+    ],
+
+    "ui": {
+        "theme": "tech",
+        "color": "#1e88e5",
+        "icons": {
+            "general": "laptop-code",
+            "client": "user",
+            "service": "cogs",
+            "development": "code",
+            "tasks": "tasks",
+            "devops": "server",
+            "payment": "credit-card",
+            "reports": "chart-line"
+        },
+        "groups": {
+            "general": "بيانات عامة",
+            "client": "بيانات العميل",
+            "service": "الخدمة",
+            "development": "التطوير",
+            "tasks": "المهام",
+            "devops": "النشر",
+            "payment": "الدفع",
+            "meta": "ملاحظات"
+        }
+    },
+
+    "reports": {
+        "project_status": true,
+        "developer_performance": true,
+        "tech_stack_usage": true,
+        "deployment_history": true,
+        "revenue_report": true
+    },
+
+    "workflows": {
+        "tech_flow": [
+            "تحليل المتطلبات",
+            "التصميم",
+            "التطوير",
+            "الاختبار",
+            "النشر",
+            "التسليم"
+        ]
+    },
+
+    "rules": {
+        "show_groups_by_sub_sector": {
+            "software_development": ["general", "client", "service", "development", "tasks", "devops", "payment", "meta"],
+            "saas_company": ["general", "client", "service", "development", "devops", "payment", "meta"],
+            "cybersecurity": ["general", "client", "service", "tasks", "payment", "meta"]
+        }
+    },
+
+    "smart_rules": {
+        "basic_detection": {
+            "simple_keywords": [
+                "صيانة", "تنظيف", "طابعة", "طابعات", "شبكة", "شبكات",
+                "دعم", "دعم فني", "اعطال", "إصلاح", "تصليح", "كمبيوتر", "حاسوب"
+            ],
+            "allowed_sub_sectors": ["it_support", "networking"]
+        },
+
+        "development_detection": {
+            "dev_keywords": [
+                "موقع", "مواقع", "ويب", "تطبيق", "تطبيقات",
+                "برمجة", "تطوير", "سوفتوير", "برنامج", "برامج"
+            ],
+            "allowed_sub_sectors": [
+                "software_development",
+                "web_development",
+                "mobile_development"
+            ]
+        },
+
+        "cloud_detection": {
+            "cloud_keywords": ["سحابة", "cloud", "aws", "azure", "gcp", "خوادم"],
+            "allowed_sub_sectors": ["cloud_services"]
+        },
+
+        "security_detection": {
+            "security_keywords": [
+                "أمن", "سيبراني", "اختراق", "firewall", "security", "حماية"
+            ],
+            "allowed_sub_sectors": ["cybersecurity"]
+        },
+
+        "ai_detection": {
+            "ai_keywords": [
+                "ذكاء اصطناعي", "ai", "machine learning", "تعلم الآلة", "نماذج"
+            ],
+            "allowed_sub_sectors": ["ai_company"]
+        },
+
+        "enterprise_detection": {
+            "threshold": 120,
+            "allowed_sub_sectors": "all"
+        }
+    }
+}

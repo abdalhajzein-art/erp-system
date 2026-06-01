@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "sector": "services_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers supporting service-based businesses: materials, tools, equipment, outsourcing teams, subcontractors, and specialized service providers.",
+    "description_ar": "موسوعة قطاع موردي الخدمات: المواد، الأدوات، المعدات، فرق التعهيد، المتعهدون، ومقدمو الخدمات المتخصصة."
+  },
+
+  "keywords": [
+    "service suppliers",
+    "outsourcing",
+    "materials supplier",
+    "tools supplier",
+    "equipment supplier",
+    "subcontractor",
+    "توريد خدمات",
+    "متعهد",
+    "مورد مواد",
+    "مورد معدات",
+    "مورد أدوات"
+  ],
+
+  "sub_sectors": [
+    { "value": "maintenance_materials", "label": "Maintenance Materials", "label_ar": "مواد صيانة" },
+    { "value": "cleaning_materials", "label": "Cleaning Materials", "label_ar": "مواد تنظيف" },
+    { "value": "security_equipment", "label": "Security Equipment", "label_ar": "معدات أمن" },
+    { "value": "it_tools", "label": "IT Tools", "label_ar": "أدوات تقنية" },
+    { "value": "software_vendor", "label": "Software Vendor", "label_ar": "مزود برمجيات" },
+    { "value": "design_assets", "label": "Design Assets", "label_ar": "مواد تصميم" },
+    { "value": "marketing_tools", "label": "Marketing Tools", "label_ar": "أدوات تسويق" },
+    { "value": "training_materials", "label": "Training Materials", "label_ar": "مواد تدريب" },
+    { "value": "event_equipment", "label": "Event Equipment", "label_ar": "معدات فعاليات" },
+    { "value": "photography_equipment", "label": "Photography Equipment", "label_ar": "معدات تصوير" },
+    { "value": "printing_supplies", "label": "Printing Supplies", "label_ar": "مواد طباعة" },
+    { "value": "transportation_suppliers", "label": "Transportation Suppliers", "label_ar": "مزودو نقل" },
+    { "value": "home_service_materials", "label": "Home Service Materials", "label_ar": "مواد خدمات منزلية" },
+    { "value": "beauty_supplies", "label": "Beauty Supplies", "label_ar": "مواد تجميل" },
+    { "value": "general_service_supplies", "label": "General Service Supplies", "label_ar": "مواد خدمات عامة" }
+  ],
+
+  "material_categories": [
+    { "value": "cleaning", "label": "Cleaning", "label_ar": "تنظيف" },
+    { "value": "electrical", "label": "Electrical", "label_ar": "كهرباء" },
+    { "value": "plumbing", "label": "Plumbing", "label_ar": "سباكة" },
+    { "value": "hvac", "label": "HVAC", "label_ar": "تكييف" },
+    { "value": "it", "label": "IT", "label_ar": "تقنية" },
+    { "value": "software", "label": "Software", "label_ar": "برمجيات" },
+    { "value": "design", "label": "Design", "label_ar": "تصميم" },
+    { "value": "marketing", "label": "Marketing", "label_ar": "تسويق" },
+    { "value": "event", "label": "Event", "label_ar": "فعاليات" },
+    { "value": "photography", "label": "Photography", "label_ar": "تصوير" },
+    { "value": "beauty", "label": "Beauty", "label_ar": "تجميل" },
+    { "value": "general", "label": "General", "label_ar": "عام" }
+  ],
+
+  "units": ["قطعة","علبة","كرتونة","لتر","متر","كغ","غ"],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_materials",
+      "label": "المواد الموردة",
+      "label_ar": "المواد الموردة",
+      "type": "table",
+      "group": "materials",
+      "columns": [
+        { "name": "material_name", "label": "اسم المادة", "label_ar": "اسم المادة", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "material_categories" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" }
+      ]
+    },
+
+    {
+      "name": "supplied_services",
+      "label": "الخدمات الموردة",
+      "label_ar": "الخدمات الموردة",
+      "type": "table",
+      "group": "services",
+      "columns": [
+        { "name": "service_name", "label": "اسم الخدمة", "label_ar": "اسم الخدمة", "type": "text" },
+        { "name": "description", "label": "الوصف", "label_ar": "الوصف", "type": "textarea" },
+        { "name": "delivery_time_days", "label": "مدة التنفيذ (أيام)", "label_ar": "مدة التنفيذ (أيام)", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "delivery_method", "label": "طريقة التسليم", "label_ar": "طريقة التسليم", "type": "select", "options": ["محلي","بري","جوي"], "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","دفعات"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "quality_standards", "label": "معايير الجودة", "label_ar": "معايير الجودة", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"] },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "services",
+    "color": "#ff9800",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "materials": "boxes",
+      "services": "file-contract",
+      "logistics": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "materials": "المواد",
+      "services": "الخدمات",
+      "logistics": "اللوجستيات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "materials",
+      "services",
+      "logistics",
+      "finance",
+      "compliance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_materials": true,
+    "top_supplied_services": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة المواد / الخدمات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "maintenance_materials": ["general","company","materials","logistics","finance","communication","documents","meta"],
+      "cleaning_materials": ["general","company","materials","logistics","finance","communication","documents","meta"],
+      "security_equipment": ["general","company","materials","services","logistics","finance","communication","documents","meta"],
+      "it_tools": ["general","company","materials","services","logistics","finance","communication","documents","meta"],
+      "software_vendor": ["general","company","services","logistics","finance","communication","documents","meta"],
+      "design_assets": ["general","company","materials","services","logistics","finance","communication","documents","meta"],
+      "marketing_tools": ["general","company","materials","services","logistics","finance","communication","documents","meta"],
+      "training_materials": ["general","company","materials","services","logistics","finance","communication","documents","meta"],
+      "event_equipment": ["general","company","materials","services","logistics","finance","communication","documents","meta"],
+      "photography_equipment": ["general","company","materials","services","logistics","finance","communication","documents","meta"],
+      "printing_supplies": ["general","company","materials","logistics","finance","communication","documents","meta"],
+      "transportation_suppliers": ["general","company","services","logistics","finance","communication","documents","meta"],
+      "home_service_materials": ["general","company","materials","logistics","finance","communication","documents","meta"],
+      "beauty_supplies": ["general","company","materials","logistics","finance","communication","documents","meta"],
+      "general_service_supplies": ["general","company","materials","services","logistics","finance","communication","documents","meta"]
+    }
+  }
+}

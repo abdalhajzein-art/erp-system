@@ -5,10 +5,10 @@ from app import create_app
 from extensions import db
 
 # Models
-from models.items import Item
+from modules.items.models.items_model import Item
 from models.suppliers import Supplier
 from models.warehouses import Warehouse
-from models.customers import Customer
+from modules.customers.models.customers_model import Customer
 from models.inventory import InventoryItem
 from models.stock_movement import StockMovement
 from models.purchase_orders import PurchaseOrder, PurchaseOrderItem

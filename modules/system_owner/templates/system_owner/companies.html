@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}إدارة الشركات{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('system_owner.static', filename='css/system_owner.css') }}">
+<style>
+    .info-box p { margin: 3px 0; }
+    .info-title { font-weight: bold; margin-bottom: 6px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="system-owner-page">
+
+    <h2 class="page-title">إدارة الشركات</h2>
+    <p class="page-subtitle">عرض وتعديل الشركات المسجلة في النظام.</p>
+
+    <a href="/system-owner/companies/create" class="btn-so btn-so-primary create-company-btn">
+        ➕ إنشاء شركة جديدة
+    </a>
+
+    <div class="companies-list">
+
+        {% for t in tenants %}
+        <div class="company-card" onclick="toggleCompanyCard(this)">
+
+            <!-- السطر الأساسي -->
+            <div class="company-header">
+                <h3>{{ t.display_name }}</h3>
+                <span class="company-date">{{ t.created_at }}</span>
+            </div>
+
+            <!-- المحتوى المنسدل -->
+            <div class="company-expand">
+
+                <div class="company-info">
+
+                    <!-- الهوية القانونية -->
+                    <div class="info-box">
+                        <p class="info-title">📌 الهوية القانونية</p>
+                        <p><strong>الاسم القانوني:</strong> {{ t.legal_name }}</p>
+                        <p><strong>نوع الكيان:</strong> {{ t.entity_type }}</p>
+                        <p><strong>الدولة:</strong> {{ t.country }}</p>
+                        <p><strong>العملة:</strong> {{ t.currency }}</p>
+                        <p><strong>الرقم الضريبي:</strong> {{ t.tax_id or "-" }}</p>
+                    </div>
+
+                    <!-- DNA -->
+                    <div class="info-box">
+                        <p class="info-title">🧬 النشاط (DNA)</p>
+                        <p><strong>الوصف:</strong> {{ t.business_description }}</p>
+                        <p><strong>المسار التشغيلي:</strong> {{ t.business_path or "-" }}</p>
+                        <p><strong>نموذج العمل:</strong> {{ t.business_model }}</p>
+                    </div>
+
+                    <!-- 🔥 تحليل الذكاء الاصطناعي -->
+                    {% if t.settings_json.llm_analysis %}
+                    <div class="info-box">
+                        <p class="info-title">🤖 تحليل الذكاء الاصطناعي (Gemini)</p>
+                        <p id="llm-box-{{ t.id }}" style="white-space: pre-line; line-height: 1.6;">
+                            {{ t.settings_json.llm_analysis }}
+                        </p>
+
+                        <!-- زر إعادة التحليل -->
+                        <button class="btn-so btn-so-warning btn-sm"
+                                onclick="event.stopPropagation(); reanalyzeCompany({{ t.id }})">
+                            🔄 إعادة التحليل
+                        </button>
+                    </div>
+                    {% endif %}
+
+                    <!-- إعدادات تشغيلية -->
+                    <div class="info-box">
+                        <p class="info-title">⚙️ إعدادات تشغيلية</p>
+                        <p><strong>مخزون:</strong> {{ "نعم" if t.has_inventory else "لا" }}</p>
+                        <p><strong>خدمات:</strong> {{ "نعم" if t.has_services else "لا" }}</p>
+                        <p><strong>POS:</strong> {{ "نعم" if t.needs_pos else "لا" }}</p>
+                        <p><strong>CRM:</strong> {{ "نعم" if t.needs_crm else "لا" }}</p>
+                        <p><strong>HR:</strong> {{ "نعم" if t.needs_hr else "لا" }}</p>
+                    </div>
+
+                </div>
+
+                <div class="company-actions">
+
+                    <!-- دخول كـ Owner -->
+                    <a href="/system-owner/companies/{{ t.id }}/enter" 
+                       class="btn-so btn-so-success btn-sm"
+                       onclick="event.stopPropagation()">
+                       دخول كـ Owner
+                    </a>
+
+                    <!-- دخول كـ مستخدم (Modal) -->
+                    <button class="btn-so btn-so-info btn-sm"
+                            onclick="event.stopPropagation(); openUsersModal({{ t.id }})">
+                        دخول كـ مستخدم
+                    </button>
+
+                    <!-- Reset RBAC -->
+                    <button class="btn-so btn-so-warning btn-sm"
+                            onclick="event.stopPropagation(); resetRBAC({{ t.id }})">
+                        🔄 Reset RBAC
+                    </button>
+
+                    <!-- Delete -->
+                    <a href="/system-owner/companies/{{ t.id }}/delete" 
+                       class="btn-so btn-so-danger btn-sm"
+                       onclick="event.stopPropagation()">
+                       حذف
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('system_owner.static', filename='js/system_owner.js') }}"></script>
+
+<script>
+function reanalyzeCompany(id) {
+    const box = document.getElementById("llm-box-" + id);
+    box.innerHTML = "⏳ جاري إعادة التحليل...";
+
+    fetch(`/system-owner/companies/${id}/reanalyze`, {
+        method: "POST"
+    })
+    .then(r => r.json())
+    .then(data => {
+        box.innerHTML = data.analysis || "⚠ لم يتم استلام تحليل جديد";
+    })
+    .catch(() => {
+        box.innerHTML = "⚠ حدث خطأ أثناء إعادة التحليل";
+    });
+}
+</script>
+
+{% endblock %}

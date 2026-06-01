@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">الأجهزة النشطة</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>المتصفح</th>
+            <th>IP</th>
+            <th>تسجيل الدخول</th>
+            <th>آخر تدوير</th>
+            <th>انتهاء الصلاحية</th>
+            <th>الحالة</th>
+            <th>إجراء</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for s in sessions %}
+        <tr>
+            <td>{{ s.user_agent }}</td>
+            <td>{{ s.ip_address }}</td>
+            <td>{{ s.login_at.strftime("%Y-%m-%d %H:%M") }}</td>
+            <td>{{ s.last_rotation_at.strftime("%Y-%m-%d %H:%M") }}</td>
+            <td>{{ s.expires_at.strftime("%Y-%m-%d %H:%M") }}</td>
+
+            <td>
+                {% if s.logout_at %}
+                    <span class="text-danger">منتهية</span>
+                {% else %}
+                    <span class="text-success">نشطة</span>
+                {% endif %}
+            </td>
+
+            <td>
+                {% if not s.logout_at %}
+                    <a href="/account/sessions/terminate/{{ s.id }}" class="btn btn-danger btn-sm">
+                        إنهاء الجلسة
+                    </a>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

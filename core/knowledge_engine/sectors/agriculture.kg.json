@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "sector": "agriculture",
+    "version": "1.0.0",
+    "description": "Knowledge graph for farms, livestock, crops, greenhouses, poultry, fisheries, beekeeping, and agricultural production.",
+    "description_ar": "موسوعة قطاع الزراعة والإنتاج الحيواني والدواجن والمزارع السمكية والنحل والدفيئات."
+  },
+
+  "keywords": [
+    "agriculture",
+    "farm",
+    "farming",
+    "crop",
+    "محاصيل",
+    "محصول",
+    "مزرعة",
+    "أراضي",
+    "حصاد",
+    "شتلات",
+    "بذور",
+    "ري",
+    "بيوت بلاستيكية",
+    "الثروة الحيوانية",
+    "أعلاف",
+    "دواجن",
+    "أسماك",
+    "نحل",
+    "القطاع الزراعي",
+    "sector"
+  ],
+
+  "synonyms": [
+    "زراعة",
+    "زراعي",
+    "زراعية",
+    "إنتاج زراعي",
+    "إنتاج حيواني",
+    "تربية مواشي",
+    "تربية دواجن",
+    "استزراع سمكي",
+    "تربية نحل",
+    "Greenhouse",
+    "Plastic Houses",
+    "Seeds",
+    "Harvest",
+    "Irrigation"
+  ],
+
+  "sub_sectors": [
+    { "value": "crop_farming", "label": "Crop Farming", "label_ar": "زراعة المحاصيل" },
+    { "value": "greenhouse_farming", "label": "Greenhouse Farming", "label_ar": "الزراعة المحمية (بيوت بلاستيكية)" },
+    { "value": "livestock_farming", "label": "Livestock Farming", "label_ar": "تربية المواشي" },
+    { "value": "poultry_farming", "label": "Poultry Farming", "label_ar": "تربية الدواجن" },
+    { "value": "fish_farming", "label": "Fish Farming", "label_ar": "الاستزراع السمكي" },
+    { "value": "beekeeping", "label": "Beekeeping", "label_ar": "تربية النحل" },
+    { "value": "fodder_production", "label": "Fodder Production", "label_ar": "إنتاج الأعلاف" },
+    { "value": "agricultural_equipment", "label": "Agricultural Equipment", "label_ar": "معدات زراعية" },
+    { "value": "agri_distribution", "label": "Agri Distribution", "label_ar": "توزيع المنتجات الزراعية" }
+  ],
+
+  "crop_types": [
+    { "value": "wheat", "label": "Wheat", "label_ar": "قمح" },
+    { "value": "barley", "label": "Barley", "label_ar": "شعير" },
+    { "value": "corn", "label": "Corn", "label_ar": "ذرة" },
+    { "value": "potato", "label": "Potato", "label_ar": "بطاطا" },
+    { "value": "tomato", "label": "Tomato", "label_ar": "بندورة" },
+    { "value": "cucumber", "label": "Cucumber", "label_ar": "خيار" },
+    { "value": "pepper", "label": "Pepper", "label_ar": "فليفلة" },
+    { "value": "onion", "label": "Onion", "label_ar": "بصل" },
+    { "value": "garlic", "label": "Garlic", "label_ar": "ثوم" },
+    { "value": "olive", "label": "Olive", "label_ar": "زيتون" },
+    { "value": "grapes", "label": "Grapes", "label_ar": "عنب" },
+    { "value": "citrus", "label": "Citrus", "label_ar": "حمضيات" },
+    { "value": "apple", "label": "Apple", "label_ar": "تفاح" },
+    { "value": "dates", "label": "Dates", "label_ar": "تمر" },
+    { "value": "strawberry", "label": "Strawberry", "label_ar": "فراولة" },
+    { "value": "lettuce", "label": "Lettuce", "label_ar": "خس" },
+    { "value": "spinach", "label": "Spinach", "label_ar": "سبانخ" }
+  ],
+
+  "livestock_types": [
+    { "value": "cows", "label": "Cows", "label_ar": "أبقار" },
+    { "value": "sheep", "label": "Sheep", "label_ar": "أغنام" },
+    { "value": "goats", "label": "Goats", "label_ar": "ماعز" },
+    { "value": "camels", "label": "Camels", "label_ar": "جمال" },
+    { "value": "buffalo", "label": "Buffalo", "label_ar": "جاموس" }
+  ],
+
+  "poultry_types": [
+    { "value": "broilers", "label": "Broilers", "label_ar": "فروج لاحم" },
+    { "value": "layers", "label": "Layers", "label_ar": "دجاج بياض" },
+    { "value": "turkey", "label": "Turkey", "label_ar": "ديك رومي" },
+    { "value": "ducks", "label": "Ducks", "label_ar": "بط" }
+  ],
+
+  "fish_types": [
+    { "value": "tilapia", "label": "Tilapia", "label_ar": "بلطي" },
+    { "value": "carp", "label": "Carp", "label_ar": "كارب" },
+    { "value": "catfish", "label": "Catfish", "label_ar": "سلور" },
+    { "value": "trout", "label": "Trout", "label_ar": "سلمون نهري" }
+  ],
+
+  "bee_products": [
+    { "value": "honey", "label": "Honey", "label_ar": "عسل" },
+    { "value": "royal_jelly", "label": "Royal Jelly", "label_ar": "غذاء ملكات" },
+    { "value": "pollen", "label": "Pollen", "label_ar": "حبوب لقاح" },
+    { "value": "propolis", "label": "Propolis", "label_ar": "عكبر" },
+    { "value": "wax", "label": "Wax", "label_ar": "شمع" }
+  ],
+
+  "units": [
+    { "value": "كغ", "label": "KG", "label_ar": "كغ" },
+    { "value": "طن", "label": "Ton", "label_ar": "طن" },
+    { "value": "متر", "label": "Meter", "label_ar": "متر" },
+    { "value": "متر مربع", "label": "Square Meter", "label_ar": "متر مربع" },
+    { "value": "متر مكعب", "label": "Cubic Meter", "label_ar": "متر مكعب" },
+    { "value": "قطعة", "label": "Piece", "label_ar": "قطعة" },
+    { "value": "صندوق", "label": "Box", "label_ar": "صندوق" },
+    { "value": "لتر", "label": "Liter", "label_ar": "لتر" }
+  ],
+
+  "fields": [
+    { "name": "farm_name", "label": "اسم المزرعة", "label_ar": "اسم المزرعة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع النشاط الزراعي", "label_ar": "نوع النشاط الزراعي", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "location", "label": "الموقع", "label_ar": "الموقع", "type": "textarea", "group": "general" },
+    { "name": "area", "label": "المساحة (م²)", "label_ar": "المساحة (م²)", "type": "number", "group": "general" },
+
+    { "name": "crop_type", "label": "نوع المحصول", "label_ar": "نوع المحصول", "type": "select", "options_ref": "crop_types", "group": "crops" },
+    { "name": "planting_date", "label": "تاريخ الزراعة", "label_ar": "تاريخ الزراعة", "type": "date", "group": "crops" },
+    { "name": "expected_harvest_date", "label": "تاريخ الحصاد المتوقع", "label_ar": "تاريخ الحصاد المتوقع", "type": "date", "group": "crops" },
+    { "name": "expected_yield", "label": "الإنتاج المتوقع (كغ)", "label_ar": "الإنتاج المتوقع (كغ)", "type": "number", "group": "crops" },
+
+    { "name": "livestock_type", "label": "نوع المواشي", "label_ar": "نوع المواشي", "type": "select", "options_ref": "livestock_types", "group": "livestock" },
+    { "name": "livestock_count", "label": "عدد الرؤوس", "label_ar": "عدد الرؤوس", "type": "number", "group": "livestock" },
+    { "name": "feed_consumption", "label": "استهلاك الأعلاف (كغ/يوم)", "label_ar": "استهلاك الأعلاف (كغ/يوم)", "type": "number", "group": "livestock" },
+
+    { "name": "poultry_type", "label": "نوع الدواجن", "label_ar": "نوع الدواجن", "type": "select", "options_ref": "poultry_types", "group": "poultry" },
+    { "name": "poultry_count", "label": "عدد الطيور", "label_ar": "عدد الطيور", "type": "number", "group": "poultry" },
+    { "name": "egg_production", "label": "إنتاج البيض (يوميًا)", "label_ar": "إنتاج البيض (يوميًا)", "type": "number", "group": "poultry" },
+
+    { "name": "fish_type", "label": "نوع الأسماك", "label_ar": "نوع الأسماك", "type": "select", "options_ref": "fish_types", "group": "fish" },
+    { "name": "fish_count", "label": "عدد الأسماك", "label_ar": "عدد الأسماك", "type": "number", "group": "fish" },
+    { "name": "water_quality", "label": "جودة المياه", "label_ar": "جودة المياه", "type": "text", "group": "fish" },
+
+    { "name": "bee_product", "label": "نوع المنتج", "label_ar": "نوع المنتج", "type": "select", "options_ref": "bee_products", "group": "beekeeping" },
+    { "name": "hive_count", "label": "عدد الخلايا", "label_ar": "عدد الخلايا", "type": "number", "group": "beekeeping" },
+    { "name": "honey_yield", "label": "إنتاج العسل (كغ)", "label_ar": "إنتاج العسل (كغ)", "type": "number", "group": "beekeeping" },
+
+    { "name": "irrigation_type", "label": "نوع الري", "label_ar": "نوع الري", "type": "select", "options": ["تنقيط", "رش", "غمر"], "group": "irrigation" },
+    { "name": "water_consumption", "label": "استهلاك المياه (م³/يوم)", "label_ar": "استهلاك المياه (م³/يوم)", "type": "number", "group": "irrigation" },
+
+    {
+      "name": "fertilizers",
+      "label": "الأسمدة المستخدمة",
+      "label_ar": "الأسمدة المستخدمة",
+      "type": "table",
+      "group": "inputs",
+      "columns": [
+        { "name": "fertilizer_name", "label": "اسم السماد", "label_ar": "اسم السماد", "type": "text" },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" }
+      ]
+    },
+
+    {
+      "name": "pesticides",
+      "label": "المبيدات المستخدمة",
+      "label_ar": "المبيدات المستخدمة",
+      "type": "table",
+      "group": "inputs",
+      "columns": [
+        { "name": "pesticide_name", "label": "اسم المبيد", "label_ar": "اسم المبيد", "type": "text" },
+        { "name": "dose", "label": "الجرعة", "label_ar": "الجرعة", "type": "text" },
+        { "name": "application_date", "label": "تاريخ الاستخدام", "label_ar": "تاريخ الاستخدام", "type": "date" }
+      ]
+    },
+
+    { "name": "labor_cost", "label": "تكلفة العمالة", "label_ar": "تكلفة العمالة", "type": "number", "group": "costs" },
+    { "name": "fertilizer_cost", "label": "تكلفة الأسمدة", "label_ar": "تكلفة الأسمدة", "type": "number", "group": "costs" },
+    { "name": "pesticide_cost", "label": "تكلفة المبيدات", "label_ar": "تكلفة المبيدات", "type": "number", "group": "costs" },
+    { "name": "water_cost", "label": "تكلفة المياه", "label_ar": "تكلفة المياه", "type": "number", "group": "costs" },
+
+    {
+      "name": "total_cost",
+      "label": "التكلفة الإجمالية",
+      "label_ar": "التكلفة الإجمالية",
+      "type": "number",
+      "formula": "labor_cost + fertilizer_cost + pesticide_cost + water_cost",
+      "group": "costs"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "supply_type", "label": "نوع التوريد", "label_ar": "نوع التوريد", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "agriculture",
+    "color": "#4caf50",
+    "groups": {
+      "general": "بيانات عامة",
+      "crops": "المحاصيل",
+      "livestock": "المواشي",
+      "poultry": "الدواجن",
+      "fish": "الأسماك",
+      "beekeeping": "النحل",
+      "irrigation": "الري",
+      "inputs": "المدخلات الزراعية",
+      "costs": "التكاليف",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "crop_yield_report": true,
+    "livestock_growth": true,
+    "poultry_production": true,
+    "fish_farm_performance": true,
+    "honey_production": true,
+    "water_consumption": true,
+    "cost_analysis": true
+  },
+
+  "workflows": {
+    "agriculture_flow": [
+      "تجهيز الأرض",
+      "الزراعة",
+      "الري",
+      "العناية بالمحصول",
+      "الحصاد",
+      "التخزين",
+      "التوزيع"
+    ]
+  }
+}

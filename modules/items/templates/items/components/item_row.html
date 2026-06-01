@@ -1,0 +1,28 @@
+<tr>
+    <td>{{ item.name }}</td>
+    <td>{{ item.code or "—" }}</td>
+    <td>{{ item.base_price }}</td>
+    <td>{{ item.last_price }}</td>
+    <td>{{ item.total_quantity }}</td>
+    <td>{{ item.purchase_count }}</td>
+
+    <td>
+        {% if item.top_supplier %}
+            {{ item.top_supplier.supplier_name }}
+        {% else %}
+            —
+        {% endif %}
+    </td>
+
+    <td>
+        {% if item.top_warehouse %}
+            {{ item.top_warehouse.warehouse_name }}
+        {% else %}
+            —
+        {% endif %}
+    </td>
+
+    <td>
+        {% include "items/components/item_actions.html" %}
+    </td>
+</tr>

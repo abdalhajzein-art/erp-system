@@ -1,0 +1,651 @@
+/* ============================================================
+   CUSTOMER DETAILS MODAL — PREMIUM DARK MODE (FINAL VERSION)
+============================================================ */
+
+.customer-details-modal {
+    padding: 10px 5px;
+    font-family: "Cairo", sans-serif;
+    color: var(--text);
+}
+
+/* ============================================================
+   TABS
+============================================================ */
+.cdm-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+    overflow-x: auto;
+}
+
+.cdm-tab {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.cdm-tab.active {
+    color: var(--text);
+    font-weight: 600;
+    border-bottom: 2px solid var(--accent);
+}
+
+/* ============================================================
+   PANES
+============================================================ */
+.cdm-pane {
+    display: none;
+    animation: fadeIn 0.2s ease;
+}
+
+.cdm-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   BASIC FIELDS
+============================================================ */
+.cdm-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.cdm-field {
+    background: var(--bg-card);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.cdm-field-label {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+}
+
+.cdm-field-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+.cdm-empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+/* ============================================================
+   TIMELINE
+============================================================ */
+.cdm-timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cdm-timeline-item {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+}
+
+.cdm-timeline-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text);
+}
+
+.cdm-timeline-text {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--text-soft);
+}
+
+.cdm-timeline-meta {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+/* ============================================================
+   FILES
+============================================================ */
+.cdm-files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cdm-file-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+}
+
+.cdm-file-main {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.cdm-file-name {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.cdm-file-size {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+.cdm-file-actions a {
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* ============================================================
+   ACTION BUTTONS
+============================================================ */
+.cdm-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cdm-btn {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    background: var(--bg-card);
+    color: var(--text);
+    transition: 0.2s;
+}
+
+.cdm-btn:hover {
+    background: var(--bg-soft);
+}
+
+.cdm-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.cdm-btn.primary:hover {
+    background: #2f5a87;
+}
+
+.cdm-btn.danger {
+    background: #b84a4a;
+    border-color: #b84a4a;
+    color: white;
+}
+
+.cdm-btn.danger:hover {
+    background: #9e3f3f;
+}
+
+/* ============================================================
+   CONTACT OPTIONS MODAL
+============================================================ */
+.contact-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    opacity: 0;
+    transition: 0.25s ease;
+}
+
+.contact-modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.contact-modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    width: min(360px, 92vw);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    animation: fadeIn 0.25s ease;
+}
+
+.contact-modal-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.contact-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-option-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    text-align: center;
+}
+
+.contact-option-btn:hover {
+    background: #2a2a2a;
+}
+
+.contact-modal-close {
+    margin-top: 16px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.contact-modal-close:hover {
+    background: #2a2a2a;
+}
+
+/* ============================================================
+   REPORTS
+============================================================ */
+.cdm-report-content {
+    background: #1e1e1e;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.cdm-kpi-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.cdm-kpi {
+    background: #262626;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cdm-kpi-icon {
+    font-size: 18px;
+    width: 26px;
+    text-align: center;
+}
+
+.cdm-kpi-label {
+    font-size: 13px;
+    color: #ccc;
+    flex: 1;
+}
+
+.cdm-kpi-value {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.cdm-section-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #fff;
+}
+
+.cdm-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #262626;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cdm-table th {
+    background: #333;
+    padding: 8px;
+    font-size: 12px;
+    color: #ddd;
+}
+
+.cdm-table td {
+    padding: 8px;
+    border-top: 1px solid #3a3a3a;
+    font-size: 12px;
+    color: #eee;
+}
+
+.cdm-export-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.cdm-export-row .cdm-btn {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+}
+
+/* ============================================================
+   SNAPSHOT — PREMIUM FULL WIDTH
+============================================================ */
+
+.snapshot-full {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* HERO ROW */
+.snapshot-hero {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+}
+
+@media (max-width: 900px) {
+    .snapshot-hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* RADIALS */
+.snapshot-radials {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.radial-card {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+}
+
+.radial-label {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+/* KPIs */
+.snapshot-kpis {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.kpi-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.kpi-label {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+.kpi-value {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* SECTIONS */
+.snapshot-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+/* GRID */
+.snapshot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 700px) {
+    .snapshot-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CARD */
+.snapshot-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.snapshot-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.snapshot-list li {
+    font-size: 13px;
+    color: var(--text);
+}
+
+.snapshot-list strong {
+    color: var(--text-soft);
+}
+
+/* ============================
+   MINI PREVIEW — FULLSCREEN SAFE
+============================ */
+.cdm-mini-preview {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 100vw;              /* 🔥 ياخد عرض الشاشة */
+    height: 100vh;             /* 🔥 ياخد ارتفاع الشاشة */
+    display: none;
+
+    z-index: 10000000000;
+    pointer-events: auto;
+
+    overflow: visible !important;   /* 🔥 أهم سطر */
+}
+
+.cdm-mini-preview.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cdm-mini-preview-box {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 5px;
+
+    width: 90vw;
+    max-width: 900px;
+    max-height: 90vh;             /* 🔥 البوكس هو اللي يحدد الارتفاع */
+
+    overflow: auto;               /* 🔥 يسمح للصورة الطويلة بالتمرير */
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,0.28),
+        0 2px 6px rgba(0,0,0,0.12);
+
+    position: relative;
+    text-align: center;
+}
+
+#cdm-mini-preview-img {
+    width: 100%;
+    height: auto;                 /* 🔥 أهم سطر */
+    max-height: none;             /* 🔥 منع القص */
+    object-fit: contain;
+    border-radius: 14px;
+}
+
+.cdm-mini-preview-close {
+    position: absolute;
+    top: 12px;          /* 🔥 داخل الإطار */
+    right: 12px;
+
+    background: #e53935;
+    color: #fff;
+    border: none;
+
+    width: 30px;        /* 🔥 أكبر */
+    height: 30px;
+    border-radius: 12px; /* 🔥 أنعم من الدائرة */
+    font-size: 18px;     /* 🔥 أوضح */
+
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    transition: 0.2s ease;
+}
+
+/* ============================
+   CLOSE BUTTON (Floating)
+============================ */
+.cdm-preview-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #8A2825;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    z-index: 9999999;
+}
+
+/* ============================
+   FILE ACTIONS (Desktop)
+============================ */
+.cdm-file-actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* ============================
+   MOBILE RESPONSIVE
+============================ */
+@media (max-width: 600px) {
+
+    .cdm-preview-box {
+        width: 95%;
+        max-height: 80vh;
+        padding: 8px;
+    }
+
+    #cdm-preview-img {
+        max-width: 100%;
+        max-height: 65vh;
+    }
+
+    .cdm-preview-close {
+        padding: 10px 16px;
+        font-size: 15px;
+    }
+
+    .cdm-file-actions {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .cdm-file-actions .cdm-btn {
+        flex: 1 1 48%;
+        text-align: center;
+        padding: 8px 0;
+        font-size: 14px;
+    }
+
+    .cdm-file-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .cdm-file-main {
+        width: 100%;
+    }
+
+    .cdm-file-name {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .cdm-file-meta {
+        font-size: 13px;
+    }
+}

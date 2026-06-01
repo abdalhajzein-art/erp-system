@@ -1,0 +1,105 @@
+<div id="shipments-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="shp-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="shp-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="shp-item-results" class="smart-results hidden"></div>
+        </div>
+
+        <!-- Order ID -->
+        <div class="uie-form-group">
+            <label>رقم الطلب</label>
+            <input type="number" id="shp-order-id" class="uie-input" placeholder="اختياري">
+        </div>
+
+        <!-- Date From -->
+        <div class="uie-form-group">
+            <label>من تاريخ</label>
+            <input type="date" id="shp-date-from" class="uie-input">
+        </div>
+
+        <!-- Date To -->
+        <div class="uie-form-group">
+            <label>إلى تاريخ</label>
+            <input type="date" id="shp-date-to" class="uie-input">
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="shp-run" class="uie-btn primary" style="width: 100%;">
+            عرض الشحنات
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="shp-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">عدد الشحنات</div>
+                <div class="uie-kpi-value" id="shp-total-count">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي الكمية المشحونة</div>
+                <div class="uie-kpi-value" id="shp-total-qty">0</div>
+            </div>
+
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">التحليلات الذكية</h3>
+            <div id="shp-insights" class="insights-grid"></div>
+        </div>
+
+        <!-- WHAT-IF -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">محاكاة What‑If</h3>
+            <div id="shp-whatif" class="insights-grid"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">تفاصيل الشحنات</h3>
+            <div class="table-wrapper">
+                <table id="shp-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الشحنة</th>
+                            <th>رقم الطلب</th>
+                            <th>الصنف</th>
+                            <th>المستودع</th>
+                            <th>الكمية</th>
+                            <th>التاريخ</th>
+                            <th>ملاحظات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shp-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>

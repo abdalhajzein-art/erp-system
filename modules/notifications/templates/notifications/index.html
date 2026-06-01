@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block page_title %}الإشعارات{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='notifications/css/notifications.css') }}">
+<link rel="stylesheet" href="/static/purchase_orders/css/fullview.bundle.css">
+<link rel="stylesheet" href="/static/sales_orders/css/view_full.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">الإشعارات</div>
+
+<div class="space-md" style="display:flex; gap:10px;">
+    <form action="{{ url_for('notifications.read_all') }}" method="POST" style="flex:1;">
+        <button class="uie-btn light" style="width:100%;">✔ تعليم الكل كمقروء</button>
+    </form>
+</div>
+
+<div class="notifications-groups">
+
+    {% for category, items in notifications|groupby('category') %}
+
+    {% set category_label = {
+        "purchase_order": "أوامر الشراء",
+        "sales_order": "أوامر البيع",
+        "inventory": "المخزون",
+        "supplier": "الموردين",
+        "customer": "العملاء",
+        "item": "الأصناف"
+    }[category] if category in [
+        "purchase_order", "sales_order", "inventory",
+        "supplier", "customer", "item"
+    ] else category %}
+
+    <div class="notif-group">
+
+        <div class="notif-group-header" onclick="toggleGroup(this)">
+            <div class="arrow"></div>
+            <div class="title">{{ category_label }}</div>
+            <div class="count">{{ items|length }}</div>
+        </div>
+
+        <div class="notif-group-body">
+
+            {% for n in items %}
+            <div class="notification-row {% if not n.is_read %}unread{% endif %}" onclick="toggleNotification(this)">
+
+                <div class="notification-main">
+                    <div class="arrow"></div>
+                    <div class="notification-title">
+                        {{ n.title }}
+                        {% if not n.is_read %}
+                            <span class="badge-new">جديد</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="notification-details">
+                    <div class="details-inner">
+
+                        <div class="notification-type">النوع: {{ n.type }}</div>
+                        <div class="notification-date">التاريخ: {{ n.created_at }}</div>
+
+                        <div class="notification-actions">
+
+                            <a href="{{ url_for('notifications.profile', id=n.id) }}" 
+                               class="uie-btn small light"
+                               onclick="event.stopPropagation()">
+                                عرض
+                            </a>
+
+                            {% if n.object_id %}
+
+                                {% if n.category == "purchase_order" %}
+                                    <button class="uie-btn small primary"
+                                            onclick="event.stopPropagation(); FullView.open('po', {{ n.object_id }})">
+                                        فتح الطلب
+                                    </button>
+
+                                {% elif n.category == "sales_order" %}
+                                    <button class="uie-btn small primary"
+                                            onclick="event.stopPropagation(); FullView.open('so', {{ n.object_id }})">
+                                        فتح الطلب
+                                    </button>
+
+                                {% elif n.category == "supplier" %}
+                                    <a href="/suppliers/profile/{{ n.object_id }}"
+                                       class="uie-btn small primary"
+                                       onclick="event.stopPropagation()">
+                                        فتح المورد
+                                    </a>
+
+                                {% elif n.category == "customer" %}
+                                    <a href="/customers/details/{{ n.object_id }}"
+                                       class="uie-btn small primary"
+                                       onclick="event.stopPropagation()">
+                                        فتح العميل
+                                    </a>
+
+                                {% elif n.category == "item" %}
+                                    <a href="/items/fullview/{{ n.object_id }}"
+                                       class="uie-btn small primary"
+                                       onclick="event.stopPropagation()">
+                                        فتح الصنف
+                                    </a>
+
+                                {% endif %}
+
+                            {% endif %}
+
+                            <form action="{{ url_for('notifications.delete', id=n.id) }}" 
+                                  method="POST"
+                                  onclick="event.stopPropagation()">
+                                <button class="uie-btn small danger">حذف</button>
+                            </form>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div id="fullview-modal" class="fv-modal">
+    <div class="fv-window">
+
+        <div class="fv-header">
+            <div class="fv-header-title"></div>
+            <div class="fv-header-subtitle"></div>
+            <button class="fv-close" onclick="FullView.close()">×</button>
+        </div>
+
+        <div id="fv-actions"></div>
+        <div class="fv-tabs"></div>
+
+        <div id="fullview-panel">
+            <div class="fv-tab-content"></div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/purchase_orders/js/fullview.core.js"></script>
+<script src="/static/purchase_orders/js/fullview.po.js"></script>
+<script src="/static/purchase_orders/js/fullview.po.review.js"></script>
+<script src="/static/purchase_orders/js/fullview.po.return.js"></script>
+<script src="/static/purchase_orders/js/fullview.item.js"></script>
+<script src="/static/purchase_orders/js/fullview.supplier.js"></script>
+<script src="/static/purchase_orders/js/fullview.warehouse.js"></script>
+
+<script src="/static/sales_orders/js/fullview.core.js"></script>
+<script src="/static/sales_orders/js/fullview.sales.js"></script>
+<script src="/static/sales_orders/js/fullview.sales.review.js"></script>
+<script src="/static/sales_orders/js/fullview.sales.return.js"></script>
+
+<script>
+function toggleNotification(el) {
+    el.classList.toggle('open');
+}
+
+function toggleGroup(el) {
+    el.parentElement.classList.toggle('open');
+}
+</script>
+{% endblock %}

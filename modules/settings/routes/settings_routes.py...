@@ -1,0 +1,236 @@
+from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask_login import login_required
+from rbac.middleware.access_control import permission_required
+from core.profiles.generator import generate_profiles
+import json
+
+from modules.settings.services.services import (
+    get_setting,
+    set_setting,
+    get_settings,
+    set_settings,
+)
+
+from modules.tenants.models.tenant_model import Tenant
+from extensions import db
+
+# 🔥 استيراد الدالة الجديدة
+from core.dna.extractor import extract_dna, explain_dna_effects
+
+
+bp = Blueprint(
+    "settings",
+    __name__,
+    url_prefix="/settings",
+    template_folder="../templates/settings",
+    static_folder="../static/settings"
+)
+
+
+def update_company_profile(tenant, form):
+
+    tenant.legal_name = form.get("legal_name")
+    tenant.display_name = form.get("display_name")
+    tenant.entity_type = form.get("entity_type")
+    tenant.country = form.get("country")
+    tenant.currency = form.get("currency")
+    tenant.tax_id = form.get("tax_id")
+
+    tenant.business_description = form.get("business_description")
+    tenant.business_model = form.get("business_model")
+    tenant.business_path = form.get("business_path")
+
+    tenant.has_inventory = form.get("has_inventory") == "yes"
+    tenant.has_services = form.get("has_services") == "yes"
+    tenant.needs_pos = form.get("needs_pos") == "yes"
+    tenant.needs_crm = form.get("needs_crm") == "yes"
+    tenant.needs_hr = form.get("needs_hr") == "yes"
+
+    db.session.commit()
+
+
+def enrich_customer_types(dna: dict, description: str) -> list:
+    customer_types = dna.get("customer_types") or []
+    if not isinstance(customer_types, list):
+        customer_types = []
+
+    desc = (description or "").strip()
+
+    workshop_keywords = ["ورشة", "ورشات", "صيانة", "تصليح", "ميكانيك", "كهرباء سيارات"]
+    if any(k in desc for k in workshop_keywords):
+        if "service_workshops" not in customer_types:
+            customer_types.append("service_workshops")
+
+    company_keywords = ["شركة", "شركات", "مؤسسة", "مؤسسات", "منشأة", "منشآت"]
+    if any(k in desc for k in company_keywords):
+        if "companies" not in customer_types:
+            customer_types.append("companies")
+
+    bm = dna.get("business_model") or []
+    if isinstance(bm, list) and "import" in bm:
+        if "retail_shops" not in customer_types:
+            customer_types.append("retail_shops")
+
+    return customer_types
+
+
+def build_ui_schema_from_dna(dna: dict) -> dict:
+    ui = dna.get("ui_schema") or {}
+    if not isinstance(ui, dict):
+        ui = {}
+
+    business_model = dna.get("business_model") or []
+    if not isinstance(business_model, list):
+        business_model = []
+
+    customer_types = dna.get("customer_types") or []
+    if not isinstance(customer_types, list):
+        customer_types = []
+
+    inventory_type = dna.get("inventory_type")
+
+    features = {
+        "pos_enabled": (
+            "products" in business_model
+            and inventory_type in ["serial_based", "retail_goods"]
+        ),
+        "inventory_enabled": inventory_type in ["serial_based", "retail_goods", "construction_materials"],
+        "services_enabled": "services" in business_model,
+        "import_enabled": "import" in business_model,
+        "crm_individuals": "individuals" in customer_types,
+        "crm_companies": "companies" in customer_types,
+        "crm_workshops": "service_workshops" in customer_types,
+    }
+
+    ui.setdefault("features", {})
+    ui["features"].update(features)
+
+    return ui, features
+
+
+@bp.route("/")
+@login_required
+@permission_required("settings.view")
+def index():
+    return render_template("settings/index.html")
+
+
+@bp.route("/general", methods=["GET", "POST"])
+@login_required
+@permission_required("settings.edit")
+def general():
+
+    tenant = Tenant.get_current()
+
+    if request.method == "POST":
+        ...
+
+    settings = get_settings({
+        "system_name": "ERP System",
+        "language": "ar",
+        "timezone": "Asia/Damascus",
+    })
+
+    return render_template("settings/general.html", settings=settings, tenant=tenant)
+
+
+
+@bp.route("/company", methods=["GET", "POST"])
+@login_required
+@permission_required("settings.edit")
+def company():
+
+    tenant = Tenant.get_current()
+
+    if not tenant:
+        flash("لا يمكن تحديد الشركة الحالية", "error")
+        return redirect("/")
+
+    if request.method == "POST":
+
+        update_company_profile(tenant, request.form)
+
+        description = request.form.get("business_description", "") or ""
+        dna = extract_dna(description)
+
+        effects = explain_dna_effects(dna)
+        dna["effects"] = effects
+
+        tenant.dna_json = dna
+        tenant.settings_json = tenant.settings_json or {}
+        tenant.settings_json["dna"] = dna
+
+        # ============================================================
+        #  🔥 7) توليد البروفايلات الحقيقية من الـ DNA
+        # ============================================================
+        profiles = generate_profiles(dna)
+        # دمج البروفايلات داخل settings_json
+        data = tenant.settings_json or {}
+        data.update(profiles)
+        tenant.settings_json = data
+
+        # ============================================================
+        # 9) تحديث الحقول الأساسية داخل tenant مباشرة
+        # ============================================================
+        tenant.inventory_type = dna.get("inventory", {}).get("type")
+        tenant.billing_model = dna.get("invoices", {}).get("billing_model")
+        tenant.customer_types = dna.get("customers", {}).get("types", [])
+        tenant.item_types = dna.get("items", {}).get("types", [])
+
+        db.session.commit()
+
+        from flask import session
+        session["current_tenant_id"] = tenant.id
+        session.modified = True
+
+        flash("تم تحديث بيانات الشركة", "success")
+        return redirect(url_for("settings.company"))
+
+    dna = tenant.dna_json or {}
+    effects = dna.get("effects") or explain_dna_effects(dna)
+
+    return render_template("settings/company.html", tenant=tenant, dna=dna, effects=effects)
+
+@bp.route("/security", methods=["GET", "POST"])
+@login_required
+@permission_required("settings.edit")
+def security():
+
+    tenant = Tenant.get_current()
+
+    if request.method == "POST":
+        ...
+
+    settings = get_settings({
+        "password_min_length": "8",
+        "session_timeout": "30",
+        "max_login_attempts": "5",
+    })
+
+    return render_template("settings/security.html", settings=settings, tenant=tenant)
+
+
+@bp.route("/notifications", methods=["GET", "POST"])
+@login_required
+@permission_required("settings.edit")
+def notifications():
+
+    if request.method == "POST":
+        data = {
+            "notify_email": request.form.get("notify_email"),
+            "notify_enabled": request.form.get("notify_enabled"),
+            "notify_sound": request.form.get("notify_sound"),
+        }
+
+        set_settings(data)
+
+        flash("تم تحديث إعدادات الإشعارات", "success")
+        return redirect(url_for("settings.notifications"))
+
+    settings = get_settings({
+        "notify_email": "",
+        "notify_enabled": "off",
+        "notify_sound": "default",
+    })
+
+    return render_template("settings/notifications.html", settings=settings)

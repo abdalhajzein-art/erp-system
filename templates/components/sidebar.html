@@ -11,113 +11,103 @@
     <!-- Menu -->
     <nav class="sidebar-menu">
 
-        <!-- Dashboard -->
+        <!-- ★★ System Owner Dashboard ★★ -->
+        {% if current_user.email == "abd.alhajzein@gmail.com" %}
+        <a href="/system-owner/dashboard" class="menu-parent" style="background:#222; color:#0ff;">
+            <span class="icon">🛠️</span>
+            <span>System Owner Dashboard</span>
+        </a>
+
+        <a href="/system-owner/companies" class="menu-parent" style="background:#111; color:#0ff;">
+            <span class="icon">🏢</span>
+            <span>إدارة الشركات</span>
+        </a>
+        {% endif %}
+
+        <!-- 1) Dashboard -->
+        {% if can("dashboard.view") %}
         <a href="/dashboard" class="menu-parent">
             <span class="icon">📊</span>
             <span>لوحة التحكم</span>
         </a>
+        {% endif %}
 
-        <!-- Users -->
+        <!-- 2) Users / Customers / Suppliers -->
+        {% if can("users.view") %}
         <a href="/users" class="menu-parent">
             <span class="icon">👥</span>
-            <span>المستخدمون</span>
+            <span>إدارة المستخدمين</span>
         </a>
+        {% endif %}
 
-        <!-- Roles -->
-        <a href="/roles" class="menu-parent">
-            <span class="icon">🛡️</span>
-            <span>الأدوار</span>
-        </a>
-
-        <!-- Permissions -->
-        <a href="/permissions" class="menu-parent">
-            <span class="icon">⚙️</span>
-            <span>الصلاحيات</span>
-        </a>
-
-        <!-- Customers -->
+        {% if can("customers.view") %}
         <a href="/customers" class="menu-parent">
             <span class="icon">📇</span>
             <span>العملاء</span>
         </a>
+        {% endif %}
 
-        <!-- Suppliers -->
+        {% if can("suppliers.view") %}
         <a href="/suppliers" class="menu-parent">
             <span class="icon">🏭</span>
-            <span>الموردين</span>
+            <span>الموردون</span>
         </a>
+        {% endif %}
 
-        <!-- Items -->
+        <!-- 3) Items -->
+        {% if can("items.view") %}
         <a href="/items" class="menu-parent">
             <span class="icon">📦</span>
             <span>المنتجات</span>
         </a>
+        {% endif %}
 
-        <!-- Notifications -->
+        <!-- 4) Sales Orders -->
+        {% if can("sales_orders.view") 
+           or can("sales_orders.ship") 
+           or can("sales_orders.manage_delivery") 
+           or can("sales_orders.close") %}
+        <a href="{{ url_for('sales_orders.index') }}" class="menu-parent">
+            <span class="icon">📤</span>
+            <span>أوامر البيع</span>
+        </a>
+        {% endif %}
+
+        <!-- 5) Purchase Orders -->
+        {% if can("purchase_orders.view") 
+           or can("purchase_orders.receive") %}
+        <a href="{{ url_for('purchase_orders.index') }}" class="menu-parent">
+            <span class="icon">📥</span>
+            <span>أوامر الشراء</span>
+        </a>
+        {% endif %}
+
+        <!-- 6) Inventory Hub -->
+        {% if can("inventory.view") or can("stock.view") %}
+        <a href="/inventory-hub" class="menu-parent">
+            <span class="icon">📦</span>
+            <span>لوحة المخزون</span>
+        </a>
+        {% endif %}
+
+        <!-- 7) Notifications -->
+        {% if can("notifications.view") %}
         <a href="/notifications" class="menu-parent">
             <span class="icon">🔔</span>
             <span>الإشعارات</span>
         </a>
+        {% endif %}
 
-        <!-- Inventory -->
-        <div class="menu-parent has-sub" data-target="submenuInventory">
-            <span class="icon">📦</span>
-            <span>المخزون</span>
-            <span class="menu-arrow">▸</span>
-        </div>
-
-        <div class="submenu" id="submenuInventory">
-
-            <a href="{{ url_for('purchase_orders.index') }}" class="submenu-item">
-                <span class="icon">📥</span>
-                <span>أوامر الشراء</span>
-            </a>
-
-            <a href="{{ url_for('sales_orders.index') }}" class="submenu-item">
-                <span class="icon">📤</span>
-                <span>أوامر البيع</span>
-            </a>
-
-            <a href="{{ url_for('stock.view_movements') }}" class="submenu-item">
-                <span class="icon">📄</span>
-                <span>سجل الحركات</span>
-            </a>
-
-            <a href="{{ url_for('stock.new_movement') }}" class="submenu-item">
-                <span class="icon">➕</span>
-                <span>إضافة حركة</span>
-            </a>
-
-            <a href="{{ url_for('stock.view_transfers') }}" class="submenu-item">
-                <span class="icon">🔁</span>
-                <span>سجل التحويلات</span>
-            </a>
-
-            <a href="{{ url_for('stock.new_transfer') }}" class="submenu-item">
-                <span class="icon">🔄</span>
-                <span>تحويل مخزون</span>
-            </a>
-
-            <a href="/warehouses" class="submenu-item">
-                <span class="icon">🏭</span>
-                <span>إدارة المستودعات</span>
-            </a>
-
-            <!-- ⭐ تقرير المخزون الجديد -->
-            <a href="{{ url_for('inventory.report') }}" class="submenu-item">
-                <span class="icon">📊</span>
-                <span>تقرير المخزون</span>
-            </a>
-
-        </div>
-
-        <!-- Expenses -->
+        <!-- 8) Expenses -->
+        {% if can("expenses.view") %}
         <a href="{{ url_for('expenses.index') }}" class="menu-parent">
             <span class="icon">💸</span>
             <span>المصاريف</span>
         </a>
+        {% endif %}
 
-        <!-- Settings -->
+        <!-- 9) Settings -->
+        {% if can("settings.view") %}
         <div class="menu-parent has-sub" data-target="submenuSettings">
             <span class="icon">⚙️</span>
             <span>الإعدادات</span>
@@ -135,6 +125,7 @@
                 <span>الملف الشخصي</span>
             </a>
         </div>
+        {% endif %}
 
     </nav>
 </div>

@@ -1,0 +1,72 @@
+/* الخلفية الضبابية */
+#uie-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+    z-index: 999998;
+}
+
+/* الصندوق */
+#uie-confirm-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    background: #1e1e1e;
+    color: #f2f2f2;
+    
+    padding: 22px 26px;
+    border-radius: 14px;
+    width: 380px;
+    
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    z-index: 999999;
+    
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.7;
+
+    opacity: 0;
+    animation: uieConfirmFadeIn 0.25s forwards ease-out;
+}
+
+#uie-confirm-box .uie-confirm-buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+#uie-confirm-box button {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#uie-confirm-yes {
+    background: #d9534f;
+    color: white;
+}
+
+#uie-confirm-no {
+    background: #444;
+    color: #ddd;
+}
+
+#uie-confirm-no:hover {
+    background: #555;
+}
+
+#uie-confirm-yes:hover {
+    background: #c64541;
+}
+
+@keyframes uieConfirmFadeIn {
+    from { opacity: 0; transform: translate(-50%, -46%); }
+    to   { opacity: 1; transform: translate(-50%, -50%); }
+}

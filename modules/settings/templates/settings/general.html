@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block page_title %}الإعدادات العامة{% endblock %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='settings/settings_general.css') }}">
+
+{% block content %}
+
+<div class="page-title space-md">الإعدادات العامة</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="card-title">بيانات النظام</div>
+
+        {% set dna = tenant.settings_json.dna if tenant.settings_json and tenant.settings_json.dna is defined else {} %}
+
+        <!-- صندوق التوصيات الذكية -->
+        <div class="settings-info-box">
+            <strong>🔍 توصيات ذكية حسب طبيعة عملك:</strong>
+            <ul>
+                {% if dna.sector == 'retail' %}
+                    <li>نشاطك تجارة تجزئة، يُفضّل استخدام لغة عربية وتوقيت خليجي.</li>
+                {% endif %}
+
+                {% if dna.customer_types and 'companies' in dna.customer_types %}
+                    <li>بما أنك تتعامل مع شركات، ننصح بضبط اسم النظام ليظهر في الفواتير الرسمية.</li>
+                {% endif %}
+
+                <li>هذه الإعدادات تؤثر على الواجهة، الفواتير، التقارير، وعمليات النظام.</li>
+            </ul>
+        </div>
+
+        <form action="{{ url_for('settings.general') }}" method="POST">
+
+            <div class="form-group">
+                <label>اسم النظام</label>
+                <input type="text" name="system_name" value="{{ settings.system_name }}">
+            </div>
+
+            <div class="form-group">
+                <label>اللغة الافتراضية</label>
+                <select name="language">
+                    <option value="ar" {% if settings.language == 'ar' %}selected{% endif %}>العربية</option>
+                    <option value="en" {% if settings.language == 'en' %}selected{% endif %}>English</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>المنطقة الزمنية</label>
+                <select name="timezone">
+                    <option value="Asia/Damascus" {% if settings.timezone == 'Asia/Damascus' %}selected{% endif %}>Asia/Damascus</option>
+                    <option value="Asia/Riyadh" {% if settings.timezone == 'Asia/Riyadh' %}selected{% endif %}>Asia/Riyadh</option>
+                    <option value="Europe/Istanbul" {% if settings.timezone == 'Europe/Istanbul' %}selected{% endif %}>Europe/Istanbul</option>
+                </select>
+            </div>
+
+            <button class="uie-btn primary settings-save-btn">حفظ الإعدادات</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/items.page.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/items.list.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/items.fullview.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/items.archive.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="uie-page uie-page-items">
+
+    <!-- HEADER -->
+    <div class="uie-header">
+        <h1 class="uie-title">🗂️ الأرشيف</h1>
+        <p class="uie-subtitle">العناصر التي تم أرشفتها — يمكنك استعادتها أو إرسالها للسلة.</p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="uie-search-bar">
+        <input
+            type="text"
+            id="archive-search"
+            class="uie-input uie-search"
+            placeholder="ابحث داخل الأرشيف..."
+            oninput="filterArchive()"
+        >
+        <div id="autocomplete-box" class="autocomplete-box"></div>
+    </div>
+
+    <!-- ACTIONS WRAPPER -->
+    <div class="items-actions-wrapper">
+
+        <!-- PRIMARY ACTIONS -->
+        <div class="items-primary-actions">
+            <a href="/items" class="uie-btn light">🏠 العودة للمحرك</a>
+            <a href="/items/recycle" class="uie-btn danger">🗑️ سلة المحذوفات</a>
+        </div>
+
+        <!-- SECONDARY ACTIONS -->
+        <div class="items-secondary-actions">
+            <button class="uie-btn primary" onclick="restoreAllArchive()">♻️ استعادة الجميع</button>
+            <button class="uie-btn danger" onclick="recycleAll()">🗑️ إرسال الجميع للسلة</button>
+        </div>
+
+        <!-- ACTION BAR (مستقبلًا) -->
+        <div class="items-action-bar"></div>
+
+    </div>
+
+    <!-- KPI -->
+    <div class="items-kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">عدد العناصر المؤرشفة</div>
+            <div class="kpi-value">{{ items|length }}</div>
+            <div class="kpi-foot">Archived Items</div>
+        </div>
+    </div>
+
+    <!-- LIST -->
+    <div id="archive-layout" class="smart-line-list">
+
+        {% for item in items %}
+        <div class="item-card archived" data-name="{{ item.name }}">
+
+            <div class="item-card-header">
+                <h3 class="item-title">{{ item.name }}</h3>
+                <span class="item-type">{{ item.type }}</span>
+            </div>
+
+            <div class="item-card-body">
+                <p class="item-behavior">السلوك: {{ item.behavior }}</p>
+            </div>
+
+            <div class="item-card-actions">
+                <button class="uie-btn small primary" onclick="restoreItem({{ item.id }})">استعادة</button>
+                <button class="uie-btn small danger" onclick="recycleItem({{ item.id }})">نقل للسلة</button>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='items/modules/items.archive.js') }}"></script>
+
+<script>
+function filterArchive() {
+    const q = document.getElementById("archive-search").value.toLowerCase();
+    document.querySelectorAll("#archive-layout .item-card").forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        card.style.display = name.includes(q) ? "block" : "none";
+    });
+}
+
+window.restoreItem = id => ItemsArchive.restore(id);
+window.recycleItem = id => ItemsArchive.recycle(id);
+
+// 🔥 إرسال الجميع للسلة
+window.recycleAll = () => ItemsArchive.archiveSendAllToRecycle();
+
+// ⭐ استعادة جميع العناصر المؤرشفة
+window.restoreAllArchive = async () => {
+    if (!confirm("هل تريد استعادة جميع العناصر المؤرشفة؟")) return;
+
+    const res = await ItemsAPI.restoreAllFromArchive();
+
+    if (!res || !res.ok) {
+        UIE.toast.error("فشل استعادة العناصر");
+        return;
+    }
+
+    UIE.toast.success(`تم استعادة ${res.count} عنصر`);
+    location.reload();
+};
+</script>
+
+{% endblock %}

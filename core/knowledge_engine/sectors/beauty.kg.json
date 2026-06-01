@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "sector": "beauty",
+    "version": "1.0.0",
+    "description": "Knowledge graph for beauty salons, spas, barbershops, nail centers, skincare, haircare, and home beauty services.",
+    "description_ar": "موسوعة قطاع الجمال: صالونات نسائية ورجالية، سبا، مساج، أظافر، عناية بالبشرة والشعر، وخدمات تجميل منزلية."
+  },
+
+  "keywords": [
+    "beauty",
+    "salon",
+    "spa",
+    "barbershop",
+    "hair",
+    "skin",
+    "nails",
+    "makeup",
+    "massage",
+    "laser",
+    "cosmetics",
+    "fragrance",
+    "women salon",
+    "men barbershop",
+    "spa center",
+    "haircare",
+    "skincare",
+    "home beauty",
+    "تجميل",
+    "صالون",
+    "حلاقة",
+    "سبا",
+    "مساج",
+    "أظافر",
+    "بشرة",
+    "شعر",
+    "ليزر",
+    "مكياج",
+    "عطور"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "women_salon", "label": "Women Salon", "label_ar": "صالون نسائي" },
+    { "value": "men_barbershop", "label": "Men Barbershop", "label_ar": "حلاقة رجالية" },
+    { "value": "spa_center", "label": "Spa Center", "label_ar": "مركز سبا" },
+    { "value": "massage_center", "label": "Massage Center", "label_ar": "مركز مساج" },
+    { "value": "nail_center", "label": "Nail Center", "label_ar": "مركز أظافر" },
+    { "value": "skincare_center", "label": "Skincare Center", "label_ar": "مركز عناية بالبشرة" },
+    { "value": "haircare_center", "label": "Haircare Center", "label_ar": "مركز عناية بالشعر" },
+    { "value": "laser_center", "label": "Laser Center", "label_ar": "مركز ليزر" },
+    { "value": "moroccan_bath", "label": "Moroccan Bath", "label_ar": "حمّام مغربي" },
+    { "value": "home_beauty_service", "label": "Home Beauty Service", "label_ar": "خدمة تجميل منزلية" }
+  ],
+
+  "service_categories": [
+    { "value": "haircut", "label": "Haircut", "label_ar": "قص شعر" },
+    { "value": "hair_coloring", "label": "Hair Coloring", "label_ar": "صبغة شعر" },
+    { "value": "hair_treatment", "label": "Hair Treatment", "label_ar": "علاج شعر" },
+    { "value": "makeup", "label": "Makeup", "label_ar": "مكياج" },
+    { "value": "nails", "label": "Nails", "label_ar": "أظافر" },
+    { "value": "pedicure", "label": "Pedicure", "label_ar": "باديكير" },
+    { "value": "manicure", "label": "Manicure", "label_ar": "مانيكير" },
+    { "value": "facial", "label": "Facial", "label_ar": "تنظيف بشرة" },
+    { "value": "skin_treatment", "label": "Skin Treatment", "label_ar": "علاج بشرة" },
+    { "value": "laser", "label": "Laser", "label_ar": "ليزر" },
+    { "value": "massage", "label": "Massage", "label_ar": "مساج" },
+    { "value": "spa", "label": "Spa", "label_ar": "سبا" },
+    { "value": "waxing", "label": "Waxing", "label_ar": "واكس" },
+    { "value": "threading", "label": "Threading", "label_ar": "فتلة" },
+    { "value": "moroccan_bath", "label": "Moroccan Bath", "label_ar": "حمّام مغربي" },
+    { "value": "beard_trim", "label": "Beard Trim", "label_ar": "تهذيب لحية" },
+    { "value": "kids_haircut", "label": "Kids Haircut", "label_ar": "قص شعر أطفال" }
+  ],
+
+  "products_categories": [
+    { "value": "hair_products", "label": "Hair Products", "label_ar": "منتجات شعر" },
+    { "value": "skin_products", "label": "Skin Products", "label_ar": "منتجات بشرة" },
+    { "value": "nail_products", "label": "Nail Products", "label_ar": "منتجات أظافر" },
+    { "value": "spa_products", "label": "Spa Products", "label_ar": "منتجات سبا" },
+    { "value": "laser_supplies", "label": "Laser Supplies", "label_ar": "مستلزمات ليزر" },
+    { "value": "fragrances", "label": "Fragrances", "label_ar": "عطور" },
+    { "value": "cosmetics", "label": "Cosmetics", "label_ar": "مستحضرات تجميل" }
+  ],
+
+  "fields": [
+    { "name": "branch_name", "label": "اسم الفرع", "label_ar": "اسم الفرع", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع المركز", "label_ar": "نوع المركز", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "customer_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "customer" },
+    { "name": "customer_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "customer" },
+    { "name": "customer_gender", "label": "الجنس", "label_ar": "الجنس", "type": "select", "options": ["ذكر", "أنثى"], "group": "customer" },
+
+    { "name": "service_date", "label": "تاريخ الخدمة", "label_ar": "تاريخ الخدمة", "type": "datetime", "group": "service" },
+    { "name": "service_category", "label": "فئة الخدمة", "label_ar": "فئة الخدمة", "type": "select", "options_ref": "service_categories", "group": "service" },
+    { "name": "service_provider", "label": "الموظف المنفذ", "label_ar": "الموظف المنفذ", "type": "text", "group": "service" },
+    { "name": "duration_minutes", "label": "المدة (دقائق)", "label_ar": "المدة (دقائق)", "type": "number", "group": "service" },
+
+    {
+      "name": "services",
+      "label": "الخدمات المقدمة",
+      "label_ar": "الخدمات المقدمة",
+      "type": "table",
+      "group": "services",
+      "columns": [
+        { "name": "service_name", "label": "اسم الخدمة", "label_ar": "اسم الخدمة", "type": "select", "options_ref": "service_categories" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "text" }
+      ]
+    },
+
+    {
+      "name": "products_used",
+      "label": "المنتجات المستخدمة",
+      "label_ar": "المنتجات المستخدمة",
+      "type": "table",
+      "group": "products",
+      "columns": [
+        { "name": "product_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "products_categories" },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" }
+      ]
+    },
+
+    { "name": "payment_method", "label": "طريقة الدفع", "label_ar": "طريقة الدفع", "type": "select", "options": ["نقدًا", "بطاقة", "تحويل", "دفع إلكتروني"], "group": "payment" },
+    { "name": "service_cost", "label": "تكلفة الخدمات", "label_ar": "تكلفة الخدمات", "type": "number", "group": "payment" },
+    { "name": "products_cost", "label": "تكلفة المنتجات", "label_ar": "تكلفة المنتجات", "type": "number", "group": "payment" },
+    { "name": "discount", "label": "الخصم", "label_ar": "الخصم", "type": "number", "group": "payment" },
+
+    {
+      "name": "total_amount",
+      "label": "الإجمالي النهائي",
+      "label_ar": "الإجمالي النهائي",
+      "type": "number",
+      "formula": "service_cost + products_cost - discount",
+      "group": "payment"
+    },
+
+    { "name": "customer_notes", "label": "ملاحظات العميل", "label_ar": "ملاحظات العميل", "type": "textarea", "group": "meta" },
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "product_category", "label": "فئة المنتجات", "label_ar": "فئة المنتجات", "type": "select", "options_ref": "products_categories" },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "beauty",
+    "color": "#d81b60",
+    "icons": {
+      "general": "spa",
+      "customer": "user",
+      "service": "scissors",
+      "services": "sparkles",
+      "products": "pump-soap",
+      "payment": "credit-card",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "customer": "بيانات العميل",
+      "service": "الخدمة",
+      "services": "الخدمات المقدمة",
+      "products": "المنتجات",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "top_services": true,
+    "top_products": true,
+    "employee_performance": true,
+    "daily_revenue": true,
+    "customer_visits": true
+  },
+
+  "workflows": {
+    "beauty_flow": [
+      "استقبال العميل",
+      "تحديد الخدمة",
+      "تنفيذ الخدمة",
+      "الدفع",
+      "المغادرة"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "women_salon": ["general", "customer", "service", "services", "products", "payment", "meta"],
+      "men_barbershop": ["general", "customer", "service", "services", "payment", "meta"],
+      "spa_center": ["general", "customer", "service", "services", "payment", "meta"]
+    }
+  }
+}

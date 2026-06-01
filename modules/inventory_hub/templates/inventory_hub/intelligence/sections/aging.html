@@ -1,0 +1,65 @@
+<div id="aging-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="aging-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="aging-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="aging-item-results" class="smart-results hidden"></div>
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="aging-run" class="uie-btn primary" style="width: 100%;">
+            تشغيل تحليل التقادم
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="aging-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">أيام منذ آخر حركة</div>
+                <div class="uie-kpi-value" id="aging-days">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">الحالة</div>
+                <div class="uie-kpi-value" id="aging-status">-</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">القيمة الراكدة</div>
+                <div class="uie-kpi-value" id="aging-dead-value">0</div>
+            </div>
+
+        </div>
+
+        <!-- MOVEMENTS -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">آخر الحركات</h3>
+            <div id="aging-movements"></div>
+        </div>
+
+    </div>
+
+</div>

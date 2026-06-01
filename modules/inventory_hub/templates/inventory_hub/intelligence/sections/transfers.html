@@ -1,0 +1,121 @@
+<div id="transfers-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- From Warehouse -->
+        <div class="uie-form-group">
+            <label>من مستودع</label>
+            <select id="tr-from-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- To Warehouse -->
+        <div class="uie-form-group">
+            <label>إلى مستودع</label>
+            <select id="tr-to-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="tr-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="tr-item-results" class="smart-results hidden"></div>
+        </div>
+
+        <!-- Reference ID -->
+        <div class="uie-form-group">
+            <label>رقم المرجع</label>
+            <input type="text" id="tr-ref-id" class="uie-input" placeholder="اختياري">
+        </div>
+
+        <!-- Date From -->
+        <div class="uie-form-group">
+            <label>من تاريخ</label>
+            <input type="date" id="tr-date-from" class="uie-input">
+        </div>
+
+        <!-- Date To -->
+        <div class="uie-form-group">
+            <label>إلى تاريخ</label>
+            <input type="date" id="tr-date-to" class="uie-input">
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="tr-run" class="uie-btn primary" style="width: 100%;">
+            تشغيل التحليل
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="tr-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">عدد التحويلات</div>
+                <div class="uie-kpi-value" id="tr-total">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي المرسَل (TR_OUT)</div>
+                <div class="uie-kpi-value" id="tr-sent">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي المستلم (TR_IN)</div>
+                <div class="uie-kpi-value" id="tr-received">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">صافي التدفق</div>
+                <div class="uie-kpi-value" id="tr-net">0</div>
+            </div>
+
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">التحليلات الذكية</h3>
+            <div id="tr-insights" class="insights-grid"></div>
+        </div>
+
+        <!-- WHAT-IF -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">محاكاة What‑If</h3>
+            <div id="tr-whatif" class="insights-grid"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">البيانات التفصيلية</h3>
+            <div class="table-wrapper">
+                <table id="tr-table">
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>الصنف</th>
+                            <th>المستودع</th>
+                            <th>النوع</th>
+                            <th>الكمية</th>
+                            <th>رقم المرجع</th>
+                            <th>ملاحظات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tr-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>

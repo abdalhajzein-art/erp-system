@@ -1,0 +1,118 @@
+<div id="rop-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="rop-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="rop-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="rop-item-results" class="smart-results hidden"></div>
+        </div>
+
+        <!-- Days -->
+        <div class="uie-form-group">
+            <label>عدد الأيام للتحليل</label>
+            <select id="rop-days" class="uie-input">
+                <option value="30">30 يوم</option>
+                <option value="60" selected>60 يوم</option>
+                <option value="90">90 يوم</option>
+            </select>
+        </div>
+
+        <!-- Lead Time -->
+        <div class="uie-form-group">
+            <label>مدة التوريد (Lead Time)</label>
+            <input type="number" id="rop-lead-time" class="uie-input" value="7" min="1">
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="rop-run" class="uie-btn primary" style="width: 100%;">
+            حساب نقطة إعادة الطلب (ROP)
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="rop-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">الاستهلاك اليومي</div>
+                <div class="uie-kpi-value" id="rop-daily">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">مدة التوريد</div>
+                <div class="uie-kpi-value" id="rop-lead">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">مخزون الأمان</div>
+                <div class="uie-kpi-value" id="rop-safety">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">نقطة إعادة الطلب (ROP)</div>
+                <div class="uie-kpi-value" id="rop-value">0</div>
+            </div>
+
+        </div>
+
+        <!-- GRAPH -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">تحليل ROP</h3>
+            <canvas id="rop-chart" height="120"></canvas>
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">التحليلات الذكية</h3>
+            <div id="rop-insights" class="insights-grid"></div>
+        </div>
+
+        <!-- WHAT-IF -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">محاكاة What‑If</h3>
+            <div id="rop-whatif" class="insights-grid"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">البيانات التفصيلية</h3>
+            <div class="table-wrapper">
+                <table id="rop-table">
+                    <thead>
+                        <tr>
+                            <th>الصنف</th>
+                            <th>المستودع</th>
+                            <th>الاستهلاك اليومي</th>
+                            <th>مدة التوريد</th>
+                            <th>مخزون الأمان</th>
+                            <th>ROP</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rop-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>

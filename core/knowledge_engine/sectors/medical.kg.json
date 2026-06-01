@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "sector": "medical",
+    "version": "1.0.0",
+    "description": "Knowledge graph for medical clinics, healthcare centers, diagnostics, dental, dermatology, pediatrics, and specialized medical services.",
+    "description_ar": "موسوعة القطاع الطبي: العيادات، المراكز الصحية، التشخيص، الأسنان، الجلدية، الأطفال، والخدمات الطبية المتخصصة."
+  },
+
+  "sub_sectors": [
+    { "value": "general_clinic", "label": "General Clinic", "label_ar": "عيادة عامة" },
+    { "value": "dental_clinic", "label": "Dental Clinic", "label_ar": "عيادة أسنان" },
+    { "value": "dermatology_clinic", "label": "Dermatology Clinic", "label_ar": "عيادة جلدية" },
+    { "value": "ophthalmology_clinic", "label": "Ophthalmology Clinic", "label_ar": "عيادة عيون" },
+    { "value": "pediatrics_clinic", "label": "Pediatrics Clinic", "label_ar": "عيادة أطفال" },
+    { "value": "gynecology_clinic", "label": "Gynecology Clinic", "label_ar": "عيادة نسائية" },
+    { "value": "orthopedic_clinic", "label": "Orthopedic Clinic", "label_ar": "عيادة عظمية" },
+    { "value": "cardiology_clinic", "label": "Cardiology Clinic", "label_ar": "عيادة قلب" },
+    { "value": "physiotherapy_center", "label": "Physiotherapy Center", "label_ar": "مركز علاج طبيعي" },
+    { "value": "nutrition_center", "label": "Nutrition Center", "label_ar": "مركز تغذية" },
+    { "value": "audiology_center", "label": "Audiology Center", "label_ar": "مركز سمعيات" },
+    { "value": "radiology_center", "label": "Radiology Center", "label_ar": "مركز أشعة" },
+    { "value": "laboratory_center", "label": "Laboratory Center", "label_ar": "مخبر تحاليل" },
+    { "value": "cosmetic_center", "label": "Cosmetic Center", "label_ar": "مركز تجميل" },
+    { "value": "mental_health_center", "label": "Mental Health Center", "label_ar": "مركز صحة نفسية" }
+  ],
+
+  "visit_types": [
+    { "value": "consultation", "label": "Consultation", "label_ar": "استشارة" },
+    { "value": "follow_up", "label": "Follow Up", "label_ar": "مراجعة" },
+    { "value": "emergency", "label": "Emergency", "label_ar": "إسعاف" },
+    { "value": "procedure", "label": "Procedure", "label_ar": "إجراء" },
+    { "value": "therapy_session", "label": "Therapy Session", "label_ar": "جلسة علاج" },
+    { "value": "diagnostic_test", "label": "Diagnostic Test", "label_ar": "فحص تشخيصي" }
+  ],
+
+  "medical_services": [
+    { "value": "examination", "label": "Examination", "label_ar": "فحص" },
+    { "value": "xray", "label": "X-Ray", "label_ar": "أشعة" },
+    { "value": "ultrasound", "label": "Ultrasound", "label_ar": "إيكو" },
+    { "value": "blood_test", "label": "Blood Test", "label_ar": "تحليل دم" },
+    { "value": "ecg", "label": "ECG", "label_ar": "تخطيط قلب" },
+    { "value": "dental_cleaning", "label": "Dental Cleaning", "label_ar": "تنظيف أسنان" },
+    { "value": "filling", "label": "Filling", "label_ar": "حشوة" },
+    { "value": "root_canal", "label": "Root Canal", "label_ar": "علاج عصب" },
+    { "value": "skin_treatment", "label": "Skin Treatment", "label_ar": "علاج جلدي" },
+    { "value": "laser", "label": "Laser", "label_ar": "ليزر" },
+    { "value": "physiotherapy", "label": "Physiotherapy", "label_ar": "علاج طبيعي" },
+    { "value": "nutrition_plan", "label": "Nutrition Plan", "label_ar": "خطة غذائية" },
+    { "value": "hearing_test", "label": "Hearing Test", "label_ar": "فحص سمع" },
+    { "value": "psychotherapy", "label": "Psychotherapy", "label_ar": "علاج نفسي" }
+  ],
+
+  "fields": [
+    { "name": "clinic_name", "label": "اسم العيادة", "label_ar": "اسم العيادة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص الطبي", "label_ar": "التخصص الطبي", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "patient_name", "label": "اسم المريض", "label_ar": "اسم المريض", "type": "text", "group": "patient" },
+    { "name": "patient_phone", "label": "هاتف المريض", "label_ar": "هاتف المريض", "type": "text", "group": "patient" },
+    { "name": "patient_age", "label": "العمر", "label_ar": "العمر", "type": "number", "group": "patient" },
+    { "name": "patient_gender", "label": "الجنس", "label_ar": "الجنس", "type": "select", "options": ["ذكر", "أنثى"], "group": "patient" },
+    { "name": "patient_history", "label": "التاريخ المرضي", "label_ar": "التاريخ المرضي", "type": "textarea", "group": "patient" },
+
+    { "name": "visit_type", "label": "نوع الزيارة", "label_ar": "نوع الزيارة", "type": "select", "options_ref": "visit_types", "group": "visit" },
+    { "name": "visit_date", "label": "تاريخ الزيارة", "label_ar": "تاريخ الزيارة", "type": "datetime", "group": "visit" },
+    { "name": "doctor_name", "label": "اسم الطبيب", "label_ar": "اسم الطبيب", "type": "text", "group": "visit" },
+    { "name": "symptoms", "label": "الأعراض", "label_ar": "الأعراض", "type": "textarea", "group": "visit" },
+    { "name": "diagnosis", "label": "التشخيص", "label_ar": "التشخيص", "type": "textarea", "group": "visit" },
+
+    {
+      "name": "services",
+      "label": "الخدمات الطبية",
+      "label_ar": "الخدمات الطبية",
+      "type": "table",
+      "group": "services",
+      "columns": [
+        { "name": "service_name", "label": "اسم الخدمة", "label_ar": "اسم الخدمة", "type": "select", "options_ref": "medical_services" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "text" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" }
+      ]
+    },
+
+    {
+      "name": "prescription",
+      "label": "الوصفة الطبية",
+      "label_ar": "الوصفة الطبية",
+      "type": "table",
+      "group": "prescription",
+      "columns": [
+        { "name": "drug_name", "label": "اسم الدواء", "label_ar": "اسم الدواء", "type": "text" },
+        { "name": "dosage", "label": "الجرعة", "label_ar": "الجرعة", "type": "text" },
+        { "name": "duration", "label": "المدة", "label_ar": "المدة", "type": "text" },
+        { "name": "instructions", "label": "تعليمات الاستخدام", "label_ar": "تعليمات الاستخدام", "type": "textarea" }
+      ]
+    },
+
+    {
+      "name": "lab_tests",
+      "label": "تحاليل مخبرية",
+      "label_ar": "تحاليل مخبرية",
+      "type": "table",
+      "group": "diagnostics",
+      "columns": [
+        { "name": "test_name", "label": "اسم التحليل", "label_ar": "اسم التحليل", "type": "text" },
+        { "name": "result", "label": "النتيجة", "label_ar": "النتيجة", "type": "text" },
+        { "name": "normal_range", "label": "المعدل الطبيعي", "label_ar": "المعدل الطبيعي", "type": "text" }
+      ]
+    },
+
+    {
+      "name": "radiology",
+      "label": "الأشعة",
+      "label_ar": "الأشعة",
+      "type": "table",
+      "group": "diagnostics",
+      "columns": [
+        { "name": "type", "label": "نوع الأشعة", "label_ar": "نوع الأشعة", "type": "text" },
+        { "name": "finding", "label": "النتيجة", "label_ar": "النتيجة", "type": "textarea" }
+      ]
+    },
+
+    { "name": "payment_method", "label": "طريقة الدفع", "label_ar": "طريقة الدفع", "type": "select", "options": ["نقدًا", "بطاقة", "تحويل", "تأمين"], "group": "payment" },
+    { "name": "visit_cost", "label": "تكلفة الزيارة", "label_ar": "تكلفة الزيارة", "type": "number", "group": "payment" },
+    { "name": "services_cost", "label": "تكلفة الخدمات", "label_ar": "تكلفة الخدمات", "type": "number", "group": "payment" },
+    { "name": "total_amount", "label": "الإجمالي النهائي", "label_ar": "الإجمالي النهائي", "type": "number", "formula": "visit_cost + services_cost", "group": "payment" },
+
+    { "name": "follow_up_date", "label": "موعد المراجعة", "label_ar": "موعد المراجعة", "type": "datetime", "group": "follow_up" },
+    { "name": "follow_up_notes", "label": "ملاحظات المراجعة", "label_ar": "ملاحظات المراجعة", "type": "textarea", "group": "follow_up" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "medical_supplies", "label": "نوع المستلزمات", "label_ar": "نوع المستلزمات", "type": "text" },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "medical",
+    "color": "#0097a7",
+    "icons": {
+      "general": "clinic-medical",
+      "patient": "user-injured",
+      "visit": "calendar-check",
+      "services": "stethoscope",
+      "prescription": "prescription",
+      "diagnostics": "microscope",
+      "payment": "credit-card",
+      "follow_up": "redo",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "patient": "بيانات المريض",
+      "visit": "الزيارة",
+      "services": "الخدمات الطبية",
+      "prescription": "الوصفة الطبية",
+      "diagnostics": "التشخيص",
+      "payment": "الدفع",
+      "follow_up": "المراجعة",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "top_services": true,
+    "doctor_performance": true,
+    "patient_visits": true,
+    "diagnostic_usage": true,
+    "revenue_by_specialty": true
+  },
+
+  "workflows": {
+    "clinic_flow": [
+      "استقبال المريض",
+      "الفحص",
+      "التشخيص",
+      "الخدمات الطبية",
+      "الوصفة",
+      "الدفع",
+      "المراجعة"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "dental_clinic": ["general", "patient", "visit", "services", "prescription", "payment", "follow_up", "meta"],
+      "radiology_center": ["general", "patient", "visit", "diagnostics", "payment", "meta"],
+      "laboratory_center": ["general", "patient", "visit", "diagnostics", "payment", "meta"]
+    }
+  }
+}

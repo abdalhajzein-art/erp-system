@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "sector": "hospitality",
+    "version": "1.0.0",
+    "description": "Knowledge graph for hotels, resorts, furnished apartments, guest houses, and hospitality management.",
+    "description_ar": "موسوعة قطاع الضيافة: الفنادق، المنتجعات، الشقق الفندقية، بيوت الضيافة، وإدارة الضيافة."
+  },
+
+  "keywords": [
+    "hospitality",
+    "hotel",
+    "resort",
+    "apartments",
+    "guest house",
+    "hostel",
+    "chalet",
+    "tourism",
+    "booking",
+    "rooms",
+    "services",
+    "amenities",
+    "housekeeping",
+    "maintenance",
+    "ضيافة",
+    "فنادق",
+    "منتجعات",
+    "شقق فندقية",
+    "حجوزات",
+    "سياحة",
+    "غرف",
+    "استقبال"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "hotel", "label": "Hotel", "label_ar": "فندق" },
+    { "value": "resort", "label": "Resort", "label_ar": "منتجع" },
+    { "value": "furnished_apartments", "label": "Furnished Apartments", "label_ar": "شقق فندقية" },
+    { "value": "guest_house", "label": "Guest House", "label_ar": "بيت ضيافة" },
+    { "value": "hostel", "label": "Hostel", "label_ar": "نُزل" },
+    { "value": "chalet", "label": "Chalet", "label_ar": "شاليه" },
+    { "value": "tourist_camp", "label": "Tourist Camp", "label_ar": "مخيم سياحي" },
+    { "value": "hotel_management", "label": "Hotel Management", "label_ar": "إدارة فنادق" }
+  ],
+
+  "room_types": [
+    { "value": "single", "label": "Single", "label_ar": "مفردة" },
+    { "value": "double", "label": "Double", "label_ar": "مزدوجة" },
+    { "value": "twin", "label": "Twin", "label_ar": "توأم" },
+    { "value": "suite", "label": "Suite", "label_ar": "جناح" },
+    { "value": "family_suite", "label": "Family Suite", "label_ar": "جناح عائلي" },
+    { "value": "royal_suite", "label": "Royal Suite", "label_ar": "جناح ملكي" },
+    { "value": "studio", "label": "Studio", "label_ar": "استوديو" },
+    { "value": "apartment", "label": "Apartment", "label_ar": "شقة" }
+  ],
+
+  "booking_sources": [
+    { "value": "walk_in", "label": "Walk-in", "label_ar": "زيارة مباشرة" },
+    { "value": "phone", "label": "Phone", "label_ar": "هاتف" },
+    { "value": "website", "label": "Website", "label_ar": "موقع إلكتروني" },
+    { "value": "booking_com", "label": "Booking.com", "label_ar": "Booking.com" },
+    { "value": "airbnb", "label": "Airbnb", "label_ar": "Airbnb" },
+    { "value": "agoda", "label": "Agoda", "label_ar": "Agoda" },
+    { "value": "expedia", "label": "Expedia", "label_ar": "Expedia" },
+    { "value": "travel_agency", "label": "Travel Agency", "label_ar": "وكالة سفر" }
+  ],
+
+  "amenities": [
+    { "value": "wifi", "label": "WiFi", "label_ar": "واي فاي" },
+    { "value": "breakfast", "label": "Breakfast", "label_ar": "فطور" },
+    { "value": "parking", "label": "Parking", "label_ar": "موقف سيارات" },
+    { "value": "pool", "label": "Pool", "label_ar": "مسبح" },
+    { "value": "gym", "label": "Gym", "label_ar": "نادي رياضي" },
+    { "value": "spa", "label": "Spa", "label_ar": "سبا" },
+    { "value": "laundry", "label": "Laundry", "label_ar": "غسيل" },
+    { "value": "room_service", "label": "Room Service", "label_ar": "خدمة الغرف" },
+    { "value": "sea_view", "label": "Sea View", "label_ar": "إطلالة بحرية" },
+    { "value": "city_view", "label": "City View", "label_ar": "إطلالة مدينة" },
+    { "value": "kitchen", "label": "Kitchen", "label_ar": "مطبخ" },
+    { "value": "balcony", "label": "Balcony", "label_ar": "شرفة" }
+  ],
+
+  "fields": [
+    { "name": "property_name", "label": "اسم المنشأة", "label_ar": "اسم المنشأة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع المنشأة", "label_ar": "نوع المنشأة", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "location", "label": "الموقع", "label_ar": "الموقع", "type": "textarea", "group": "general" },
+
+    { "name": "guest_name", "label": "اسم النزيل", "label_ar": "اسم النزيل", "type": "text", "group": "guest" },
+    { "name": "guest_phone", "label": "هاتف النزيل", "label_ar": "هاتف النزيل", "type": "text", "group": "guest" },
+    { "name": "guest_nationality", "label": "الجنسية", "label_ar": "الجنسية", "type": "text", "group": "guest" },
+    { "name": "id_number", "label": "رقم الهوية / الجواز", "label_ar": "رقم الهوية / الجواز", "type": "text", "group": "guest" },
+
+    { "name": "room_number", "label": "رقم الغرفة", "label_ar": "رقم الغرفة", "type": "text", "group": "booking" },
+    { "name": "room_type", "label": "نوع الغرفة", "label_ar": "نوع الغرفة", "type": "select", "options_ref": "room_types", "group": "booking" },
+    { "name": "booking_source", "label": "مصدر الحجز", "label_ar": "مصدر الحجز", "type": "select", "options_ref": "booking_sources", "group": "booking" },
+    { "name": "check_in", "label": "تاريخ الدخول", "label_ar": "تاريخ الدخول", "type": "datetime", "group": "booking" },
+    { "name": "check_out", "label": "تاريخ الخروج", "label_ar": "تاريخ الخروج", "type": "datetime", "group": "booking" },
+    { "name": "number_of_guests", "label": "عدد النزلاء", "label_ar": "عدد النزلاء", "type": "number", "group": "booking" },
+
+    { "name": "amenities", "label": "الخدمات المتاحة", "label_ar": "الخدمات المتاحة", "type": "multiselect", "options_ref": "amenities", "group": "services" },
+    { "name": "special_requests", "label": "طلبات خاصة", "label_ar": "طلبات خاصة", "type": "textarea", "group": "services" },
+
+    { "name": "room_rate", "label": "سعر الليلة", "label_ar": "سعر الليلة", "type": "number", "group": "payment" },
+    { "name": "nights_count", "label": "عدد الليالي", "label_ar": "عدد الليالي", "type": "number", "group": "payment" },
+    { "name": "discount", "label": "الخصم", "label_ar": "الخصم", "type": "number", "group": "payment" },
+    { "name": "tax", "label": "الضريبة", "label_ar": "الضريبة", "type": "number", "group": "payment" },
+
+    {
+      "name": "total_amount",
+      "label": "الإجمالي النهائي",
+      "label_ar": "الإجمالي النهائي",
+      "type": "number",
+      "formula": "(room_rate * nights_count) - discount + tax",
+      "group": "payment"
+    },
+
+    { "name": "payment_method", "label": "طريقة الدفع", "label_ar": "طريقة الدفع", "type": "select", "options": ["نقدًا", "بطاقة", "تحويل", "دفع إلكتروني"], "group": "payment" },
+
+    {
+      "name": "housekeeping_logs",
+      "label": "سجل التدبير الفندقي",
+      "label_ar": "سجل التدبير الفندقي",
+      "type": "table",
+      "group": "housekeeping",
+      "columns": [
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        { "name": "status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["تم التنظيف", "بانتظار التنظيف", "قيد التنظيف"] },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+      ]
+    },
+
+    {
+      "name": "maintenance_logs",
+      "label": "سجل الصيانة",
+      "label_ar": "سجل الصيانة",
+      "type": "table",
+      "group": "maintenance",
+      "columns": [
+        { "name": "issue", "label": "المشكلة", "label_ar": "المشكلة", "type": "text" },
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        { "name": "status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["جديد", "قيد الإصلاح", "مكتمل"] }
+      ]
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "supply_type", "label": "نوع التوريد", "label_ar": "نوع التوريد", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "hospitality",
+    "color": "#8d6e63",
+    "icons": {
+      "general": "hotel",
+      "guest": "user",
+      "booking": "calendar-check",
+      "services": "concierge-bell",
+      "payment": "credit-card",
+      "housekeeping": "broom",
+      "maintenance": "tools",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "guest": "بيانات النزيل",
+      "booking": "الحجز",
+      "services": "الخدمات",
+      "payment": "الدفع",
+      "housekeeping": "التدبير الفندقي",
+      "maintenance": "الصيانة",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "occupancy_rate": true,
+    "revenue_report": true,
+    "top_booking_sources": true,
+    "housekeeping_status": true,
+    "maintenance_issues": true
+  },
+
+  "workflows": {
+    "hospitality_flow": [
+      "استلام الحجز",
+      "تسجيل الدخول",
+      "الخدمات",
+      "التدبير الفندقي",
+      "الدفع",
+      "تسجيل الخروج"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "hotel": ["general", "guest", "booking", "services", "payment", "housekeeping", "maintenance", "meta"],
+      "furnished_apartments": ["general", "guest", "booking", "payment", "maintenance", "meta"],
+      "resort": ["general", "guest", "booking", "services", "payment", "housekeeping", "maintenance", "meta"]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "sector": "nonprofit",
+    "version": "1.0.0",
+    "description": "Knowledge graph for NGOs, charities, humanitarian organizations, endowments, and nonprofit operations.",
+    "description_ar": "موسوعة القطاع غير الربحي: الجمعيات الخيرية، المنظمات الإنسانية، الأوقاف، والمبادرات التطوعية."
+  },
+
+  "keywords": [
+    "nonprofit",
+    "ngo",
+    "charity",
+    "humanitarian",
+    "volunteer",
+    "donation",
+    "endowment",
+    "foundation",
+    "relief",
+    "community",
+    "تبرعات",
+    "جمعيات",
+    "منظمات",
+    "إغاثة",
+    "مساعدات",
+    "أهلية"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "charity", "label": "Charity", "label_ar": "جمعية خيرية" },
+    { "value": "humanitarian_org", "label": "Humanitarian Organization", "label_ar": "منظمة إنسانية" },
+    { "value": "endowment_fund", "label": "Endowment Fund", "label_ar": "صندوق وقفي" },
+    { "value": "volunteer_group", "label": "Volunteer Group", "label_ar": "مجموعة تطوعية" },
+    { "value": "research_foundation", "label": "Research Foundation", "label_ar": "مؤسسة بحثية" },
+    { "value": "educational_nonprofit", "label": "Educational Nonprofit", "label_ar": "منظمة تعليمية" },
+    { "value": "cultural_nonprofit", "label": "Cultural Nonprofit", "label_ar": "منظمة ثقافية" }
+  ],
+
+  "fields": [
+    { "name": "org_name", "label": "اسم المنظمة", "label_ar": "اسم المنظمة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع المنظمة", "label_ar": "نوع المنظمة", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "beneficiaries", "label": "المستفيدون", "label_ar": "المستفيدون", "type": "tags", "group": "program" },
+    { "name": "program_name", "label": "اسم البرنامج", "label_ar": "اسم البرنامج", "type": "text", "group": "program" },
+    { "name": "program_description", "label": "وصف البرنامج", "label_ar": "وصف البرنامج", "type": "textarea", "group": "program" },
+
+    { "name": "donor_name", "label": "اسم المتبرع", "label_ar": "اسم المتبرع", "type": "text", "group": "donation" },
+    { "name": "donation_amount", "label": "قيمة التبرع", "label_ar": "قيمة التبرع", "type": "number", "group": "donation" },
+    { "name": "donation_date", "label": "تاريخ التبرع", "label_ar": "تاريخ التبرع", "type": "date", "group": "donation" },
+
+    {
+      "name": "volunteers",
+      "label": "المتطوعون",
+      "label_ar": "المتطوعون",
+      "type": "table",
+      "group": "volunteers",
+      "columns": [
+        { "name": "volunteer_name", "label": "الاسم", "label_ar": "الاسم", "type": "text" },
+        { "name": "role", "label": "الدور", "label_ar": "الدور", "type": "text" }
+      ]
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [],
+
+  "ui": {
+    "theme": "nonprofit",
+    "color": "#8e24aa",
+    "icons": {
+      "general": "users",
+      "program": "hand-holding-heart",
+      "donation": "hand-holding-dollar",
+      "volunteers": "people-group",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "program": "البرنامج",
+      "donation": "التبرعات",
+      "volunteers": "المتطوعون",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "donation_summary": true,
+    "volunteer_activity": true,
+    "program_impact": true
+  },
+
+  "workflows": {
+    "nonprofit_flow": [
+      "استلام الطلب",
+      "تحديد البرنامج",
+      "تنفيذ النشاط",
+      "التبرعات",
+      "التوثيق",
+      "الإغلاق"
+    ]
+  },
+
+  "rules": {}
+}

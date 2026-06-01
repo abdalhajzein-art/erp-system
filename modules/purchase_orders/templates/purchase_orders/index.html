@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block page_title %}أوامر الشراء{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='purchase_orders/css/purchase_orders_filters.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='purchase_orders/css/purchase_orders_smart_card.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='purchase_orders/css/purchase_orders_listing.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='purchase_orders/css/view_full.css') }}">
+<link rel="stylesheet" href="/static/purchase_orders/css/purchase_orders_modal.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='items/css/item.add.modal.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='purchase_orders/css/uie_confirm.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='purchase_orders/css/po_receiving_modal.css') }}">
+{% endblock %}
+
+{% block item_modal_template %}
+    {% include "modal.html" %}
+    <template id="item-fullview-template">
+        <div id="item-fullview-body"></div>
+    </template>
+{% endblock %}
+
+{% block content %}
+<div class="uie-page uie-page-purchase-orders">
+
+    <div class="uie-header">
+        <h1 class="uie-title">📑 أوامر الشراء</h1>
+        <p class="uie-subtitle">إدارة أوامر الشراء — بحث + فلاتر ديناميكية</p>
+    </div>
+
+    <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
+        <input 
+            id="po_search"
+            type="text"
+            class="uie-input uie-search"
+            placeholder="ابحث باسم المورد، رقم PO، الصنف، أو الفاتورة…"
+        >
+
+        <button class="uie-btn primary" id="btn_add_supplier">➕ إضافة مورد</button>
+        <button class="uie-btn accent" id="btn_add_po">➕ عملية شراء</button>
+    </div>
+
+    <div class="uie-filter-bar">
+        <button class="uie-btn light filter-btn" data-filter="supplier">المورد</button>
+        <button class="uie-btn light filter-btn" data-filter="warehouse">المستودع</button>
+        <button class="uie-btn light filter-btn" data-filter="status">الحالة</button>
+        <button class="uie-btn light filter-btn" data-filter="date">التاريخ</button>
+        <button class="uie-btn light filter-btn" data-filter="totals">الإجمالي</button>
+        <button class="uie-btn light filter-btn" data-filter="files">الملفات</button>
+    </div>
+
+    <div id="filter_panels_container" style="opacity:0; visibility:hidden;">
+        {% include "purchase_orders/filter_panels.html" %}
+    </div>
+
+    <div id="po_list" class="uie-list"></div>
+
+</div>
+
+<!-- ⭐⭐⭐⭐⭐ مودال FullView المستقل الجديد -->
+<div id="fullview-modal" class="fv-modal">
+    <div class="fv-window">
+
+        <!-- ===== HEADER ===== -->
+        <div class="fv-header">
+            <div class="fv-header-title"></div>
+            <div class="fv-header-subtitle"></div>
+            <button class="fv-close" onclick="FullView.close()">×</button>
+        </div>
+
+        <!-- ===== ACTION BAR ===== -->
+        <div id="fv-actions"></div>
+
+        <!-- ===== TABS ===== -->
+        <div class="fv-tabs"></div>
+
+        <!-- ===== CONTENT ===== -->
+        <div id="fullview-panel">
+            <div class="fv-tab-content"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ⭐⭐⭐⭐⭐ استدعاء قالب المودال القديم (لإضافة PO فقط) -->
+{% include "purchase_orders/add.html" %}
+
+{% endblock %}
+
+{% block scripts %}
+
+<!-- ⭐ تحميل مودال الأصناف -->
+<script src="/static/items/modules/items.modal.js"></script>
+
+<!-- ⭐ FullView Core (العقل الأساسي) -->
+<script src="/static/purchase_orders/js/fullview.core.js"></script>
+
+<!-- ⭐ ملفات FullView حسب الكيانات -->
+<script src="/static/purchase_orders/js/fullview.po.js"></script>
+<script src="/static/purchase_orders/js/fullview.po.return.js"></script>   <!-- ← أضف هذا -->
+<script src="/static/purchase_orders/js/fullview.po.review.js"></script>
+<script src="/static/purchase_orders/js/fullview.supplier.js"></script>
+<script src="/static/purchase_orders/js/fullview.item.js"></script>
+<script src="/static/purchase_orders/js/fullview.warehouse.js"></script>
+
+<!-- ⭐ باقي سكربتات أوامر الشراء -->
+<script src="/static/purchase_orders/js/po_listing.core.js"></script>
+<script src="/static/purchase_orders/js/po_listing.rows.js"></script>
+<script src="/static/purchase_orders/js/po_listing.po.js"></script>
+<script src="/static/purchase_orders/js/po_listing.expand.js"></script>
+<script src="/static/purchase_orders/js/po_listing.supplier.js"></script>
+<script src="/static/purchase_orders/js/po_listing.item.js"></script>
+<script src="/static/purchase_orders/js/po_listing.warehouse.js"></script>
+
+<script src="/static/purchase_orders/js/uie_confirm.js"></script>
+<script src="/static/purchase_orders/js/po_listing.actions.js"></script>
+<script src="/static/purchase_orders/js/po_listing.bootstrap.js"></script>
+
+<script src="/static/purchase_orders/js/supplier_select_modal.js"></script>
+<script src="/static/purchase_orders/js/supplier_add_modal.js"></script>
+
+<script src="/static/purchase_orders/js/warehouse_select_modal.js"></script>
+
+<script src="/static/purchase_orders/js/po_add_modal.js"></script>
+
+<script src="/static/purchase_orders/js/purchase_orders_filters.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("btn_add_po").onclick = () => POAddModal.open();
+    document.getElementById("btn_add_supplier").onclick = () => SupplierAddModal.open();
+});
+</script>
+
+<script>
+window.addEventListener("load", () => {
+    const fp = document.getElementById("filter_panels_container");
+    fp.style.transition = "opacity .25s ease";
+    fp.style.opacity = "1";
+    fp.style.visibility = "visible";
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const url = new URL(window.location.href);
+
+    // 1) إذا كان الرابط يحتوي open=ID → افتح مباشرة
+    const openId = url.searchParams.get("open");
+    if (openId && window.FullView) {
+        setTimeout(() => FullView.open(openId), 300);
+        return;
+    }
+
+    // 2) إذا كان الرابط يحتوي title=... → استخرج رقم PO
+    const title = url.searchParams.get("title");
+    if (title) {
+        const match = title.match(/#(\d+)/);
+        if (match && window.FullView) {
+            const poId = match[1];
+            setTimeout(() => FullView.open(poId), 300);
+        }
+    }
+});
+</script>
+
+{% endblock %}

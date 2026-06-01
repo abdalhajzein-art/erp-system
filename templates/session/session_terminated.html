@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block page_title %}تم إنهاء الجلسة{% endblock %}
+
+{% block content %}
+<div class="center-box" style="text-align:center; padding:40px;">
+    <h2>تم إنهاء الجلسة</h2>
+    <p>يرجى تسجيل الدخول من جديد.</p>
+
+    <a href="{{ url_for('auth.login') }}" 
+       style="display:inline-block; margin-top:20px; padding:10px 20px; background:#3b82f6; color:white; border-radius:8px; text-decoration:none;">
+        الذهاب لتسجيل الدخول
+    </a>
+
+    <!-- إعادة توجيه تلقائي بعد ثانيتين -->
+    <meta http-equiv="refresh" content="2;url={{ url_for('auth.login') }}">
+</div>
+{% endblock %}

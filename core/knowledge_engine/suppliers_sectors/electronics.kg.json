@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "sector": "electronics_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers of electronics devices, spare parts, accessories, components, and technical equipment.",
+    "description_ar": "موسوعة قطاع موردي الإلكترونيات: الأجهزة، قطع الغيار، الإكسسوارات، المكونات الإلكترونية، ومعدات الصيانة."
+  },
+
+  "keywords": [
+    "electronics supplier",
+    "توريد إلكترونيات",
+    "مورد أجهزة",
+    "مورد موبايلات",
+    "مورد لابتوبات",
+    "مورد شاشات",
+    "مورد قطع غيار",
+    "مورد إكسسوارات",
+    "مورد بطاريات",
+    "مورد شواحن",
+    "spare parts supplier",
+    "accessories supplier",
+    "device supplier",
+    "technical equipment supplier"
+  ],
+
+  "sub_sectors": [
+    { "value": "devices", "label": "Devices Supplier", "label_ar": "توريد أجهزة" },
+    { "value": "spare_parts", "label": "Spare Parts Supplier", "label_ar": "توريد قطع غيار" },
+    { "value": "accessories", "label": "Accessories Supplier", "label_ar": "توريد إكسسوارات" },
+    { "value": "components", "label": "Electronic Components", "label_ar": "مكونات إلكترونية" },
+    { "value": "technical_equipment", "label": "Technical Equipment", "label_ar": "معدات تقنية" }
+  ],
+
+  "device_categories": [
+    { "value": "mobile", "label": "Mobile Phones", "label_ar": "موبايلات" },
+    { "value": "laptop", "label": "Laptops", "label_ar": "لابتوبات" },
+    { "value": "desktop", "label": "Desktop PCs", "label_ar": "كمبيوترات مكتبية" },
+    { "value": "tablet", "label": "Tablets", "label_ar": "تابلت" },
+    { "value": "smart_watch", "label": "Smart Watches", "label_ar": "ساعات ذكية" },
+    { "value": "screens", "label": "Screens", "label_ar": "شاشات" }
+  ],
+
+  "part_categories": [
+    { "value": "screens", "label": "Screens", "label_ar": "شاشات" },
+    { "value": "batteries", "label": "Batteries", "label_ar": "بطاريات" },
+    { "value": "charging_ports", "label": "Charging Ports", "label_ar": "منافذ شحن" },
+    { "value": "motherboards", "label": "Motherboards", "label_ar": "لوحات أم" },
+    { "value": "cameras", "label": "Cameras", "label_ar": "كاميرات" },
+    { "value": "speakers", "label": "Speakers", "label_ar": "سماعات" },
+    { "value": "flex_cables", "label": "Flex Cables", "label_ar": "فلاتات" },
+    { "value": "thermal_paste", "label": "Thermal Paste", "label_ar": "معجون حراري" },
+    { "value": "repair_tools", "label": "Repair Tools", "label_ar": "أدوات صيانة" }
+  ],
+
+  "accessory_categories": [
+    { "value": "chargers", "label": "Chargers", "label_ar": "شواحن" },
+    { "value": "cables", "label": "Cables", "label_ar": "كابلات" },
+    { "value": "cases", "label": "Cases", "label_ar": "كفرات" },
+    { "value": "screen_protectors", "label": "Screen Protectors", "label_ar": "لصاقات شاشة" },
+    { "value": "headphones", "label": "Headphones", "label_ar": "سماعات" }
+  ],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_items",
+      "label": "المنتجات / المواد الموردة",
+      "label_ar": "المنتجات / المواد الموردة",
+      "type": "table",
+      "group": "items",
+      "columns": [
+        { "name": "item_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "part_categories" },
+        { "name": "brand", "label": "الماركة", "label_ar": "الماركة", "type": "text" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options": ["قطعة","علبة","لتر","كغ"] },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "warranty_months", "label": "الضمان (أشهر)", "label_ar": "الضمان (أشهر)", "type": "number" }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "warehouse_locations", "label": "مواقع المستودعات", "label_ar": "مواقع المستودعات", "type": "textarea", "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","اعتماد مستندي","دفعة مقدمة"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "bank_name", "label": "اسم البنك", "label_ar": "اسم البنك", "type": "text", "group": "finance" },
+    { "name": "bank_account", "label": "رقم الحساب البنكي", "label_ar": "رقم الحساب البنكي", "type": "text", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","TRY","AED","SAR"], "group": "finance" },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "quality_standards", "label": "معايير الجودة", "label_ar": "معايير الجودة", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"], "group": "compliance" },
+
+    { "name": "on_time_delivery_rate", "label": "نسبة الالتزام", "label_ar": "نسبة الالتزام", "type": "number", "group": "performance" },
+    { "name": "quality_score", "label": "درجة الجودة", "label_ar": "درجة الجودة", "type": "number", "group": "performance" },
+    { "name": "reliability_score", "label": "درجة الاعتمادية", "label_ar": "درجة الاعتمادية", "type": "number", "group": "performance" },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text", "group": "communication" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text", "group": "communication" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "electronics",
+    "color": "#283593",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "items": "boxes",
+      "logistics": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "performance": "chart-line",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "items": "المنتجات / المواد الموردة",
+      "logistics": "اللوجستيات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "performance": "الأداء",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "items",
+      "logistics",
+      "finance",
+      "compliance",
+      "performance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_items": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة المنتجات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "devices": ["general","company","items","logistics","finance","performance","communication","documents","meta"],
+      "spare_parts": ["general","company","items","logistics","finance","performance","communication","documents","meta"],
+      "accessories": ["general","company","items","logistics","finance","performance","communication","documents","meta"],
+      "components": ["general","company","items","logistics","finance","performance","communication","documents","meta"],
+      "technical_equipment": ["general","company","items","logistics","finance","performance","communication","documents","meta"]
+    }
+  }
+}

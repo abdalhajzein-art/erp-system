@@ -21,3 +21,6 @@ PyJWT
 fpdf
 arabic-reshaper
 python-bidi==0.4.2
+pandas
+numpy
+statsmodels

@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "sector": "tourism",
+    "version": "1.0.0",
+    "description": "Knowledge graph for tourism services: travel agencies, tours, trips, bookings, guides, and tourism operations.",
+    "description_ar": "موسوعة قطاع السياحة: مكاتب السفر، الرحلات، الجولات السياحية، الحجوزات، الأدلاء السياحيين، وخدمات السياحة."
+  },
+
+  "keywords": [
+    "tourism",
+    "travel",
+    "tours",
+    "trips",
+    "booking",
+    "agency",
+    "guides",
+    "pilgrimage",
+    "سياحة",
+    "رحلات",
+    "جولات",
+    "وكالة",
+    "فنادق",
+    "سفر"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "travel_agency", "label": "Travel Agency", "label_ar": "مكتب سفر" },
+    { "value": "tour_operator", "label": "Tour Operator", "label_ar": "منظم رحلات" },
+    { "value": "guide_service", "label": "Guide Service", "label_ar": "خدمة دليل سياحي" },
+    { "value": "transport_tourism", "label": "Tourist Transport", "label_ar": "نقل سياحي" },
+    { "value": "pilgrimage_service", "label": "Pilgrimage Service", "label_ar": "خدمات حج وعمرة" }
+  ],
+
+  "trip_types": [
+    { "value": "domestic", "label": "Domestic Trip", "label_ar": "رحلة داخلية" },
+    { "value": "international", "label": "International Trip", "label_ar": "رحلة خارجية" },
+    { "value": "group", "label": "Group Trip", "label_ar": "رحلة جماعية" },
+    { "value": "private", "label": "Private Trip", "label_ar": "رحلة خاصة" },
+    { "value": "pilgrimage", "label": "Pilgrimage", "label_ar": "رحلة دينية" }
+  ],
+
+  "booking_sources": [
+    { "value": "office", "label": "Office", "label_ar": "مكتب" },
+    { "value": "phone", "label": "Phone", "label_ar": "هاتف" },
+    { "value": "website", "label": "Website", "label_ar": "موقع إلكتروني" },
+    { "value": "social_media", "label": "Social Media", "label_ar": "وسائل التواصل" },
+    { "value": "partner_agency", "label": "Partner Agency", "label_ar": "وكيل شريك" }
+  ],
+
+  "fields": [
+    { "name": "customer_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "general" },
+    { "name": "customer_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "general" },
+    { "name": "national_id", "label": "الهوية / الجواز", "label_ar": "الهوية / الجواز", "type": "text", "group": "general" },
+    { "name": "email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text", "group": "general" },
+
+    { "name": "sub_sector", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "select", "options_ref": "sub_sectors", "group": "service" },
+    { "name": "trip_type", "label": "نوع الرحلة", "label_ar": "نوع الرحلة", "type": "select", "options_ref": "trip_types", "group": "service" },
+    { "name": "destination", "label": "الوجهة", "label_ar": "الوجهة", "type": "text", "group": "service" },
+    { "name": "booking_source", "label": "مصدر الحجز", "label_ar": "مصدر الحجز", "type": "select", "options_ref": "booking_sources", "group": "service" },
+    { "name": "travel_date", "label": "تاريخ السفر", "label_ar": "تاريخ السفر", "type": "date", "group": "service" },
+    { "name": "return_date", "label": "تاريخ العودة", "label_ar": "تاريخ العودة", "type": "date", "group": "service" },
+    { "name": "number_of_travelers", "label": "عدد المسافرين", "label_ar": "عدد المسافرين", "type": "number", "group": "service" },
+
+    {
+      "name": "passport_list",
+      "label": "بيانات الجوازات",
+      "label_ar": "بيانات الجوازات",
+      "type": "table",
+      "group": "documents",
+      "columns": [
+        { "name": "full_name", "label": "الاسم الكامل", "label_ar": "الاسم الكامل", "type": "text" },
+        { "name": "passport_number", "label": "رقم الجواز", "label_ar": "رقم الجواز", "type": "text" },
+        { "name": "expiry_date", "label": "تاريخ الانتهاء", "label_ar": "تاريخ الانتهاء", "type": "date" }
+      ]
+    },
+
+    {
+      "name": "trip_plan",
+      "label": "خطة الرحلة",
+      "label_ar": "خطة الرحلة",
+      "type": "table",
+      "group": "plan",
+      "columns": [
+        { "name": "day", "label": "اليوم", "label_ar": "اليوم", "type": "text" },
+        { "name": "activity", "label": "النشاط", "label_ar": "النشاط", "type": "textarea" }
+      ]
+    },
+
+    { "name": "package_price", "label": "سعر الباقة", "label_ar": "سعر الباقة", "type": "number", "group": "payment" },
+    { "name": "discount", "label": "الخصم", "label_ar": "الخصم", "type": "number", "group": "payment" },
+    { "name": "tax", "label": "الضريبة", "label_ar": "الضريبة", "type": "number", "group": "payment" },
+    {
+      "name": "total_amount",
+      "label": "الإجمالي",
+      "label_ar": "الإجمالي",
+      "type": "number",
+      "formula": "package_price - discount + tax",
+      "group": "payment"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [],
+
+  "ui": {
+    "theme": "tourism",
+    "color": "#00897b",
+    "icons": {
+      "general": "user",
+      "service": "plane",
+      "documents": "passport",
+      "plan": "map",
+      "payment": "credit-card",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "service": "تفاصيل الرحلة",
+      "documents": "الوثائق",
+      "plan": "خطة الرحلة",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "top_destinations": true,
+    "booking_sources": true,
+    "revenue_report": true,
+    "traveler_statistics": true
+  },
+
+  "workflows": {
+    "tourism_flow": [
+      "استقبال العميل",
+      "اختيار الوجهة",
+      "إعداد العرض",
+      "تجهيز الوثائق",
+      "الدفع",
+      "تأكيد الحجز"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "travel_agency": ["general", "service", "documents", "payment", "meta"],
+      "tour_operator": ["general", "service", "plan", "payment", "meta"],
+      "guide_service": ["general", "service", "payment", "meta"]
+    }
+  }
+}

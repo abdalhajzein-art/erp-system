@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "sector": "entertainment",
+    "version": "1.0.0",
+    "description": "Knowledge graph for entertainment companies, events, festivals, production, gaming centers, VR, and recreational activities.",
+    "description_ar": "موسوعة قطاع الترفيه: شركات الفعاليات، المهرجانات، الإنتاج، الألعاب، الواقع الافتراضي، والأنشطة الترفيهية."
+  },
+
+  "keywords": [
+    "entertainment",
+    "events",
+    "festivals",
+    "concerts",
+    "production",
+    "photography",
+    "video production",
+    "sound",
+    "lighting",
+    "gaming",
+    "arcade",
+    "vr",
+    "escape room",
+    "kids entertainment",
+    "cinema",
+    "theater",
+    "recreation",
+    "ترفيه",
+    "فعاليات",
+    "مهرجانات",
+    "حفلات",
+    "ألعاب",
+    "سينما",
+    "مسرح",
+    "أنشطة"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "event_management", "label": "Event Management", "label_ar": "إدارة فعاليات" },
+    { "value": "wedding_planner", "label": "Wedding Planner", "label_ar": "تنظيم حفلات زفاف" },
+    { "value": "festival_organizer", "label": "Festival Organizer", "label_ar": "منظم مهرجانات" },
+    { "value": "concert_production", "label": "Concert Production", "label_ar": "إنتاج حفلات" },
+    { "value": "photography_studio", "label": "Photography Studio", "label_ar": "استوديو تصوير" },
+    { "value": "video_production", "label": "Video Production", "label_ar": "إنتاج فيديو" },
+    { "value": "sound_and_lighting", "label": "Sound & Lighting", "label_ar": "صوت وإضاءة" },
+    { "value": "gaming_center", "label": "Gaming Center", "label_ar": "مركز ألعاب" },
+    { "value": "arcade", "label": "Arcade", "label_ar": "ألعاب أركيد" },
+    { "value": "vr_center", "label": "VR Center", "label_ar": "مركز واقع افتراضي" },
+    { "value": "escape_room", "label": "Escape Room", "label_ar": "غرفة هروب" },
+    { "value": "kids_entertainment", "label": "Kids Entertainment", "label_ar": "ترفيه أطفال" },
+    { "value": "cinema", "label": "Cinema", "label_ar": "سينما" },
+    { "value": "theater", "label": "Theater", "label_ar": "مسرح" },
+    { "value": "recreational_activities", "label": "Recreational Activities", "label_ar": "أنشطة ترفيهية" }
+  ],
+
+  "event_types": [
+    { "value": "wedding", "label": "Wedding", "label_ar": "زفاف" },
+    { "value": "birthday", "label": "Birthday", "label_ar": "عيد ميلاد" },
+    { "value": "corporate_event", "label": "Corporate Event", "label_ar": "فعالية شركات" },
+    { "value": "concert", "label": "Concert", "label_ar": "حفل موسيقي" },
+    { "value": "festival", "label": "Festival", "label_ar": "مهرجان" },
+    { "value": "conference", "label": "Conference", "label_ar": "مؤتمر" },
+    { "value": "graduation", "label": "Graduation", "label_ar": "حفل تخرج" },
+    { "value": "sports_event", "label": "Sports Event", "label_ar": "فعالية رياضية" },
+    { "value": "kids_party", "label": "Kids Party", "label_ar": "حفلة أطفال" },
+    { "value": "private_event", "label": "Private Event", "label_ar": "فعالية خاصة" }
+  ],
+
+  "equipment_categories": [
+    { "value": "sound_system", "label": "Sound System", "label_ar": "نظام صوت" },
+    { "value": "lighting", "label": "Lighting", "label_ar": "إضاءة" },
+    { "value": "stage", "label": "Stage", "label_ar": "منصة" },
+    { "value": "screens", "label": "Screens", "label_ar": "شاشات" },
+    { "value": "projectors", "label": "Projectors", "label_ar": "بروجكتور" },
+    { "value": "cameras", "label": "Cameras", "label_ar": "كاميرات" },
+    { "value": "decorations", "label": "Decorations", "label_ar": "ديكور" },
+    { "value": "gaming_devices", "label": "Gaming Devices", "label_ar": "أجهزة ألعاب" },
+    { "value": "vr_equipment", "label": "VR Equipment", "label_ar": "معدات واقع افتراضي" },
+    { "value": "props", "label": "Props", "label_ar": "إكسسوارات" }
+  ],
+
+  "fields": [
+    { "name": "company_name", "label": "اسم الشركة", "label_ar": "اسم الشركة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع النشاط", "label_ar": "نوع النشاط", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "client_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "client" },
+    { "name": "client_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "client" },
+    { "name": "client_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text", "group": "client" },
+
+    { "name": "event_name", "label": "اسم الفعالية", "label_ar": "اسم الفعالية", "type": "text", "group": "event" },
+    { "name": "event_type", "label": "نوع الفعالية", "label_ar": "نوع الفعالية", "type": "select", "options_ref": "event_types", "group": "event" },
+    { "name": "event_date", "label": "تاريخ الفعالية", "label_ar": "تاريخ الفعالية", "type": "datetime", "group": "event" },
+    { "name": "event_location", "label": "موقع الفعالية", "label_ar": "موقع الفعالية", "type": "textarea", "group": "event" },
+    { "name": "expected_attendees", "label": "عدد الحضور المتوقع", "label_ar": "عدد الحضور المتوقع", "type": "number", "group": "event" },
+
+    {
+      "name": "services",
+      "label": "الخدمات المقدمة",
+      "label_ar": "الخدمات المقدمة",
+      "type": "table",
+      "group": "services",
+      "columns": [
+        { "name": "service_name", "label": "اسم الخدمة", "label_ar": "اسم الخدمة", "type": "text" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+      ]
+    },
+
+    {
+      "name": "equipment",
+      "label": "المعدات المستخدمة",
+      "label_ar": "المعدات المستخدمة",
+      "type": "table",
+      "group": "equipment",
+      "columns": [
+        { "name": "equipment_name", "label": "اسم المعدة", "label_ar": "اسم المعدة", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "equipment_categories" },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" }
+      ]
+    },
+
+    {
+      "name": "staff",
+      "label": "الفريق",
+      "label_ar": "الفريق",
+      "type": "table",
+      "group": "staff",
+      "columns": [
+        { "name": "staff_name", "label": "اسم الموظف", "label_ar": "اسم الموظف", "type": "text" },
+        { "name": "role", "label": "الدور", "label_ar": "الدور", "type": "text" },
+        { "name": "hours", "label": "عدد الساعات", "label_ar": "عدد الساعات", "type": "number" }
+      ]
+    },
+
+    { "name": "payment_method", "label": "طريقة الدفع", "label_ar": "طريقة الدفع", "type": "select", "options": ["نقدًا", "تحويل", "بطاقة", "دفعات"], "group": "payment" },
+    { "name": "event_cost", "label": "تكلفة الفعالية", "label_ar": "تكلفة الفعالية", "type": "number", "group": "payment" },
+    { "name": "paid_amount", "label": "المدفوع", "label_ar": "المدفوع", "type": "number", "group": "payment" },
+
+    {
+      "name": "remaining_amount",
+      "label": "المتبقي",
+      "label_ar": "المتبقي",
+      "type": "number",
+      "formula": "event_cost - paid_amount",
+      "group": "payment"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "supply_type", "label": "نوع التوريد", "label_ar": "نوع التوريد", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "entertainment",
+    "color": "#8e24aa",
+    "icons": {
+      "general": "star",
+      "client": "user",
+      "event": "calendar-star",
+      "services": "sparkles",
+      "equipment": "tools",
+      "staff": "users",
+      "payment": "credit-card",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "client": "بيانات العميل",
+      "event": "الفعالية",
+      "services": "الخدمات",
+      "equipment": "المعدات",
+      "staff": "الفريق",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "event_revenue": true,
+    "top_event_types": true,
+    "equipment_usage": true,
+    "staff_hours": true,
+    "client_activity": true
+  },
+
+  "workflows": {
+    "entertainment_flow": [
+      "استلام الطلب",
+      "التخطيط",
+      "التجهيز",
+      "تنفيذ الفعالية",
+      "الإغلاق"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "event_management": ["general", "client", "event", "services", "equipment", "staff", "payment", "meta"],
+      "photography_studio": ["general", "client", "event", "services", "payment", "meta"],
+      "gaming_center": ["general", "client", "services", "equipment", "payment", "meta"]
+    }
+  }
+}

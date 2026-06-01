@@ -1,0 +1,451 @@
+/* ============================================================
+   UIE LIST — DARK MATTE THEME (Suppliers Edition)
+============================================================ */
+
+.uie-page-suppliers {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    overflow-x: hidden;
+}
+
+.uie-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.uie-subtitle {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-top: -4px;
+}
+
+.uie-header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.uie-search {
+    flex: 1;
+    min-width: 200px;
+}
+
+.uie-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+}
+
+.add-supplier-small {
+    padding: 8px 14px;
+    font-size: 14px;
+    height: 39px;
+}
+
+.uie-btn.mini {
+    padding: 8px 14px;
+    font-size: 14px;
+    height: 39px;
+}
+
+/* ============================================================
+   SMART LINE LIST
+============================================================ */
+
+.smart-line-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/* ============================================================
+   SUPPLIER ROW — EXACT MATCH TO CUSTOMERS
+============================================================ */
+
+.smart-line.supplier-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: var(--bg-soft);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: 0.25s ease;
+    white-space: nowrap;        /* ⭐ يمنع اللف */
+    overflow: hidden;           /* ⭐ يخفي الزيادة */
+    min-height: 48px;
+    margin-bottom: 12px;
+}
+
+.smart-line.supplier-row:hover {
+    background: var(--bg-card);
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+/* ============================================================
+   COLUMNS — EXACT MATCH TO CUSTOMERS
+============================================================ */
+
+.col-name {
+    flex: 1;
+    text-align: right;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.name-icon {
+    font-size: 17px;
+    opacity: 0.9;
+}
+
+.col-type {
+    flex: 1;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.type-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.col-phone {
+    flex: 1;
+    text-align: left;
+    direction: ltr;
+    font-size: 14px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.phone-icon {
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+/* ============================================================
+   DETAILS BOX — SUPPLIERS (MATCHED)
+============================================================ */
+
+.supplier-details-box {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 10px 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    backdrop-filter: blur(4px);
+    transition: 0.2s ease;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+
+    direction: rtl;
+    text-align: right;
+    animation: fadeIn 0.15s ease;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-soft);
+    opacity: 0.85;
+    margin-bottom: 3px;
+}
+
+.detail-icon {
+    font-size: 12px;
+    opacity: 0.8;
+    width: 16px;
+    text-align: center;
+}
+
+.detail-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.supplier-details-box::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 75px;
+    left: 50%;
+    width: 1px;
+    background: rgba(255,255,255,0.05);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   DETAILS ICONS
+============================================================ */
+
+.details-icons {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    justify-content: flex-start;
+    direction: ltr;
+    padding-top: 12px; /* مساحة فوق الخط */
+    border-top: 1px solid rgba(255,255,255,0.06); /* ← الخط الفاصل */
+}
+
+.details-icons .icon-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.details-icons .icon-btn:hover {
+    background: #2a2a2a;
+}
+
+/* ============================================================
+   ANIMATIONS — MATCHED
+============================================================ */
+
+.pulse {
+    animation: pulseGlow 1.9s infinite cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+@keyframes pulseGlow {
+    0%   { box-shadow: 0 0 0px rgba(255,255,255,0.0); }
+    50%  { box-shadow: 0 0 14px rgba(255,255,255,0.22); }
+    100% { box-shadow: 0 0 0px rgba(255,255,255,0.0); }
+}
+
+.field-icon,
+.detail-icon,
+.name-icon,
+.phone-icon {
+    display: inline-block;
+    animation: pulseIcon 1.9s infinite cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform-origin: center;
+}
+
+@keyframes pulseIcon {
+    0%   { transform: scale(1); opacity: 0.85; }
+    50%  { transform: scale(1.18); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.85; }
+}
+
+/* ============================================================
+   SUPPLIERS OVERVIEW — FINAL IDENTITY (C)
+============================================================ */
+
+.suppliers-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 0;
+}
+
+/* CARD BASE */
+.overview-card {
+    background: linear-gradient(
+        145deg,
+        #2E2F33 0%,
+        #1d1f24 70%,
+        #1d1f24 100%
+    );
+    border-radius: 18px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.03) inset;
+}
+
+.overview-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.025) 0%,
+        transparent 40%,
+        transparent 80%,
+        rgba(255,255,255,0.012) 100%
+    );
+    pointer-events: none;
+}
+
+/* GRID */
+.card-line { 
+    grid-column: 1 / 4; 
+    min-height: 200px; 
+}
+
+.card-radial {
+    grid-column: span 1;
+    position: relative;
+    min-height: 180px;   /* ⭐ هذا هو المفتاح */
+}
+
+/* HEADER */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.card-title {
+    color: #8f9ba8;
+    font-size: 14px;
+    word-break: keep-all;
+}
+
+.card-value {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* RADIAL SUBTEXT */
+.radial-sub {
+    margin-top: 10px;
+    text-align: center;
+    color: #9aa5b1;
+    font-size: 13px;
+}
+
+.radial-sub .sub-a {
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.radial-sub .sub-b {
+    color: #777;
+    font-size: 12px;
+}
+
+/* COLOR MAPPING — SUPPLIERS IDENTITY */
+#radialGrowthSup + .radial-sub .sub-a { color: #fb8c00; }   /* برتقالي دافئ */
+#radialActiveSup + .radial-sub .sub-a { color: #26c6da; }   /* تركواز */
+#radialNewSup + .radial-sub .sub-a { color: #1e88e5; }      /* أزرق ملكي */
+
+/* CANVAS */
+canvas {
+    width: 100% !important;
+    height: auto !important;
+}
+
+#suppliersLineChart {
+    height: 160px !important;
+}
+
+/* ============================================================
+   FIX SUPPLIERS DIMENSIONS TO MATCH CUSTOMERS EXACTLY
+============================================================ */
+
+/* 1) تصغير ارتفاع الراديال ليطابق العملاء */
+.card-radial {
+    min-height: 150px !important;   /* بدل 180 */
+}
+
+/* 2) تصغير النص داخل الراديال ليطابق العملاء */
+.radial-sub .sub-a {
+    font-size: 16px !important;     /* بدل 20 */
+}
+
+/* 3) تصغير ارتفاع خط النمو ليطابق العملاء */
+#suppliersLineChart {
+    height: 160px !important;       /* نفس العملاء */
+}
+
+/* 4) موبايل — نفس العملاء */
+@media (max-width: 600px) {
+    .card-line {
+        min-height: 140px !important;
+    }
+
+    #suppliersLineChart {
+        height: 110px !important;
+    }
+
+    .card-radial {
+        min-height: 130px !important;
+    }
+}
+
+
+.dynamic-filters-container {
+    margin-top: 12px;
+    padding: 12px;
+    background: #1b1b1b;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    border: 1px solid #2a2a2a;
+}
+
+.dynamic-filter-box {
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+}
+
+.dynamic-filter-box .uie-filter-label {
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #ccc;
+}
+.dynamic-filter-panel {
+    display: none;
+    background: #1b1b1b;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.dynamic-filter-panel.open {
+    display: block;
+}

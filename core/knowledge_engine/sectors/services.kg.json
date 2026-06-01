@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "sector": "services",
+    "version": "1.0.0",
+    "description": "Knowledge graph for service-based businesses: maintenance, cleaning, consulting, IT, design, training, events, and more.",
+    "description_ar": "موسوعة قطاع الخدمات: الصيانة، التنظيف، الأمن، الاستشارات، التقنية، البرمجة، التصميم، التدريب، الفعاليات، والمزيد."
+  },
+
+  "sub_sectors": [
+    { "value": "maintenance", "label": "Maintenance", "label_ar": "صيانة" },
+    { "value": "cleaning", "label": "Cleaning", "label_ar": "تنظيف" },
+    { "value": "security", "label": "Security", "label_ar": "أمن" },
+    { "value": "consulting", "label": "Consulting", "label_ar": "استشارات" },
+    { "value": "it_services", "label": "IT Services", "label_ar": "خدمات تقنية" },
+    { "value": "software_development", "label": "Software Development", "label_ar": "تطوير برمجيات" },
+    { "value": "design_services", "label": "Design Services", "label_ar": "خدمات تصميم" },
+    { "value": "marketing_agency", "label": "Marketing Agency", "label_ar": "وكالة تسويق" },
+    { "value": "training_center", "label": "Training Center", "label_ar": "مركز تدريب" },
+    { "value": "event_management", "label": "Event Management", "label_ar": "تنظيم فعاليات" },
+    { "value": "photography", "label": "Photography", "label_ar": "تصوير" },
+    { "value": "printing", "label": "Printing", "label_ar": "طباعة" },
+    { "value": "transportation", "label": "Transportation", "label_ar": "نقل" },
+    { "value": "installation_services", "label": "Installation Services", "label_ar": "تركيب" },
+    { "value": "home_services", "label": "Home Services", "label_ar": "خدمات منزلية" },
+    { "value": "beauty_home_service", "label": "Beauty Home Service", "label_ar": "خدمات تجميل منزلية" },
+    { "value": "plumbing", "label": "Plumbing", "label_ar": "سباكة" },
+    { "value": "electrical", "label": "Electrical", "label_ar": "كهرباء" },
+    { "value": "hvac", "label": "HVAC", "label_ar": "تكييف وتبريد" },
+    { "value": "general_services", "label": "General Services", "label_ar": "خدمات عامة" }
+  ],
+
+  "service_categories": [
+    { "value": "repair", "label": "Repair", "label_ar": "تصليح" },
+    { "value": "installation", "label": "Installation", "label_ar": "تركيب" },
+    { "value": "consultation", "label": "Consultation", "label_ar": "استشارة" },
+    { "value": "training", "label": "Training", "label_ar": "تدريب" },
+    { "value": "cleaning", "label": "Cleaning", "label_ar": "تنظيف" },
+    { "value": "transport", "label": "Transport", "label_ar": "نقل" },
+    { "value": "design", "label": "Design", "label_ar": "تصميم" },
+    { "value": "software", "label": "Software", "label_ar": "برمجيات" },
+    { "value": "security", "label": "Security", "label_ar": "أمن" },
+    { "value": "maintenance", "label": "Maintenance", "label_ar": "صيانة" },
+    { "value": "event_service", "label": "Event Service", "label_ar": "خدمة فعاليات" },
+    { "value": "printing", "label": "Printing", "label_ar": "طباعة" },
+    { "value": "photography", "label": "Photography", "label_ar": "تصوير" },
+    { "value": "marketing", "label": "Marketing", "label_ar": "تسويق" }
+  ],
+
+  "priority_levels": [
+    { "value": "منخفضة", "label": "Low", "label_ar": "منخفضة" },
+    { "value": "عادية", "label": "Normal", "label_ar": "عادية" },
+    { "value": "عالية", "label": "High", "label_ar": "عالية" },
+    { "value": "طارئة", "label": "Urgent", "label_ar": "طارئة" }
+  ],
+
+  "fields": [
+    { "name": "service_title", "label": "عنوان الخدمة", "label_ar": "عنوان الخدمة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "service_category", "label": "فئة الخدمة", "label_ar": "فئة الخدمة", "type": "select", "options_ref": "service_categories", "group": "general" },
+    { "name": "description", "label": "وصف الخدمة", "label_ar": "وصف الخدمة", "type": "textarea", "group": "general" },
+
+    { "name": "customer_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "customer" },
+    { "name": "customer_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "customer" },
+    { "name": "customer_address", "label": "عنوان العميل", "label_ar": "عنوان العميل", "type": "textarea", "group": "customer" },
+
+    { "name": "priority", "label": "الأولوية", "label_ar": "الأولوية", "type": "select", "options_ref": "priority_levels", "group": "service" },
+    { "name": "scheduled_date", "label": "تاريخ التنفيذ", "label_ar": "تاريخ التنفيذ", "type": "datetime", "group": "service" },
+    { "name": "assigned_team", "label": "الفريق المكلّف", "label_ar": "الفريق المكلّف", "type": "text", "group": "service" },
+    { "name": "estimated_duration", "label": "المدة التقديرية (ساعات)", "label_ar": "المدة التقديرية (ساعات)", "type": "number", "group": "service" },
+
+    {
+      "name": "materials_used",
+      "label": "المواد المستخدمة",
+      "label_ar": "المواد المستخدمة",
+      "type": "table",
+      "group": "materials",
+      "columns": [
+        { "name": "material_name", "label": "اسم المادة", "label_ar": "اسم المادة", "type": "text" },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" },
+        { "name": "unit_price", "label": "سعر الوحدة", "label_ar": "سعر الوحدة", "type": "number" },
+        { "name": "total_price", "label": "الإجمالي", "label_ar": "الإجمالي", "type": "number", "formula": "quantity * unit_price" }
+      ]
+    },
+
+    {
+      "name": "labor_items",
+      "label": "أجور العمالة",
+      "label_ar": "أجور العمالة",
+      "type": "table",
+      "group": "labor",
+      "columns": [
+        { "name": "task", "label": "العمل المنفذ", "label_ar": "العمل المنفذ", "type": "text" },
+        { "name": "hours", "label": "عدد الساعات", "label_ar": "عدد الساعات", "type": "number" },
+        { "name": "rate_per_hour", "label": "أجرة الساعة", "label_ar": "أجرة الساعة", "type": "number" },
+        { "name": "total_labor", "label": "الإجمالي", "label_ar": "الإجمالي", "type": "number", "formula": "hours * rate_per_hour" }
+      ]
+    },
+
+    { "name": "payment_method", "label": "طريقة الدفع", "label_ar": "طريقة الدفع", "type": "select", "options": ["نقدًا", "بطاقة", "تحويل", "دفع إلكتروني"], "group": "payment" },
+    { "name": "service_cost", "label": "تكلفة الخدمة", "label_ar": "تكلفة الخدمة", "type": "number", "group": "payment" },
+    { "name": "materials_cost", "label": "تكلفة المواد", "label_ar": "تكلفة المواد", "type": "number", "group": "payment" },
+    { "name": "total_amount", "label": "الإجمالي النهائي", "label_ar": "الإجمالي النهائي", "type": "number", "formula": "service_cost + materials_cost", "group": "payment" },
+
+    { "name": "service_status", "label": "حالة الخدمة", "label_ar": "حالة الخدمة", "type": "select", "options": ["جديد", "قيد التنفيذ", "بانتظار العميل", "مكتمل", "ملغي"], "group": "workflow" },
+    { "name": "completion_notes", "label": "ملاحظات الإنهاء", "label_ar": "ملاحظات الإنهاء", "type": "textarea", "group": "workflow" },
+
+    { "name": "customer_notes", "label": "ملاحظات العميل", "label_ar": "ملاحظات العميل", "type": "textarea", "group": "meta" },
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "material_type", "label": "نوع المواد", "label_ar": "نوع المواد", "type": "text" },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "services",
+    "color": "#ff9800",
+    "icons": {
+      "general": "briefcase",
+      "customer": "user",
+      "service": "tools",
+      "materials": "boxes",
+      "labor": "users",
+      "payment": "credit-card",
+      "workflow": "tasks",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "customer": "بيانات العميل",
+      "service": "تفاصيل الخدمة",
+      "materials": "المواد المستخدمة",
+      "labor": "العمالة",
+      "payment": "الدفع",
+      "workflow": "سير العمل",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "top_services": true,
+    "service_revenue": true,
+    "team_performance": true,
+    "materials_usage": true,
+    "labor_cost_analysis": true,
+    "service_completion_rate": true
+  },
+
+  "workflows": {
+    "service_flow": [
+      "استلام الطلب",
+      "تحديد الفريق",
+      "تنفيذ الخدمة",
+      "مراجعة الجودة",
+      "إغلاق الخدمة"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "maintenance": ["general", "customer", "service", "materials", "labor", "payment", "workflow", "meta"],
+      "cleaning": ["general", "customer", "service", "labor", "payment", "workflow", "meta"],
+      "consulting": ["general", "customer", "service", "payment", "workflow", "meta"],
+      "it_services": ["general", "customer", "service", "labor", "payment", "workflow", "meta"]
+    }
+  }
+}

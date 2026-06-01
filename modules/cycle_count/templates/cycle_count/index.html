@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Cycle Count{% endblock %}
+
+{% block content %}
+<div class="container-fluid cycle-count-page">
+
+    <h3 class="mb-3">Cycle Count</h3>
+
+    <!-- Filters -->
+    <div class="card mb-3">
+        <div class="card-body">
+            <form id="cycle-count-filters" class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label">Warehouse</label>
+                    <input type="number" class="form-control" name="warehouse_id">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" name="status">
+                        <option value="">All</option>
+                        <option value="DRAFT">Draft</option>
+                        <option value="IN_PROGRESS">In Progress</option>
+                        <option value="APPROVED">Approved</option>
+                        <option value="POSTED">Posted</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" class="btn btn-primary w-100" id="btn-cycle-count-search">
+                        Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="d-flex justify-content-between mb-2">
+        <button class="btn btn-success" id="btn-cycle-count-add">
+            + New Cycle Count
+        </button>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-sm table-hover" id="cycle-count-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Warehouse</th>
+                        <th>Status</th>
+                        <th>Note</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- JS will render rows -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="cycleCountModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <!-- JS will inject content -->
+                <div class="modal-header">
+                    <h5 class="modal-title">Cycle Count</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- JS content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{
+    "CUSTOMERS_VIEW": "customers.view",
+    "CUSTOMERS_ADD": "customers.add",
+    "CUSTOMERS_EDIT": "customers.edit",
+    "CUSTOMERS_DELETE": "customers.delete",
+
+    "SUPPLIERS_VIEW": "suppliers.view",
+    "SUPPLIERS_ADD": "suppliers.add",
+    "SUPPLIERS_EDIT": "suppliers.edit",
+    "SUPPLIERS_DELETE": "suppliers.delete",
+
+    "ITEMS_VIEW": "items.view",
+    "ITEMS_ADD": "items.add",
+    "ITEMS_EDIT": "items.edit",
+    "ITEMS_DELETE": "items.delete",
+
+    "EXPENSES_VIEW": "expenses.view",
+    "EXPENSES_ADD": "expenses.add",
+    "EXPENSES_EDIT": "expenses.edit",
+    "EXPENSES_DELETE": "expenses.delete",
+
+    "NOTIFICATIONS_VIEW": "notifications.view",
+    "NOTIFICATIONS_ADD": "notifications.add",
+    "NOTIFICATIONS_EDIT": "notifications.edit",
+    "NOTIFICATIONS_DELETE": "notifications.delete",
+
+    "WAREHOUSES_VIEW": "warehouses.view",
+    "WAREHOUSES_ADD": "warehouses.add",
+    "WAREHOUSES_EDIT": "warehouses.edit",
+    "WAREHOUSES_DELETE": "warehouses.delete",
+
+    "PURCHASE_ORDERS_VIEW": "purchase_orders.view",
+    "PURCHASE_ORDERS_ADD": "purchase_orders.add",
+    "PURCHASE_ORDERS_EDIT": "purchase_orders.edit",
+    "PURCHASE_ORDERS_DELETE": "purchase_orders.delete",
+
+    "SALES_ORDERS_VIEW": "sales_orders.view",
+    "SALES_ORDERS_ADD": "sales_orders.add",
+    "SALES_ORDERS_EDIT": "sales_orders.edit",
+    "SALES_ORDERS_DELETE": "sales_orders.delete",
+
+    "STOCK_MOVEMENTS_VIEW": "stock_movements.view",
+    "STOCK_MOVEMENTS_ADD": "stock_movements.add",
+
+    "STOCK_TRANSFERS_VIEW": "stock_transfers.view",
+    "STOCK_TRANSFERS_ADD": "stock_transfers.add",
+
+    "INVENTORY_VIEW": "inventory.view",
+    "INVENTORY_REPORT_VIEW": "inventory_report.view",
+
+    "SETTINGS_VIEW": "settings.view",
+    "PROFILE_EDIT": "profile.edit",
+
+    "USERS_VIEW": "users.view",
+    "USERS_ADD": "users.add",
+    "USERS_EDIT": "users.edit",
+    "USERS_DELETE": "users.delete",
+
+    "ROLES_VIEW": "roles.view",
+    "ROLES_ADD": "roles.add",
+    "ROLES_EDIT": "roles.edit",
+    "ROLES_DELETE": "roles.delete",
+
+    "PERMISSIONS_ASSIGN": "permissions.assign",
+    "ROLEPERMISSIONS_ASSIGN": "rolepermissions.assign",
+
+    "DASHBOARD_VIEW": "dashboard.view",
+    "BEHAVIOR_VIEW": "behavior.view"
+}

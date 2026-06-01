@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "sector": "transport_public_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers supporting public transport operations: vehicle maintenance, spare parts, tires, fuel, fleet tracking, insurance, and operational services.",
+    "description_ar": "موسوعة قطاع موردي النقل العام: صيانة المركبات، قطع الغيار، الإطارات، الوقود، تتبع الأسطول، التأمين، والخدمات التشغيلية."
+  },
+
+  "keywords": [
+    "transport suppliers",
+    "fleet suppliers",
+    "vehicle maintenance",
+    "fuel supplier",
+    "spare parts",
+    "gps tracking",
+    "توريد نقل",
+    "مورد أسطول",
+    "صيانة مركبات",
+    "قطع غيار",
+    "وقود",
+    "تتبع أسطول"
+  ],
+
+  "sub_sectors": [
+    { "value": "vehicle_maintenance", "label": "Vehicle Maintenance", "label_ar": "صيانة مركبات" },
+    { "value": "spare_parts", "label": "Spare Parts Supplier", "label_ar": "مورد قطع غيار" },
+    { "value": "tires_supplier", "label": "Tires Supplier", "label_ar": "مورد إطارات" },
+    { "value": "fuel_supplier", "label": "Fuel Supplier", "label_ar": "مورد وقود" },
+    { "value": "car_wash", "label": "Car Wash Service", "label_ar": "غسيل مركبات" },
+    { "value": "gps_tracking", "label": "GPS Tracking", "label_ar": "تتبع أسطول" },
+    { "value": "cctv_provider", "label": "CCTV Provider", "label_ar": "مزود كاميرات مراقبة" },
+    { "value": "insurance_provider", "label": "Vehicle Insurance", "label_ar": "تأمين مركبات" },
+    { "value": "driver_outsourcing", "label": "Driver Outsourcing", "label_ar": "تعهيد سائقين" },
+    { "value": "school_transport_service", "label": "School Transport Service", "label_ar": "خدمات نقل مدرسي" },
+    { "value": "taxi_service", "label": "Taxi Service", "label_ar": "خدمات تاكسي" },
+    { "value": "fleet_software", "label": "Fleet Management Software", "label_ar": "برمجيات إدارة أسطول" }
+  ],
+
+  "service_categories": [
+    { "value": "maintenance", "label": "Maintenance", "label_ar": "صيانة" },
+    { "value": "spare_parts", "label": "Spare Parts", "label_ar": "قطع غيار" },
+    { "value": "tires", "label": "Tires", "label_ar": "إطارات" },
+    { "value": "fuel", "label": "Fuel", "label_ar": "وقود" },
+    { "value": "car_wash", "label": "Car Wash", "label_ar": "غسيل مركبات" },
+    { "value": "gps", "label": "GPS Tracking", "label_ar": "تتبع أسطول" },
+    { "value": "cctv", "label": "CCTV", "label_ar": "كاميرات مراقبة" },
+    { "value": "insurance", "label": "Insurance", "label_ar": "تأمين" },
+    { "value": "drivers", "label": "Drivers", "label_ar": "سائقين" },
+    { "value": "school_transport", "label": "School Transport", "label_ar": "نقل مدرسي" },
+    { "value": "taxi_service", "label": "Taxi Service", "label_ar": "خدمة تاكسي" },
+    { "value": "fleet_software", "label": "Fleet Software", "label_ar": "برمجيات أسطول" }
+  ],
+
+  "units": ["قطعة","علبة","كرتونة","لتر","خدمة","اشتراك"],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_services",
+      "label": "الخدمات الموردة",
+      "label_ar": "الخدمات الموردة",
+      "type": "table",
+      "group": "services",
+      "columns": [
+        { "name": "service_type", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "select", "options_ref": "service_categories" },
+        { "name": "description", "label": "الوصف", "label_ar": "الوصف", "type": "textarea" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "lead_time_days", "label": "مدة التنفيذ (أيام)", "label_ar": "مدة التنفيذ (أيام)", "type": "number" }
+      ]
+    },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","دفعات"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "transport",
+    "color": "#0288d1",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "services": "tools",
+      "finance": "credit-card",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "services": "الخدمات",
+      "finance": "المالية",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "services",
+      "finance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_services": true,
+    "supplier_performance": true,
+    "pricing_analysis": true,
+    "delivery_times": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة الخدمات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "vehicle_maintenance": ["general","company","services","finance","communication","documents","meta"],
+      "spare_parts": ["general","company","services","finance","communication","documents","meta"],
+      "tires_supplier": ["general","company","services","finance","communication","documents","meta"],
+      "fuel_supplier": ["general","company","services","finance","communication","documents","meta"],
+      "car_wash": ["general","company","services","finance","communication","documents","meta"],
+      "gps_tracking": ["general","company","services","finance","communication","documents","meta"],
+      "cctv_provider": ["general","company","services","finance","communication","documents","meta"],
+      "insurance_provider": ["general","company","services","finance","communication","documents","meta"],
+      "driver_outsourcing": ["general","company","services","finance","communication","documents","meta"],
+      "school_transport_service": ["general","company","services","finance","communication","documents","meta"],
+      "taxi_service": ["general","company","services","finance","communication","documents","meta"],
+      "fleet_software": ["general","company","services","finance","communication","documents","meta"]
+    }
+  }
+}

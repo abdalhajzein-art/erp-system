@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "sector": "insurance",
+    "version": "1.0.0",
+    "description": "Knowledge graph for insurance companies: health, auto, property, life, and corporate insurance.",
+    "description_ar": "موسوعة قطاع التأمين: التأمين الصحي، السيارات، الممتلكات، الحياة، وتأمين الشركات."
+  },
+
+  "keywords": [
+    "insurance",
+    "policy",
+    "coverage",
+    "claims",
+    "premium",
+    "health insurance",
+    "auto insurance",
+    "property insurance",
+    "life insurance",
+    "corporate insurance",
+    "تعويض",
+    "وثيقة",
+    "تأمين",
+    "مطالبات",
+    "شركة",
+    "قسط",
+    "تغطية"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "health_insurance", "label": "Health Insurance", "label_ar": "تأمين صحي" },
+    { "value": "auto_insurance", "label": "Auto Insurance", "label_ar": "تأمين سيارات" },
+    { "value": "property_insurance", "label": "Property Insurance", "label_ar": "تأمين ممتلكات" },
+    { "value": "life_insurance", "label": "Life Insurance", "label_ar": "تأمين حياة" },
+    { "value": "corporate_insurance", "label": "Corporate Insurance", "label_ar": "تأمين شركات" }
+  ],
+
+  "fields": [
+    { "name": "policy_number", "label": "رقم الوثيقة", "label_ar": "رقم الوثيقة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع التأمين", "label_ar": "نوع التأمين", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "client_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "client" },
+    { "name": "client_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "client" },
+
+    { "name": "coverage_amount", "label": "قيمة التغطية", "label_ar": "قيمة التغطية", "type": "number", "group": "policy" },
+    { "name": "premium", "label": "القسط", "label_ar": "القسط", "type": "number", "group": "policy" },
+    { "name": "start_date", "label": "تاريخ البدء", "label_ar": "تاريخ البدء", "type": "date", "group": "policy" },
+    { "name": "end_date", "label": "تاريخ الانتهاء", "label_ar": "تاريخ الانتهاء", "type": "date", "group": "policy" },
+
+    {
+      "name": "claims",
+      "label": "المطالبات",
+      "label_ar": "المطالبات",
+      "type": "table",
+      "group": "claims",
+      "columns": [
+        { "name": "claim_date", "label": "تاريخ المطالبة", "label_ar": "تاريخ المطالبة", "type": "date" },
+        { "name": "amount", "label": "المبلغ", "label_ar": "المبلغ", "type": "number" },
+        { "name": "status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["قيد المراجعة", "مقبولة", "مرفوضة"] }
+      ]
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [],
+
+  "ui": {
+    "theme": "insurance",
+    "color": "#0277bd",
+    "icons": {
+      "general": "file-shield",
+      "client": "user",
+      "policy": "file-contract",
+      "claims": "file-invoice-dollar",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "client": "بيانات العميل",
+      "policy": "بيانات الوثيقة",
+      "claims": "المطالبات",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "claims_report": true,
+    "policy_expiry": true,
+    "premium_summary": true,
+    "client_activity": true
+  },
+
+  "workflows": {
+    "insurance_flow": [
+      "إصدار الوثيقة",
+      "دفع القسط",
+      "تقديم مطالبة",
+      "مراجعة المطالبة",
+      "إغلاق المطالبة"
+    ]
+  },
+
+  "rules": {}
+}

@@ -1,0 +1,230 @@
+/* ============================================================
+   USER SESSIONS MODAL — DARK MODE (نسخة أسطورية)
+   متناسق 100% مع ألوانك الداكنة
+============================================================ */
+
+:root {
+    --bg-dark: #1e1e1e;
+    --bg-dark-2: #252525;
+    --bg-dark-3: #2d2d2d;
+    --border-dark: #3a3a3a;
+    --text-light: #e6e6e6;
+    --text-muted: #9a9a9a;
+    --primary: #4da3ff;
+    --danger: #ff4d4d;
+    --warn: #ffb84d;
+}
+
+/* ============================================================
+   MODAL WRAPPER
+============================================================ */
+
+#user-sessions-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* ============================================================
+   MODAL BOX
+============================================================ */
+
+#user-sessions-modal .uie-modal-content {
+    width: 480px;
+    background: var(--bg-dark-2);
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    animation: fadeIn 0.2s ease;
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+#user-sessions-modal .uie-modal-header {
+    padding: 15px 20px;
+    background: var(--bg-dark-3);
+    border-bottom: 1px solid var(--border-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#user-sessions-modal .uie-modal-header h3 {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 18px;
+}
+
+#user-sessions-modal .uie-modal-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#user-sessions-modal .uie-modal-close:hover {
+    color: var(--text-light);
+}
+
+/* ============================================================
+   BODY
+============================================================ */
+
+#user-sessions-body {
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 15px 20px;
+    color: var(--text-light);
+}
+
+/* ============================================================
+   SESSION CARD
+============================================================ */
+
+.session-row {
+    background: var(--bg-dark-3);
+    border: 1px solid var(--border-dark);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    transition: 0.2s ease;
+}
+
+.session-row:hover {
+    background: #303030;
+}
+
+/* الجلسة الحالية */
+.current-session {
+    border-color: var(--primary);
+    background: #1f2a38;
+}
+
+/* ============================================================
+   SESSION INFO
+============================================================ */
+
+.session-info div {
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.session-info strong {
+    color: var(--text-muted);
+}
+
+/* ============================================================
+   TAGS
+============================================================ */
+
+.tag-current {
+    margin-top: 6px;
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.tag-danger {
+    margin-top: 6px;
+    color: var(--danger);
+    font-size: 13px;
+}
+
+.tag-warn {
+    margin-top: 6px;
+    color: var(--warn);
+    font-size: 13px;
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.session-row .uie-btn.small {
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.session-row .uie-btn.small.disabled {
+    background: #555;
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+.session-row .uie-btn.small.danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+#user-sessions-modal .uie-modal-footer {
+    padding: 12px 20px;
+    background: var(--bg-dark-3);
+    border-top: 1px solid var(--border-dark);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+#user-sessions-modal .uie-btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#user-sessions-modal .uie-btn.danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+#user-sessions-modal .uie-btn:hover {
+    opacity: 0.85;
+}
+
+/* ============================================================
+   LOADER
+============================================================ */
+
+.loader {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+}
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+
+#user-sessions-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+#user-sessions-body::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   ANIMATION
+============================================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+}

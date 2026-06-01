@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Expiry & Damage{% endblock %}
+
+{% block content %}
+<div class="container-fluid expiry-damage-page">
+
+    <h3 class="mb-3">Expiry & Damage</h3>
+
+    <!-- Filters -->
+    <div class="card mb-3">
+        <div class="card-body">
+            <form id="expiry-damage-filters" class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label">Item ID</label>
+                    <input type="number" class="form-control" name="item_id">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Warehouse ID</label>
+                    <input type="number" class="form-control" name="warehouse_id">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Reason</label>
+                    <select class="form-select" name="reason">
+                        <option value="">All</option>
+                        <option value="EXPIRY">Expiry</option>
+                        <option value="DAMAGE">Damage</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" name="status">
+                        <option value="">All</option>
+                        <option value="DRAFT">Draft</option>
+                        <option value="APPROVED">Approved</option>
+                        <option value="POSTED">Posted</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" class="btn btn-primary w-100" id="btn-expiry-damage-search">
+                        Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="d-flex justify-content-between mb-2">
+        <button class="btn btn-success" id="btn-expiry-damage-add">
+            + New Expiry/Damage
+        </button>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-sm table-hover" id="expiry-damage-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Warehouse</th>
+                        <th>Qty</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Note</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- JS will render rows here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal (placeholder) -->
+    <div class="modal fade" id="expiryDamageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <!-- JS will inject form here -->
+                <div class="modal-header">
+                    <h5 class="modal-title">Expiry / Damage</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- form fields via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

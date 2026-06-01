@@ -1,0 +1,36 @@
+/* ============================================================
+   KPI CARDS — DARK THEME (FIXED 2×2)
+============================================================ */
+
+.items-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* ثابت 2×2 */
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+/* KPI CARD */
+.kpi-card {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    color: #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* LABEL */
+.kpi-label {
+    font-size: 14px;
+    opacity: 0.75;
+    color: #bbbbbb;
+}
+
+/* VALUE */
+.kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 5px;
+    color: #ffffff;
+}

@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "sector": "telecom_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers supporting telecom operations: SIM distributors, device suppliers, fiber equipment, routers, modems, and telecom infrastructure.",
+    "description_ar": "موسوعة قطاع موردي الاتصالات: موزعو الشرائح، مورّدو الأجهزة، معدات الفايبر، الراوترات، المودمات، وبنية الاتصالات."
+  },
+
+  "keywords": [
+    "telecom suppliers",
+    "sim distributor",
+    "router supplier",
+    "fiber equipment",
+    "telecom devices",
+    "network equipment",
+    "توريد اتصالات",
+    "مورد شرائح",
+    "مورد راوترات",
+    "معدات فايبر",
+    "معدات شبكات"
+  ],
+
+  "sub_sectors": [
+    { "value": "sim_distributor", "label": "SIM Distributor", "label_ar": "موزع شرائح SIM" },
+    { "value": "device_supplier", "label": "Device Supplier", "label_ar": "مورد أجهزة اتصالات" },
+    { "value": "fiber_equipment", "label": "Fiber Equipment", "label_ar": "معدات فايبر" },
+    { "value": "network_equipment", "label": "Network Equipment", "label_ar": "معدات شبكات" },
+    { "value": "telecom_infrastructure", "label": "Telecom Infrastructure", "label_ar": "بنية اتصالات" }
+  ],
+
+  "product_categories": [
+    { "value": "sim_cards", "label": "SIM Cards", "label_ar": "شرائح SIM" },
+    { "value": "routers", "label": "Routers", "label_ar": "راوترات" },
+    { "value": "modems", "label": "Modems", "label_ar": "مودمات" },
+    { "value": "fiber_ont", "label": "Fiber ONT", "label_ar": "أجهزة ONT" },
+    { "value": "fiber_cables", "label": "Fiber Cables", "label_ar": "كوابل فايبر" },
+    { "value": "network_switches", "label": "Network Switches", "label_ar": "سويتشات شبكات" },
+    { "value": "access_points", "label": "Access Points", "label_ar": "أجهزة Access Point" },
+    { "value": "telecom_tools", "label": "Telecom Tools", "label_ar": "أدوات اتصالات" }
+  ],
+
+  "units": ["قطعة","علبة","كرتونة","جهاز","رول"],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_products",
+      "label": "المنتجات الموردة",
+      "label_ar": "المنتجات الموردة",
+      "type": "table",
+      "group": "products",
+      "columns": [
+        { "name": "product_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "product_categories" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" }
+      ]
+    },
+
+    {
+      "name": "supplied_services",
+      "label": "الخدمات الموردة",
+      "label_ar": "الخدمات الموردة",
+      "type": "table",
+      "group": "services",
+      "columns": [
+        { "name": "service_name", "label": "اسم الخدمة", "label_ar": "اسم الخدمة", "type": "text" },
+        { "name": "description", "label": "الوصف", "label_ar": "الوصف", "type": "textarea" },
+        { "name": "delivery_time_days", "label": "مدة التنفيذ (أيام)", "label_ar": "مدة التنفيذ (أيام)", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "delivery_method", "label": "طريقة التسليم", "label_ar": "طريقة التسليم", "type": "select", "options": ["محلي","بري","جوي"], "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","دفعات"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "quality_standards", "label": "معايير الجودة", "label_ar": "معايير الجودة", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"] },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "telecom",
+    "color": "#1976d2",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "products": "boxes",
+      "services": "file-contract",
+      "logistics": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "products": "المنتجات",
+      "services": "الخدمات",
+      "logistics": "اللوجستيات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "products",
+      "services",
+      "logistics",
+      "finance",
+      "compliance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_products": true,
+    "top_supplied_services": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة المنتجات / الخدمات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "sim_distributor": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "device_supplier": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "fiber_equipment": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "network_equipment": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "telecom_infrastructure": ["general","company","products","services","logistics","finance","communication","documents","meta"]
+    }
+  }
+}

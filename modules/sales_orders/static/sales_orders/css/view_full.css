@@ -1,0 +1,781 @@
+/* ================================
+   FULLVIEW MODAL WRAPPER
+================================ */
+
+.fv-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.fv-modal.open {
+    display: flex;
+}
+
+.fv-window {
+    width: 95%;
+    max-width: 900px;
+    height: 90%;
+    background: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #333;
+}
+
+/* ================================
+   FULLVIEW HEADER
+================================ */
+
+.fv-header {
+    background: #1e1e1e;
+    border-bottom: 1px solid #333;
+    padding: 14px 18px;
+    position: relative;
+}
+
+.fv-header-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.fv-header-subtitle {
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 4px;
+}
+
+/* زر الإغلاق */
+.fv-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 22px;
+    cursor: pointer;
+    transition: color .2s ease;
+}
+
+.fv-close:hover {
+    color: #fff;
+}
+
+/* ================================
+   ACTION BAR
+================================ */
+
+#fv-actions {
+    padding: 12px 18px;
+    background: #1e1e1e;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fv-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fv-sep {
+    width: 1px;
+    height: 22px;
+    background: #444;
+}
+
+/* Buttons */
+.fv-btn {
+    padding: 7px 14px;
+    background: #0d6efd;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+    white-space: nowrap;
+}
+
+.fv-btn:hover { transform: translateY(-1px); }
+
+.fv-btn.green { background: #198754; }
+.fv-btn.green:hover { background: #157347; }
+
+.fv-btn.blue { background: #0d6efd; }
+.fv-btn.blue:hover { background: #0b5ed7; }
+
+.fv-btn.red { background: #dc3545; }
+.fv-btn.red:hover { background: #bb2d3b; }
+
+.fv-btn.dark { background: #343a40; }
+.fv-btn.dark:hover { background: #23272b; }
+
+/* ================================
+   TABS
+================================ */
+
+.fv-tabs {
+    display: flex;
+    border-bottom: 1px solid #333;
+    background: #252525;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+}
+
+.fv-tabs::-webkit-scrollbar { display: none; }
+
+.fv-tab {
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #aaa;
+    transition: background .2s ease, color .2s ease;
+    flex-shrink: 0;
+}
+
+.fv-tab:hover {
+    background: #333;
+    color: #fff;
+}
+
+.fv-tab.active {
+    background: #1e1e1e;
+    color: #fff;
+    font-weight: 600;
+    border-bottom: 2px solid #0d6efd;
+}
+
+/* ================================
+   CONTENT
+================================ */
+
+#fullview-panel {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #1e1e1e;
+    overflow: hidden;
+}
+
+.fv-tab-content {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+    color: #e0e0e0;
+}
+
+/* ================================
+   SECTIONS
+================================ */
+
+.fv-section {
+    margin-bottom: 18px;
+    padding: 16px;
+    background: #262626;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+.fv-section h3 {
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+/* ================================
+   GRID
+================================ */
+
+.fv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.fv-kv {
+    background: #2b2b2b;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #333;
+}
+
+.fv-kv-label {
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 4px;
+}
+
+.fv-kv-value {
+    font-size: 15px;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ================================
+   RECEIVING TABLE
+================================ */
+
+.recv-table-wrapper {
+    max-height: 320px;
+    overflow-y: auto;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #262626;
+}
+
+.recv-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.recv-table th,
+.recv-table td {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #333;
+    color: #ddd;
+}
+
+.recv-table input.recv-qty,
+.recv-table input.recv-price {
+    width: 90px;
+    padding: 4px 6px;
+    background: #1f1f1f;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #f0f0f0;
+}
+
+/* ================================
+   EMPTY / LOADING / ERROR
+================================ */
+
+.fv-empty {
+    padding: 20px;
+    text-align: center;
+    color: #aaa;
+}
+
+.fv-loading {
+    padding: 40px;
+    text-align: center;
+    color: #ccc;
+}
+
+.fv-spinner {
+    width: 32px;
+    height: 32px;
+    border: 4px solid #444;
+    border-top-color: #0d6efd;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    animation: fv-spin 0.8s linear infinite;
+}
+
+@keyframes fv-spin {
+    to { transform: rotate(360deg); }
+}
+
+.fv-error {
+    padding: 30px;
+    text-align: center;
+    color: #ffb3b3;
+    background: #2a1e1e;
+    border: 1px solid #442222;
+    border-radius: 8px;
+}
+/* ============================================================
+   REVIEW TAB — ITEMS TABLE
+============================================================ */
+
+.fv-review-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #262626;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.fv-review-table th,
+.fv-review-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #333;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.fv-review-table th {
+    background: #2d2d2d;
+    font-weight: 600;
+    color: #fff;
+}
+
+.fv-review-table input.fv-input {
+    width: 90px;
+    padding: 6px 8px;
+    background: #1f1f1f;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #f0f0f0;
+    font-size: 14px;
+}
+
+/* زر الحذف داخل الجدول */
+.fv-review-table .fv-btn-danger {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* ============================================================
+   REVIEW TAB — ADD ITEM / SAVE BUTTONS
+============================================================ */
+
+.fv-add-item-container,
+.fv-save-container {
+    margin-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.fv-add-item-container .fv-btn-primary,
+.fv-save-container .fv-btn-success {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+/* ============================================================
+   REVIEW TAB — RECEIVING SECTION
+============================================================ */
+
+.fv-receiving-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #262626;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.fv-receiving-table th,
+.fv-receiving-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #333;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.fv-receiving-table th {
+    background: #2d2d2d;
+    font-weight: 600;
+    color: #fff;
+}
+
+.fv-receive-now {
+    width: 90px;
+    padding: 6px 8px;
+    background: #1f1f1f;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #f0f0f0;
+    font-size: 14px;
+}
+
+/* ============================================================
+   REVIEW TAB — RECEIVING ACTION BUTTONS
+============================================================ */
+
+.fv-receive-actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.fv-receive-actions .fv-btn {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+/* ============================================================
+   REVIEW WRAPPER
+============================================================ */
+
+.fv-review-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+/* ============================================================
+   FULLVIEW — MOBILE OPTIMIZATION (Modal NOT Fullscreen)
+============================================================ */
+
+@media (max-width: 600px) {
+
+    /* ===== Modal Window (NOT fullscreen) ===== */
+    .fv-window {
+        width: 95%;
+        height: 85%;
+        max-width: 600px;
+        border-radius: 12px;
+        margin: auto;
+    }
+
+    /* ===== Header ===== */
+    .fv-header {
+        padding: 10px 14px;
+    }
+
+    .fv-header-title {
+        font-size: 16px;
+    }
+
+    .fv-header-subtitle {
+        font-size: 12px;
+    }
+
+    .fv-close {
+        top: 10px;
+        right: 10px;
+        font-size: 20px;
+    }
+
+    /* ===== Tabs ===== */
+    .fv-tabs {
+        padding: 0 6px;
+        gap: 4px;
+    }
+
+    .fv-tab {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    /* ===== Content ===== */
+    .fv-tab-content {
+        padding: 14px;
+    }
+
+    /* ===== Sections ===== */
+    .fv-section {
+        padding: 12px;
+        margin-bottom: 14px;
+    }
+
+    .fv-section h3 {
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    /* ===== Grid ===== */
+    .fv-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .fv-kv {
+        padding: 8px 10px;
+    }
+
+    .fv-kv-label {
+        font-size: 12px;
+    }
+
+    .fv-kv-value {
+        font-size: 14px;
+    }
+
+    /* ===== Tables ===== */
+    table.fv-table,
+    .fv-review-table,
+    .fv-receiving-table {
+        font-size: 13px;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .fv-review-table th,
+    .fv-review-table td,
+    .fv-receiving-table th,
+    .fv-receiving-table td {
+        padding: 8px 10px;
+    }
+
+    /* ===== Inputs ===== */
+    .fv-input,
+    .recv-qty,
+    .recv-price,
+    .fv-receive-now {
+        width: 70px;
+        padding: 4px 6px;
+        font-size: 13px;
+    }
+
+    /* ===== Buttons ===== */
+    .fv-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .fv-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    #fv-actions {
+        padding: 10px 12px;
+    }
+
+    /* ===== Review Buttons ===== */
+    .fv-add-item-container,
+    .fv-save-container,
+    .fv-receive-actions {
+        justify-content: center;
+    }
+
+    .fv-add-item-container .fv-btn,
+    .fv-save-container .fv-btn,
+    .fv-receive-actions .fv-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+/* ============================================================
+   REVIEW TAB — SMART ITEM SEARCH (DARK MODE)
+============================================================ */
+
+.fv-search-container {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.fv-search-container input.fv-input {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 14px;
+    background: #1f1f1f;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #f0f0f0;
+}
+
+/* صندوق النتائج */
+.fv-search-results {
+    background: #262626;
+    border: 1px solid #333;
+    border-radius: 6px;
+    margin-top: 4px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+/* كل نتيجة */
+.fv-search-row {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #333;
+    color: #ddd;
+    transition: background 0.15s ease;
+}
+
+.fv-search-row:hover {
+    background: #333;
+}
+
+/* لا يوجد نتائج */
+.fv-empty {
+    padding: 10px;
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* زر إنشاء صنف جديد */
+#fv_review_add_new_item_btn {
+    margin-top: 6px;
+    width: 100%;
+    text-align: center;
+    padding: 8px 12px;
+    background: #0d6efd;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#fv_review_add_new_item_btn:hover {
+    background: #0b5ed7;
+}
+
+/* ============================================================
+   MOBILE — SMART SEARCH
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .fv-search-container input.fv-input {
+        padding: 6px 8px;
+        font-size: 13px;
+    }
+
+    .fv-search-results {
+        max-height: 180px;
+    }
+
+    .fv-search-row {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    #fv_review_add_new_item_btn {
+        padding: 8px;
+        font-size: 13px;
+    }
+}
+/* ============================================================
+   REVIEW TAB — TOTALS BOX
+============================================================ */
+
+.fv-review-totals {
+    margin-top: 18px;
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: #eee;
+}
+
+.fv-totals-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fv-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.fv-total-row span:first-child {
+    color: #aaa;
+}
+
+.fv-total-row.total-grand {
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid #444;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Highlight animation for merged rows */
+.fv-row-highlight {
+    animation: fvRowFlash 0.6s ease;
+}
+
+@keyframes fvRowFlash {
+    0%   { background: #444; }
+    100% { background: transparent; }
+}
+
+/* Search results animation */
+.fv-search-row {
+    opacity: 0;
+    transform: translateY(4px);
+    animation: fvFadeIn 0.15s forwards;
+}
+
+@keyframes fvFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* ============================================================
+   FULLVIEW — RELATIONS TAB (Dark Elegant)
+============================================================ */
+
+/* Wrapper */
+.fv-relations-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Subsection container */
+.fv-subsection {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+/* Subsection title */
+.fv-subsection h4 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #e5e5e5;
+}
+
+/* List container */
+.fv-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Each row */
+.fv-list li {
+    background: #262626;
+    border: 1px solid #333;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+/* Hover effect */
+.fv-list li:hover {
+    background: #2f2f2f;
+    border-color: #3d3d3d;
+}
+
+/* Main text */
+.fv-item-main {
+    font-weight: 500;
+    color: #fff;
+}
+
+/* Badge (quantities, counts, totals) */
+.fv-badge {
+    background: #0d6efd22;
+    border: 1px solid #0d6efd55;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #6ea8ff;
+    white-space: nowrap;
+}

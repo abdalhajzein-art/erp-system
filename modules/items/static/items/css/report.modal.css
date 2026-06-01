@@ -1,0 +1,98 @@
+/* ============================================================
+   REPORT MODAL — DARK ENTERPRISE STYLE
+   Scoped inside #uie-modal-body
+============================================================ */
+
+#uie-modal-body .report-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ============================================================
+   FORM GROUPS
+============================================================ */
+#uie-modal-body .report-modal .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#uie-modal-body .report-modal label {
+    font-size: 13px;
+    color: #bdbdbd;
+}
+
+/* ============================================================
+   SELECTS
+============================================================ */
+#uie-modal-body .report-modal select {
+    padding: 10px 12px;
+    background: #222;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    color: #eaeaea;
+    font-size: 14px;
+    transition: 0.15s;
+}
+
+#uie-modal-body .report-modal select:focus {
+    border-color: #0d6efd;
+    outline: none;
+}
+
+/* ============================================================
+   RESULTS TABLE
+============================================================ */
+#uie-modal-body #report-results {
+    margin-top: 10px;
+    max-height: 350px;
+    overflow-y: auto;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background: #161616;
+}
+
+#uie-modal-body #report-results table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#uie-modal-body #report-results th {
+    background: #222;
+    color: #ddd;
+    padding: 10px;
+    font-size: 13px;
+    border-bottom: 1px solid #333;
+    text-align: left;
+}
+
+#uie-modal-body #report-results td {
+    padding: 10px;
+    font-size: 13px;
+    color: #ccc;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+#uie-modal-body #report-results tr:hover td {
+    background: #1f1f1f;
+}
+
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+#uie-modal-body #report-results .empty {
+    padding: 20px;
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 600px) {
+    #uie-modal-body #report-results {
+        max-height: 250px;
+    }
+}

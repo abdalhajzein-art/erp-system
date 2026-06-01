@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="main-content" style="display:flex; justify-content:center; align-items:center; min-height:70vh;">
+
+    <div class="card" style="max-width:420px; width:100%; padding:26px;">
+
+        <h2 class="card-title" style="text-align:center; margin-bottom:20px;">
+            إعادة تعيين كلمة المرور
+        </h2>
+
+        {% if error %}
+            <div class="alert alert-error" style="margin-bottom:16px;">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if success %}
+            <div class="alert alert-success" style="margin-bottom:16px;">
+                {{ success }}
+            </div>
+        {% endif %}
+
+        <form method="POST" autocomplete="off">
+
+            <input type="hidden" name="token" value="{{ token }}">
+
+            <div class="form-group">
+                <label>كلمة المرور الجديدة</label>
+                <input type="password"
+                       name="password"
+                       class="uie-input"
+                       required
+                       autofocus
+                       autocomplete="new-password"
+                       placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="uie-btn primary" style="width:100%; margin-top:10px;">
+                حفظ كلمة المرور الجديدة
+            </button>
+        </form>
+
+        <div style="margin-top:20px; text-align:center;">
+            <a href="/auth/login" class="uie-btn light small">العودة لتسجيل الدخول</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

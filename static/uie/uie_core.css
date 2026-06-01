@@ -3,16 +3,15 @@
    متوافق 100% مع theme.css
 ============================================================ */
 
-/* لا نعيد تعريف المتغيرات هنا — كلها تأتي من theme.css */
-
-/* ============================================================
-   BASE CARD (Core Component)
-============================================================ */
 /* إزالة الوميض الأزرق عند اللمس على الموبايل */
 * {
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
 }
+
+/* ============================================================
+   BASE CARD (Core Component)
+============================================================ */
 
 .uie-card {
     background: var(--bg-card);
@@ -23,7 +22,7 @@
     box-shadow: 0 4px 12px rgba(0,0,0,0.25);
 
     color: var(--text);
-    transition: 0.2s ease;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .uie-card:hover {

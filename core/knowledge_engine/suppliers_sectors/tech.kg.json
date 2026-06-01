@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "sector": "tech_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers supporting technology companies: cloud providers, cybersecurity vendors, hardware suppliers, software licensing, devops tools, AI models, and IT infrastructure.",
+    "description_ar": "موسوعة قطاع موردي التقنية: مزودو السحابة، الأمن السيبراني، الهاردوير، تراخيص البرمجيات، أدوات DevOps، نماذج الذكاء الاصطناعي، والبنية التحتية التقنية."
+  },
+
+  "keywords": [
+    "tech suppliers",
+    "cloud vendor",
+    "cybersecurity vendor",
+    "hardware supplier",
+    "software licensing",
+    "ai models",
+    "devops tools",
+    "توريد تقنية",
+    "مزود سحابة",
+    "مورد هاردوير",
+    "تراخيص برمجيات",
+    "نماذج ذكاء اصطناعي"
+  ],
+
+  "sub_sectors": [
+    { "value": "cloud_provider", "label": "Cloud Provider", "label_ar": "مزود سحابة" },
+    { "value": "cybersecurity_vendor", "label": "Cybersecurity Vendor", "label_ar": "مزود أمن سيبراني" },
+    { "value": "hardware_supplier", "label": "Hardware Supplier", "label_ar": "مورد هاردوير" },
+    { "value": "software_licensing", "label": "Software Licensing", "label_ar": "تراخيص برمجيات" },
+    { "value": "ai_models_provider", "label": "AI Models Provider", "label_ar": "مزود نماذج ذكاء اصطناعي" },
+    { "value": "devops_tools", "label": "DevOps Tools", "label_ar": "أدوات DevOps" },
+    { "value": "networking_equipment", "label": "Networking Equipment", "label_ar": "معدات شبكات" },
+    { "value": "it_infrastructure", "label": "IT Infrastructure", "label_ar": "بنية تحتية تقنية" },
+    { "value": "iot_devices", "label": "IoT Devices", "label_ar": "أجهزة IoT" },
+    { "value": "robotics_supplier", "label": "Robotics Supplier", "label_ar": "مزود روبوتات" }
+  ],
+
+  "product_categories": [
+    { "value": "servers", "label": "Servers", "label_ar": "سيرفرات" },
+    { "value": "storage", "label": "Storage", "label_ar": "تخزين" },
+    { "value": "networking", "label": "Networking", "label_ar": "شبكات" },
+    { "value": "firewalls", "label": "Firewalls", "label_ar": "جدران نارية" },
+    { "value": "endpoint_security", "label": "Endpoint Security", "label_ar": "حماية أجهزة" },
+    { "value": "software_license", "label": "Software License", "label_ar": "ترخيص برمجيات" },
+    { "value": "ai_models", "label": "AI Models", "label_ar": "نماذج ذكاء اصطناعي" },
+    { "value": "devops_tools", "label": "DevOps Tools", "label_ar": "أدوات DevOps" },
+    { "value": "iot_devices", "label": "IoT Devices", "label_ar": "أجهزة IoT" },
+    { "value": "robotics", "label": "Robotics", "label_ar": "روبوتات" }
+  ],
+
+  "units": ["قطعة","علبة","كرتونة","رخصة","خادم","جهاز"],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_products",
+      "label": "المنتجات الموردة",
+      "label_ar": "المنتجات الموردة",
+      "type": "table",
+      "group": "products",
+      "columns": [
+        { "name": "product_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "product_categories" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" }
+      ]
+    },
+
+    {
+      "name": "supplied_services",
+      "label": "الخدمات الموردة",
+      "label_ar": "الخدمات الموردة",
+      "type": "table",
+      "group": "services",
+      "columns": [
+        { "name": "service_name", "label": "اسم الخدمة", "label_ar": "اسم الخدمة", "type": "text" },
+        { "name": "description", "label": "الوصف", "label_ar": "الوصف", "type": "textarea" },
+        { "name": "delivery_time_days", "label": "مدة التنفيذ (أيام)", "label_ar": "مدة التنفيذ (أيام)", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "delivery_method", "label": "طريقة التسليم", "label_ar": "طريقة التسليم", "type": "select", "options": ["محلي","بري","جوي"], "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","دفعات"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "quality_standards", "label": "معايير الجودة", "label_ar": "معايير الجودة", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"] },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "tech",
+    "color": "#1e88e5",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "products": "boxes",
+      "services": "file-contract",
+      "logistics": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "products": "المنتجات",
+      "services": "الخدمات",
+      "logistics": "اللوجستيات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "products",
+      "services",
+      "logistics",
+      "finance",
+      "compliance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_products": true,
+    "top_supplied_services": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة المنتجات / الخدمات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "cloud_provider": ["general","company","services","products","logistics","finance","communication","documents","meta"],
+      "cybersecurity_vendor": ["general","company","products","services","logistics","finance","communication","documents","meta"],
+      "hardware_supplier": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "software_licensing": ["general","company","products","services","logistics","finance","communication","documents","meta"],
+      "ai_models_provider": ["general","company","products","services","logistics","finance","communication","documents","meta"],
+      "devops_tools": ["general","company","products","services","logistics","finance","communication","documents","meta"],
+      "networking_equipment": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "it_infrastructure": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "iot_devices": ["general","company","products","services","logistics","finance","communication","documents","meta"],
+      "robotics_supplier": ["general","company","products","services","logistics","finance","communication","documents","meta"]
+    }
+  }
+}

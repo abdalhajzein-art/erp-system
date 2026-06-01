@@ -1,0 +1,99 @@
+<div id="reservations-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="res-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="res-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="res-item-results" class="smart-results hidden"></div>
+        </div>
+
+        <!-- Status -->
+        <div class="uie-form-group">
+            <label>الحالة</label>
+            <select id="res-status" class="uie-input">
+                <option value="">الكل</option>
+                <option value="DRAFT">مسودة</option>
+                <option value="CONFIRMED">مؤكد</option>
+                <option value="DELIVERED">تم التسليم</option>
+                <option value="CANCELLED">ملغي</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="res-run" class="uie-btn primary" style="width: 100%;">
+            عرض الحجوزات
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="res-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">عدد الحجوزات</div>
+                <div class="uie-kpi-value" id="res-total-count">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي الكمية المحجوزة</div>
+                <div class="uie-kpi-value" id="res-total-qty">0</div>
+            </div>
+
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">التحليلات الذكية</h3>
+            <div id="res-insights" class="insights-grid"></div>
+        </div>
+
+        <!-- WHAT-IF -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">محاكاة What‑If</h3>
+            <div id="res-whatif" class="insights-grid"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">تفاصيل الحجوزات</h3>
+            <div class="table-wrapper">
+                <table id="res-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>العميل</th>
+                            <th>المستودع</th>
+                            <th>الصنف</th>
+                            <th>الكمية المحجوزة</th>
+                            <th>التاريخ</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="res-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>

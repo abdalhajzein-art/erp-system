@@ -55,11 +55,19 @@ window.UIEModal = {
             }
         }
 
-        /* FOOTER */
+        /* ============================================================
+           FOOTER — FULL SUPPORT
+        ============================================================ */
         const f = modal.querySelector("#uie-modal-footer");
         f.innerHTML = "";
 
-        if (Array.isArray(options.footer)) {
+        /* 🔥 1) footer كنص HTML */
+        if (typeof options.footer === "string") {
+            f.innerHTML = options.footer;
+        }
+
+        /* 🔥 2) footer كمصفوفة أزرار */
+        else if (Array.isArray(options.footer)) {
             options.footer.forEach(btn => {
                 const el = document.createElement("button");
                 el.textContent = btn.label || "";
@@ -77,7 +85,10 @@ window.UIEModal = {
 
                 f.appendChild(el);
             });
-        } else if (options.actions) {
+        }
+
+        /* 🔥 3) دعم actions القديمة */
+        else if (options.actions) {
             f.innerHTML = options.actions;
         }
 

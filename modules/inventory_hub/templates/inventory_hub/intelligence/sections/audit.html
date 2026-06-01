@@ -1,0 +1,104 @@
+<div id="audit-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="audit-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="audit-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="audit-item-results" class="smart-results hidden"></div>
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="audit-run" class="uie-btn primary" style="width: 100%;">
+            تشغيل التدقيق
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="audit-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">عدد الأصناف</div>
+                <div class="uie-kpi-value" id="audit-total">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">مطابق</div>
+                <div class="uie-kpi-value" id="audit-matched">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">غير مطابق</div>
+                <div class="uie-kpi-value" id="audit-mismatched">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">دقة المخزون</div>
+                <div class="uie-kpi-value" id="audit-accuracy">0%</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي الزيادة</div>
+                <div class="uie-kpi-value" id="audit-over">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي النقصان</div>
+                <div class="uie-kpi-value" id="audit-short">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">صافي الفرق</div>
+                <div class="uie-kpi-value" id="audit-net">0</div>
+            </div>
+
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">التحليلات</h3>
+            <div id="audit-insights"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">البيانات التفصيلية</h3>
+            <div class="table-wrapper">
+                <table id="audit-table">
+                    <thead>
+                        <tr>
+                            <th>الصنف</th>
+                            <th>الكمية بالنظام</th>
+                            <th>الكمية النظرية</th>
+                            <th>الفرق</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="audit-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>

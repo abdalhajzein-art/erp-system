@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "sector": "manufacturing",
+    "version": "1.1.0",
+    "description": "Knowledge graph for manufacturing industries: factories, workshops, production lines, assembly, food production, metal works, plastics, chemicals, electronics, electrical devices, home appliances and more.",
+    "description_ar": "موسوعة قطاع التصنيع: المصانع، الورشات، خطوط الإنتاج، التجميع، الصناعات الغذائية، المعدنية، البلاستيك، الكيميائيات، الإلكترونيات، الأجهزة الكهربائية، الأجهزة المنزلية والمزيد."
+  },
+
+  "keywords": [
+    "manufacturing",
+    "factory",
+    "production",
+    "assembly",
+    "industrial",
+    "machines",
+    "materials",
+    "electronics",
+    "electrical devices",
+    "appliances",
+    "food production",
+    "metal works",
+    "plastics",
+    "chemicals",
+    "textiles",
+    "industrial line",
+    "صناعة",
+    "مصنع",
+    "خط إنتاج",
+    "معدات",
+    "صناعي",
+    "مواد خام",
+    "منتج نهائي"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "food_manufacturing", "label": "Food Manufacturing", "label_ar": "تصنيع غذائي" },
+    { "value": "metal_fabrication", "label": "Metal Fabrication", "label_ar": "تشغيل المعادن" },
+    { "value": "plastic_molding", "label": "Plastic Molding", "label_ar": "قولبة بلاستيك" },
+    { "value": "chemical_production", "label": "Chemical Production", "label_ar": "إنتاج كيميائي" },
+    { "value": "textile_factory", "label": "Textile Factory", "label_ar": "مصنع نسيج" },
+    { "value": "furniture_factory", "label": "Furniture Factory", "label_ar": "مصنع أثاث" },
+    { "value": "electronics_assembly", "label": "Electronics Assembly", "label_ar": "تجميع إلكترونيات" },
+    { "value": "electrical_devices_manufacturing", "label": "Electrical Devices Manufacturing", "label_ar": "تصنيع أجهزة كهربائية" },
+    { "value": "home_appliances_manufacturing", "label": "Home Appliances Manufacturing", "label_ar": "تصنيع أجهزة منزلية" },
+    { "value": "power_electronics_manufacturing", "label": "Power Electronics Manufacturing", "label_ar": "تصنيع إلكترونيات قدرة" },
+    { "value": "packaging_factory", "label": "Packaging Factory", "label_ar": "مصنع تغليف" },
+    { "value": "printing_press", "label": "Printing Press", "label_ar": "مطبعة" },
+    { "value": "wood_workshop", "label": "Wood Workshop", "label_ar": "ورشة نجارة" },
+    { "value": "automotive_parts", "label": "Automotive Parts", "label_ar": "قطع سيارات" },
+    { "value": "general_manufacturing", "label": "General Manufacturing", "label_ar": "تصنيع عام" }
+  ],
+
+  "production_types": [
+    { "value": "make_to_stock", "label": "Make to Stock", "label_ar": "إنتاج للتخزين" },
+    { "value": "make_to_order", "label": "Make to Order", "label_ar": "إنتاج حسب الطلب" },
+    { "value": "assemble_to_order", "label": "Assemble to Order", "label_ar": "تجميع حسب الطلب" },
+    { "value": "continuous_production", "label": "Continuous Production", "label_ar": "إنتاج مستمر" },
+    { "value": "batch_production", "label": "Batch Production", "label_ar": "إنتاج دفعات" }
+  ],
+
+  "material_categories": [
+    { "value": "raw_material", "label": "Raw Material", "label_ar": "مواد خام" },
+    { "value": "semi_finished", "label": "Semi Finished", "label_ar": "نصف مصنّع" },
+    { "value": "finished_product", "label": "Finished Product", "label_ar": "منتج نهائي" },
+    { "value": "packaging_material", "label": "Packaging Material", "label_ar": "مواد تغليف" },
+    { "value": "chemical_material", "label": "Chemical Material", "label_ar": "مواد كيميائية" },
+    { "value": "metal", "label": "Metal", "label_ar": "معدن" },
+    { "value": "plastic", "label": "Plastic", "label_ar": "بلاستيك" },
+    { "value": "wood", "label": "Wood", "label_ar": "خشب" },
+    { "value": "textile", "label": "Textile", "label_ar": "نسيج" },
+    { "value": "electronic_component", "label": "Electronic Component", "label_ar": "مكوّن إلكتروني" },
+    { "value": "wiring", "label": "Wiring", "label_ar": "أسلاك" },
+    { "value": "cable", "label": "Cable", "label_ar": "كابل" },
+    { "value": "connector", "label": "Connector", "label_ar": "موصل" },
+    { "value": "motor", "label": "Motor", "label_ar": "محرك" },
+    { "value": "transformer", "label": "Transformer", "label_ar": "محولة" },
+    { "value": "pcb_board", "label": "PCB Board", "label_ar": "لوحة PCB" },
+    { "value": "housing_plastic", "label": "Plastic Housing", "label_ar": "هيكل بلاستيك" },
+    { "value": "housing_metal", "label": "Metal Housing", "label_ar": "هيكل معدني" }
+  ],
+
+  "units": [
+    "قطعة",
+    "كغ",
+    "غ",
+    "لتر",
+    "متر",
+    "متر مربع",
+    "متر مكعب",
+    "علبة",
+    "كرتونة",
+    "رول",
+    "طقم",
+    "زوج"
+  ],
+
+  "fields": [
+    { "name": "factory_name", "label": "اسم المصنع", "label_ar": "اسم المصنع", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع الصناعة", "label_ar": "نوع الصناعة", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "production_type", "label": "نوع الإنتاج", "label_ar": "نوع الإنتاج", "type": "select", "options_ref": "production_types", "group": "general" },
+
+    { "name": "product_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text", "group": "product" },
+    { "name": "product_code", "label": "رمز المنتج", "label_ar": "رمز المنتج", "type": "text", "group": "product" },
+    { "name": "product_category", "label": "فئة المنتج", "label_ar": "فئة المنتج", "type": "select", "options_ref": "material_categories", "group": "product" },
+    { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units", "group": "product" },
+    { "name": "product_voltage", "label": "الجهد الكهربائي (V)", "label_ar": "الجهد الكهربائي (V)", "type": "number", "group": "product" },
+    { "name": "power_rating", "label": "الاستطاعة (W)", "label_ar": "الاستطاعة (W)", "type": "number", "group": "product" },
+    { "name": "frequency", "label": "التردد (Hz)", "label_ar": "التردد (Hz)", "type": "number", "group": "product" },
+    { "name": "protection_class", "label": "درجة الحماية (IP)", "label_ar": "درجة الحماية (IP)", "type": "text", "group": "product" },
+    { "name": "safety_standard", "label": "المعيار/المواصفة", "label_ar": "المعيار/المواصفة", "type": "text", "group": "product" },
+    { "name": "warranty_period", "label": "مدة الضمان (أشهر)", "label_ar": "مدة الضمان (أشهر)", "type": "number", "group": "product" },
+
+    {
+      "name": "bom",
+      "label": "قائمة المواد (BOM)",
+      "label_ar": "قائمة المواد (BOM)",
+      "type": "table",
+      "group": "bom",
+      "columns": [
+        { "name": "material_name", "label": "اسم المادة", "label_ar": "اسم المادة", "type": "text" },
+        { "name": "material_category", "label": "فئة المادة", "label_ar": "فئة المادة", "type": "select", "options_ref": "material_categories" },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" }
+      ]
+    },
+
+    {
+      "name": "production_stages",
+      "label": "مراحل الإنتاج",
+      "label_ar": "مراحل الإنتاج",
+      "type": "table",
+      "group": "stages",
+      "columns": [
+        { "name": "stage_name", "label": "اسم المرحلة", "label_ar": "اسم المرحلة", "type": "text" },
+        { "name": "machine", "label": "الآلة المستخدمة", "label_ar": "الآلة المستخدمة", "type": "text" },
+        { "name": "duration_minutes", "label": "المدة (دقائق)", "label_ar": "المدة (دقائق)", "type": "number" },
+        { "name": "technician", "label": "الفني المسؤول", "label_ar": "الفني المسؤول", "type": "text" }
+      ]
+    },
+
+    { "name": "production_order_number", "label": "رقم أمر الإنتاج", "label_ar": "رقم أمر الإنتاج", "type": "text", "group": "order" },
+    { "name": "batch_number", "label": "رقم الدفعة", "label_ar": "رقم الدفعة", "type": "text", "group": "order" },
+    { "name": "planned_quantity", "label": "الكمية المخططة", "label_ar": "الكمية المخططة", "type": "number", "group": "order" },
+    { "name": "actual_quantity", "label": "الكمية الفعلية", "label_ar": "الكمية الفعلية", "type": "number", "group": "order" },
+    { "name": "waste_quantity", "label": "كمية الهدر", "label_ar": "كمية الهدر", "type": "number", "group": "order" },
+
+    { "name": "machine_name", "label": "اسم الآلة", "label_ar": "اسم الآلة", "type": "text", "group": "machines" },
+    { "name": "machine_code", "label": "رمز الآلة", "label_ar": "رمز الآلة", "type": "text", "group": "machines" },
+    {
+      "name": "machine_status",
+      "label": "حالة الآلة",
+      "label_ar": "حالة الآلة",
+      "type": "select",
+      "options": ["جاهزة", "قيد التشغيل", "متوقفة", "تحتاج صيانة"],
+      "group": "machines"
+    },
+
+    {
+      "name": "maintenance_logs",
+      "label": "سجل الصيانة",
+      "label_ar": "سجل الصيانة",
+      "type": "table",
+      "group": "maintenance",
+      "columns": [
+        { "name": "maintenance_type", "label": "نوع الصيانة", "label_ar": "نوع الصيانة", "type": "select", "options": ["دورية", "طارئة"] },
+        { "name": "performed_by", "label": "الفني", "label_ar": "الفني", "type": "text" },
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+      ]
+    },
+
+    {
+      "name": "quality_checks",
+      "label": "فحوصات الجودة",
+      "label_ar": "فحوصات الجودة",
+      "type": "table",
+      "group": "quality",
+      "columns": [
+        { "name": "check_name", "label": "اسم الفحص", "label_ar": "اسم الفحص", "type": "text" },
+        { "name": "result", "label": "النتيجة", "label_ar": "النتيجة", "type": "select", "options": ["مقبول", "مرفوض"] },
+        { "name": "inspector", "label": "المفتش", "label_ar": "المفتش", "type": "text" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+      ]
+    },
+
+    {
+      "name": "electrical_tests",
+      "label": "اختبارات كهربائية",
+      "label_ar": "اختبارات كهربائية",
+      "type": "table",
+      "group": "quality",
+      "columns": [
+        { "name": "test_type", "label": "نوع الاختبار", "label_ar": "نوع الاختبار", "type": "text" },
+        { "name": "test_value", "label": "القيمة المقاسة", "label_ar": "القيمة المقاسة", "type": "text" },
+        { "name": "test_unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "text" },
+        { "name": "result", "label": "النتيجة", "label_ar": "النتيجة", "type": "select", "options": ["مقبول", "مرفوض"] }
+      ]
+    },
+
+    { "name": "cost_raw_materials", "label": "تكلفة المواد الخام", "label_ar": "تكلفة المواد الخام", "type": "number", "group": "costs" },
+    { "name": "cost_labor", "label": "تكلفة العمالة", "label_ar": "تكلفة العمالة", "type": "number", "group": "costs" },
+    { "name": "cost_overhead", "label": "التكاليف العامة", "label_ar": "التكاليف العامة", "type": "number", "group": "costs" },
+
+    {
+      "name": "total_cost",
+      "label": "التكلفة الإجمالية",
+      "label_ar": "التكلفة الإجمالية",
+      "type": "number",
+      "formula": "cost_raw_materials + cost_labor + cost_overhead",
+      "group": "costs"
+    },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "material_category", "label": "فئة المواد", "label_ar": "فئة المواد", "type": "select", "options_ref": "material_categories" },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" },
+    { "name": "min_order_qty", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "manufacturing",
+    "color": "#1565c0",
+    "icons": {
+      "product": "cube",
+      "bom": "list",
+      "stages": "cogs",
+      "machines": "industry",
+      "quality": "check",
+      "costs": "calculator",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "product": "بيانات المنتج",
+      "bom": "قائمة المواد",
+      "stages": "مراحل الإنتاج",
+      "order": "أوامر الإنتاج",
+      "machines": "الآلات",
+      "maintenance": "الصيانة",
+      "quality": "الجودة",
+      "costs": "التكاليف",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "production_efficiency": true,
+    "machine_utilization": true,
+    "waste_analysis": true,
+    "cost_breakdown": true,
+    "production_vs_plan": true,
+    "quality_rejection_rate": true,
+    "material_consumption": true
+  },
+
+  "workflows": {
+    "production_flow": [
+      "إنشاء أمر الإنتاج",
+      "تجهيز المواد",
+      "بدء الإنتاج",
+      "مراحل التصنيع",
+      "فحص الجودة",
+      "التعبئة",
+      "التخزين",
+      "جاهز للتسليم"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "food_manufacturing": [
+        "general",
+        "product",
+        "bom",
+        "stages",
+        "quality",
+        "costs",
+        "meta"
+      ],
+      "metal_fabrication": [
+        "general",
+        "product",
+        "bom",
+        "stages",
+        "machines",
+        "maintenance",
+        "quality",
+        "costs",
+        "meta"
+      ],
+      "plastic_molding": [
+        "general",
+        "product",
+        "bom",
+        "stages",
+        "machines",
+        "quality",
+        "costs",
+        "meta"
+      ],
+      "electronics_assembly": [
+        "general",
+        "product",
+        "bom",
+        "stages",
+        "quality",
+        "costs",
+        "meta"
+      ],
+      "electrical_devices_manufacturing": [
+        "general",
+        "product",
+        "bom",
+        "stages",
+        "quality",
+        "costs",
+        "meta"
+      ],
+      "home_appliances_manufacturing": [
+        "general",
+        "product",
+        "bom",
+        "stages",
+        "quality",
+        "costs",
+        "meta"
+      ],
+      "power_electronics_manufacturing": [
+        "general",
+        "product",
+        "bom",
+        "stages",
+        "quality",
+        "costs",
+        "meta"
+      ],
+      "general_manufacturing": [
+        "general",
+        "product",
+        "bom",
+        "stages",
+        "machines",
+        "quality",
+        "costs",
+        "meta"
+      ]
+    }
+  }
+}

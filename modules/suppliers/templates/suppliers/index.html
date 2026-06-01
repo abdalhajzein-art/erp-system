@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block page_title %}الموردين{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/smart_line.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/suppliers_filters.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/listing.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/suppliers_mobile.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/details_modal.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/uie_supplier_modal.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="uie-page uie-page-suppliers">
+
+    <!-- HEADER -->
+    <div class="uie-header">
+        <h1 class="uie-title">🏭 الموردين</h1>
+        <p class="uie-subtitle">إدارة بيانات الموردين — بحث + فلاتر</p>
+    </div>
+
+    <!-- SEARCH + ACTIONS -->
+    <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
+        <input id="supplier_search" type="text" class="uie-input uie-search" placeholder="ابحث عن مورد…" style="flex:1;">
+        <button class="uie-btn primary add-supplier-small" onclick="SupplierAddModal.open()">➕ مورد جديد</button>
+    </div>
+
+    <!-- ACTION ICONS BAR -->
+    <div class="suppliers-actions-bar">
+        <button class="uie-btn light mini" onclick="SupplierArchiveModal.open()">🗄️ الأرشيف</button>
+    </div>
+
+    <!-- FILTER BAR (فارغ — DynamicFilterUI رح يبنيه) -->
+    <div class="uie-filter-bar"></div>
+
+    <!-- FILTER PANELS CONTAINER (فارغ — DynamicFilterUI رح يبنيه) -->
+    <div id="filter_panels_container"></div>
+
+    <div id="suppliers_overview"></div>
+
+    <!-- LIST -->
+    <div id="suppliers_list" class="smart-line-list"></div>
+
+</div>
+
+{% endblock %}
+
+{% block modals %}
+    {% include "suppliers/suppliers_archive_modal.html" %}
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script>
+        window.TenantProfile = {{ tenant_profile_json | safe }};
+    </script>
+
+    <!-- الفلاتر الديناميكية -->
+    <script src="{{ url_for('static', filename='suppliers/js/dynamic_filter_ui.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='suppliers/js/suppliers_archive_modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/suppliers_listing.js') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/suppliers_details_modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/supplier_report_export.js') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/supplier_report_export_pdf.js') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/suppliers_add_modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/suppliers_edit_modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/suppliers_delete_modal.js') }}"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            suppliersListing.init();
+            DynamicFilterUI.init(); // ← يبني الأزرار + البانيلات من /suppliers/api/ui-profile
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,99 @@
+/* ============================================================
+   ITEMS LIST — MEDIUM EDITION (MATCH PURCHASE ORDERS)
+============================================================ */
+
+.smart-line-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* أكبر من السابق */
+}
+
+/* ITEM ROW */
+.item-row {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    padding: 14px 16px; /* أكبر من clamp السابق */
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 15px; /* حجم أساسي */
+}
+
+.item-row:hover {
+    background: #2a2a2a;
+}
+
+/* NAME COLUMN */
+.col-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px; /* كان 13–15 clamp */
+    font-weight: 600;
+}
+
+/* TYPE + STATUS */
+.col-type,
+.col-status {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+/* STATUS BADGES */
+.item-status {
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   DETAILS BOX — MEDIUM EDITION
+============================================================ */
+
+.item-details-box {
+    background: #1f1f1f;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #333;
+    margin-top: 10px;
+    animation: fadeIn 0.2s ease;
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+/* ACTION ICONS */
+.details-icons {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.icon-btn {
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.icon-btn:hover {
+    opacity: 0.7;
+}

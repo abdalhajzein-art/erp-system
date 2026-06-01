@@ -1,99 +1,462 @@
-import sys
 import os
-from flask import Flask
+import sys
+import time
+
+from dotenv import load_dotenv
+from flask import Flask, Response, request, stream_with_context, send_from_directory, g, session
+from flask_mail import Mail
+from flask_login import LoginManager, current_user
+
 from config import Config
 from extensions import db, migrate
-from flask_mail import Mail
+from sqlalchemy import event
+from sqlalchemy.engine import Engine
+
+
+@event.listens_for(Engine, "connect")
+def set_sqlite_pragma(dbapi_connection, connection_record):
+    cursor = dbapi_connection.cursor()
+    cursor.execute("PRAGMA foreign_keys=ON")
+    cursor.close()
+
+
+# ============================================================
+#   تحميل ملفات البيئة
+# ============================================================
+
+if os.path.exists(".env.local"):
+    load_dotenv(".env.local", override=True)
+else:
+    load_dotenv(override=True)
 
 sys.dont_write_bytecode = True
 
 mail = Mail()
 
+# ============================================================
+#   SSE Connections
+# ============================================================
+
+sse_connections = {}   # user_id → queue list
+
+
 def create_app():
     app = Flask(__name__)
+
+    # ============================================================
+    #   dated_url_for لكسر الكاش أثناء التطوير
+    # ============================================================
+
+    from flask import url_for
+
+    def dated_url_for(endpoint, **values):
+        if endpoint == 'static' and app.config.get("DEBUG", False):
+            filename = values.get('filename', None)
+            if filename:
+                file_path = os.path.join(app.root_path, endpoint, filename)
+                if os.path.isfile(file_path):
+                    values['v'] = int(os.stat(file_path).st_mtime)
+                else:
+                    values['v'] = int(time.time())
+        return url_for(endpoint, **values)
+
+    app.jinja_env.globals['url_for'] = dated_url_for
+
+    # ============================================================
+    #   تهيئة مسارات Jinja
+    # ============================================================
+
+    app.jinja_loader.searchpath.append(os.path.join(app.root_path, "templates"))
+    app.jinja_loader.searchpath.append(os.path.join(app.root_path, "rbac", "templates"))
+
+    modules_dir = os.path.join(app.root_path, "modules")
+
+    if os.path.isdir(modules_dir):
+        for module in os.listdir(modules_dir):
+            module_path = os.path.join(modules_dir, module)
+            templates_path = os.path.join(module_path, "templates")
+            if os.path.isdir(templates_path):
+                app.jinja_loader.searchpath.append(templates_path)
+
+    # ============================================================
+    #   static folders لكل modules
+    # ============================================================
+
+    def register_static_folder(app, module_name, static_root):
+        nested_path = os.path.join(static_root, module_name)
+
+        if os.path.isdir(nested_path):
+            folder_to_serve = nested_path
+        else:
+            folder_to_serve = static_root
+
+        endpoint_name = f"static_{module_name}"
+
+        @app.route(f"/static/{module_name}/<path:filename>", endpoint=endpoint_name)
+        def serve_static(filename, folder_path=folder_to_serve):
+            return send_from_directory(folder_path, filename)
+
+    if os.path.isdir(modules_dir):
+        for module in os.listdir(modules_dir):
+            module_path = os.path.join(modules_dir, module)
+            static_path = os.path.join(module_path, "static")
+
+            if os.path.isdir(static_path):
+                register_static_folder(app, module, static_path)
+
+    # ============================================================
+    #   تسجيل auth أولاً
+    # ============================================================
+
+    from rbac.routes.auth_routes import bp as auth_bp
+    app.register_blueprint(auth_bp)
+
+    # ============================================================
+    #   PUBLIC ROUTES (Register Company)
+    # ============================================================
+
+    from modules.users.routes.public_routes import public_bp
+    app.register_blueprint(public_bp)
+
+    # ============================================================
+    #   تحميل الإعدادات
+    # ============================================================
+
     app.config.from_object(Config)
+    print("DEBUG_SECRET_KEY =", app.config.get("SECRET_KEY"))
 
-    # -------------------------
-    # DEBUG PRINTS (آمنة)
-    # -------------------------
-    print("DEBUG_DATABASE_URL =", os.getenv("DATABASE_URL"))
-    print("DEBUG_SQLALCHEMY_DATABASE_URI =", os.getenv("SQLALCHEMY_DATABASE_URI"))
-    print("DEBUG_INTERNAL =", os.getenv("DATABASE_URL_INTERNAL"))
+    # ============================================================
+    #   Extensions
+    # ============================================================
 
-    # Extensions
     db.init_app(app)
     migrate.init_app(app, db)
+    from modules.tenants.models.tenant_model import Tenant
     mail.init_app(app)
 
-    # تحميل كل الموديلات
-    import models
+    # ============================================================
+    #   Global Multi‑Tenant ORM Enforcement
+    # ============================================================
 
-    # Login Manager
-    from flask_login import LoginManager
-    from models.users import User
+    from sqlalchemy import event
+    from sqlalchemy.orm import Session
+    from sqlalchemy.sql import Select
+    from flask import g, request, has_request_context
+
+    @event.listens_for(Session, "do_orm_execute")
+    def add_tenant_filter(execute_state):
+
+        if not has_request_context():
+            return
+
+        if not execute_state.is_select:
+            return
+
+        if request.path.startswith("/system-owner"):
+            return
+
+        tenant_id = getattr(g, "current_tenant_id", None)
+        if tenant_id is None:
+            return
+
+        statement = execute_state.statement
+
+        if not isinstance(statement, Select):
+            return
+
+        mapper = getattr(execute_state, "bind_mapper", None)
+        if mapper is None:
+            return
+
+        model = mapper.class_
+
+        if not hasattr(model, "tenant_id"):
+            return
+
+        execute_state.statement = statement.where(
+            model.tenant_id == tenant_id
+        )
+
+    # ============================================================
+    #   SQLite PRAGMA
+    # ============================================================
+
+    from sqlalchemy import text
+
+    with app.app_context():
+        engine = db.get_engine()
+        with engine.connect() as conn:
+            conn.execute(text("PRAGMA journal_mode=WAL"))
+            conn.execute(text("PRAGMA synchronous=NORMAL"))
+            conn.execute(text("PRAGMA busy_timeout=5000"))
+
+    # ============================================================
+    #   Login Manager
+    # ============================================================
+
     login_manager = LoginManager()
     login_manager.login_view = "auth.login"
+    login_manager.session_protection = "strong"
     login_manager.init_app(app)
+
+    from rbac.models.users import User
 
     @login_manager.user_loader
     def load_user(user_id):
-        return User.query.get(int(user_id))
+        try:
+            return db.session.get(User, int(user_id))
+        except Exception:
+            db.session.rollback()
+            return None
 
-    # Blueprints
-    from blueprints.auth.routes import bp as auth_bp
-    from blueprints.main.routes import bp as main_bp
-    from blueprints.dashboard.routes import bp as dashboard_bp
-    from blueprints.users.routes import bp as users_bp
-    from blueprints.roles.routes import bp as roles_bp
-    from blueprints.permissions.routes import bp as permissions_bp
-    from blueprints.userroles.routes import bp as userroles_bp
-    from blueprints.rolepermissions.routes import bp as rolepermissions_bp
-    from blueprints.customers.routes import bp as customers_bp
-    from blueprints.suppliers.routes import bp as suppliers_bp
-    from blueprints.inventory.routes import bp as inventory_bp
-    from blueprints.warehouses.routes import bp as warehouses_bp
-    from blueprints.notifications.routes import bp as notifications_bp
-    from blueprints.logs.routes import bp as logs_bp
-    from blueprints.settings.routes import bp as settings_bp
-    from blueprints.profile.routes import bp as profile_bp
-    from blueprints.behavior.routes import bp as behavior_bp
-    from blueprints.session.routes import bp as session_bp
-    from blueprints.welcome.routes import bp as welcome_bp
-    from blueprints.items.routes import bp as items_bp
-    from blueprints.stock.routes import bp as stock_bp
-    from blueprints.purchase_orders.routes import bp as purchase_orders_bp
-    from blueprints.sales_orders.routes import bp as sales_orders_bp
-    from blueprints.expenses.routes import bp as expenses_bp
-    from blueprints.global_edit_modal import global_edit_modal_bp
+    # ============================================================
+    #   Inject can() في Jinja
+    # ============================================================
+
+    from rbac.middleware.access_control import can
+
+    @app.context_processor
+    def inject_can():
+        return dict(can=can)
+
+    # ============================================================
+    #   API Blueprints
+    # ============================================================
+
+    from rbac.api.user_permissions_api import bp as user_permissions_api
+    from rbac.api.userroles_api import bp as userroles_api
+    from rbac.api.rolepermissions_api import bp as rolepermissions_api
+    from rbac.api.user_permission_overrides_api import bp as user_permission_overrides_api
+
+    from modules.suppliers.api.suppliers_api import bp as suppliers_api_bp
+    from modules.sales_orders.api.sales_orders_api import bp as sales_orders_api_bp
+    from modules.sales_orders.api.sales_orders_api import full_bp as sales_orders_full_bp
+    from modules.purchase_orders.api.purchase_orders_api import bp as purchase_orders_api_bp
+    from modules.expenses.api.expenses_api import bp as expenses_api_bp
+    from modules.logs.api.logs_api import bp as logs_api_bp
+    from modules.notifications.api.notifications_api import bp as notifications_api_bp
+    from modules.profile.api.profile_api import bp as profile_api_bp
+    from modules.settings.api.settings_api import bp as settings_api_bp
+    from modules.welcome.api.welcome_api import bp as welcome_api_bp
+    from modules.reports.api.reports_api import reports_api
+    from modules.files.api.files_api import files_api
+    from modules.main.api.main_api import bp as main_api
+    from modules.items.api.items_api import bp as items_api_bp
+    from modules.warehouses.api.warehouses_api import bp as warehouses_api_bp
+
+    from modules.inventory.api.inventory_api import bp as inventory_api_bp
+    from modules.inventory.api.intelligence_api import bp as intelligence_api_bp
+    from modules.receiving.api.receiving_api import receiving_api
+    from modules.reservations.api.reservations_api import reservations_api
+    from modules.expiry_damage.api.expiry_damage_api import expiry_damage_api
+    from modules.cycle_count.api.cycle_count_api import cycle_count_api
+
+    from modules.customers.api.customers_api import bp as customers_api_bp
+    from modules.customers.api.customers_api import full_bp as customers_full_api_bp
+    from core.dynamic.dynamic_api import bp as dynamic_api_bp
+    
+
+    api_blueprints = [
+        user_permissions_api, userroles_api, rolepermissions_api, user_permission_overrides_api,
+        suppliers_api_bp, sales_orders_api_bp, purchase_orders_api_bp,
+        expenses_api_bp, logs_api_bp, notifications_api_bp, profile_api_bp,
+        settings_api_bp, welcome_api_bp, reports_api,
+        files_api, main_api, items_api_bp, warehouses_api_bp,
+        inventory_api_bp, intelligence_api_bp, receiving_api,
+        reservations_api, expiry_damage_api, cycle_count_api,
+        customers_api_bp,
+        customers_full_api_bp,
+        sales_orders_full_bp,
+        dynamic_api_bp,
+        
+    ]
+
+    for bp in api_blueprints:
+        app.register_blueprint(bp)
+
+    # ============================================================
+    #   HTML Blueprints
+    # ============================================================
+
+    from rbac.routes.session_routes import bp as session_bp
+    from rbac.routes.password_reset_routes import bp as password_reset_bp
+    from rbac.routes.roles_routes import bp as roles_bp
+    from rbac.routes.permissions_routes import bp as permissions_bp
+    from rbac.routes.userroles_routes import bp as userroles_bp
+    from rbac.routes.rolepermissions_routes import bp as rolepermissions_bp
+    from rbac.routes.account_routes import bp as account_bp
+
+    from modules.items.routes import bp as items_bp
+    from modules.customers.routes.customers_pages import bp as customers_pages_bp
+    from modules.inventory.routes.inventory_pages import bp as inventory_bp
+    from modules.warehouses.routes.warehouses_pages import bp as warehouses_bp
+    from modules.purchase_orders.routes.purchase_orders_pages import bp as purchase_orders_pages_bp
+    from modules.main.routes import bp as main_bp
+    from modules.dashboard.routes.dashboard_routes import bp as dashboard_bp
+    from modules.notifications.routes import bp as notifications_bp
+    from modules.logs.routes import bp as logs_bp
+    from modules.settings.routes import bp as settings_bp
+    from modules.profile.routes.profile_routes import bp as profile_bp
+    from modules.welcome.routes import bp as welcome_bp
+
+    from modules.expenses.routes.expenses_routes import bp as expenses_bp
+    from modules.sales_orders.routes.sales_orders_pages import bp as sales_orders_bp
+    from modules.suppliers.routes.suppliers_pages import bp as suppliers_bp
+
+    from modules.users.routes.users_routes import bp as users_bp
+
+    from modules.behavior.routes import bp as behavior_bp
+    from modules.inventory_hub.routes.hub_routes import bp as inventory_hub_bp
+    from modules.receiving.routes.receiving_pages import receiving_pages
+    from modules.reservations.routes.reservations_pages import bp as reservations_pages_bp
+    from modules.expiry_damage.routes.expiry_damage_pages import expiry_damage_pages
+    from modules.cycle_count.routes.cycle_count_pages import cycle_count_pages
+    from modules.system_owner.routes.system_owner_routes import system_owner_bp
 
     html_blueprints = [
-        auth_bp, main_bp, dashboard_bp, users_bp, roles_bp,
-        permissions_bp, userroles_bp, rolepermissions_bp,
-        customers_bp, suppliers_bp, inventory_bp, warehouses_bp,
+        session_bp, password_reset_bp, roles_bp,
+        permissions_bp, userroles_bp, rolepermissions_bp, account_bp,
+        main_bp, dashboard_bp, users_bp, customers_pages_bp,
+        suppliers_bp, inventory_bp, warehouses_bp,
         notifications_bp, logs_bp, settings_bp, profile_bp,
-        behavior_bp, session_bp, welcome_bp, items_bp,
-        stock_bp, purchase_orders_bp, sales_orders_bp,
-        expenses_bp, global_edit_modal_bp,
+        welcome_bp, sales_orders_bp,
+        expenses_bp, purchase_orders_pages_bp,
+        items_bp, behavior_bp, inventory_hub_bp,
+        receiving_pages, reservations_pages_bp,
+        expiry_damage_pages, cycle_count_pages,
+        system_owner_bp,
     ]
 
     for bp in html_blueprints:
         app.register_blueprint(bp)
 
-    from blueprints.api import api_blueprints
-    for api in api_blueprints:
-        app.register_blueprint(api)
+    # ============================================================
+    #   Tenant Context Middleware
+    # ============================================================
+
+    @app.before_request
+    def load_tenant_context():
+        if request.path.startswith("/system-owner"):
+            g.current_tenant_id = None
+            return
+
+        if not current_user.is_authenticated:
+            g.current_tenant_id = None
+            return
+
+        tenant_id = session.get("current_tenant_id")
+
+        if tenant_id is None:
+            g.current_tenant_id = None
+            return
+
+        g.current_tenant_id = int(tenant_id)
+
+    # ============================================================
+    #   Global Session Enforcement
+    # ============================================================
+
+    from rbac.middleware.auth_middleware import enforce_session_validity
+
+    @app.before_request
+    def global_session_check():
+        result = enforce_session_validity()
+        if result is not None:
+            return result
+
+    # ============================================================
+    #   Impersonation Role Injection (Banner)
+    # ============================================================
+
+    from rbac.models.roles import Role
+    from rbac.utils.permission_map import ROLE_ARABIC_MAP
+
+    @app.context_processor
+    def inject_impersonation_role():
+        if not current_user.is_authenticated:
+            return dict(impersonated_role_name=None)
+
+        role_name = None
+        impersonated_role_id = session.get("impersonated_role_id")
+
+        if impersonated_role_id:
+            try:
+                role = db.session.get(Role, int(impersonated_role_id))
+                if role:
+                    role_name = ROLE_ARABIC_MAP.get(role.name, role.name)
+            except:
+                db.session.rollback()
+
+        return dict(impersonated_role_name=role_name)
+
+    # ============================================================
+    #   Inject ROLE_ARABIC_MAP globally
+    # ============================================================
+
+    @app.context_processor
+    def inject_role_map():
+        return dict(ROLE_ARABIC_MAP=ROLE_ARABIC_MAP)
+
+# ============================================================
+    #   SSE Endpoint
+    # ============================================================
+
+    @app.route("/sse/session")
+    def sse_session():
+        from extensions import db
+        db.session.remove()    # 🔥 يمنع أي DB session من البقاء مفتوحة داخل SSE
+
+        user_id = request.args.get("uid")
+        if not user_id:
+            return "Missing uid", 400
+
+        user_id = str(user_id)
+
+        def stream():
+            queue = []
+            sse_connections[user_id] = queue
+
+            try:
+                last_index = 0
+                while True:
+                    if len(queue) > last_index:
+                        msg = queue[last_index]
+                        last_index += 1
+                        yield f"data: {msg}\n\n"
+                    time.sleep(0.01)
+            finally:
+                if user_id in sse_connections:
+                    del sse_connections[user_id]
+
+        return Response(stream_with_context(stream()), mimetype="text/event-stream")
+
+    # ============================================================
+    #   Client Hints
+    # ============================================================
+
+    @app.after_request
+    def add_client_hints_headers(response):
+        response.headers["Accept-CH"] = (
+            "Sec-CH-UA, "
+            "Sec-CH-UA-Platform, "
+            "Sec-CH-UA-Platform-Version, "
+            "Sec-CH-UA-Mobile, "
+            "Sec-CH-UA-Model"
+        )
+        response.headers["Critical-CH"] = "Sec-CH-UA-Model"
+        return response
+
+    # ============================================================
+    #   Teardown — إغلاق جلسة SQLAlchemy بعد كل طلب
+    # ============================================================
+
+    @app.teardown_appcontext
+    def shutdown_session(exception=None):
+        db.session.remove()
 
     return app
 
 
 app = create_app()
-
 if __name__ == "__main__":
-    # ⭐ Debug Mode يعتمد على Environment Variable فقط
-    debug_mode = os.getenv("FLASK_DEBUG") == "1"
-
-    app.run(
-        host="0.0.0.0",
-        port=int(os.environ.get("PORT", 5000)),
-        debug=debug_mode
-    )
+    app.run(debug=True, host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))

@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "sector": "automotive_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers of automotive spare parts, oils, tires, batteries, workshop equipment, and related logistics.",
+    "description_ar": "موسوعة قطاع موردي السيارات: قطع غيار، زيوت، إطارات، بطاريات، معدات ورش، ولوجستيات التوريد."
+  },
+
+  "keywords": [
+    "automotive supplier",
+    "قطع غيار سيارات",
+    "توريد قطع غيار",
+    "مورد سيارات",
+    "مورد زيوت",
+    "مورد إطارات",
+    "مورد بطاريات",
+    "مورد دهانات",
+    "مورد معدات ورش",
+    "مورد مستهلكات",
+    "spare parts supplier",
+    "oil supplier",
+    "battery supplier",
+    "tire supplier"
+  ],
+
+  "sub_sectors": [
+    { "value": "spare_parts", "label": "Spare Parts", "label_ar": "قطع غيار" },
+    { "value": "oils", "label": "Oils & Fluids", "label_ar": "زيوت وسوائل" },
+    { "value": "tires", "label": "Tires", "label_ar": "إطارات" },
+    { "value": "batteries", "label": "Batteries", "label_ar": "بطاريات" },
+    { "value": "body_paint", "label": "Body & Paint", "label_ar": "دهانات وهيكل" },
+    { "value": "workshop_equipment", "label": "Workshop Equipment", "label_ar": "معدات ورش" },
+    { "value": "consumables", "label": "Consumables", "label_ar": "مستهلكات" }
+  ],
+
+  "part_categories": [
+    { "value": "engine_parts", "label": "قطع محرك", "label_ar": "قطع محرك" },
+    { "value": "filters", "label": "فلاتر", "label_ar": "فلاتر" },
+    { "value": "oils_fluids", "label": "زيوت وسوائل", "label_ar": "زيوت وسوائل" },
+    { "value": "brake_parts", "label": "قطع فرامل", "label_ar": "قطع فرامل" },
+    { "value": "suspension_parts", "label": "قطع تعليق", "label_ar": "قطع تعليق" },
+    { "value": "electrical_parts", "label": "قطع كهرباء", "label_ar": "قطع كهرباء" },
+    { "value": "body_parts", "label": "قطع هيكل", "label_ar": "قطع هيكل" },
+    { "value": "ac_parts", "label": "قطع تكييف", "label_ar": "قطع تكييف" },
+    { "value": "tires", "label": "إطارات", "label_ar": "إطارات" },
+    { "value": "batteries", "label": "بطاريات", "label_ar": "بطاريات" },
+    { "value": "accessories", "label": "إكسسوارات", "label_ar": "إكسسوارات" },
+    { "value": "workshop_supplies", "label": "معدات ورش", "label_ar": "معدات ورش" }
+  ],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_items",
+      "label": "القطع / المواد الموردة",
+      "label_ar": "القطع / المواد الموردة",
+      "type": "table",
+      "group": "items",
+      "columns": [
+        { "name": "item_name", "label": "اسم القطعة", "label_ar": "اسم القطعة", "type": "text" },
+        { "name": "part_category", "label": "فئة القطعة", "label_ar": "فئة القطعة", "type": "select", "options_ref": "part_categories" },
+        { "name": "brand", "label": "الماركة", "label_ar": "الماركة", "type": "text" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options": ["قطعة","علبة","لتر","كغ"] },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "warranty_months", "label": "الضمان (أشهر)", "label_ar": "الضمان (أشهر)", "type": "number" }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "lead_time_variation", "label": "تذبذب مدة التوريد", "label_ar": "تذبذب مدة التوريد", "type": "number", "group": "logistics" },
+    { "name": "warehouse_locations", "label": "مواقع المستودعات", "label_ar": "مواقع المستودعات", "type": "textarea", "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","اعتماد مستندي","دفعة مقدمة"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "average_invoice_value", "label": "متوسط قيمة الفاتورة", "label_ar": "متوسط قيمة الفاتورة", "type": "number", "group": "finance" },
+    { "name": "bank_name", "label": "اسم البنك", "label_ar": "اسم البنك", "type": "text", "group": "finance" },
+    { "name": "bank_account", "label": "رقم الحساب البنكي", "label_ar": "رقم الحساب البنكي", "type": "text", "group": "finance" },
+    { "name": "swift_code", "label": "SWIFT Code", "label_ar": "SWIFT Code", "type": "text", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","TRY","AED","SAR"], "group": "finance" },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "quality_standards", "label": "معايير الجودة", "label_ar": "معايير الجودة", "type": "textarea", "group": "compliance" },
+    { "name": "oem_certified", "label": "معتمد من الشركة الأم (OEM)", "label_ar": "معتمد من الشركة الأم (OEM)", "type": "select", "options": ["نعم","لا"], "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"], "group": "compliance" },
+
+    { "name": "on_time_delivery_rate", "label": "نسبة الالتزام", "label_ar": "نسبة الالتزام", "type": "number", "group": "performance" },
+    { "name": "quality_score", "label": "درجة الجودة", "label_ar": "درجة الجودة", "type": "number", "group": "performance" },
+    { "name": "reliability_score", "label": "درجة الاعتمادية", "label_ar": "درجة الاعتمادية", "type": "number", "group": "performance" },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text", "group": "communication" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text", "group": "communication" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "automotive",
+    "color": "#1e88e5",
+    "icons": {
+      "supplier": "wrench",
+      "parts": "cog",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "items": "القطع / المواد الموردة",
+      "logistics": "اللوجستيات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "performance": "الأداء",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "items",
+      "logistics",
+      "finance",
+      "compliance",
+      "performance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_parts": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة المنتجات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "spare_parts": ["general","company","items","logistics","finance","performance","communication","documents","meta"],
+      "oils": ["general","company","items","logistics","finance","performance","communication","documents","meta"],
+      "tires": ["general","company","items","logistics","finance","performance","communication","documents","meta"],
+      "batteries": ["general","company","items","logistics","finance","performance","communication","documents","meta"],
+      "workshop_equipment": ["general","company","items","logistics","finance","performance","communication","documents","meta"]
+    }
+  }
+}

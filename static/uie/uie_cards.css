@@ -1,25 +1,25 @@
 /* ============================================================
-   UIE CARDS — DARK MATTE THEME (Unified with theme.css)
+   UIE CARDS — LITE MATTE THEME (Optimized)
 ============================================================ */
 
 /* ============================================================
-   BASE CARD
+   BASE CARD — LIGHT, CLEAN, NO BULK
 ============================================================ */
 
 .uie-card {
     background: var(--bg-card);
-    border-radius: 12px;
-    padding: 18px 20px;
+    border-radius: 10px;
+    padding: 12px 14px;                 /* أخف – بدون نفخ */
     border: 1px solid var(--border);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18); /* ظل خفيف جداً */
 
-    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .uie-card:hover {
     background: var(--bg-soft);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    transform: translateY(-1px);        /* حركة ناعمة */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.22);
 }
 
 /* ============================================================
@@ -30,17 +30,17 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 10px;                /* أخف */
 }
 
 .uie-card-title {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 600;
     color: var(--text);
 }
 
 .uie-card-subtitle {
-    font-size: 14px;
+    font-size: 13px;
     color: var(--text-soft);
     margin-top: 2px;
 }
@@ -50,9 +50,9 @@
 ============================================================ */
 
 .uie-card-body {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--text);
-    line-height: 1.55;
+    line-height: 1.5;
 }
 
 /* ============================================================
@@ -60,41 +60,41 @@
 ============================================================ */
 
 .uie-card-footer {
-    margin-top: 16px;
-    padding-top: 12px;
+    margin-top: 12px;
+    padding-top: 10px;
     border-top: 1px solid var(--border);
 
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 8px;
 }
 
 /* ============================================================
-   CARD LIST
+   CARD LIST — LIGHT SPACING
 ============================================================ */
 
 .uie-card-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;                          /* أخف */
 }
 
 /* ============================================================
-   MINI CARD
+   MINI CARD — LITE
 ============================================================ */
 
 .uie-card-item {
-    padding: 14px 16px;
-    border-radius: 12px;
+    padding: 10px 12px;                 /* أخف */
+    border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--bg-card);
 
-    transition: background 0.18s ease, transform 0.18s ease;
+    transition: background 0.15s ease, transform 0.15s ease;
 }
 
 .uie-card-item:hover {
     background: var(--bg-soft);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 /* ============================================================
@@ -104,23 +104,24 @@
 .uie-card-icon-row {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .uie-card-icon {
-    font-size: 26px;
-    width: 34px;
-    height: 34px;
+    font-size: 22px;
+    width: 30px;
+    height: 30px;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
     background: var(--bg-soft);
-    border-radius: 10px;
+    border-radius: 8px;
 }
 
 .uie-card-icon-label {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--text);
 }

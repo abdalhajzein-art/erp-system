@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+{% block page_title %}لوحة المخزون{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/static/inventory_hub/css/inventory_hub.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/intelligence.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/abc.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/adjustments.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/aging.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/audit.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/corrections.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/cycle_count.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/demand_planning.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/forecast.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/movements.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/overview.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/receiving.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/reorder_point.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/reservations.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/reversals.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/safety_stock.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/shipments.css">
+<link rel="stylesheet" href="/static/inventory_hub/intelligence/css/transfers.css">
+
+<link rel="stylesheet" href="/static/inventory_hub/css/operation_modal.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="inventory-hub dashboard-page">
+
+    <!-- ============================
+         عنوان الصفحة
+    ============================= -->
+    <header class="dashboard-header">
+        <h2 class="page-title">لوحة المخزون (Inventory Hub)</h2>
+        <p class="page-subtitle">نظرة شاملة على عمليات المخزون وإدارته.</p>
+    </header>
+    
+<!-- ============================
+     عدادات المخزون — TOP STATS
+============================= -->
+<div class="inventory-stats">
+
+    <div class="stat-box">
+        <div class="stat-value" id="stat-total-stock">0</div>
+        <div class="stat-label">إجمالي المخزون</div>
+    </div>
+
+    <div class="stat-box">
+        <div class="stat-value" id="stat-items-count">0</div>
+        <div class="stat-label">عدد الأصناف</div>
+    </div>
+
+    <div class="stat-box">
+        <div class="stat-value" id="stat-today-movements">0</div>
+        <div class="stat-label">حركات اليوم</div>
+    </div>
+
+</div>
+
+    <!-- ============================
+         عمليات سريعة — COLLAPSIBLE
+    ============================= -->
+    <div class="smart-collapse">
+        <div class="smart-collapse-header">
+            <span class="smart-collapse-title">
+                <span class="collapse-icon">⚡</span>
+                عمليات سريعة
+            </span>
+            <span class="smart-collapse-toggle">+</span>
+        </div>
+
+        <div class="smart-collapse-body">
+
+            <div class="dashboard-box">
+                <div class="box-title">عمليات سريعة</div>
+                <div class="box-subtitle">تنفيذ عمليات المخزون الأساسية.</div>
+
+                <div class="quick-actions quick-actions-ops">
+
+                    <a href="#" class="quick-btn" onclick="openInventoryOperationModal('receiving')">
+                        <span class="quick-icon">📥</span>
+                        <span class="quick-label">إدخال ( حُر )</span>
+                    </a>
+
+                    <a href="#" class="quick-btn" onclick="openInventoryOperationModal('shipment')">
+                        <span class="quick-icon">📤</span>
+                        <span class="quick-label">إخراج ( حُر )</span>
+                    </a>
+
+                    <a href="#" class="quick-btn" onclick="openInventoryOperationModal('expiry_damage')">
+                        <span class="quick-icon">🔥</span>
+                        <span class="quick-label">تلف</span>
+                    </a>
+
+                    <a href="#" class="quick-btn" onclick="openInventoryOperationModal('adjustment')">
+                        <span class="quick-icon">🧮</span>
+                        <span class="quick-label">تسوية</span>
+                    </a>
+
+                    <a href="#" class="quick-btn" onclick="openInventoryOperationModal('correction')">
+                        <span class="quick-icon">✏️</span>
+                        <span class="quick-label">تصحيح</span>
+                    </a>
+
+                    <a href="#" class="quick-btn" onclick="openInventoryOperationModal('cycle_count')">
+                        <span class="quick-icon">🔍</span>
+                        <span class="quick-label">جرد جزئي</span>
+                    </a>
+
+                    <a href="#" class="quick-btn" onclick="openInventoryOperationModal('reversal')">
+                        <span class="quick-icon">↩️</span>
+                        <span class="quick-label">عكس حركة</span>
+                    </a>
+
+                    <a href="#" class="quick-btn" onclick="openInventoryOperationModal('transfer')">
+                        <span class="quick-icon">🔄</span>
+                        <span class="quick-label">تحويل مستودعات</span>
+                    </a>
+
+                    <a href="#" class="quick-btn" onclick="openIntelligenceModal('overview')">
+                        <span class="quick-icon">📊</span>
+                        <span class="quick-label">تقرير المخزون</span>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<!-- ============================
+     المستودعات — COLLAPSIBLE
+============================= -->
+<div class="smart-collapse">
+    <div class="smart-collapse-header">
+        <span class="smart-collapse-title">
+            <span class="collapse-icon">🏭</span>
+            المستودعات
+        </span>
+        <span class="smart-collapse-toggle">+</span>
+    </div>
+
+    <div class="smart-collapse-body">
+        <div class="dashboard-box hub-warehouses">
+
+            <div class="box-title">المستودعات</div>
+            <div class="box-subtitle">إدارة مواقع التخزين وعملياتها.</div>
+
+            <button class="quick-btn" onclick="openWarehousesModal()">
+                <span class="quick-icon">📋</span>
+                <span class="quick-label">إدارة المستودعات</span>
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- ============================
+     Snapshot المخزون — COLLAPSIBLE
+============================= -->
+<div class="smart-collapse">
+    <div class="smart-collapse-header">
+        <span class="smart-collapse-title">
+            <span class="collapse-icon">📊</span>
+            Snapshot المخزون
+        </span>
+        <span class="smart-collapse-toggle">+</span>
+    </div>
+
+    <div class="smart-collapse-body">
+        <div class="dashboard-box" style="padding-inline: 16px;">
+
+            <div class="box-title">Snapshot المخزون</div>
+            <div class="box-subtitle">
+                عرض الحالة الفعلية للمخزون: الفعلي، المحجوز، المخصص، المتاح للحجز، المتاح للشحن.
+            </div>
+
+            <button class="quick-btn" onclick="openSnapshotModal()">
+                <span class="quick-icon">📋</span>
+                <span class="quick-label">عرض Snapshot</span>
+            </button>
+
+        </div>
+    </div>
+</div>
+
+    <!-- ============================
+         ذكاء المخزون المتقدم — COLLAPSIBLE
+    ============================= -->
+    <div class="smart-collapse">
+        <div class="smart-collapse-header">
+            <span class="smart-collapse-title">
+                <span class="collapse-icon">🧠</span>
+                ذكاء المخزون المتقدم
+            </span>
+            <span class="smart-collapse-toggle">+</span>
+        </div>
+
+        <div class="smart-collapse-body">
+
+            <div class="dashboard-box">
+
+                <div class="box-title">ذكاء المخزون المتقدم</div>
+                <div class="box-subtitle">محركات التحليل والتوقع وإدارة دورة حياة المخزون.</div>
+
+                <div class="box-list intelligence-grid">
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('overview')">
+                        <span class="box-icon">📦</span>
+                        <span class="box-label">نظرة عامة</span>
+                        <span class="box-badge">Dashboard</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('movements')">
+                        <span class="box-icon">📄</span>
+                        <span class="box-label">سجل الحركات الذكي</span>
+                        <span class="box-badge">Log</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('forecast')">
+                        <span class="box-icon">📈</span>
+                        <span class="box-label">التنبؤ بالطلب</span>
+                        <span class="box-badge">AI</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('reorder_point')">
+                        <span class="box-icon">🔔</span>
+                        <span class="box-label">نقطة إعادة الطلب (ROP)</span>
+                        <span class="box-badge">AI</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('safety_stock')">
+                        <span class="box-icon">🛡️</span>
+                        <span class="box-label">مخزون الأمان</span>
+                        <span class="box-badge">AI</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('demand_planning')">
+                        <span class="box-icon">📊</span>
+                        <span class="box-label">تخطيط الطلب</span>
+                        <span class="box-badge">AI</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('aging')">
+                        <span class="box-icon">⏳</span>
+                        <span class="box-label">تحليل التقادم</span>
+                        <span class="box-badge">Analysis</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('abc')">
+                        <span class="box-icon">🧠</span>
+                        <span class="box-label">تحليل ABC</span>
+                        <span class="box-badge">Analysis</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('reservations')">
+                        <span class="box-icon">📌</span>
+                        <span class="box-label">الحجوزات</span>
+                        <span class="box-badge">Ops</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('shipments')">
+                        <span class="box-icon">🚚</span>
+                        <span class="box-label">الشحنات</span>
+                        <span class="box-badge">Ops</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('receiving')">
+                        <span class="box-icon">📥</span>
+                        <span class="box-label">الاستلام</span>
+                        <span class="box-badge">Ops</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('transfers')">
+                        <span class="box-icon">🔁</span>
+                        <span class="box-label">تحويلات المستودعات</span>
+                        <span class="box-badge">Ops</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('adjustments')">
+                        <span class="box-icon">🧮</span>
+                        <span class="box-label">التسويات</span>
+                        <span class="box-badge">Ops</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('corrections')">
+                        <span class="box-icon">✏️</span>
+                        <span class="box-label">التصحيحات</span>
+                        <span class="box-badge">Ops</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('cycle_count')">
+                        <span class="box-icon">🔍</span>
+                        <span class="box-label">الجرد الجزئي (Cycle Count)</span>
+                        <span class="box-badge">Ops</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('reversals')">
+                        <span class="box-icon">↩️</span>
+                        <span class="box-label">عكس الحركات</span>
+                        <span class="box-badge">Ops</span>
+                    </a>
+
+                    <a href="#" class="box-row" onclick="openIntelligenceModal('audit')">
+                        <span class="box-icon">🧾</span>
+                        <span class="box-label">تدقيق المخزون</span>
+                        <span class="box-badge">Audit</span>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<!-- ============================
+     سجل العمليات — COLLAPSIBLE
+============================= -->
+<div class="smart-collapse">
+    <div class="smart-collapse-header">
+        <span class="smart-collapse-title">
+            <span class="collapse-icon">📦</span>
+            سجل العمليات
+        </span>
+        <span class="smart-collapse-toggle">+</span>
+    </div>
+
+    <div class="smart-collapse-body">
+        <div class="dashboard-box" style="padding-inline: 16px;">
+
+            <div class="box-title">سجل عمليات المخزون</div>
+            <div class="box-subtitle">
+                عرض آخر الحركات مع إمكانية الفلترة حسب النوع، المستودع، الصنف، والتاريخ.
+            </div>
+
+            <button class="quick-btn" onclick="openMovementsModal()">
+                <span class="quick-icon">📄</span>
+                <span class="quick-label">عرض السجل</span>
+            </button>
+
+        </div>
+    </div>
+</div>
+
+{% include 'inventory_hub/modals/operation_modal.html' %}    
+{% include 'inventory_hub/modals/inventory_movements_modal.html' %}
+{% include 'inventory_hub/modals/warehouses_modal.html' %}
+{% include 'inventory_hub/modals/snapshot_modal_content.html' %}
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/warehouses/js/WarehouseService.js"></script>
+
+<script src="{{ url_for('static', filename='inventory_hub/intelligence/js/collapse.js') }}"></script>
+<script src="/static/inventory_hub/js/operations/operation_modal.js"></script>
+<script src="/static/inventory_hub/intelligence/js/intelligence_core.js"></script>
+<script src="/static/warehouses/js/warehouse_modal.js"></script>
+<script src="/static/inventory_hub/intelligence/js/warehouses_list.js"></script>
+<script src="{{ url_for('static', filename='inventory_hub/intelligence/js/movements_log.js') }}"></script>
+<script src="{{ url_for('static', filename='inventory_hub/intelligence/js/snapshot.js') }}"></script>
+
+<script>
+async function loadInventoryStats() {
+    try {
+        const res = await fetch('/api/inventory/stats');
+        const data = await res.json();
+
+        if (!data.ok) return;
+
+        document.getElementById('stat-total-stock').textContent = data.total_stock;
+        document.getElementById('stat-items-count').textContent = data.items_count;
+        document.getElementById('stat-today-movements').textContent = data.today_movements;
+
+    } catch (err) {
+        console.error("Error loading stats:", err);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadInventoryStats);
+</script>
+
+{% endblock %}

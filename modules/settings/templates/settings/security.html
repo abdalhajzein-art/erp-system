@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block page_title %}إعدادات الأمان{% endblock %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='settings/settings_security.css') }}">
+
+{% block content %}
+
+<div class="page-title space-md">إعدادات الأمان</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="card-title">خيارات الأمان</div>
+
+        {% set dna = tenant.settings_json.dna if tenant.settings_json and tenant.settings_json.dna is defined else {} %}
+
+        <!-- صندوق التوصيات الذكية -->
+        <div class="settings-info-box">
+            <strong>🔐 توصيات أمان حسب طبيعة عملك:</strong>
+            <ul>
+                {% if dna.customer_types and 'companies' in dna.customer_types %}
+                    <li>بما أنك تتعامل مع شركات، يُفضّل رفع قوة كلمة المرور.</li>
+                {% endif %}
+
+                {% if dna.customer_types and 'government' in dna.customer_types %}
+                    <li>نشاطك يشمل جهات حكومية، ننصح بجلسات قصيرة وتشديد الأمان.</li>
+                {% endif %}
+
+                {% if dna.sector == 'retail' %}
+                    <li>قطاع التجزئة حساس ماليًا، ننصح بجعل الجلسة قصيرة لحماية نقاط البيع.</li>
+                {% endif %}
+
+                <li>هذه الإعدادات تؤثر على تسجيل الدخول، الجلسات، ونقاط البيع.</li>
+            </ul>
+        </div>
+
+        <form action="{{ url_for('settings.security') }}" method="POST">
+
+            <div class="form-group">
+                <label>الحد الأدنى لطول كلمة المرور</label>
+                <input type="number" name="password_min_length" value="{{ settings.password_min_length }}">
+            </div>
+
+            <div class="form-group">
+                <label>مدة الجلسة (بالدقائق)</label>
+                <input type="number" name="session_timeout" value="{{ settings.session_timeout }}">
+            </div>
+
+            <button class="uie-btn primary settings-save-btn">حفظ الإعدادات</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

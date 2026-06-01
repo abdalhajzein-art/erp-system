@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block page_title %}بيانات المورد{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">بيانات المورد</div>
+
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="form-group">
+            <label>الاسم</label>
+            <div class="form-value">{{ supplier.name }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>اسم الشركة</label>
+            <div class="form-value">{{ supplier.company or "-" }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <div class="form-value">{{ supplier.email or "-" }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>الهاتف</label>
+            <div class="form-value">{{ supplier.phone or "-" }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>العنوان</label>
+            <div class="form-value">{{ supplier.address or "-" }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>الرقم الضريبي</label>
+            <div class="form-value">{{ supplier.tax_number or "-" }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>ملاحظات</label>
+            <div class="form-value">{{ supplier.notes or "-" }}</div>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:20px;">
+            <a href="{{ url_for('suppliers.edit', supplier_id=supplier.id) }}" class="uie-btn primary">تعديل</a>
+
+            <!-- 🔥 زر حذف AJAX -->
+            <button class="uie-btn danger" onclick="deleteSupplier({{ supplier.id }})">
+                حذف
+            </button>
+
+            <a href="{{ url_for('suppliers.index') }}" class="uie-btn light">رجوع</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- مصاريف المورد -->
+<div class="card space-lg">
+    <div class="card-content">
+
+        <div class="card-title">مصاريف هذا المورد</div>
+
+        {% if supplier.expenses|length == 0 %}
+            <div class="table-empty">لا توجد مصاريف مسجلة لهذا المورد</div>
+        {% else %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>التاريخ</th>
+                        <th>التصنيف</th>
+                        <th>المبلغ</th>
+                        <th>ملاحظات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for e in supplier.expenses %}
+                    <tr>
+                        <td data-label="التاريخ">{{ e.date.strftime("%Y-%m-%d") }}</td>
+                        <td data-label="التصنيف">{{ e.category }}</td>
+                        <td data-label="المبلغ">{{ e.amount }}</td>
+                        <td data-label="ملاحظات">{{ e.notes or "-" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+
+async function deleteSupplier(id) {
+
+    if (!confirm("هل أنت متأكد من الحذف؟")) return;
+
+    try {
+        const res = await fetch(`/suppliers/api/delete/${id}`, {
+            method: "DELETE"
+        });
+
+        const data = await res.json();
+
+        if (!data.ok) {
+            uie.toast.error(data.error || "فشل حذف المورد");
+            return;
+        }
+
+        uie.toast.success("تم حذف المورد");
+
+        setTimeout(() => {
+            window.location.href = "/suppliers";
+        }, 600);
+
+    } catch (err) {
+        uie.toast.error("خطأ في الاتصال بالخادم");
+    }
+}
+
+</script>
+{% endblock %}

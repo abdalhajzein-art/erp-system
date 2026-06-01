@@ -1,0 +1,184 @@
+<template id="item-modal-content">
+
+    <!-- TABS -->
+    <div class="uie-tabs">
+        <button class="uie-tab active" data-tab="identity">الأساسي</button>
+        <button class="uie-tab" data-tab="behavior">السلوك</button>
+        <button class="uie-tab" data-tab="units">الوحدات</button>
+        <button class="uie-tab" data-tab="weight">الوزن والحجم</button>
+        <button class="uie-tab" data-tab="pricing">التسعير</button>
+        <button class="uie-tab" data-tab="attributes">الخصائص</button>
+    </div>
+
+    <!-- ============================================================
+         SECTION: IDENTITY
+    ============================================================ -->
+    <section class="uie-tab-section active" id="tab-identity">
+
+        <div class="uie-section-title">المعلومات الأساسية</div>
+
+        <div class="uie-grid-2">
+
+            <div class="uie-field full">
+                <label>اسم العنصر</label>
+                <input type="text" id="item-name">
+                <div id="item-name-autocomplete" class="autocomplete-box"></div>
+                <div id="item-name-warnings" class="warning-box"></div>
+            </div>
+
+            <div class="uie-field full">
+                <label>الكود / المرجع</label>
+                <input type="text" id="item-code" readonly disabled style="background:#f3f3f3;cursor:not-allowed;">
+            </div>
+
+            <div class="uie-field">
+                <label>نوع العنصر</label>
+                <select id="item-type">
+                    <option value="product">منتج</option>
+                    <option value="service">خدمة</option>
+                    <option value="raw">مادة خام</option>
+                    <option value="asset">أصل</option>
+                    <option value="subscription">اشتراك</option>
+                    <option value="package">حزمة</option>
+                </select>
+            </div>
+
+            <div class="uie-field">
+                <label>الحالة</label>
+                <select id="item-status">
+                    <option value="active">نشط</option>
+                    <option value="draft">مسودة</option>
+                    <option value="archived">مؤرشف</option>
+                </select>
+            </div>
+
+            <div class="uie-field full">
+                <label>سلوك العنصر (اختياري)</label>
+                <input type="text" id="item-behavior" placeholder="مثال: Expirable / Batch / Serial">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: BEHAVIOR
+    ============================================================ -->
+    <section class="uie-tab-section" id="tab-behavior">
+
+        <div class="uie-section-title">السلوكيات</div>
+
+        <div class="uie-toggle-list">
+            <label class="uie-toggle"><input type="checkbox" id="item-is-expirable"> له صلاحية</label>
+            <label class="uie-toggle"><input type="checkbox" id="item-is-batch"> دفعات</label>
+            <label class="uie-toggle"><input type="checkbox" id="item-is-serial"> أرقام تسلسلية</label>
+            <label class="uie-toggle"><input type="checkbox" id="item-is-composite"> مركّب</label>
+            <label class="uie-toggle"><input type="checkbox" id="item-has-weight"> له وزن</label>
+            <label class="uie-toggle"><input type="checkbox" id="item-has-volume"> له حجم</label>
+        </div>
+
+    </section>
+
+    <!-- ============================================================
+         SECTION: UNITS
+    ============================================================ -->
+    <section class="uie-tab-section" id="tab-units">
+
+        <div class="uie-section-title">الوحدة الأساسية</div>
+
+        <div class="uie-grid-1">
+            <div class="uie-field full">
+                <label>الوحدة الأساسية</label>
+                <input type="text" id="item-base-unit">
+            </div>
+        </div>
+
+        <div class="uie-section-title">الوحدات المرتبطة</div>
+
+        <div class="uie-field full">
+            <div id="units-list"></div>
+            <button class="uie-btn light" id="btn-add-unit" style="padding:6px 10px;font-size:13px;">➕ إضافة وحدة</button>
+        </div>
+
+    </section>
+
+    <!-- ============================================================
+         SECTION: WEIGHT
+    ============================================================ -->
+    <section class="uie-tab-section" id="tab-weight">
+
+        <div class="uie-section-title">الأوزان</div>
+
+        <div class="uie-grid-3">
+            <div class="uie-field">
+                <label>الوزن الصافي</label>
+                <input type="number" id="item-net-weight">
+            </div>
+
+            <div class="uie-field">
+                <label>الوزن الإجمالي</label>
+                <input type="number" id="item-gross-weight">
+            </div>
+
+            <div class="uie-field">
+                <label>الحجم</label>
+                <input type="number" id="item-volume">
+            </div>
+        </div>
+
+        <div class="uie-section-title">الأبعاد</div>
+
+        <div class="uie-grid-3">
+            <div class="uie-field">
+                <label>الطول</label>
+                <input type="number" id="item-length">
+            </div>
+
+            <div class="uie-field">
+                <label>العرض</label>
+                <input type="number" id="item-width">
+            </div>
+
+            <div class="uie-field">
+                <label>الارتفاع</label>
+                <input type="number" id="item-height">
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ============================================================
+         SECTION: PRICING
+    ============================================================ -->
+    <section class="uie-tab-section" id="tab-pricing">
+
+        <div class="uie-section-title">التسعير</div>
+
+        <div class="uie-grid-2">
+            <div class="uie-field">
+                <label>سعر البيع</label>
+                <input type="number" id="item-base-price">
+            </div>
+
+            <div class="uie-field">
+                <label>سعر الشراء</label>
+                <input type="number" id="item-cost-price">
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ============================================================
+         SECTION: ATTRIBUTES
+    ============================================================ -->
+    <section class="uie-tab-section" id="tab-attributes">
+
+        <div class="uie-section-title">الخصائص</div>
+
+        <div class="uie-field full">
+            <div id="attributes-list"></div>
+            <button class="uie-btn light" id="btn-add-attribute" style="padding:6px 10px;font-size:13px;">➕ إضافة خاصية</button>
+        </div>
+
+    </section>
+
+</template>

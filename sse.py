@@ -1,0 +1,40 @@
+from flask import Blueprint, Response, request, stream_with_context
+import time
+
+sse_bp = Blueprint("sse", __name__)
+
+# تخزين الاتصالات حسب user_id
+# كل مستخدم → قائمة من الـ queues (جلسات متعددة)
+sse_connections = {}
+
+
+@sse_bp.route("/sse/session")
+def sse_session():
+    user_id = request.args.get("uid")
+    if not user_id:
+        return "Missing uid", 400
+
+    def event_stream():
+        # قائمة رسائل خاصة بهذه الجلسة فقط
+        queue = []
+
+        # ✨ السماح بعدة جلسات لنفس المستخدم
+        sse_connections.setdefault(user_id, []).append(queue)
+
+        try:
+            while True:
+                if queue:
+                    msg = queue.pop(0)
+                    yield f"data: {msg}\n\n"
+                time.sleep(0.1)
+        finally:
+            # ✨ إزالة هذه الجلسة فقط
+            if user_id in sse_connections:
+                if queue in sse_connections[user_id]:
+                    sse_connections[user_id].remove(queue)
+
+                # إذا ما بقي جلسات → احذف المفتاح
+                if not sse_connections[user_id]:
+                    del sse_connections[user_id]
+
+    return Response(stream_with_context(event_stream()), mimetype="text/event-stream")

@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "sector": "construction",
+    "version": "1.0.0",
+    "description": "Knowledge graph for construction, contracting, engineering, finishing, MEP, civil works, and project management.",
+    "description_ar": "موسوعة قطاع المقاولات والإنشاءات والهندسة والتشطيبات والأعمال المدنية وإدارة المشاريع."
+  },
+
+  "keywords": [
+    "construction",
+    "contracting",
+    "engineering",
+    "civil works",
+    "finishing",
+    "mep",
+    "mechanical",
+    "electrical",
+    "plumbing",
+    "hvac",
+    "steel structure",
+    "wood work",
+    "concrete",
+    "infrastructure",
+    "roads",
+    "surveying",
+    "project management",
+    "materials",
+    "equipment",
+    "contractor",
+    "company",
+    "إنشاءات",
+    "مقاولات",
+    "هندسة",
+    "مشاريع",
+    "بناء",
+    "مقاول",
+    "شركة"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "general_contracting", "label": "General Contracting", "label_ar": "مقاولات عامة" },
+    { "value": "finishing", "label": "Finishing", "label_ar": "تشطيبات" },
+    { "value": "civil_works", "label": "Civil Works", "label_ar": "أعمال مدنية" },
+    { "value": "electrical_contracting", "label": "Electrical Contracting", "label_ar": "مقاولات كهرباء" },
+    { "value": "mechanical_contracting", "label": "Mechanical Contracting", "label_ar": "مقاولات ميكانيك" },
+    { "value": "plumbing", "label": "Plumbing", "label_ar": "سباكة" },
+    { "value": "hvac", "label": "HVAC", "label_ar": "تكييف" },
+    { "value": "steel_structure", "label": "Steel Structure", "label_ar": "هياكل معدنية" },
+    { "value": "wood_work", "label": "Wood Work", "label_ar": "أعمال خشبية" },
+    { "value": "concrete_work", "label": "Concrete Work", "label_ar": "أعمال خرسانية" },
+    { "value": "roads_and_infrastructure", "label": "Roads & Infrastructure", "label_ar": "طرق وبنية تحتية" },
+    { "value": "surveying", "label": "Surveying", "label_ar": "مساحة" },
+    { "value": "project_management", "label": "Project Management", "label_ar": "إدارة مشاريع" },
+    { "value": "engineering_consulting", "label": "Engineering Consulting", "label_ar": "استشارات هندسية" }
+  ],
+
+  "project_types": [
+    { "value": "villa", "label": "Villa", "label_ar": "فيلا" },
+    { "value": "building", "label": "Building", "label_ar": "بناء" },
+    { "value": "warehouse", "label": "Warehouse", "label_ar": "مستودع" },
+    { "value": "shop", "label": "Shop", "label_ar": "محل" },
+    { "value": "office", "label": "Office", "label_ar": "مكتب" },
+    { "value": "factory", "label": "Factory", "label_ar": "مصنع" },
+    { "value": "infrastructure", "label": "Infrastructure", "label_ar": "بنية تحتية" },
+    { "value": "renovation", "label": "Renovation", "label_ar": "ترميم" },
+    { "value": "maintenance", "label": "Maintenance", "label_ar": "صيانة" }
+  ],
+
+  "material_categories": [
+    { "value": "cement", "label": "Cement", "label_ar": "إسمنت" },
+    { "value": "steel", "label": "Steel", "label_ar": "حديد" },
+    { "value": "wood", "label": "Wood", "label_ar": "خشب" },
+    { "value": "electrical", "label": "Electrical", "label_ar": "كهربائيات" },
+    { "value": "mechanical", "label": "Mechanical", "label_ar": "ميكانيك" },
+    { "value": "plumbing", "label": "Plumbing", "label_ar": "سباكة" },
+    { "value": "tiles", "label": "Tiles", "label_ar": "بلاط" },
+    { "value": "paint", "label": "Paint", "label_ar": "دهانات" },
+    { "value": "insulation", "label": "Insulation", "label_ar": "عزل" },
+    { "value": "glass", "label": "Glass", "label_ar": "زجاج" },
+    { "value": "aluminum", "label": "Aluminum", "label_ar": "ألمنيوم" },
+    { "value": "tools", "label": "Tools", "label_ar": "أدوات" },
+    { "value": "safety_equipment", "label": "Safety Equipment", "label_ar": "معدات سلامة" }
+  ],
+
+  "units": [
+    { "value": "قطعة", "label": "Piece", "label_ar": "قطعة" },
+    { "value": "متر", "label": "Meter", "label_ar": "متر" },
+    { "value": "متر مربع", "label": "Square Meter", "label_ar": "متر مربع" },
+    { "value": "متر مكعب", "label": "Cubic Meter", "label_ar": "متر مكعب" },
+    { "value": "كغ", "label": "KG", "label_ar": "كغ" },
+    { "value": "طن", "label": "Ton", "label_ar": "طن" },
+    { "value": "علبة", "label": "Box", "label_ar": "علبة" },
+    { "value": "كرتونة", "label": "Carton", "label_ar": "كرتونة" }
+  ],
+
+  "fields": [
+    { "name": "project_name", "label": "اسم المشروع", "label_ar": "اسم المشروع", "type": "text", "group": "general" },
+    { "name": "project_code", "label": "رمز المشروع", "label_ar": "رمز المشروع", "type": "text", "group": "general" },
+    { "name": "project_type", "label": "نوع المشروع", "label_ar": "نوع المشروع", "type": "select", "options_ref": "project_types", "group": "general" },
+    { "name": "sub_sector", "label": "نوع المقاولات", "label_ar": "نوع المقاولات", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "client_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "client" },
+    { "name": "client_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "client" },
+    { "name": "project_location", "label": "موقع المشروع", "label_ar": "موقع المشروع", "type": "textarea", "group": "client" },
+
+    { "name": "start_date", "label": "تاريخ البدء", "label_ar": "تاريخ البدء", "type": "date", "group": "timeline" },
+    { "name": "expected_end_date", "label": "تاريخ الانتهاء المتوقع", "label_ar": "تاريخ الانتهاء المتوقع", "type": "date", "group": "timeline" },
+    { "name": "actual_end_date", "label": "تاريخ الانتهاء الفعلي", "label_ar": "تاريخ الانتهاء الفعلي", "type": "date", "group": "timeline" },
+
+    { "name": "project_manager", "label": "مدير المشروع", "label_ar": "مدير المشروع", "type": "text", "group": "team" },
+    { "name": "engineer_in_charge", "label": "المهندس المسؤول", "label_ar": "المهندس المسؤول", "type": "text", "group": "team" },
+    { "name": "supervisors", "label": "المشرفون", "label_ar": "المشرفون", "type": "textarea", "group": "team" },
+
+    {
+      "name": "materials",
+      "label": "المواد المستخدمة",
+      "label_ar": "المواد المستخدمة",
+      "type": "table",
+      "group": "materials",
+      "columns": [
+        { "name": "material_name", "label": "اسم المادة", "label_ar": "اسم المادة", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "material_categories" },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" },
+        { "name": "unit_price", "label": "سعر الوحدة", "label_ar": "سعر الوحدة", "type": "number" },
+        { "name": "total_price", "label": "الإجمالي", "label_ar": "الإجمالي", "type": "number", "formula": "quantity * unit_price" }
+      ]
+    },
+
+    {
+      "name": "labor_items",
+      "label": "العمالة",
+      "label_ar": "العمالة",
+      "type": "table",
+      "group": "labor",
+      "columns": [
+        { "name": "role", "label": "الوظيفة", "label_ar": "الوظيفة", "type": "text" },
+        { "name": "count", "label": "العدد", "label_ar": "العدد", "type": "number" },
+        { "name": "daily_rate", "label": "أجرة اليوم", "label_ar": "أجرة اليوم", "type": "number" },
+        { "name": "total_cost", "label": "الإجمالي", "label_ar": "الإجمالي", "type": "number", "formula": "count * daily_rate" }
+      ]
+    },
+
+    {
+      "name": "equipment",
+      "label": "المعدات",
+      "label_ar": "المعدات",
+      "type": "table",
+      "group": "equipment",
+      "columns": [
+        { "name": "equipment_name", "label": "اسم المعدة", "label_ar": "اسم المعدة", "type": "text" },
+        { "name": "rental_rate", "label": "سعر الإيجار اليومي", "label_ar": "سعر الإيجار اليومي", "type": "number" },
+        { "name": "days_used", "label": "عدد الأيام", "label_ar": "عدد الأيام", "type": "number" },
+        { "name": "total_cost", "label": "الإجمالي", "label_ar": "الإجمالي", "type": "number", "formula": "rental_rate * days_used" }
+      ]
+    },
+
+    { "name": "progress_percentage", "label": "نسبة الإنجاز", "label_ar": "نسبة الإنجاز", "type": "number", "group": "progress" },
+
+    {
+      "name": "milestones",
+      "label": "المراحل",
+      "label_ar": "المراحل",
+      "type": "table",
+      "group": "progress",
+      "columns": [
+        { "name": "milestone_name", "label": "اسم المرحلة", "label_ar": "اسم المرحلة", "type": "text" },
+        { "name": "planned_date", "label": "التاريخ المخطط", "label_ar": "التاريخ المخطط", "type": "date" },
+        { "name": "actual_date", "label": "التاريخ الفعلي", "label_ar": "التاريخ الفعلي", "type": "date" },
+        { "name": "status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["مكتمل", "قيد التنفيذ", "متأخر"] }
+      ]
+    },
+
+    { "name": "safety_notes", "label": "ملاحظات السلامة", "label_ar": "ملاحظات السلامة", "type": "textarea", "group": "safety" },
+    { "name": "inspection_reports", "label": "تقارير التفتيش", "label_ar": "تقارير التفتيش", "type": "textarea", "group": "safety" },
+
+    { "name": "total_material_cost", "label": "تكلفة المواد", "label_ar": "تكلفة المواد", "type": "number", "group": "costs" },
+    { "name": "total_labor_cost", "label": "تكلفة العمالة", "label_ar": "تكلفة العمالة", "type": "number", "group": "costs" },
+    { "name": "total_equipment_cost", "label": "تكلفة المعدات", "label_ar": "تكلفة المعدات", "type": "number", "group": "costs" },
+
+    {
+      "name": "total_project_cost",
+      "label": "التكلفة الإجمالية",
+      "label_ar": "التكلفة الإجمالية",
+      "type": "number",
+      "formula": "total_material_cost + total_labor_cost + total_equipment_cost",
+      "group": "costs"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "material_category", "label": "فئة المواد", "label_ar": "فئة المواد", "type": "select", "options_ref": "material_categories" },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "construction",
+    "color": "#ef6c00",
+    "icons": {
+      "general": "building",
+      "client": "user",
+      "timeline": "calendar",
+      "team": "users",
+      "materials": "boxes",
+      "labor": "user-hard-hat",
+      "equipment": "truck",
+      "progress": "chart-line",
+      "safety": "shield",
+      "costs": "calculator",
+      "reports": "chart-bar"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "client": "بيانات العميل",
+      "timeline": "الجدول الزمني",
+      "team": "الفريق",
+      "materials": "المواد",
+      "labor": "العمالة",
+      "equipment": "المعدات",
+      "progress": "التقدم",
+      "safety": "السلامة",
+      "costs": "التكاليف",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "project_progress": true,
+    "cost_breakdown": true,
+    "material_consumption": true,
+    "labor_cost_analysis": true,
+    "equipment_usage": true,
+    "delayed_milestones": true
+  },
+
+  "workflows": {
+    "construction_flow": [
+      "تجهيز الموقع",
+      "الأساسات",
+      "الهيكل",
+      "الأعمال الكهربائية",
+      "الأعمال الميكانيكية",
+      "التشطيبات",
+      "التسليم"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "general_contracting": ["general", "client", "timeline", "team", "materials", "labor", "equipment", "progress", "safety", "costs", "meta"],
+      "finishing": ["general", "client", "timeline", "materials", "labor", "progress", "costs", "meta"],
+      "electrical_contracting": ["general", "client", "timeline", "materials", "labor", "safety", "costs", "meta"]
+    }
+  }
+}

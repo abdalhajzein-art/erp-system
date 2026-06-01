@@ -1,0 +1,128 @@
+<div id="safety-stock-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="ss-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="ss-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="ss-item-results" class="smart-results hidden"></div>
+        </div>
+
+        <!-- Days -->
+        <div class="uie-form-group">
+            <label>عدد الأيام للتحليل</label>
+            <select id="ss-days" class="uie-input">
+                <option value="30">30 يوم</option>
+                <option value="60" selected>60 يوم</option>
+                <option value="90">90 يوم</option>
+            </select>
+        </div>
+
+        <!-- Lead Time -->
+        <div class="uie-form-group">
+            <label>مدة التوريد (Lead Time)</label>
+            <input type="number" id="ss-lead-time" class="uie-input" value="7" min="1">
+        </div>
+
+        <!-- Service Level -->
+        <div class="uie-form-group">
+            <label>مستوى الخدمة (Service Level)</label>
+            <select id="ss-service-level" class="uie-input">
+                <option value="1.28">90%</option>
+                <option value="1.65" selected>95%</option>
+                <option value="2.33">99%</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="ss-run" class="uie-btn primary" style="width: 100%;">
+            حساب مخزون الأمان
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="ss-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">الانحراف اليومي</div>
+                <div class="uie-kpi-value" id="ss-std">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">مدة التوريد</div>
+                <div class="uie-kpi-value" id="ss-lead">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">مستوى الخدمة</div>
+                <div class="uie-kpi-value" id="ss-service">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">مخزون الأمان</div>
+                <div class="uie-kpi-value" id="ss-value">0</div>
+            </div>
+
+        </div>
+
+        <!-- GRAPH -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">تحليل مخزون الأمان</h3>
+            <canvas id="ss-chart" height="120"></canvas>
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">التحليلات الذكية</h3>
+            <div id="ss-insights" class="insights-grid"></div>
+        </div>
+
+        <!-- WHAT-IF -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">محاكاة What‑If</h3>
+            <div id="ss-whatif" class="insights-grid"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">البيانات التفصيلية</h3>
+            <div class="table-wrapper">
+                <table id="ss-table">
+                    <thead>
+                        <tr>
+                            <th>الصنف</th>
+                            <th>المستودع</th>
+                            <th>الانحراف اليومي</th>
+                            <th>مدة التوريد</th>
+                            <th>مستوى الخدمة</th>
+                            <th>مخزون الأمان</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ss-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>

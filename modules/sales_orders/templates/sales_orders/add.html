@@ -1,0 +1,220 @@
+<script type="text/template" id="so_add_modal_template">
+
+<div class="so-wizard">
+
+    <!-- ============================
+         WIZARD STEPS HEADER
+    ============================ -->
+    <div class="so-wizard-steps">
+        <div class="so-step" data-step="1">
+            <div class="circle">1</div>
+            <div class="label">العميل</div>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="so-step" data-step="2">
+            <div class="circle">2</div>
+            <div class="label">التفاصيل</div>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="so-step" data-step="3">
+            <div class="circle">3</div>
+            <div class="label">الأصناف</div>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="so-step" data-step="4">
+            <div class="circle">4</div>
+            <div class="label">الإجماليات</div>
+        </div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="wizard-step" data-step="1">
+        <div class="so-section-title">معلومات العميل والمستودع</div>
+
+        <div class="uie-grid-2">
+            <div class="uie-field">
+                <label>العميل</label>
+                <input id="so_customer" class="uie-input" placeholder="ابحث عن العميل…">
+                <div id="so_customer_results" class="so-search-results"></div>
+            </div>
+
+            <div class="uie-field">
+                <label>المستودع</label>
+                <input id="so_warehouse" class="uie-input" placeholder="اختر المستودع…" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         🔥 INTERNAL WAREHOUSE SELECT POPUP (STILL USED)
+    ============================================================ -->
+    <div id="warehouse-select-popup" class="uie-inner-modal hidden">
+
+        <div class="uie-field">
+            <label>ابحث عن مستودع</label>
+            <input id="wh_select_input" class="uie-input" placeholder="اكتب اسم المستودع…">
+        </div>
+
+        <div id="wh_select_results" class="uie-type-results"></div>
+
+        <div style="text-align:center; margin-top:10px;">
+            <button class="uie-btn light" onclick="WarehouseSelectModal.close()">إغلاق</button>
+        </div>
+
+    </div>
+<!-- STEP 2 -->
+<div class="wizard-step" data-step="2">
+
+    <div class="so-section-title">تفاصيل الطلب</div>
+
+    <div class="uie-grid-3">
+        <div class="uie-field">
+            <label>تاريخ الطلب</label>
+            <input id="so_order_date" type="date" class="uie-input">
+        </div>
+
+        <div class="uie-field">
+            <label>تاريخ الاستحقاق</label>
+            <input id="so_expected_date" type="date" class="uie-input">
+        </div>
+
+        <div class="uie-field">
+            <label>نوع الطلب</label>
+            <select id="so_type" class="uie-input">
+                <option value="STANDARD">قياسي</option>
+                <option value="SERVICE">خدمة</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="uie-grid-2">
+        <div class="uie-field">
+            <label>شروط الدفع</label>
+            <select id="so_payment_terms" class="uie-input">
+                <option value="CASH">نقدًا</option>
+                <option value="NET30">NET 30</option>
+                <option value="NET60">NET 60</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="so-section-title">البيانات التشغيلية</div>
+
+    <!-- 🔥 Dynamic Operations Block (المكان الصحيح) -->
+    <div id="so_dynamic_ops_block" class="so-dynamic-ops-container"></div>
+
+    <div class="so-section-title">تفاصيل مالية</div>
+
+    <div class="uie-grid-3">
+        <div class="uie-field">
+            <label>العملة</label>
+            <select id="so_currency" class="uie-input">
+                <option value="SYP">SYP</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+            </select>
+        </div>
+
+        <div class="uie-field">
+            <label>سعر الصرف</label>
+            <input id="so_exchange_rate" type="number" class="uie-input" value="1">
+        </div>
+
+        <div class="uie-field">
+            <label>الخصم العام</label>
+            <input id="so_discount" type="number" class="uie-input" value="0">
+        </div>
+    </div>
+
+    <div class="uie-grid-2">
+        <div class="uie-field">
+            <label>الضريبة العامة (%)</label>
+            <input id="so_tax_rate" type="number" class="uie-input" value="15">
+        </div>
+    </div>
+
+    <div class="uie-field">
+        <label>ملاحظات</label>
+        <textarea id="so_notes" class="uie-input"></textarea>
+    </div>
+
+    <div class="uie-field">
+        <label>ملاحظات داخلية</label>
+        <textarea id="so_internal_notes" class="uie-input"></textarea>
+    </div>
+
+</div>
+
+    <!-- STEP 3 -->
+    <div class="wizard-step" data-step="3">
+
+        <div class="so-section-title">الأصناف</div>
+
+        <div class="uie-flex-between" style="margin-bottom: 14px; gap: 10px;">
+            <input 
+                id="so_item_search"
+                class="uie-input"
+                placeholder="اكتب اسم الصنف…"
+                style="flex: 1;"
+            >
+        </div>
+
+        <div id="so_item_results" class="so-search-results"></div>
+
+        <table class="so-items-table">
+            <thead>
+                <tr>
+                    <th>الصنف</th>
+                    <th>الكمية</th>
+                    <th>السعر</th>
+                    <th>الخصم</th>
+                    <th>الضريبة</th>
+                    <th>الإجمالي</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="so_items_table"></tbody>
+        </table>
+
+        <div id="so_items_empty" class="empty-state">لا يوجد أصناف</div>
+
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="wizard-step" data-step="4">
+
+        <div class="so-section-title">الإجماليات</div>
+
+        <div class="uie-grid-2">
+            <div class="uie-field">
+                <label>الإجمالي قبل الضريبة</label>
+                <input id="so_total_sub" class="uie-input" readonly>
+            </div>
+
+            <div class="uie-field">
+                <label>إجمالي الضريبة</label>
+                <input id="so_total_tax" class="uie-input" readonly>
+            </div>
+
+            <div class="uie-field">
+                <label>الإجمالي النهائي</label>
+                <input id="so_total_grand" class="uie-input" readonly>
+            </div>
+
+            <div class="uie-field">
+                <label>الإجمالي بالعملة الأساسية</label>
+                <input id="so_total_base" class="uie-input" readonly>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</script>

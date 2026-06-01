@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "sector": "electronics",
+    "version": "1.0.0",
+    "description": "Knowledge graph for electronics shops, device repair, mobile services, computer services, and technical support.",
+    "description_ar": "موسوعة قطاع الإلكترونيات: محلات الأجهزة، صيانة الموبايل، صيانة الكمبيوتر، بيع الإكسسوارات، والدعم الفني."
+  },
+
+  "keywords": [
+    "electronics",
+    "devices",
+    "mobiles",
+    "computers",
+    "laptops",
+    "tablets",
+    "smart devices",
+    "repair",
+    "mobile repair",
+    "computer repair",
+    "accessories",
+    "chargers",
+    "cables",
+    "tech",
+    "service center",
+    "technical support",
+    "إلكترونيات",
+    "موبايلات",
+    "كمبيوتر",
+    "صيانة",
+    "إكسسوارات",
+    "محل",
+    "تقنية"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "electronics_store", "label": "Electronics Store", "label_ar": "متجر إلكترونيات" },
+    { "value": "mobile_repair", "label": "Mobile Repair", "label_ar": "صيانة موبايل" },
+    { "value": "computer_repair", "label": "Computer Repair", "label_ar": "صيانة كمبيوتر" },
+    { "value": "accessories_shop", "label": "Accessories Shop", "label_ar": "متجر إكسسوارات" },
+    { "value": "device_service_center", "label": "Device Service Center", "label_ar": "مركز خدمة أجهزة" }
+  ],
+
+  "device_types": [
+    { "value": "mobile", "label": "Mobile Phone", "label_ar": "موبايل" },
+    { "value": "laptop", "label": "Laptop", "label_ar": "لابتوب" },
+    { "value": "desktop", "label": "Desktop PC", "label_ar": "كمبيوتر مكتبي" },
+    { "value": "tablet", "label": "Tablet", "label_ar": "تابلت" },
+    { "value": "smart_watch", "label": "Smart Watch", "label_ar": "ساعة ذكية" },
+    { "value": "router", "label": "Router", "label_ar": "راوتر" }
+  ],
+
+  "issue_types": [
+    { "value": "screen_damage", "label": "Screen Damage", "label_ar": "كسر شاشة" },
+    { "value": "battery_issue", "label": "Battery Issue", "label_ar": "مشكلة بطارية" },
+    { "value": "software_issue", "label": "Software Issue", "label_ar": "مشكلة برمجية" },
+    { "value": "charging_issue", "label": "Charging Issue", "label_ar": "مشكلة شحن" },
+    { "value": "overheating", "label": "Overheating", "label_ar": "ارتفاع حرارة" },
+    { "value": "network_issue", "label": "Network Issue", "label_ar": "مشكلة شبكة" }
+  ],
+
+  "accessory_types": [
+    { "value": "charger", "label": "Charger", "label_ar": "شاحن" },
+    { "value": "cable", "label": "Cable", "label_ar": "كابل" },
+    { "value": "case", "label": "Case", "label_ar": "كفر" },
+    { "value": "screen_protector", "label": "Screen Protector", "label_ar": "لصاقة شاشة" },
+    { "value": "headphones", "label": "Headphones", "label_ar": "سماعات" }
+  ],
+
+  "fields": [
+    { "name": "customer_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "general" },
+    { "name": "customer_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "general" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "general" },
+
+    { "name": "sub_sector", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "select", "options_ref": "sub_sectors", "group": "service" },
+    { "name": "device_type", "label": "نوع الجهاز", "label_ar": "نوع الجهاز", "type": "select", "options_ref": "device_types", "group": "service" },
+    { "name": "device_brand", "label": "ماركة الجهاز", "label_ar": "ماركة الجهاز", "type": "text", "group": "service" },
+    { "name": "device_model", "label": "موديل الجهاز", "label_ar": "موديل الجهاز", "type": "text", "group": "service" },
+    { "name": "serial_number", "label": "الرقم التسلسلي", "label_ar": "الرقم التسلسلي", "type": "text", "group": "service" },
+
+    {
+      "name": "repair_logs",
+      "label": "سجل الصيانة",
+      "label_ar": "سجل الصيانة",
+      "type": "table",
+      "group": "repair",
+      "columns": [
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        { "name": "issue_type", "label": "نوع المشكلة", "label_ar": "نوع المشكلة", "type": "select", "options_ref": "issue_types" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+      ]
+    },
+
+    {
+      "name": "purchased_accessories",
+      "label": "الإكسسوارات المشتراة",
+      "label_ar": "الإكسسوارات المشتراة",
+      "type": "table",
+      "group": "sales",
+      "columns": [
+        { "name": "accessory_type", "label": "نوع الإكسسوار", "label_ar": "نوع الإكسسوار", "type": "select", "options_ref": "accessory_types" },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" }
+      ]
+    },
+
+    { "name": "service_fee", "label": "أجور الخدمة", "label_ar": "أجور الخدمة", "type": "number", "group": "payment" },
+    { "name": "parts_cost", "label": "تكلفة القطع", "label_ar": "تكلفة القطع", "type": "number", "group": "payment" },
+    { "name": "discount", "label": "الخصم", "label_ar": "الخصم", "type": "number", "group": "payment" },
+    { "name": "tax", "label": "الضريبة", "label_ar": "الضريبة", "type": "number", "group": "payment" },
+
+    {
+      "name": "total_amount",
+      "label": "الإجمالي",
+      "label_ar": "الإجمالي",
+      "type": "number",
+      "formula": "service_fee + parts_cost - discount + tax",
+      "group": "payment"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [],
+
+  "ui": {
+    "theme": "electronics",
+    "color": "#283593",
+    "icons": {
+      "general": "user",
+      "service": "microchip",
+      "repair": "tools",
+      "sales": "cart-shopping",
+      "payment": "credit-card",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "service": "تفاصيل الجهاز",
+      "repair": "الصيانة",
+      "sales": "المبيعات",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "top_device_types": true,
+    "repair_statistics": true,
+    "accessory_sales": true,
+    "revenue_report": true
+  },
+
+  "workflows": {
+    "electronics_flow": [
+      "استقبال العميل",
+      "فحص الجهاز",
+      "تحديد المشكلة",
+      "تنفيذ الصيانة",
+      "المبيعات",
+      "الدفع"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "electronics_store": ["general", "sales", "payment", "meta"],
+      "mobile_repair": ["general", "service", "repair", "payment", "meta"],
+      "computer_repair": ["general", "service", "repair", "payment", "meta"],
+      "accessories_shop": ["general", "sales", "payment", "meta"],
+      "device_service_center": ["general", "service", "repair", "payment", "meta"]
+    }
+  }
+}

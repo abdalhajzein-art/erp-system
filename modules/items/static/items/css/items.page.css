@@ -1,0 +1,243 @@
+/* ============================================================
+   WRAPPER — يجمع 3 سطور الأزرار فقط
+============================================================ */
+
+.items-actions-wrapper {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.015);
+    display: flex;
+    flex-direction: column;
+}
+
+.items-actions-wrapper > * + * {
+    border-top: 1px solid rgba(255,255,255,0.08); /* أوضح */
+    margin-top: 14px;   /* مسافة أنظف */
+    padding-top: 10px;  /* توازن بصري */
+}
+
+/* ============================================================
+   ROW 1 — SECONDARY ACTIONS
+============================================================ */
+
+.items-actions-wrapper .items-secondary-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.items-secondary-actions .uie-btn {
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02);
+}
+
+.items-secondary-actions .uie-btn:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* ============================================================
+   ROW 2 — PRIMARY ACTIONS
+============================================================ */
+
+.items-actions-wrapper .items-primary-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.items-primary-actions .uie-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+/* زر الإضافة */
+.items-primary-actions .uie-btn.primary {
+    background: #3b82f6 !important;
+    border-color: #3b82f6 !important;
+    color: white !important;
+}
+
+.items-primary-actions .uie-btn.primary:hover {
+    background: #4a8fff !important;
+}
+
+/* باقي الأزرار */
+.items-primary-actions .uie-btn:not(.primary) {
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+}
+
+/* ============================================================
+   ROW 3 — ACTION BAR (تعديل الهوية)
+============================================================ */
+
+.items-actions-wrapper .items-action-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+/* 🔥 الآن أزرار الـ ACTION BAR نفس هوية باقي الأزرار */
+.items-action-bar .uie-btn {
+    padding: 8px 14px;                       /* نفس primary actions */
+    font-size: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02);
+    flex-shrink: 0;
+}
+
+.items-action-bar .uie-btn:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* ============================================================
+   FILTER BAR — مستقل
+============================================================ */
+
+.uie-filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.01);
+    border: 1px solid rgba(255,255,255,0.04);
+}
+
+.filter-btn {
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02);
+    color: #ffffff; /* ← النص الأبيض */
+}
+
+.filter-btn:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* ============================================================
+   ITEMS PAGE — MEDIUM EDITION
+============================================================ */
+
+.uie-page-items {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: #e0e0e0;
+}
+
+/* HEADER */
+.uie-title {
+    font-size: 22px !important;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #ffffff;
+}
+
+.uie-subtitle {
+    font-size: 14px !important;
+    opacity: 0.8;
+    color: #cccccc;
+}
+
+/* ============================================================
+   SEARCH BAR
+============================================================ */
+
+.uie-search-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.uie-search-bar input {
+    font-size: 15px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 3px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.03);
+}
+
+.uie-search-bar input:focus {
+    border-color: rgba(255,255,255,0.18);
+}
+
+/* AUTOCOMPLETE */
+.autocomplete-box {
+    position: absolute;
+    background: #1f1f1f;
+    border: 1px solid #333;
+    width: clamp(200px, 40vw, 300px);
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    z-index: 50;
+    border-radius: 8px;
+    color: #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* ============================================================
+   KPI GRID — UNTOUCHED
+============================================================ */
+
+.items-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .items-secondary-actions,
+    .items-primary-actions {
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 8px;
+    }
+
+    .items-secondary-actions .uie-btn,
+    .items-primary-actions .uie-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .items-action-bar .uie-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .uie-search-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

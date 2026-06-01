@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "sector": "retail_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers of retail products: clothing, electronics, cosmetics, food, drinks, accessories, furniture, toys, and general merchandise.",
+    "description_ar": "موسوعة قطاع موردي التجزئة: الألبسة، الإلكترونيات، مستحضرات التجميل، المواد الغذائية، المشروبات، الإكسسوارات، الأثاث، الألعاب، والسلع العامة."
+  },
+
+  "keywords": [
+    "retail suppliers",
+    "wholesale",
+    "distribution",
+    "clothing supplier",
+    "electronics supplier",
+    "cosmetics supplier",
+    "food supplier",
+    "accessories supplier",
+    "توريد تجزئة",
+    "مورد جملة",
+    "موزع",
+    "توريد ألبسة",
+    "توريد إلكترونيات",
+    "توريد مواد غذائية"
+  ],
+
+  "sub_sectors": [
+    { "value": "clothing_wholesale", "label": "Clothing Wholesale", "label_ar": "مورد ألبسة" },
+    { "value": "shoes_wholesale", "label": "Shoes Wholesale", "label_ar": "مورد أحذية" },
+    { "value": "cosmetics_wholesale", "label": "Cosmetics Wholesale", "label_ar": "مورد مستحضرات تجميل" },
+    { "value": "electronics_distributor", "label": "Electronics Distributor", "label_ar": "موزع إلكترونيات" },
+    { "value": "mobile_distributor", "label": "Mobile Distributor", "label_ar": "موزع موبايلات" },
+    { "value": "food_wholesale", "label": "Food Wholesale", "label_ar": "مورد مواد غذائية" },
+    { "value": "drinks_wholesale", "label": "Drinks Wholesale", "label_ar": "مورد مشروبات" },
+    { "value": "cleaning_supplies", "label": "Cleaning Supplies", "label_ar": "مورد مواد تنظيف" },
+    { "value": "furniture_wholesale", "label": "Furniture Wholesale", "label_ar": "مورد أثاث" },
+    { "value": "toy_wholesale", "label": "Toy Wholesale", "label_ar": "مورد ألعاب" },
+    { "value": "stationery_wholesale", "label": "Stationery Wholesale", "label_ar": "مورد قرطاسية" },
+    { "value": "accessories_wholesale", "label": "Accessories Wholesale", "label_ar": "مورد إكسسوارات" }
+  ],
+
+  "product_categories": [
+    { "value": "clothing", "label": "Clothing", "label_ar": "ألبسة" },
+    { "value": "shoes", "label": "Shoes", "label_ar": "أحذية" },
+    { "value": "bags", "label": "Bags", "label_ar": "حقائب" },
+    { "value": "cosmetics", "label": "Cosmetics", "label_ar": "مستحضرات تجميل" },
+    { "value": "perfumes", "label": "Perfumes", "label_ar": "عطور" },
+    { "value": "electronics", "label": "Electronics", "label_ar": "إلكترونيات" },
+    { "value": "mobiles", "label": "Mobiles", "label_ar": "موبايلات" },
+    { "value": "laptops", "label": "Laptops", "label_ar": "لابتوبات" },
+    { "value": "home_appliances", "label": "Home Appliances", "label_ar": "أدوات منزلية" },
+    { "value": "kitchenware", "label": "Kitchenware", "label_ar": "أدوات مطبخ" },
+    { "value": "furniture", "label": "Furniture", "label_ar": "أثاث" },
+    { "value": "toys", "label": "Toys", "label_ar": "ألعاب" },
+    { "value": "stationery", "label": "Stationery", "label_ar": "قرطاسية" },
+    { "value": "food", "label": "Food", "label_ar": "مواد غذائية" },
+    { "value": "drinks", "label": "Drinks", "label_ar": "مشروبات" },
+    { "value": "cleaning_supplies", "label": "Cleaning Supplies", "label_ar": "مواد تنظيف" },
+    { "value": "accessories", "label": "Accessories", "label_ar": "إكسسوارات" }
+  ],
+
+  "units": ["قطعة","علبة","كرتونة","كغ","غ","لتر","متر"],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_products",
+      "label": "المنتجات الموردة",
+      "label_ar": "المنتجات الموردة",
+      "type": "table",
+      "group": "products",
+      "columns": [
+        { "name": "product_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "product_categories" },
+        { "name": "brand", "label": "الماركة", "label_ar": "الماركة", "type": "text" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "delivery_method", "label": "طريقة التسليم", "label_ar": "طريقة التسليم", "type": "select", "options": ["محلي","بري","بحري","جوي"], "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","دفعات"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "quality_standards", "label": "معايير الجودة", "label_ar": "معايير الجودة", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"] },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "retail",
+    "color": "#43a047",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "products": "boxes",
+      "logistics": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "products": "المنتجات",
+      "logistics": "اللوجستيات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "products",
+      "logistics",
+      "finance",
+      "compliance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_products": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true,
+    "category_distribution": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة المنتجات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "clothing_wholesale": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "shoes_wholesale": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "cosmetics_wholesale": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "electronics_distributor": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "mobile_distributor": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "food_wholesale": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "drinks_wholesale": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "cleaning_supplies": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "furniture_wholesale": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "toy_wholesale": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "stationery_wholesale": ["general","company","products","logistics","finance","communication","documents","meta"],
+      "accessories_wholesale": ["general","company","products","logistics","finance","communication","documents","meta"]
+    }
+  }
+}

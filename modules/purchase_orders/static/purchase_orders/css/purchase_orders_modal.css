@@ -1,0 +1,309 @@
+/* ============================================================
+   ROOT VARIABLES — DARK ENTERPRISE
+============================================================ */
+.po-add-modal, .po-wizard {
+    --bg: #1f2023;
+    --bg-soft: #26272b;
+    --bg-card: #2c2d31;
+
+    --border: #3a3b40;
+    --border-soft: #2f3034;
+
+    --text: #f3f3f4;
+    --text-soft: #b8b8bb;
+
+    --accent: #4f8cff;
+    --accent-strong: #3b6fe0;
+
+    --danger: #ff5f5f;
+
+    --radius: 10px;
+    --shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+/* ============================================================
+   WRAPPER
+============================================================ */
+.po-wizard {
+    padding: 24px;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* ============================================================
+   WIZARD HEADER
+============================================================ */
+.po-wizard-steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 10px 0;
+}
+
+.po-step {
+    text-align: center;
+    flex: 1;
+    cursor: pointer;
+    opacity: 0.45;
+    transition: 0.25s;
+}
+
+.po-step.active {
+    opacity: 1;
+}
+
+.po-step .circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    border: 2px solid var(--border);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.po-step.active .circle {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.po-step .label {
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+.po-wizard-steps .line {
+    height: 2px;
+    background: var(--border);
+    flex: 0.5;
+    margin: 0 10px;
+}
+
+/* ============================================================
+   WIZARD STEP BODY
+============================================================ */
+.wizard-step {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+
+.wizard-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   SECTION CARD
+============================================================ */
+.po-section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 18px;
+}
+
+.po-section {
+    padding: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* ============================================================
+   INPUTS
+============================================================ */
+.uie-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+.uie-input {
+    width: 100%;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.uie-input:focus {
+    border-color: var(--accent);
+}
+
+/* ============================================================
+   GRID SYSTEM
+============================================================ */
+.uie-grid-2,
+.uie-grid-3 {
+    display: grid;
+    gap: 20px;
+}
+
+.uie-grid-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.uie-grid-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* ============================================================
+   SEARCH RESULTS (ITEMS)
+============================================================ */
+.po-search-results {
+    margin-top: 10px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+}
+
+.po-search-row {
+    padding: 12px 14px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.po-search-row:hover {
+    background: var(--bg-card);
+}
+
+/* ============================================================
+   ITEMS TABLE
+============================================================ */
+.po-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    background: var(--bg-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.po-items-table th {
+    background: var(--bg-card);
+    padding: 10px;
+    color: var(--text-soft);
+}
+
+.po-items-table td {
+    padding: 10px;
+    color: var(--text);
+    border-top: 1px solid var(--border-soft);
+}
+
+.po-items-table input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 6px 8px;
+    color: var(--text);
+}
+
+.po-items-table button {
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+.empty-state {
+    margin-top: 14px;
+    padding: 18px;
+    text-align: center;
+    color: var(--text-soft);
+    background: var(--bg-soft);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border-soft);
+}
+
+/* ============================================================
+   INTERNAL SUPPLIER POPUP
+============================================================ */
+.uie-inner-modal {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    z-index: 9999;
+    animation: fadeIn 0.25s ease;
+}
+
+.uie-inner-modal .uie-type-results {
+    margin-top: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.uie-type-row {
+    padding: 12px 14px;
+    cursor: pointer;
+    color: var(--text);
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.uie-type-row:hover {
+    background: var(--bg-card);
+}
+
+.uie-type-row .name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.uie-type-row .sub {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-top: 4px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ============================================================
+   WIZARD NAVIGATION
+============================================================ */
+.wizard-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+/* ============================================================
+   MODAL BODY OVERRIDE
+============================================================ */
+.uie-modal-body,
+.po-wizard {
+    background: #1b1c1f !important;
+}

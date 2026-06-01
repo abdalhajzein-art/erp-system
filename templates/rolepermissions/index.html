@@ -23,6 +23,7 @@
             <tr>
                 <th>اسم الدور</th>
                 <th>الوصف</th>
+                <th>عدد الصلاحيات</th>
                 <th>خيارات</th>
             </tr>
         </thead>
@@ -30,26 +31,57 @@
         <tbody>
             {% for r in roles %}
             <tr>
-                <td data-label="اسم الدور">{{ r.name }}</td>
-                <td data-label="الوصف">{{ r.description or '—' }}</td>
 
+                <!-- اسم الدور -->
+                <td data-label="اسم الدور">
+                    {{ r.name }}
+                </td>
+
+                <!-- الوصف -->
+                <td data-label="الوصف">
+                    {{ r.description or '—' }}
+                </td>
+
+                <!-- عدد الصلاحيات -->
+                <td data-label="عدد الصلاحيات">
+                    {{ r.permissions|length if r.permissions else 0 }}
+                </td>
+
+                <!-- خيارات -->
                 <td data-label="خيارات">
 
-                    {# زر إدارة الصلاحيات يظهر فقط إذا المستخدم يملك صلاحية ROLEPERMISSIONS_VIEW #}
-                    {% if 'ROLEPERMISSIONS_VIEW' in session.permissions %}
+                    <!-- Owner محمي -->
+                    {% if r.id == 1 %}
+                        <span class="text-muted">محمي — لا يمكن التعديل</span>
+
+                    {% else %}
+
+                        <!-- زر إدارة الصلاحيات -->
+                        {% if can('ROLEPERMISSIONS_VIEW') %}
                         <a href="{{ url_for('rolepermissions.assign', role_id=r.id) }}"
                            class="uie-btn small primary">
                             إدارة الصلاحيات
                         </a>
-                    {% else %}
-                        <span class="text-muted">لا تملك صلاحية الإدارة</span>
+                        {% endif %}
+
+                        <!-- زر Reset -->
+                        {% if can('ROLEPERMISSIONS_ASSIGN') %}
+                        <a href="{{ url_for('rolepermissions.reset', role_id=r.id) }}"
+                           class="uie-btn small danger"
+                           onclick="return confirm('هل تريد إعادة تعيين صلاحيات هذا الدور للوضع الافتراضي؟');">
+                            إعادة التعيين
+                        </a>
+                        {% endif %}
+
                     {% endif %}
 
                 </td>
+
             </tr>
+
             {% else %}
             <tr>
-                <td colspan="3" class="table-empty">لا توجد أدوار بعد</td>
+                <td colspan="4" class="table-empty">لا توجد أدوار بعد</td>
             </tr>
             {% endfor %}
         </tbody>

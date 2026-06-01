@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "sector": "sports",
+    "version": "1.0.0",
+    "description": "Knowledge graph for gyms, sports clubs, academies, trainers, and fitness centers.",
+    "description_ar": "موسوعة قطاع الرياضة: النوادي الرياضية، الجيم، الأكاديميات، المدربين، ومراكز اللياقة."
+  },
+
+  "keywords": [
+    "sports",
+    "gym",
+    "fitness",
+    "training",
+    "coach",
+    "academy",
+    "club",
+    "تمارين",
+    "رياضة",
+    "جيم",
+    "مدرب",
+    "ملاعب"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "gym", "label": "Gym", "label_ar": "نادي رياضي" },
+    { "value": "fitness_center", "label": "Fitness Center", "label_ar": "مركز لياقة" },
+    { "value": "sports_academy", "label": "Sports Academy", "label_ar": "أكاديمية رياضية" },
+    { "value": "swimming_center", "label": "Swimming Center", "label_ar": "مركز سباحة" },
+    { "value": "martial_arts", "label": "Martial Arts", "label_ar": "فنون قتالية" },
+    { "value": "football_academy", "label": "Football Academy", "label_ar": "أكاديمية كرة قدم" },
+    { "value": "personal_training", "label": "Personal Training", "label_ar": "تدريب شخصي" }
+  ],
+
+  "membership_types": [
+    { "value": "monthly", "label": "Monthly", "label_ar": "شهري" },
+    { "value": "quarterly", "label": "Quarterly", "label_ar": "ربع سنوي" },
+    { "value": "semi_annual", "label": "Semi Annual", "label_ar": "نصف سنوي" },
+    { "value": "annual", "label": "Annual", "label_ar": "سنوي" },
+    { "value": "session_package", "label": "Session Package", "label_ar": "باقة جلسات" }
+  ],
+
+  "fields": [
+    { "name": "center_name", "label": "اسم المركز", "label_ar": "اسم المركز", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع النشاط الرياضي", "label_ar": "نوع النشاط الرياضي", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "member_name", "label": "اسم المشترك", "label_ar": "اسم المشترك", "type": "text", "group": "member" },
+    { "name": "member_phone", "label": "هاتف المشترك", "label_ar": "هاتف المشترك", "type": "text", "group": "member" },
+    { "name": "membership_type", "label": "نوع الاشتراك", "label_ar": "نوع الاشتراك", "type": "select", "options_ref": "membership_types", "group": "member" },
+    { "name": "start_date", "label": "تاريخ البدء", "label_ar": "تاريخ البدء", "type": "date", "group": "member" },
+    { "name": "end_date", "label": "تاريخ الانتهاء", "label_ar": "تاريخ الانتهاء", "type": "date", "group": "member" },
+
+    { "name": "trainer_name", "label": "اسم المدرب", "label_ar": "اسم المدرب", "type": "text", "group": "training" },
+    { "name": "training_plan", "label": "خطة التدريب", "label_ar": "خطة التدريب", "type": "textarea", "group": "training" },
+
+    { "name": "payment", "label": "المبلغ", "label_ar": "المبلغ", "type": "number", "group": "payment" },
+    { "name": "paid", "label": "المدفوع", "label_ar": "المدفوع", "type": "number", "group": "payment" },
+    {
+      "name": "remaining",
+      "label": "المتبقي",
+      "label_ar": "المتبقي",
+      "type": "number",
+      "formula": "payment - paid",
+      "group": "payment"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [],
+
+  "ui": {
+    "theme": "sports",
+    "color": "#2e7d32",
+    "icons": {
+      "general": "dumbbell",
+      "member": "user",
+      "training": "running",
+      "payment": "credit-card",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "member": "بيانات المشترك",
+      "training": "التدريب",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "active_members": true,
+    "membership_expiry": true,
+    "trainer_activity": true,
+    "revenue_report": true
+  },
+
+  "workflows": {
+    "sports_flow": [
+      "استلام الاشتراك",
+      "تحديد الخطة",
+      "بدء التدريب",
+      "المتابعة",
+      "التجديد"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "gym": ["general", "member", "training", "payment", "meta"],
+      "sports_academy": ["general", "member", "training", "payment", "meta"],
+      "personal_training": ["general", "member", "training", "payment", "meta"]
+    }
+  }
+}

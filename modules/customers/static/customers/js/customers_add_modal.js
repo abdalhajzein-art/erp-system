@@ -1,0 +1,121 @@
+/* ============================================================
+   ADD MODAL — STATIC CRM VERSION (NO DYNAMIC FIELDS)
+============================================================ */
+window.CustomerAddModal = {
+
+    open() {
+        UIEModal.open({
+            title: "➕ عميل جديد",
+            size: "xl",
+            closeOnBg: false,
+            body: this.renderStaticModal(),
+            footer: this.renderFooter(),
+            onSubmit: () => CustomerAddModal.save()
+        });
+    },
+
+    /* ============================================================
+       STATIC MODAL ONLY — NO DYNAMIC FIELDS
+    ============================================================ */
+    renderStaticModal() {
+        return `
+            <div class="uie-customer-grid">
+
+                <!-- العمود الأساسي فقط -->
+                <div class="uie-customer-column">
+                    <div class="uie-section-title">المعلومات الأساسية</div>
+
+                    ${this.input("add_name", "اسم العميل", "اكتب اسم العميل…")}
+                    ${this.input("add_phone", "الهاتف", "09xxxxxxxx")}
+                    ${this.input("add_address", "العنوان", "المدينة، الشارع…")}
+                    ${this.input("add_email", "البريد الإلكتروني", "example@mail.com")}
+
+                    <div class="uie-field">
+                        <label>الحالة</label>
+                        <select id="add_status" class="uie-select">
+                            <option value="active">نشط</option>
+                            <option value="inactive">غير نشط</option>
+                            <option value="vip">VIP</option>
+                            <option value="new">جديد</option>
+                        </select>
+                    </div>
+
+                    <div class="uie-field">
+                        <label>الوسوم</label>
+                        <input id="add_tags" type="text" class="uie-input" placeholder="مثال: مهم, VIP, مستشفى">
+                    </div>
+                </div>
+
+            </div>
+        `;
+    },
+
+    /* ============================================================
+       FIELD RENDERERS
+    ============================================================ */
+    input(id, label, placeholder) {
+        return `
+            <div class="uie-field">
+                <label>${label}</label>
+                <input id="${id}" type="text" class="uie-input" placeholder="${placeholder}">
+            </div>
+        `;
+    },
+
+    /* ============================================================
+       COLLECT DATA (NO DYNAMIC FIELDS)
+    ============================================================ */
+    collectDynamic() {
+        return {}; // لا يوجد حقول ديناميكية
+    },
+
+    /* ============================================================
+       SAVE CUSTOMER
+    ============================================================ */
+    save() {
+        const payload = {
+            name: document.getElementById("add_name").value.trim(),
+            phone: document.getElementById("add_phone").value.trim(),
+            address: document.getElementById("add_address").value.trim(),
+            email: document.getElementById("add_email").value.trim(),
+            status: document.getElementById("add_status").value,
+            tags: document.getElementById("add_tags").value.trim(),
+            dynamic: {} // ثابت
+        };
+
+        if (!payload.name) {
+            UIE.toast.error("اسم العميل مطلوب");
+            return;
+        }
+
+        fetch("/customers/api/dynamic/add", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        })
+        .then(r => r.json())
+        .then(res => {
+            if (res.ok) {
+                UIE.toast.success("تم إضافة العميل بنجاح");
+                UIEModal.close();
+                if (window.listing) listing.load();
+            } else {
+                UIE.toast.error("حدث خطأ أثناء الحفظ");
+            }
+        });
+    },
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    renderFooter() {
+        return [
+            { label: "إلغاء", type: "light", action: "close" },
+            { label: "حفظ", type: "primary", action: "submit" }
+        ];
+    },
+
+    close() {
+        UIEModal.close();
+    }
+};

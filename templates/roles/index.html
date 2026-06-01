@@ -18,9 +18,11 @@
 
 <!-- زر إضافة -->
 <div class="space-md">
-    <a href="{{ url_for('roles.add') }}" class="uie-btn primary" style="width:100%;">
+    {% if can('ROLES_ADD') %}
+    <a href="{{ url_for('roles.create') }}" class="uie-btn primary" style="width:100%;">
         ➕ إضافة دور
     </a>
+    {% endif %}
 </div>
 
 <!-- جدول الأدوار -->
@@ -30,6 +32,8 @@
             <tr>
                 <th>اسم الدور</th>
                 <th>الوصف</th>
+                <th>عدد المستخدمين</th>
+                <th>عدد الصلاحيات</th>
                 <th>خيارات</th>
             </tr>
         </thead>
@@ -37,18 +41,65 @@
         <tbody>
             {% for r in roles %}
             <tr>
+
+                <!-- اسم الدور -->
                 <td data-label="اسم الدور">{{ r.name }}</td>
+
+                <!-- الوصف -->
                 <td data-label="الوصف">{{ r.description or '—' }}</td>
 
-                <td data-label="خيارات">
-                    <a href="{{ url_for('roles.edit', id=r.id) }}" class="uie-btn small light">
-                        تعديل
-                    </a>
+                <!-- عدد المستخدمين -->
+                <td data-label="عدد المستخدمين">
+                    {{ r.users.count() }}
                 </td>
+
+                <!-- عدد الصلاحيات -->
+                <td data-label="عدد الصلاحيات">
+                    {{ r.permissions|length if r.permissions else 0 }}
+                </td>
+
+                <!-- خيارات -->
+                <td data-label="خيارات">
+
+                    {% if r.id == 1 %}
+                        <span class="text-muted">محمي — لا يمكن التعديل</span>
+
+                    {% else %}
+
+                        <!-- تعديل الدور -->
+                        {% if can('ROLES_EDIT') %}
+                        <a href="{{ url_for('roles.edit', role_id=r.id) }}"
+                           class="uie-btn small light">
+                            تعديل
+                        </a>
+                        {% endif %}
+
+                        <!-- إدارة الصلاحيات -->
+                        {% if can('ROLEPERMISSIONS_VIEW') %}
+                        <a href="{{ url_for('rolepermissions.assign', role_id=r.id) }}"
+                           class="uie-btn small primary">
+                            الصلاحيات
+                        </a>
+                        {% endif %}
+
+                        <!-- حذف الدور -->
+                        {% if can('ROLES_DELETE') %}
+                        <a href="{{ url_for('roles.delete', role_id=r.id) }}"
+                           class="uie-btn small danger"
+                           onclick="return confirm('هل تريد حذف هذا الدور؟');">
+                            حذف
+                        </a>
+                        {% endif %}
+
+                    {% endif %}
+
+                </td>
+
             </tr>
+
             {% else %}
             <tr>
-                <td colspan="3" class="table-empty">لا توجد أدوار بعد</td>
+                <td colspan="5" class="table-empty">لا توجد أدوار بعد</td>
             </tr>
             {% endfor %}
         </tbody>

@@ -1,0 +1,187 @@
+/* ============================================================
+   MOVEMENTS — UIE NATIVE WRAPPER
+============================================================ */
+
+.uie-modal-window.movements-modal .uie-modal-body {
+    overflow: visible !important;
+}
+
+#movements-pro {
+    max-height: 80vh;
+    overflow-y: auto;
+    direction: rtl;
+    font-family: "Tajawal", sans-serif;
+    color: #f2f2f2;
+    padding: 15px;
+    padding-bottom: 40px;
+}
+
+/* ============================================================
+   FILTERS PANEL
+============================================================ */
+
+.mov-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.filter-block {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-block label {
+    margin-bottom: 4px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* ============================================================
+   SMART SEARCH
+============================================================ */
+
+.smart-select {
+    position: relative;
+    width: 100%;
+}
+
+#mov-item-search {
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.smart-results {
+    position: absolute;
+    top: 42px;
+    left: 0;
+    right: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 6px 0;
+    z-index: 99999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.smart-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.smart-item:hover,
+.smart-item.active {
+    background: #2c2c2c;
+}
+
+.smart-highlight {
+    color: #4fc3f7;
+    font-weight: bold;
+}
+
+/* ============================================================
+   UIE INPUTS
+============================================================ */
+
+#movements-pro input,
+#movements-pro select {
+    background: #1f1f1f !important;
+    color: #f2f2f2 !important;
+    border: 1px solid #333 !important;
+    border-radius: 10px !important;
+    padding: 8px 10px !important;
+    height: 40px !important;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#movements-pro button {
+    background: linear-gradient(135deg, #3a3a3a, #2a2a2a) !important;
+    color: #f2f2f2 !important;
+    border: 1px solid #333 !important;
+    border-radius: 10px !important;
+    padding: 8px 10px !important;
+    height: 40px !important;
+    cursor: pointer;
+}
+
+/* ============================================================
+   TIMELINE
+============================================================ */
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.timeline-item {
+    background: #222;
+    padding: 10px;
+    border-radius: 10px;
+    border-left: 4px solid #4fc3f7;
+}
+
+.timeline-item.in { border-left-color: #2e7d32; }
+.timeline-item.out { border-left-color: #b71c1c; }
+.timeline-item.transfer { border-left-color: #0277bd; }
+.timeline-item.adjustment { border-left-color: #c0a000; }
+
+/* ============================================================
+   TABLE
+============================================================ */
+
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #333;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+#mov-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+#mov-table th {
+    background: #222;
+    color: #fff;
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    white-space: nowrap;
+}
+
+#mov-table td {
+    padding: 10px;
+    border-bottom: 1px solid #2a2a2a;
+    white-space: nowrap;
+    color: #b5b5b5;
+    text-align: center;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 768px) {
+    .mov-filters {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .filter-block {
+        width: 100% !important;
+    }
+
+    .card {
+        padding: 12px;
+    }
+}

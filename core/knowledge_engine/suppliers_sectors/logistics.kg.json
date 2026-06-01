@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "sector": "logistics_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers of logistics services: carriers, freight companies, customs brokers, warehousing providers, cold chain operators, and transportation partners.",
+    "description_ar": "موسوعة قطاع موردي اللوجستيك: شركات النقل، الشحن، التخليص الجمركي، المستودعات، التبريد، وشركاء النقل."
+  },
+
+  "keywords": [
+    "logistics supplier",
+    "carrier",
+    "freight company",
+    "customs broker",
+    "warehouse provider",
+    "cold chain",
+    "transport partner",
+    "توريد لوجستيك",
+    "شركات نقل",
+    "شركات شحن",
+    "مورد لوجستي",
+    "تخليص جمركي",
+    "مستودعات",
+    "تبريد"
+  ],
+
+  "sub_sectors": [
+    { "value": "road_transport", "label": "Road Transport", "label_ar": "نقل بري" },
+    { "value": "air_freight", "label": "Air Freight", "label_ar": "شحن جوي" },
+    { "value": "sea_freight", "label": "Sea Freight", "label_ar": "شحن بحري" },
+    { "value": "customs_broker", "label": "Customs Broker", "label_ar": "تخليص جمركي" },
+    { "value": "warehousing", "label": "Warehousing", "label_ar": "خدمات مستودعات" },
+    { "value": "cold_chain", "label": "Cold Chain", "label_ar": "سلسلة تبريد" },
+    { "value": "distribution_partner", "label": "Distribution Partner", "label_ar": "شريك توزيع" }
+  ],
+
+  "service_categories": [
+    { "value": "transport_service", "label": "Transport Service", "label_ar": "خدمة نقل" },
+    { "value": "freight_service", "label": "Freight Service", "label_ar": "خدمة شحن" },
+    { "value": "customs_service", "label": "Customs Clearance", "label_ar": "تخليص جمركي" },
+    { "value": "warehousing_service", "label": "Warehousing", "label_ar": "تخزين" },
+    { "value": "cold_storage_service", "label": "Cold Storage", "label_ar": "تخزين مبرد" },
+    { "value": "distribution_service", "label": "Distribution", "label_ar": "توزيع" }
+  ],
+
+  "transport_modes": [
+    { "value": "road", "label": "Road", "label_ar": "بري" },
+    { "value": "air", "label": "Air", "label_ar": "جوي" },
+    { "value": "sea", "label": "Sea", "label_ar": "بحري" },
+    { "value": "rail", "label": "Rail", "label_ar": "سككي" }
+  ],
+
+  "vehicle_types": [
+    { "value": "motorcycle", "label": "Motorcycle", "label_ar": "دراجة نارية" },
+    { "value": "van", "label": "Van", "label_ar": "فان" },
+    { "value": "pickup", "label": "Pickup", "label_ar": "بيك أب" },
+    { "value": "light_truck", "label": "Light Truck", "label_ar": "شاحنة خفيفة" },
+    { "value": "heavy_truck", "label": "Heavy Truck", "label_ar": "شاحنة ثقيلة" },
+    { "value": "reefer_truck", "label": "Reefer Truck", "label_ar": "شاحنة مبردة" },
+    { "value": "container_truck", "label": "Container Truck", "label_ar": "شاحنة حاويات" }
+  ],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص اللوجستي", "label_ar": "التخصص اللوجستي", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "services",
+      "label": "الخدمات المقدمة",
+      "label_ar": "الخدمات المقدمة",
+      "type": "table",
+      "group": "services",
+      "columns": [
+        { "name": "service_name", "label": "اسم الخدمة", "label_ar": "اسم الخدمة", "type": "select", "options_ref": "service_categories" },
+        { "name": "transport_mode", "label": "وسيلة النقل", "label_ar": "وسيلة النقل", "type": "select", "options_ref": "transport_modes" },
+        { "name": "coverage_area", "label": "نطاق التغطية", "label_ar": "نطاق التغطية", "type": "text" },
+        { "name": "price_per_kg", "label": "السعر لكل كغ", "label_ar": "السعر لكل كغ", "type": "number" },
+        { "name": "lead_time_days", "label": "مدة التوصيل (أيام)", "label_ar": "مدة التوصيل (أيام)", "type": "number" }
+      ]
+    },
+
+    {
+      "name": "fleet",
+      "label": "أسطول المركبات",
+      "label_ar": "أسطول المركبات",
+      "type": "table",
+      "group": "fleet",
+      "columns": [
+        { "name": "vehicle_type", "label": "نوع المركبة", "label_ar": "نوع المركبة", "type": "select", "options_ref": "vehicle_types" },
+        { "name": "count", "label": "العدد", "label_ar": "العدد", "type": "number" },
+        { "name": "capacity_kg", "label": "الحمولة (كغ)", "label_ar": "الحمولة (كغ)", "type": "number" }
+      ]
+    },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","دفعة مقدمة"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "safety_standards", "label": "معايير السلامة", "label_ar": "معايير السلامة", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"] },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "logistics",
+    "color": "#0277bd",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "services": "truck-fast",
+      "fleet": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "services": "الخدمات",
+      "fleet": "أسطول المركبات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "services",
+      "fleet",
+      "finance",
+      "compliance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_services": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "fleet_capacity": true,
+    "pricing_analysis": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة الخدمات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "road_transport": ["general","company","services","fleet","finance","communication","documents","meta"],
+      "air_freight": ["general","company","services","finance","communication","documents","meta"],
+      "sea_freight": ["general","company","services","finance","communication","documents","meta"],
+      "customs_broker": ["general","company","services","finance","communication","documents","meta"],
+      "warehousing": ["general","company","services","finance","communication","documents","meta"],
+      "cold_chain": ["general","company","services","fleet","finance","communication","documents","meta"],
+      "distribution_partner": ["general","company","services","fleet","finance","communication","documents","meta"]
+    }
+  }
+}

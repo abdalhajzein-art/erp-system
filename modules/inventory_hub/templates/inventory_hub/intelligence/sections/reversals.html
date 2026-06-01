@@ -1,0 +1,146 @@
+<div id="reversals-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="rev-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="rev-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="rev-item-results" class="smart-results hidden"></div>
+        </div>
+
+        <!-- Movement ID -->
+        <div class="uie-form-group">
+            <label>ID الحركة الأصلية</label>
+            <input type="number" id="rev-movement-id" class="uie-input" placeholder="اختياري">
+        </div>
+
+        <!-- Date From -->
+        <div class="uie-form-group">
+            <label>من تاريخ</label>
+            <input type="date" id="rev-date-from" class="uie-input">
+        </div>
+
+        <!-- Date To -->
+        <div class="uie-form-group">
+            <label>إلى تاريخ</label>
+            <input type="date" id="rev-date-to" class="uie-input">
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="rev-run" class="uie-btn primary" style="width: 100%;">
+            تشغيل التحليل
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="rev-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">عدد الحركات</div>
+                <div class="uie-kpi-value" id="rev-total">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">القابلة للعكس</div>
+                <div class="uie-kpi-value" id="rev-reversible">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">المعكوسة</div>
+                <div class="uie-kpi-value" id="rev-reversed">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">صافي العكس</div>
+                <div class="uie-kpi-value" id="rev-net">0</div>
+            </div>
+
+        </div>
+
+        <!-- INSIGHTS -->
+        <div id="rev-insights" class="uie-card" style="margin-top: 20px;">
+            <!-- يتم تعبئته من JS -->
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">البيانات التفصيلية</h3>
+            <div class="table-wrapper">
+                <table id="rev-table">
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>الصنف</th>
+                            <th>المستودع</th>
+                            <th>النوع</th>
+                            <th>الكمية</th>
+                            <th>رقم الحركة الأصلية</th>
+                            <th>الحالة</th>
+                            <th style="width: 50px; text-align: center;">عكس</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rev-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================
+         APPLY PANEL
+    ============================= -->
+    <div id="rev-apply-panel" class="uie-card hidden" style="margin-top: 20px;">
+        <h3 class="uie-card-title">عكس حركة</h3>
+
+        <div class="uie-form-grid">
+
+            <div class="uie-form-group">
+                <label>ID الحركة</label>
+                <div id="rev-apply-id" class="uie-static"></div>
+            </div>
+
+            <div class="uie-form-group">
+                <label>النوع</label>
+                <div id="rev-apply-type" class="uie-static"></div>
+            </div>
+
+            <div class="uie-form-group">
+                <label>الكمية</label>
+                <div id="rev-apply-qty" class="uie-static"></div>
+            </div>
+
+            <div class="uie-form-group" style="grid-column: 1 / -1;">
+                <label>السبب</label>
+                <input type="text" id="rev-apply-reason" class="uie-input" value="عكس حركة مخزون">
+            </div>
+
+        </div>
+
+        <div class="uie-form-group" style="margin-top: 12px; text-align: end;">
+            <button id="rev-apply-cancel" class="uie-btn">إلغاء</button>
+            <button id="rev-apply-confirm" class="uie-btn danger">تنفيذ العكس</button>
+        </div>
+
+    </div>
+
+</div>

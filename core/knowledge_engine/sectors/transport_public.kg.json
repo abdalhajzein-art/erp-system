@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "sector": "transport_public",
+    "version": "1.0.0",
+    "description": "Knowledge graph for buses, taxis, ride-hailing, limousine services, and public transport operations.",
+    "description_ar": "موسوعة قطاع النقل العام: شركات الباصات، التاكسي، النقل التشاركي، الليموزين، والنقل المدرسي."
+  },
+
+  "sub_sectors": [
+    { "value": "bus_company", "label": "Bus Company", "label_ar": "شركة باصات" },
+    { "value": "taxi_company", "label": "Taxi Company", "label_ar": "شركة تاكسي" },
+    { "value": "ride_hailing", "label": "Ride Hailing", "label_ar": "نقل تشاركي" },
+    { "value": "limousine_service", "label": "Limousine Service", "label_ar": "خدمة ليموزين" },
+    { "value": "school_transport", "label": "School Transport", "label_ar": "نقل مدرسي" }
+  ],
+
+  "vehicle_types": [
+    { "value": "bus", "label": "Bus", "label_ar": "باص" },
+    { "value": "minibus", "label": "Mini Bus", "label_ar": "ميكروباص" },
+    { "value": "taxi", "label": "Taxi", "label_ar": "تاكسي" },
+    { "value": "van", "label": "Van", "label_ar": "فان" },
+    { "value": "limousine", "label": "Limousine", "label_ar": "ليموزين" },
+    { "value": "school_bus", "label": "School Bus", "label_ar": "باص مدرسي" }
+  ],
+
+  "fields": [
+    { "name": "company_name", "label": "اسم الشركة", "label_ar": "اسم الشركة", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع النقل", "label_ar": "نوع النقل", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "vehicle_number", "label": "رقم المركبة", "label_ar": "رقم المركبة", "type": "text", "group": "vehicle" },
+    { "name": "vehicle_type", "label": "نوع المركبة", "label_ar": "نوع المركبة", "type": "select", "options_ref": "vehicle_types", "group": "vehicle" },
+    { "name": "driver_name", "label": "اسم السائق", "label_ar": "اسم السائق", "type": "text", "group": "vehicle" },
+    { "name": "driver_phone", "label": "هاتف السائق", "label_ar": "هاتف السائق", "type": "text", "group": "vehicle" },
+    { "name": "route", "label": "الخط", "label_ar": "الخط", "type": "text", "group": "vehicle" },
+
+    { "name": "trip_date", "label": "تاريخ الرحلة", "label_ar": "تاريخ الرحلة", "type": "datetime", "group": "trip" },
+    { "name": "start_point", "label": "نقطة الانطلاق", "label_ar": "نقطة الانطلاق", "type": "text", "group": "trip" },
+    { "name": "end_point", "label": "نقطة الوصول", "label_ar": "نقطة الوصول", "type": "text", "group": "trip" },
+    { "name": "passenger_count", "label": "عدد الركاب", "label_ar": "عدد الركاب", "type": "number", "group": "trip" },
+
+    {
+      "name": "maintenance_logs",
+      "label": "سجل الصيانة",
+      "label_ar": "سجل الصيانة",
+      "type": "table",
+      "group": "maintenance",
+      "columns": [
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        { "name": "type", "label": "نوع الصيانة", "label_ar": "نوع الصيانة", "type": "text" },
+        { "name": "cost", "label": "التكلفة", "label_ar": "التكلفة", "type": "number" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+      ]
+    },
+
+    {
+      "name": "fuel_logs",
+      "label": "سجل الوقود",
+      "label_ar": "سجل الوقود",
+      "type": "table",
+      "group": "fuel",
+      "columns": [
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        { "name": "liters", "label": "اللترات", "label_ar": "اللترات", "type": "number" },
+        { "name": "cost", "label": "التكلفة", "label_ar": "التكلفة", "type": "number" }
+      ]
+    },
+
+    { "name": "fare", "label": "الأجرة", "label_ar": "الأجرة", "type": "number", "group": "payment" },
+    { "name": "payment_method", "label": "طريقة الدفع", "label_ar": "طريقة الدفع", "type": "select", "options": ["نقدًا", "بطاقة", "محفظة"], "group": "payment" },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    {
+      "name": "service_type",
+      "label": "نوع الخدمة",
+      "label_ar": "نوع الخدمة",
+      "type": "select",
+      "options": [
+        "صيانة مركبات",
+        "قطع غيار",
+        "إطارات",
+        "زيوت",
+        "وقود",
+        "غسيل مركبات",
+        "GPS",
+        "تتبع أسطول",
+        "كاميرات مراقبة",
+        "تأمين مركبات",
+        "سائقين",
+        "خدمات نقل مدرسي",
+        "خدمات تاكسي",
+        "برمجيات إدارة أسطول"
+      ]
+    },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "transport",
+    "color": "#0288d1",
+    "icons": {
+      "general": "building",
+      "vehicle": "bus",
+      "trip": "route",
+      "maintenance": "tools",
+      "fuel": "gas-pump",
+      "payment": "credit-card",
+      "meta": "note"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "vehicle": "المركبة",
+      "trip": "الرحلة",
+      "maintenance": "الصيانة",
+      "fuel": "الوقود",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "daily_trips": true,
+    "fuel_consumption": true,
+    "maintenance_costs": true,
+    "driver_performance": true,
+    "vehicle_usage": true
+  },
+
+  "workflows": {
+    "transport_flow": [
+      "تسجيل المركبة",
+      "تعيين السائق",
+      "تحديد الرحلة",
+      "تنفيذ الرحلة",
+      "تسجيل الوقود",
+      "تسجيل الصيانة"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "bus_company": ["general", "vehicle", "trip", "maintenance", "fuel", "payment", "meta"],
+      "taxi_company": ["general", "vehicle", "trip", "payment", "meta"],
+      "ride_hailing": ["general", "vehicle", "trip", "payment", "meta"],
+      "limousine_service": ["general", "vehicle", "trip", "payment", "meta"],
+      "school_transport": ["general", "vehicle", "trip", "maintenance", "fuel", "payment", "meta"]
+    }
+  }
+}

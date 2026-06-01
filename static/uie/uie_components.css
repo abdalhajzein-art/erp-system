@@ -16,7 +16,7 @@
 
     background: var(--accent);
     color: #fff;
-    transition: 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .uie-badge-muted {
@@ -57,7 +57,7 @@
     color: var(--text);
     font-size: 14px;
 
-    transition: 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .uie-tag:hover {

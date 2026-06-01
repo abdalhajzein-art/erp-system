@@ -1,0 +1,194 @@
+/* ============================================================
+   NOTIFICATION ROW — ستايل رئيسي
+============================================================ */
+
+.notification-row {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    animation: fadeIn 0.25s ease;
+    position: relative;
+}
+
+/* خط جانبي لغير المقروء */
+.notification-row.unread {
+    border-right: 4px solid var(--accent);
+}
+
+.notification-row:hover {
+    background: var(--bg-card);
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+/* ============================================================
+   السطر الأساسي
+============================================================ */
+
+.notification-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* السهم */
+.arrow {
+    width: 12px;
+    height: 12px;
+    border-right: 2px solid var(--text-soft);
+    border-bottom: 2px solid var(--text-soft);
+    transform: rotate(-45deg);
+    transition: 0.25s ease;
+    margin-left: 4px;
+}
+
+.notification-row.open .arrow {
+    transform: rotate(45deg);
+    border-color: var(--accent);
+}
+
+/* العنوان */
+.notification-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge-new {
+    background: var(--accent);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    margin-right: 6px;
+}
+
+/* ============================================================
+   الانسدال
+============================================================ */
+
+.notification-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+}
+
+.notification-row.open .notification-details {
+    max-height: 300px;
+}
+
+.details-inner {
+    padding-top: 12px;
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ============================================================
+   الأزرار داخل الانسدال
+============================================================ */
+
+.notification-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   GROUP COLLAPSE — أقسام الإشعارات
+============================================================ */
+
+.notif-group {
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-soft);
+    animation: fadeIn 0.25s ease;
+}
+
+/* عنوان القسم */
+.notif-group-header {
+    background: var(--bg-card);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid var(--border);
+    transition: 0.25s ease;
+}
+
+.notif-group-header:hover {
+    background: var(--bg-soft);
+}
+
+/* سهم الكولابس */
+.notif-group-header .arrow {
+    width: 12px;
+    height: 12px;
+    border-right: 2px solid var(--text-soft);
+    border-bottom: 2px solid var(--text-soft);
+    transform: rotate(-45deg);
+    transition: 0.25s ease;
+}
+
+.notif-group.open .notif-group-header .arrow {
+    transform: rotate(45deg);
+    border-color: var(--accent);
+}
+
+/* عنوان القسم */
+.notif-group-header .title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* عداد الإشعارات */
+.notif-group-header .count {
+    margin-right: auto;
+    background: var(--accent);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* جسم الكولابس */
+.notif-group-body {
+    display: none;
+    padding: 12px;
+    background: var(--bg-soft);
+}
+
+.notif-group.open .notif-group-body {
+    display: block;
+}
+
+/* فصل بسيط بين الإشعارات داخل القسم */
+.notif-group-body .notification-row {
+    margin-bottom: 12px;
+}
+
+.notif-group-body .notification-row:last-child {
+    margin-bottom: 0;
+}

@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "sector": "real_estate",
+    "version": "1.0.0",
+    "description": "Knowledge graph for real estate agencies, property management, rentals, sales, and real estate development.",
+    "description_ar": "موسوعة قطاع العقارات: المكاتب العقارية، إدارة الأملاك، الإيجارات، المبيعات، وتطوير العقارات."
+  },
+
+  "keywords": [
+    "real estate",
+    "property",
+    "rent",
+    "sale",
+    "broker",
+    "realtor",
+    "development",
+    "land",
+    "apartments",
+    "commercial",
+    "residential",
+    "سمسار",
+    "عقار",
+    "عقارات",
+    "بيع",
+    "شراء",
+    "إيجار",
+    "وساطة",
+    "مقاولات"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "real_estate_agency", "label": "Real Estate Agency", "label_ar": "مكتب عقاري" },
+    { "value": "property_management", "label": "Property Management", "label_ar": "إدارة أملاك" },
+    { "value": "rental_services", "label": "Rental Services", "label_ar": "خدمات إيجار" },
+    { "value": "real_estate_development", "label": "Real Estate Development", "label_ar": "تطوير عقاري" },
+    { "value": "land_sales", "label": "Land Sales", "label_ar": "بيع أراضٍ" },
+    { "value": "furnished_apartments", "label": "Furnished Apartments", "label_ar": "شقق مفروشة" },
+    { "value": "commercial_properties", "label": "Commercial Properties", "label_ar": "عقارات تجارية" },
+    { "value": "residential_properties", "label": "Residential Properties", "label_ar": "عقارات سكنية" }
+  ],
+
+  "property_types": [
+    { "value": "apartment", "label": "Apartment", "label_ar": "شقة" },
+    { "value": "villa", "label": "Villa", "label_ar": "فيلا" },
+    { "value": "building", "label": "Building", "label_ar": "بناء" },
+    { "value": "office", "label": "Office", "label_ar": "مكتب" },
+    { "value": "shop", "label": "Shop", "label_ar": "محل" },
+    { "value": "warehouse", "label": "Warehouse", "label_ar": "مستودع" },
+    { "value": "land", "label": "Land", "label_ar": "أرض" },
+    { "value": "farm", "label": "Farm", "label_ar": "مزرعة" },
+    { "value": "studio", "label": "Studio", "label_ar": "استوديو" },
+    { "value": "commercial_unit", "label": "Commercial Unit", "label_ar": "وحدة تجارية" }
+  ],
+
+  "deal_types": [
+    { "value": "rent", "label": "Rent", "label_ar": "إيجار" },
+    { "value": "sale", "label": "Sale", "label_ar": "بيع" },
+    { "value": "investment", "label": "Investment", "label_ar": "استثمار" },
+    { "value": "lease_to_own", "label": "Lease to Own", "label_ar": "إيجار منتهي بالتمليك" },
+    { "value": "short_term_rent", "label": "Short-term Rent", "label_ar": "إيجار قصير الأمد" }
+  ],
+
+  "furnishing_levels": [
+    { "value": "غير مفروش", "label": "Unfurnished", "label_ar": "غير مفروش" },
+    { "value": "مفروش جزئيًا", "label": "Partially Furnished", "label_ar": "مفروش جزئيًا" },
+    { "value": "مفروش بالكامل", "label": "Fully Furnished", "label_ar": "مفروش بالكامل" }
+  ],
+
+  "fields": [
+    { "name": "property_title", "label": "عنوان العقار", "label_ar": "عنوان العقار", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع النشاط العقاري", "label_ar": "نوع النشاط العقاري", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "deal_type", "label": "نوع الصفقة", "label_ar": "نوع الصفقة", "type": "select", "options_ref": "deal_types", "group": "general" },
+
+    { "name": "property_type", "label": "نوع العقار", "label_ar": "نوع العقار", "type": "select", "options_ref": "property_types", "group": "property" },
+    { "name": "location", "label": "الموقع", "label_ar": "الموقع", "type": "textarea", "group": "property" },
+    { "name": "area", "label": "المساحة (م²)", "label_ar": "المساحة (م²)", "type": "number", "group": "property" },
+    { "name": "rooms", "label": "عدد الغرف", "label_ar": "عدد الغرف", "type": "number", "group": "property" },
+    { "name": "bathrooms", "label": "عدد الحمامات", "label_ar": "عدد الحمامات", "type": "number", "group": "property" },
+    { "name": "floor", "label": "الطابق", "label_ar": "الطابق", "type": "number", "group": "property" },
+    { "name": "furnishing", "label": "التأثيث", "label_ar": "التأثيث", "type": "select", "options_ref": "furnishing_levels", "group": "property" },
+    { "name": "year_built", "label": "سنة البناء", "label_ar": "سنة البناء", "type": "number", "group": "property" },
+
+    { "name": "owner_name", "label": "اسم المالك", "label_ar": "اسم المالك", "type": "text", "group": "owner" },
+    { "name": "owner_phone", "label": "هاتف المالك", "label_ar": "هاتف المالك", "type": "text", "group": "owner" },
+
+    { "name": "client_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "client" },
+    { "name": "client_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "client" },
+
+    { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number", "group": "pricing" },
+    { "name": "commission", "label": "العمولة", "label_ar": "العمولة", "type": "number", "group": "pricing" },
+    {
+      "name": "final_price",
+      "label": "السعر النهائي",
+      "label_ar": "السعر النهائي",
+      "type": "number",
+      "formula": "price + commission",
+      "group": "pricing"
+    },
+
+    { "name": "contract_start", "label": "تاريخ بداية العقد", "label_ar": "تاريخ بداية العقد", "type": "date", "group": "contract" },
+    { "name": "contract_end", "label": "تاريخ نهاية العقد", "label_ar": "تاريخ نهاية العقد", "type": "date", "group": "contract" },
+    {
+      "name": "payment_method",
+      "label": "طريقة الدفع",
+      "label_ar": "طريقة الدفع",
+      "type": "select",
+      "options": ["نقدًا", "شيك", "تحويل", "دفعات"],
+      "group": "contract"
+    },
+
+    {
+      "name": "maintenance_logs",
+      "label": "سجل الصيانة",
+      "label_ar": "سجل الصيانة",
+      "type": "table",
+      "group": "maintenance",
+      "columns": [
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "date" },
+        { "name": "description", "label": "الوصف", "label_ar": "الوصف", "type": "textarea" },
+        { "name": "cost", "label": "التكلفة", "label_ar": "التكلفة", "type": "number" }
+      ]
+    },
+
+    { "name": "property_photos", "label": "صور العقار", "label_ar": "صور العقار", "type": "text", "group": "media" },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "service_provider", "label": "مزود الخدمة", "label_ar": "مزود الخدمة", "type": "text" },
+    { "name": "service_type", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التنفيذ (أيام)", "label_ar": "مدة التنفيذ (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "real_estate",
+    "color": "#6d4c41",
+    "icons": {
+      "general": "building",
+      "property": "home",
+      "owner": "user-tie",
+      "client": "user",
+      "pricing": "tags",
+      "contract": "file-signature",
+      "maintenance": "tools",
+      "media": "images",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "property": "بيانات العقار",
+      "owner": "بيانات المالك",
+      "client": "بيانات العميل",
+      "pricing": "الأسعار",
+      "contract": "العقد",
+      "maintenance": "الصيانة",
+      "media": "الصور",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "available_properties": true,
+    "rented_properties": true,
+    "sales_report": true,
+    "commission_report": true,
+    "maintenance_costs": true
+  },
+
+  "workflows": {
+    "real_estate_flow": [
+      "استلام العقار",
+      "التقييم",
+      "التسويق",
+      "جولات العملاء",
+      "الاتفاق",
+      "العقد",
+      "التسليم"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "real_estate_agency": ["general", "property", "owner", "client", "pricing", "contract", "media", "meta"],
+      "property_management": ["general", "property", "owner", "maintenance", "contract", "meta"],
+      "rental_services": ["general", "property", "client", "pricing", "contract", "meta"]
+    }
+  }
+}

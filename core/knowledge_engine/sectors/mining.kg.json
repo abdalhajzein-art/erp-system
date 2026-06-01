@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "sector": "mining",
+    "version": "1.0.0",
+    "description": "Knowledge graph for mining, quarries, raw materials extraction, and stone crushers.",
+    "description_ar": "موسوعة قطاع التعدين: المقالع، المناجم، استخراج المواد الخام، والكسارات."
+  },
+
+  "sub_sectors": [
+    { "value": "quarry", "label": "Quarry", "label_ar": "مقلع" },
+    { "value": "mine", "label": "Mine", "label_ar": "منجم" },
+    { "value": "crusher", "label": "Crusher", "label_ar": "كسارة" },
+    { "value": "raw_material_processing", "label": "Raw Material Processing", "label_ar": "معالجة المواد الخام" }
+  ],
+
+  "material_types": [
+    { "value": "basalt", "label": "Basalt", "label_ar": "بازلت" },
+    { "value": "granite", "label": "Granite", "label_ar": "غرانيت" },
+    { "value": "limestone", "label": "Limestone", "label_ar": "حجر كلسي" },
+    { "value": "sand", "label": "Sand", "label_ar": "رمل" },
+    { "value": "gravel", "label": "Gravel", "label_ar": "حصى" },
+    { "value": "iron_ore", "label": "Iron Ore", "label_ar": "خام الحديد" },
+    { "value": "phosphate", "label": "Phosphate", "label_ar": "فوسفات" }
+  ],
+
+  "fields": [
+    { "name": "site_name", "label": "اسم الموقع", "label_ar": "اسم الموقع", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع النشاط", "label_ar": "نوع النشاط", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "material_type", "label": "نوع المادة", "label_ar": "نوع المادة", "type": "select", "options_ref": "material_types", "group": "material" },
+    { "name": "extracted_qty", "label": "الكمية المستخرجة (طن)", "label_ar": "الكمية المستخرجة (طن)", "type": "number", "group": "material" },
+    { "name": "extraction_date", "label": "تاريخ الاستخراج", "label_ar": "تاريخ الاستخراج", "type": "date", "group": "material" },
+
+    { "name": "equipment_used", "label": "المعدات المستخدمة", "label_ar": "المعدات المستخدمة", "type": "textarea", "group": "operations" },
+
+    { "name": "cost", "label": "التكلفة", "label_ar": "التكلفة", "type": "number", "group": "cost" },
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ]
+}

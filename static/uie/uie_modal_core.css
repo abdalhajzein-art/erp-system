@@ -1,9 +1,11 @@
 /* ============================================================
-   UIE MODAL CORE — OFFICIAL VERSION
-   Dynamic sizing + scroll + overlay + animations
+   UIE MODAL — DARK MATTE ENTERPRISE VERSION
+   No blur • No translucency • Solid dark surfaces
 ============================================================ */
 
-/* ROOT MODAL CONTAINER */
+/* ============================================================
+   ROOT MODAL CONTAINER
+============================================================ */
 #uie-modal {
     position: fixed;
     inset: 0;
@@ -26,14 +28,15 @@
     display: none !important;
 }
 
-/* OVERLAY */
+/* ============================================================
+   OVERLAY — DARK MATTE
+============================================================ */
 #uie-modal-overlay,
 .uie-modal-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.55);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+
+    background: rgba(0,0,0,0.75); /* داكن صلب */
     opacity: 1;
     transition: opacity 0.22s ease;
 }
@@ -45,14 +48,13 @@
     display: none !important;
 }
 
-/* MODAL WINDOW */
+/* ============================================================
+   MODAL WINDOW — SOLID DARK MATTE
+============================================================ */
 .uie-modal-window {
     position: relative;
 
-    background: rgba(20, 20, 26, 0.92);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
+    background: #1b1c1f; /* داكن صلب */
     width: auto;
     max-width: 95%;
     max-height: 88vh;
@@ -62,10 +64,10 @@
     overflow: hidden;
 
     border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid #2a2b2f;
 
     box-shadow:
-        0 20px 60px rgba(0,0,0,0.55),
+        0 20px 60px rgba(0,0,0,0.65),
         0 0 0 1px rgba(255,255,255,0.03) inset;
 
     transform: translateY(24px) scale(0.98);
@@ -81,15 +83,23 @@
     opacity: 1;
 }
 
-/* HEADER */
+/* ============================================================
+   HEADER
+============================================================ */
 .uie-modal-header {
     padding: 18px 22px;
+
     font-size: 18px;
     font-weight: 600;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+
+    background: #202124; /* داكن صلب */
+    border-bottom: 1px solid #2c2d31;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    color: #f3f3f4;
 }
 
 .uie-modal-close {
@@ -98,26 +108,41 @@
     color: #fff;
     font-size: 22px;
     cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-/* BODY (scrollable) */
+.uie-modal-close:hover {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+
+/* ============================================================
+   BODY
+============================================================ */
 .uie-modal-body {
     padding: 20px;
     overflow-y: auto;
     flex: 1;
+    color: #e6e6e7;
+    background: #1b1c1f; /* صلب */
 }
 
-/* FOOTER */
+/* ============================================================
+   FOOTER
+============================================================ */
 .uie-modal-footer {
     padding: 16px 20px;
-    border-top: 1px solid rgba(255,255,255,0.06);
+    background: #202124;
+    border-top: 1px solid #2c2d31;
 
     display: flex;
     justify-content: flex-end;
     gap: 10px;
 }
 
-/* RESPONSIVE — MOBILE */
+/* ============================================================
+   RESPONSIVE — MOBILE
+============================================================ */
 @media (max-width: 600px) {
     .uie-modal-window {
         width: 92%;
@@ -136,4 +161,18 @@
     .uie-modal-footer {
         padding: 14px 18px;
     }
+}
+
+/* ============================================================
+   FIX TABLES INSIDE UIE MODAL ONLY
+   Prevent mobile table collapse from theme.css
+============================================================ */
+
+#uie-modal table,
+#uie-modal thead,
+#uie-modal tbody,
+#uie-modal tr,
+#uie-modal th,
+#uie-modal td {
+    display: revert !important;
 }

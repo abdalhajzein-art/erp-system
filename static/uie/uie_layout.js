@@ -1,3 +1,8 @@
+/* ============================================================
+   UIE LAYOUT ENGINE — Sidebar + Overlay + Submenus
+   Safe, Defensive, Mobile-First
+============================================================ */
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const body = document.body;
@@ -5,9 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const toggle = document.getElementById("sidebarToggle");
     const overlay = document.getElementById("overlay");
 
-    // ============================
-    // Sidebar Toggle
-    // ============================
+    /* ============================================================
+       SIDEBAR TOGGLE (Mobile)
+    ============================================================= */
     if (toggle && sidebar && overlay) {
         toggle.addEventListener("click", () => {
             sidebar.classList.toggle("open");
@@ -15,9 +20,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // ============================
-    // Overlay Click
-    // ============================
+    /* ============================================================
+       OVERLAY CLICK — Close Sidebar
+    ============================================================= */
     if (overlay && sidebar) {
         overlay.addEventListener("click", () => {
             sidebar.classList.remove("open");
@@ -25,9 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // ============================
-    // Submenu Toggle
-    // ============================
+    /* ============================================================
+       SUBMENU TOGGLE
+    ============================================================= */
     document.querySelectorAll(".menu-parent").forEach(parent => {
         parent.addEventListener("click", () => {
             const next = parent.nextElementSibling;

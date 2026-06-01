@@ -1,0 +1,115 @@
+/* ============================================================
+   REVERSALS — UIE NATIVE WRAPPER
+============================================================ */
+
+#reversals-modal-content {
+    direction: rtl;
+    font-family: "Tajawal", sans-serif;
+    color: #f2f2f2;
+    padding-bottom: 40px;
+}
+
+/* ============================================================
+   TABLE
+============================================================ */
+
+#rev-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+#rev-table th {
+    background: #222;
+    color: #fff;
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    white-space: nowrap;
+    text-align: center;
+}
+
+#rev-table td {
+    padding: 10px;
+    border-bottom: 1px solid #2a2a2a;
+    white-space: nowrap;
+    color: #b5b5b5;
+    text-align: center;
+}
+
+/* ============================================================
+   ACTION COLUMN — REVERSE BUTTON
+============================================================ */
+
+.rev-action {
+    text-align: center;
+}
+
+.rev-icon {
+    font-size: 16px;
+    color: #4fc3f7; /* أزرق هادئ */
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    transition: 0.2s ease;
+}
+
+.rev-icon:hover {
+    background: #2a2a2a;
+    color: #81d4fa;
+    transform: scale(1.15);
+}
+
+.rev-icon:active {
+    transform: scale(0.95);
+}
+
+/* ============================================================
+   APPLY PANEL
+============================================================ */
+
+#rev-apply-panel {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+#rev-apply-panel .uie-static {
+    background: #222;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    color: #ddd;
+}
+
+.rev-original-cell {
+    background: rgba(77, 163, 255, 0.08);
+}
+
+.rev-original-ref {
+    font-weight: 600;
+    color: #4da3ff;
+    cursor: help;
+    position: relative;
+}
+
+.rev-info-icon {
+    font-size: 12px;
+    margin-left: 4px;
+    opacity: 0.7;
+}
+
+.rev-original-ref:hover .rev-info-icon {
+    opacity: 1;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 768px) {
+    #rev-table {
+        min-width: 600px;
+    }
+}

@@ -1,0 +1,128 @@
+<div id="corrections-modal-content">
+
+    <!-- FILTERS -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="corr-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="corr-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="corr-item-results" class="smart-results hidden"></div>
+        </div>
+
+        <!-- Static Label -->
+        <div class="uie-form-group">
+            <label>نوع التحليل</label>
+            <input type="text" class="uie-input" value="تحليل التصحيحات (Correction)" disabled>
+        </div>
+
+        <!-- Reference ID -->
+        <div class="uie-form-group">
+            <label>رقم المرجع</label>
+            <input type="text" id="corr-ref-id" class="uie-input" placeholder="اختياري">
+        </div>
+
+        <!-- Date From -->
+        <div class="uie-form-group">
+            <label>من تاريخ</label>
+            <input type="date" id="corr-date-from" class="uie-input">
+        </div>
+
+        <!-- Date To -->
+        <div class="uie-form-group">
+            <label>إلى تاريخ</label>
+            <input type="date" id="corr-date-to" class="uie-input">
+        </div>
+
+    </div>
+
+    <!-- RUN BUTTON -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="corr-run" class="uie-btn primary" style="width: 100%;">
+            تشغيل التحليل
+        </button>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="corr-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <!-- Opening Stock -->
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">المخزون قبل التصحيحات</div>
+                <div class="uie-kpi-value" id="corr-opening">—</div>
+            </div>
+
+            <!-- Closing Stock -->
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">المخزون بعد التصحيحات</div>
+                <div class="uie-kpi-value" id="corr-closing">—</div>
+            </div>
+
+            <!-- Total Corrections Count -->
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">عدد التصحيحات</div>
+                <div class="uie-kpi-value" id="corr-total">0</div>
+            </div>
+
+            <!-- Total IN -->
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي حركات الزيادة</div>
+                <div class="uie-kpi-value" id="corr-in">0</div>
+            </div>
+
+            <!-- Total OUT -->
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي حركات الإنقاص</div>
+                <div class="uie-kpi-value" id="corr-out">0</div>
+            </div>
+
+            <!-- Total Volume -->
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي حركات التصحيح</div>
+                <div class="uie-kpi-value" id="corr-volume">0</div>
+            </div>
+
+            <!-- Net Change (HIDDEN / COMMENTED) -->
+            <!--
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">قيمة جبر المخزون</div>
+                <div class="uie-kpi-value" id="corr-net">0</div>
+            </div>
+            -->
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">سجل التصحيحات</h3>
+            <div class="table-wrapper">
+                <table id="corr-table">
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>الصنف</th>
+                            <th>المستودع</th>
+                            <th>النوع</th>
+                            <th>الكمية</th>
+                            <th>نوع المرجع</th>
+                            <th>رقم المرجع</th>
+                            <th>ملاحظات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corr-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -1,93 +1,202 @@
-/* ============================================================
-   1) السلوك القديم (يبقى كما هو)
-============================================================ */
 document.addEventListener("DOMContentLoaded", () => {
-    const rows = document.querySelectorAll(".recent-table tbody tr");
 
-    rows.forEach(row => {
-        row.addEventListener("click", () => {
-            row.classList.add("row-active");
-            setTimeout(() => row.classList.remove("row-active"), 150);
-        });
-    });
-});
+    /* ============================================================
+       Helper: Safe Setter
+    ============================================================ */
+    const set = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value ?? "—";
+    };
 
+    /* ============================================================
+       Premium: Count‑Up Animation
+    ============================================================ */
+    function animateValue(el, end, duration = 600) {
+        if (!el) return;
+        const start = 0;
+        const range = end - start;
+        const startTime = performance.now();
 
-/* ============================================================
-   2) Polyfill لدعم SSE مع Cookies (ضروري لـ login_required)
-============================================================ */
-class EventSourceWithCredentials {
-    constructor(url) {
-        this.url = url;
-        this.es = null;
-        this.onmessage = null;
-        this.onerror = null;
-        this.connect();
+        function update(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            el.textContent = Math.floor(progress * range).toLocaleString();
+            if (progress < 1) requestAnimationFrame(update);
+        }
+
+        requestAnimationFrame(update);
     }
 
-    connect() {
+    /* ============================================================
+       Premium: Dynamic Color Intelligence
+    ============================================================ */
+    function colorize(el, value) {
+        if (!el) return;
+
+        if (value === 0) el.style.color = "#888";        // رمادي
+        else if (value < 10) el.style.color = "#4da3ff"; // أزرق
+        else el.style.color = "#4dff88";                 // أخضر
+    }
+
+    /* ============================================================
+       1) KPIs الأساسية
+    ============================================================ */
+    async function loadKPIs() {
         try {
-            this.es = new EventSource(this.url, { withCredentials: true });
-        } catch (e) {
-            console.error("EventSource init error:", e);
+            const res = await fetch("/dashboard/api/kpis");
+            const data = await res.json();
+
+            const pairs = [
+                ["kpi-customers", data.customers],
+                ["kpi-suppliers", data.suppliers],
+                ["kpi-items", data.items],
+                ["kpi-inventory", data.inventory],
+            ];
+
+            pairs.forEach(([id, value]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                animateValue(el, Number(value || 0));
+                colorize(el, Number(value || 0));
+            });
+
+            const valEl = document.getElementById("kpi-value");
+            if (valEl) {
+                animateValue(valEl, Number(data.value || 0));
+                colorize(valEl, Number(data.value || 0));
+            }
+
+        } catch (err) {
+            console.error("KPIs Error:", err);
+        }
+    }
+
+    /* ============================================================
+       2) Behavior Dashboard (سلوك المستخدمين)
+    ============================================================ */
+    async function loadBehavior() {
+        try {
+            const res = await fetch("/dashboard/api/behavior");
+            const data = await res.json();
+
+            renderRiskyUsers(data.risky_users, data.users);
+            renderSensitiveUsage(data.sensitive_usage);
+            renderDeniedAttempts(data.denied_attempts, data.users);
+            renderChannelStats(data.channel_stats);
+
+        } catch (err) {
+            console.error("Behavior Error:", err);
+        }
+    }
+
+    /* ============================================================
+       Render: أعلى المستخدمين خطورة
+    ============================================================ */
+    function renderRiskyUsers(rows, users) {
+        const tbody = document.getElementById("bhv-risky-users");
+        tbody.innerHTML = "";
+
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="2">لا يوجد بيانات</td></tr>`;
             return;
         }
 
-        this.es.onmessage = (e) => {
-            if (this.onmessage) this.onmessage(e);
-        };
-
-        this.es.onerror = (e) => {
-            if (this.onerror) this.onerror(e);
-
-            // إعادة الاتصال تلقائيًا بعد 3 ثواني
-            setTimeout(() => this.connect(), 3000);
-        };
+        rows.forEach(r => {
+            const user = users.find(u => u.id === r.user_id);
+            tbody.innerHTML += `
+                <tr>
+                    <td>${user ? user.username : "—"}</td>
+                    <td><span class="smart-dot-red"></span> ${r.risk_score}</td>
+                </tr>
+            `;
+        });
     }
-}
 
+    /* ============================================================
+       Render: أكثر الصلاحيات الحساسة استخدامًا
+    ============================================================ */
+    function renderSensitiveUsage(rows) {
+        const tbody = document.getElementById("bhv-sensitive-usage");
+        tbody.innerHTML = "";
+
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="2">لا يوجد بيانات</td></tr>`;
+            return;
+        }
+
+        rows.forEach(r => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${r.permission_code}</td>
+                    <td>${r.count}</td>
+                </tr>
+            `;
+        });
+    }
+
+    /* ============================================================
+       Render: محاولات الوصول المرفوضة
+    ============================================================ */
+    function renderDeniedAttempts(rows, users) {
+        const tbody = document.getElementById("bhv-denied-attempts");
+        tbody.innerHTML = "";
+
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="3">لا يوجد بيانات</td></tr>`;
+            return;
+        }
+
+        rows.forEach(r => {
+            const user = users.find(u => u.id === r.user_id);
+            tbody.innerHTML += `
+                <tr>
+                    <td>${user ? user.username : "—"}</td>
+                    <td>${r.permission_code}</td>
+                    <td>${r.created_at}</td>
+                </tr>
+            `;
+        });
+    }
+
+    /* ============================================================
+       Render: تحليل حسب القناة
+    ============================================================ */
+    function renderChannelStats(rows) {
+        const tbody = document.getElementById("bhv-channel-stats");
+        tbody.innerHTML = "";
+
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="2">لا يوجد بيانات</td></tr>`;
+            return;
+        }
+
+        rows.forEach(r => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${r.channel}</td>
+                    <td>${r.count}</td>
+                </tr>
+            `;
+        });
+    }
+
+    /* ============================================================
+       تشغيل كل شيء
+    ============================================================ */
+    function refreshAll() {
+        loadKPIs();
+        loadBehavior();
+    }
+
+    refreshAll();
+
+    // تحديث كل 20 ثانية
+    setInterval(refreshAll, 20000);
+
+});
 
 /* ============================================================
-   3) Live KPI — SSE
+   Animation for dashboard boxes
 ============================================================ */
-
-console.log("Dashboard JS Loaded — SSE Live KPIs Enabled");
-
-// دالة تحديث العدادات
-function applyKPIs(data) {
-    const c = document.querySelector("[data-kpi-customers]");
-    if (c) c.textContent = data.customers;
-
-    const s = document.querySelector("[data-kpi-suppliers]");
-    if (s) s.textContent = data.suppliers;
-
-    const i = document.querySelector("[data-kpi-items]");
-    if (i) i.textContent = data.items;
-
-    const inv = document.querySelector("[data-kpi-inventory]");
-    if (inv) inv.textContent = data.inventory;
-
-    const v = document.querySelector("[data-kpi-value]");
-    if (v) v.textContent = data.value;
-}
-
-// تشغيل SSE
-function startSSE() {
-    const source = new EventSourceWithCredentials("/dashboard/stream/kpis");
-
-    source.onmessage = (event) => {
-        try {
-            const data = JSON.parse(event.data);
-            applyKPIs(data);
-        } catch (err) {
-            console.error("SSE Parse Error:", err);
-        }
-    };
-
-    source.onerror = (err) => {
-        console.error("SSE Connection Error:", err);
-    };
-}
-
-// تشغيل SSE فورًا
-startSSE();
+document.querySelectorAll(".dashboard-box").forEach(box => {
+    setTimeout(() => box.classList.add("loaded"), 50);
+});

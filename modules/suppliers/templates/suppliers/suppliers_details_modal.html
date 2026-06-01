@@ -1,0 +1,119 @@
+<div class="supplier-details-modal">
+
+    <!-- ============================
+         TABS
+    ============================= -->
+    <div class="sdm-tabs">
+        <div class="sdm-tab active" data-tab="basic">🧾 المعلومات</div>
+        <div class="sdm-tab" data-tab="contact">🕒 آخر تواصل</div>
+        <div class="sdm-tab" data-tab="dynamic">⚙️ الحقول الإضافية</div>
+        <div class="sdm-tab" data-tab="files">📁 الملفات</div>
+        <div class="sdm-tab" data-tab="reports">📊 التقارير</div>
+        <div class="sdm-tab" data-tab="actions">⋯ إجراءات</div>
+    </div>
+
+    <!-- ============================
+         CONTENT PANES
+    ============================= -->
+    <div class="sdm-content">
+
+        <!-- BASIC INFO -->
+        <div class="sdm-pane active" data-pane="basic"></div>
+
+        <!-- CONTACT -->
+        <div class="sdm-pane" data-pane="contact"></div>
+
+        <!-- DYNAMIC FIELDS -->
+        <div class="sdm-pane dynamic-pane" data-pane="dynamic">
+            <div id="sdm-dynamic-container" class="sdm-dynamic-container">
+                <div class="sdm-empty">جاري التحميل…</div>
+            </div>
+        </div>
+
+        <!-- FILES -->
+        <div class="sdm-pane" data-pane="files"></div>
+
+        <!-- ============================
+             REPORTS
+        ============================= -->
+        <div class="sdm-pane" data-pane="reports">
+
+            <div class="sdm-report-loading">جاري تحميل التقارير…</div>
+
+            <div class="sdm-report-content" style="display:none;">
+
+                <!-- KPIs -->
+                <div class="sdm-kpi-grid">
+
+                    <div class="sdm-kpi">
+                        <div class="sdm-kpi-icon">💰</div>
+                        <div class="sdm-kpi-label">إجمالي المشتريات</div>
+                        <div class="sdm-kpi-value" id="sdm-r-total-purchases">-</div>
+                    </div>
+
+                    <div class="sdm-kpi">
+                        <div class="sdm-kpi-icon">📦</div>
+                        <div class="sdm-kpi-label">عدد الفواتير</div>
+                        <div class="sdm-kpi-value" id="sdm-r-invoices-count">-</div>
+                    </div>
+
+                    <div class="sdm-kpi">
+                        <div class="sdm-kpi-icon">📊</div>
+                        <div class="sdm-kpi-label">متوسط قيمة الفاتورة</div>
+                        <div class="sdm-kpi-value" id="sdm-r-avg-invoice">-</div>
+                    </div>
+
+                    <div class="sdm-kpi">
+                        <div class="sdm-kpi-icon">⏱️</div>
+                        <div class="sdm-kpi-label">آخر عملية</div>
+                        <div class="sdm-kpi-value" id="sdm-r-last-invoice">-</div>
+                    </div>
+
+                </div>
+
+                <!-- 🔥 الديناميكي هون -->
+                <div id="sdm-dynamic-groups"></div>
+
+                <!-- LAST INVOICES TABLE -->
+                <div class="sdm-last-invoices">
+                    <div class="sdm-section-title">آخر 5 فواتير</div>
+                    <table class="sdm-table">
+                        <thead>
+                            <tr>
+                                <th>رقم</th>
+                                <th>التاريخ</th>
+                                <th>الإجمالي</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sdm-last-invoices-body"></tbody>
+                    </table>
+                </div>
+
+                <!-- EXPORT BUTTONS -->
+                <div class="sdm-export-row">
+
+                    <button class="sdm-btn" id="sdm-export-pdf">
+                        📄 تصدير PDF شامل
+                    </button>
+
+                    <button class="sdm-btn primary" id="sdm-export-excel">
+                        📊 تصدير Excel شامل
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="sdm-pane" data-pane="actions"></div>
+
+    </div>
+
+</div>
+
+{% block report_scripts %}
+<script src="{{ url_for('static', filename='suppliers/suppliers_report_export.js') }}"></script>
+{% endblock %}

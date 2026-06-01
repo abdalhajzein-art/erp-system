@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "sector": "trade_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers supporting trade operations: import/export partners, wholesale suppliers, manufacturers, logistics partners, and multi-category goods providers.",
+    "description_ar": "موسوعة قطاع موردي التجارة: شركاء الاستيراد والتصدير، مورّدو الجملة، المصانع، شركاء اللوجستيات، ومورّدو السلع المتنوعة."
+  },
+
+  "keywords": [
+    "trade suppliers",
+    "import suppliers",
+    "export suppliers",
+    "wholesale suppliers",
+    "distribution suppliers",
+    "logistics partners",
+    "توريد تجارة",
+    "مورد جملة",
+    "مورد استيراد",
+    "مورد تصدير",
+    "شركاء لوجستيات"
+  ],
+
+  "sub_sectors": [
+    { "value": "import_partner", "label": "Import Partner", "label_ar": "شريك استيراد" },
+    { "value": "export_partner", "label": "Export Partner", "label_ar": "شريك تصدير" },
+    { "value": "wholesale_supplier", "label": "Wholesale Supplier", "label_ar": "مورد جملة" },
+    { "value": "manufacturer", "label": "Manufacturer", "label_ar": "مصنّع" },
+    { "value": "distribution_supplier", "label": "Distribution Supplier", "label_ar": "مورد توزيع" },
+    { "value": "multi_category_supplier", "label": "Multi‑Category Supplier", "label_ar": "مورد متعدد الأصناف" }
+  ],
+
+  "goods_categories": [
+    { "value": "food", "label": "Food", "label_ar": "مواد غذائية" },
+    { "value": "beverages", "label": "Beverages", "label_ar": "مشروبات" },
+    { "value": "electronics", "label": "Electronics", "label_ar": "إلكترونيات" },
+    { "value": "home_appliances", "label": "Home Appliances", "label_ar": "أجهزة منزلية" },
+    { "value": "textiles", "label": "Textiles", "label_ar": "منسوجات" },
+    { "value": "clothing", "label": "Clothing", "label_ar": "ملابس" },
+    { "value": "raw_materials", "label": "Raw Materials", "label_ar": "مواد أولية" },
+    { "value": "building_materials", "label": "Building Materials", "label_ar": "مواد بناء" },
+    { "value": "general_goods", "label": "General Goods", "label_ar": "بضائع عامة" },
+    { "value": "fast_moving", "label": "FMCG", "label_ar": "سلع استهلاكية سريعة الدوران" }
+  ],
+
+  "incoterms": ["EXW","FCA","FOB","CFR","CIF","DAP","DDP"],
+
+  "shipping_methods": [
+    { "value": "sea", "label": "Sea Freight", "label_ar": "شحن بحري" },
+    { "value": "air", "label": "Air Freight", "label_ar": "شحن جوي" },
+    { "value": "land", "label": "Land Transport", "label_ar": "شحن بري" },
+    { "value": "courier", "label": "Courier", "label_ar": "شحن سريع" }
+  ],
+
+  "units": ["حاوية","نصف حاوية","ربع حاوية","طبالي","كرتونة","علبة","قطعة","كغ","طن","رول","طقم","زوج"],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع المورد", "label_ar": "نوع المورد", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_goods",
+      "label": "البضائع الموردة",
+      "label_ar": "البضائع الموردة",
+      "type": "table",
+      "group": "goods",
+      "columns": [
+        { "name": "item_name", "label": "اسم البضاعة", "label_ar": "اسم البضاعة", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "goods_categories" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" }
+      ]
+    },
+
+    {
+      "name": "shipping_terms",
+      "label": "شروط الشحن",
+      "label_ar": "شروط الشحن",
+      "type": "table",
+      "group": "logistics",
+      "columns": [
+        { "name": "shipping_method", "label": "طريقة الشحن", "label_ar": "طريقة الشحن", "type": "select", "options_ref": "shipping_methods" },
+        { "name": "incoterm", "label": "إنكوتيرم", "label_ar": "إنكوتيرم", "type": "select", "options_ref": "incoterms" },
+        { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" }
+      ]
+    },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","اعتماد مستندي","دفعات"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"], "group": "finance" },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "trade",
+    "color": "#0d47a1",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "goods": "boxes-stacked",
+      "logistics": "truck-fast",
+      "finance": "sack-dollar",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "goods": "البضائع",
+      "logistics": "الشحن واللوجستيات",
+      "finance": "المالية",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "goods",
+      "logistics",
+      "finance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_goods": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true,
+    "category_distribution": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة البضائع",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "import_partner": ["general","company","goods","logistics","finance","communication","documents","meta"],
+      "export_partner": ["general","company","goods","logistics","finance","communication","documents","meta"],
+      "wholesale_supplier": ["general","company","goods","finance","communication","documents","meta"],
+      "manufacturer": ["general","company","goods","finance","communication","documents","meta"],
+      "distribution_supplier": ["general","company","goods","logistics","finance","communication","documents","meta"],
+      "multi_category_supplier": ["general","company","goods","logistics","finance","communication","documents","meta"]
+    }
+  }
+}

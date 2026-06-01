@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "sector": "professional",
+    "version": "1.0.0",
+    "description": "Knowledge graph for law firms, accounting offices, consulting firms, engineering offices, auditing, translation, and professional services.",
+    "description_ar": "موسوعة قطاع الخدمات المهنية: مكاتب المحاماة، المحاسبة، التدقيق، الاستشارات، الهندسة، الترجمة، والتحكيم."
+  },
+
+  "keywords": [
+    "professional services",
+    "law",
+    "legal",
+    "consulting",
+    "accounting",
+    "audit",
+    "engineering",
+    "translation",
+    "arbitration",
+    "expert reports",
+    "محامي",
+    "محاسبة",
+    "استشارات",
+    "هندسة",
+    "ترجمة",
+    "تحكيم",
+    "مكتب",
+    "خدمات مهنية"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "law_firm", "label": "Law Firm", "label_ar": "مكتب محاماة" },
+    { "value": "accounting_office", "label": "Accounting Office", "label_ar": "مكتب محاسبة" },
+    { "value": "audit_firm", "label": "Audit Firm", "label_ar": "شركة تدقيق" },
+    { "value": "consulting_firm", "label": "Consulting Firm", "label_ar": "شركة استشارات" },
+    { "value": "engineering_office", "label": "Engineering Office", "label_ar": "مكتب هندسي" },
+    { "value": "translation_office", "label": "Translation Office", "label_ar": "مكتب ترجمة" },
+    { "value": "arbitration_center", "label": "Arbitration Center", "label_ar": "مركز تحكيم" },
+    { "value": "urban_planning", "label": "Urban Planning Office", "label_ar": "مكتب تخطيط عمراني" },
+    { "value": "expert_office", "label": "Expert Office", "label_ar": "مكتب خبرة" }
+  ],
+
+  "service_categories": [
+    { "value": "legal_consultation", "label": "Legal Consultation", "label_ar": "استشارة قانونية" },
+    { "value": "lawsuit_followup", "label": "Lawsuit Follow-up", "label_ar": "متابعة دعوى" },
+    { "value": "contract_drafting", "label": "Contract Drafting", "label_ar": "صياغة عقد" },
+    { "value": "accounting_service", "label": "Accounting Service", "label_ar": "خدمة محاسبية" },
+    { "value": "tax_filing", "label": "Tax Filing", "label_ar": "تقديم إقرار ضريبي" },
+    { "value": "audit_review", "label": "Audit Review", "label_ar": "مراجعة تدقيق" },
+    { "value": "feasibility_study", "label": "Feasibility Study", "label_ar": "دراسة جدوى" },
+    { "value": "business_consulting", "label": "Business Consulting", "label_ar": "استشارات أعمال" },
+    { "value": "engineering_design", "label": "Engineering Design", "label_ar": "تصميم هندسي" },
+    { "value": "site_supervision", "label": "Site Supervision", "label_ar": "إشراف موقع" },
+    { "value": "translation", "label": "Translation", "label_ar": "ترجمة" },
+    { "value": "certified_translation", "label": "Certified Translation", "label_ar": "ترجمة محلفة" },
+    { "value": "arbitration", "label": "Arbitration", "label_ar": "تحكيم" },
+    { "value": "expert_report", "label": "Expert Report", "label_ar": "تقرير خبرة" }
+  ],
+
+  "case_types": [
+    { "value": "civil", "label": "Civil Case", "label_ar": "مدني" },
+    { "value": "criminal", "label": "Criminal Case", "label_ar": "جزائي" },
+    { "value": "commercial", "label": "Commercial Case", "label_ar": "تجاري" },
+    { "value": "labor", "label": "Labor Case", "label_ar": "عمالي" },
+    { "value": "family", "label": "Family Case", "label_ar": "أحوال شخصية" },
+    { "value": "real_estate", "label": "Real Estate Case", "label_ar": "عقاري" },
+    { "value": "administrative", "label": "Administrative Case", "label_ar": "إداري" }
+  ],
+
+  "fields": [
+    { "name": "office_name", "label": "اسم المكتب", "label_ar": "اسم المكتب", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع المكتب", "label_ar": "نوع المكتب", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "client_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "client" },
+    { "name": "client_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "client" },
+    { "name": "client_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text", "group": "client" },
+    { "name": "client_address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "client" },
+
+    { "name": "service_category", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "select", "options_ref": "service_categories", "group": "service" },
+    { "name": "service_description", "label": "وصف الخدمة", "label_ar": "وصف الخدمة", "type": "textarea", "group": "service" },
+    { "name": "assigned_expert", "label": "الخبير / المحامي المسؤول", "label_ar": "الخبير / المحامي المسؤول", "type": "text", "group": "service" },
+    { "name": "start_date", "label": "تاريخ البدء", "label_ar": "تاريخ البدء", "type": "date", "group": "service" },
+    { "name": "expected_end_date", "label": "تاريخ الانتهاء المتوقع", "label_ar": "تاريخ الانتهاء المتوقع", "type": "date", "group": "service" },
+
+    { "name": "case_type", "label": "نوع القضية", "label_ar": "نوع القضية", "type": "select", "options_ref": "case_types", "group": "legal" },
+    { "name": "case_number", "label": "رقم القضية", "label_ar": "رقم القضية", "type": "text", "group": "legal" },
+    { "name": "court_name", "label": "اسم المحكمة", "label_ar": "اسم المحكمة", "type": "text", "group": "legal" },
+
+    {
+      "name": "hearing_dates",
+      "label": "جلسات المحكمة",
+      "label_ar": "جلسات المحكمة",
+      "type": "table",
+      "group": "legal",
+      "columns": [
+        { "name": "date", "label": "التاريخ", "label_ar": "التاريخ", "type": "datetime" },
+        { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea" }
+      ]
+    },
+
+    {
+      "name": "documents",
+      "label": "المستندات",
+      "label_ar": "المستندات",
+      "type": "table",
+      "group": "documents",
+      "columns": [
+        { "name": "document_name", "label": "اسم المستند", "label_ar": "اسم المستند", "type": "text" },
+        { "name": "document_type", "label": "نوع المستند", "label_ar": "نوع المستند", "type": "text" },
+        { "name": "upload_date", "label": "تاريخ الرفع", "label_ar": "تاريخ الرفع", "type": "date" }
+      ]
+    },
+
+    {
+      "name": "tasks",
+      "label": "المهام",
+      "label_ar": "المهام",
+      "type": "table",
+      "group": "tasks",
+      "columns": [
+        { "name": "task_name", "label": "اسم المهمة", "label_ar": "اسم المهمة", "type": "text" },
+        { "name": "assigned_to", "label": "المسؤول", "label_ar": "المسؤول", "type": "text" },
+        {
+          "name": "status",
+          "label": "الحالة",
+          "label_ar": "الحالة",
+          "type": "select",
+          "options": ["جديد", "قيد التنفيذ", "مكتمل"]
+        },
+        { "name": "deadline", "label": "الموعد النهائي", "label_ar": "الموعد النهائي", "type": "date" }
+      ]
+    },
+
+    { "name": "payment_method", "label": "طريقة الدفع", "label_ar": "طريقة الدفع", "type": "select", "options": ["نقدًا", "تحويل", "بطاقة", "دفعات"], "group": "payment" },
+    { "name": "service_cost", "label": "تكلفة الخدمة", "label_ar": "تكلفة الخدمة", "type": "number", "group": "payment" },
+    { "name": "paid_amount", "label": "المدفوع", "label_ar": "المدفوع", "type": "number", "group": "payment" },
+
+    {
+      "name": "remaining_amount",
+      "label": "المتبقي",
+      "label_ar": "المتبقي",
+      "type": "number",
+      "formula": "service_cost - paid_amount",
+      "group": "payment"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "provider_name", "label": "مزود الخدمة", "label_ar": "مزود الخدمة", "type": "text" },
+    { "name": "service_type", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التنفيذ (أيام)", "label_ar": "مدة التنفيذ (أيام)", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "professional",
+    "color": "#5d4037",
+    "icons": {
+      "general": "briefcase",
+      "client": "user",
+      "service": "file-contract",
+      "legal": "gavel",
+      "documents": "folder",
+      "tasks": "tasks",
+      "payment": "credit-card",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "client": "بيانات العميل",
+      "service": "الخدمة",
+      "legal": "القضية",
+      "documents": "المستندات",
+      "tasks": "المهام",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "case_status": true,
+    "task_progress": true,
+    "revenue_report": true,
+    "client_activity": true
+  },
+
+  "workflows": {
+    "professional_flow": [
+      "استلام العميل",
+      "تحليل الطلب",
+      "تنفيذ الخدمة",
+      "المستندات",
+      "الدفع",
+      "الإغلاق"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "law_firm": ["general", "client", "service", "legal", "documents", "tasks", "payment", "meta"],
+      "accounting_office": ["general", "client", "service", "tasks", "payment", "meta"],
+      "consulting_firm": ["general", "client", "service", "tasks", "payment", "meta"]
+    }
+  }
+}

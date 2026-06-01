@@ -1,0 +1,612 @@
+/* ============================================================
+   UIE LIST — DARK MATTE THEME (Arabic Full Version)
+============================================================ */
+
+.uie-page-customers {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    overflow-x: hidden;
+}
+
+.uie-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.uie-subtitle {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-top: -4px;
+}
+
+.uie-header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.uie-search {
+    flex: 1;
+    min-width: 200px;
+}
+
+.uie-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+}
+
+.smart-line-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/* ============================================================
+   CUSTOMER ROW
+============================================================ */
+
+.smart-line.customer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: var(--bg-soft);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: 0.25s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    min-height: 48px;
+    margin-bottom: 12px;
+}
+
+.smart-line.customer-row:hover {
+    background: var(--bg-card);
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+.badge-transferred {
+    background: #ff6b6b22;
+    color: #ff6b6b;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+/* ============================================================
+   ⭐ تمييز العميل الذي تم تفريغ طلباته
+============================================================ */
+
+.smart-line.customer-row.transferred-empty {
+    border-right: 4px solid #ff6b6b;
+    background: rgba(255, 0, 0, 0.06);
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.12);
+}
+
+/* ============================================================
+   COLUMNS
+============================================================ */
+
+.col-name {
+    flex: 1;
+    text-align: right;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.name-icon {
+    font-size: 17px;
+    opacity: 0.9;
+}
+
+.col-type {
+    flex: 1;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.type-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.col-phone {
+    flex: 1;
+    text-align: left;
+    direction: ltr;
+    font-size: 14px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.phone-icon {
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+/* ============================================================
+   DETAILS BOX — ARABIC 100%
+============================================================ */
+
+.customer-details-box {
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    margin: 6px 0 14px;
+    line-height: 1.9;
+    overflow-x: auto;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    direction: rtl;
+    text-align: right;
+    animation: fadeIn 0.15s ease;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.detail-row strong {
+    color: var(--text);
+    font-weight: 700;
+    min-width: 80px;
+}
+
+.detail-row span {
+    color: var(--text-soft);
+}
+
+.empty-info {
+    color: var(--text-soft);
+    padding: 6px 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ============================================================
+   DETAILS ICONS
+============================================================ */
+
+.details-icons {
+    display: flex;
+    gap: 14px;
+    justify-content: flex-start;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    direction: ltr;
+}
+
+.icon-btn {
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.75;
+    transition: 0.2s ease;
+}
+
+.icon-btn:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.details-icons .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;      /* ← كان 18px */
+    opacity: 0.8;
+    transition: 0.2s ease;
+}
+
+.details-icons .icon-btn span {
+    font-size: 12px;      /* ← نص أصغر */
+}
+
+.details-icons .icon-btn:hover {
+    opacity: 1;
+    transform: scale(1.05); /* ← تصغير تأثير hover */
+}
+/* ============================================================
+   ANIMATION
+============================================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+    .smart-line.customer-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .col-name,
+    .col-type,
+    .col-phone {
+        flex: 1;
+        width: auto;
+    }
+}
+
+/* ============================================================
+   HORIZONTAL TABS — MOBILE FIRST (SCROLLABLE)
+============================================================ */
+
+.uie-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+
+    overflow-x: auto;          /* ← أهم سطر */
+    white-space: nowrap;       /* ← يمنع النزول لسطرين */
+    scrollbar-width: none;     /* ← يخفي سكرول فايرفوكس */
+}
+
+.uie-tabs::-webkit-scrollbar {
+    display: none;             /* ← يخفي سكرول كروم */
+}
+
+.uie-tab {
+    display: inline-block;     /* ← مهم لعدم التفاف التابات */
+    padding: 8px 14px;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    font-size: 14px;
+    user-select: none;
+    transition: 0.2s ease;
+}
+
+.uie-tab:hover {
+    background: var(--bg-card);
+    color: var(--text);
+}
+
+.uie-tab.active {
+    background: var(--bg-card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    font-weight: 700;
+}
+
+.uie-tab-bodies {
+    margin-top: 10px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+}
+
+.uie-tab-body {
+    display: none;
+}
+
+.uie-tab-body.active {
+    display: block;
+}
+
+/* إصلاح مشكلة القوائم المنسدلة داخل التابات */
+.uie-tab-bodies {
+    overflow: visible !important;
+}
+
+.uie-tab-body {
+    overflow: visible !important;
+}
+
+.uie-tab-body select {
+    position: relative;
+    z-index: 9999 !important;
+}
+
+/* ============================================================
+   CUSTOMER DETAILS — PREMIUM TOUCH (Enhanced)
+============================================================ */
+
+.customer-details-box {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 10px 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    backdrop-filter: blur(4px);
+    transition: 0.2s ease;
+
+    /* شبكة 2 أعمدة */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+}
+
+/* ============================================================
+   DETAIL ITEM — مع فصل بصري خفيف
+============================================================ */
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+/* ============================================================
+   LABEL + ICON
+============================================================ */
+
+.detail-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-soft);
+    opacity: 0.85;
+    margin-bottom: 3px;
+}
+
+.detail-icon {
+    font-size: 12px;
+    opacity: 0.8;
+    width: 16px;
+    text-align: center;
+}
+
+/* ============================================================
+   VALUE
+============================================================ */
+
+.detail-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* ============================================================
+   ACTION BUTTONS
+============================================================ */
+
+.details-icons {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.details-icons .icon-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.details-icons .icon-btn:hover {
+    background: #2a2a2a;
+}
+.customer-details-box {
+    position: relative;
+}
+
+.customer-details-box {
+    position: relative;
+}
+
+/* ⭐ خط فاصل لا يصل للأزرار */
+.customer-details-box::before {
+    content: "";
+    position: absolute;
+    top: 8px;              /* يبدأ فوق */
+    bottom: 70px;          /* ينتهي قبل الأزرار */
+    left: 50%;
+    width: 1px;
+    background: rgba(255,255,255,0.05);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+.pulse {
+    animation: pulseGlow 1.9s infinite cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+@keyframes pulseGlow {
+    0%   { box-shadow: 0 0 0px rgba(255,255,255,0.0); }
+    50%  { box-shadow: 0 0 14px rgba(255,255,255,0.22); }
+    100% { box-shadow: 0 0 0px rgba(255,255,255,0.0); }
+}
+
+/* ============================================================
+   ⭐ نبضة ناعمة للأيقونات داخل التفاصيل واللستينغ
+============================================================ */
+.field-icon,
+.detail-icon,
+.name-icon,
+.phone-icon {
+    display: inline-block;
+    animation: pulseIcon 1.9s infinite cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform-origin: center;
+}
+
+@keyframes pulseIcon {
+    0%   { transform: scale(1); opacity: 0.85; }
+    50%  { transform: scale(1.18); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.85; }
+}
+
+/* ============================================================
+   CUSTOMERS OVERVIEW (NEW CRYPTO UI STYLE)
+============================================================ */
+
+.customers-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 0;
+}
+
+.overview-card {
+    background: linear-gradient(
+        145deg,
+        #2E2F33 0%,   /* ← أفتح بشعرة من السابق */
+        #1d1f24 70%,  /* ← تخفيف بسيط للعمق */
+        #1d1f24 100%  /* ← ما زال داكن بس مو فخم زيادة */
+    );
+
+    border-radius: 18px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,0.03) inset,
+       
+}
+
+.overview-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.025) 0%,  /* ← تخفيف اللمعة بنسبة بسيطة */
+        transparent 40%,
+        transparent 80%,
+        rgba(255,255,255,0.012) 100%
+    );
+    pointer-events: none;
+    mix-blend-mode: normal;
+}
+
+/* ============================================================
+   GRID ORDERING
+============================================================ */
+
+/* الخط ياخد صف كامل */
+.card-line {
+    grid-column: 1 / 4; /* من العمود 1 إلى 3 */
+}
+
+/* البار ياخد نص */
+.card-bar {
+    grid-column: 1 / 3; /* عمودين */
+}
+
+/* الهدف ياخد نص */
+.card-other {
+    grid-column: 3 / 4; /* عمود واحد */
+}
+
+/* ٣ دوائر جنب بعض */
+.card-radial {
+    grid-column: span 1;
+}
+
+/* ============================================================
+   CONTENT STYLES
+============================================================ */
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.card-title {
+    color: #8f9ba8;
+    font-size: 14px;
+}
+
+.card-value {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.radial-sub {
+    margin-top: 10px;
+    text-align: center;
+    color: #9aa5b1;
+    font-size: 13px;
+}
+
+.radial-sub .sub-a {
+    color: #4fc3f7;
+    font-weight: 600;
+}
+
+.radial-sub .sub-b {
+    color: #777;
+}
+
+canvas {
+    width: 100% !important;
+    height: auto !important;
+}
+#customersLineChart {
+    height: 160px !important;
+}
+.card-line {
+    min-height: 200px;
+}
+@media (max-width: 600px) {
+    .card-line {
+        min-height: 140px !important; /* ← بدل 200 */
+    }
+
+    #customersLineChart {
+        height: 110px !important; /* ← بدل 160 */
+    }
+}
+.card-title {
+    color: #8f9ba8;
+    font-size: 14px;
+    animation: pulseTitle 3.2s infinite ease-in-out;
+}

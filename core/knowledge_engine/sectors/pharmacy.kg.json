@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "sector": "pharmacy",
+    "version": "1.0.0",
+    "description": "Knowledge graph for pharmacies, drugstores, medical supplies, and pharmaceutical retail.",
+    "description_ar": "موسوعة قطاع الصيدليات: الصيدليات، محلات الأدوية، المستلزمات الطبية، والبيع الدوائي."
+  },
+
+  "keywords": [
+    "pharmacy",
+    "drugstore",
+    "medicine",
+    "drugs",
+    "prescription",
+    "medical supplies",
+    "herbal",
+    "cosmetics",
+    "pharmaceutical",
+    "صيدلية",
+    "أدوية",
+    "روشتة",
+    "مستلزمات طبية",
+    "مستحضرات"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "community_pharmacy", "label": "Community Pharmacy", "label_ar": "صيدلية مجتمعية" },
+    { "value": "drugstore", "label": "Drugstore", "label_ar": "محل أدوية" },
+    { "value": "medical_supplies", "label": "Medical Supplies", "label_ar": "مستلزمات طبية" },
+    { "value": "herbal_store", "label": "Herbal Store", "label_ar": "محل أعشاب" },
+    { "value": "cosmetics_pharmacy", "label": "Cosmetics Pharmacy", "label_ar": "صيدلية تجميل" }
+  ],
+
+  "drug_categories": [
+    { "value": "antibiotics", "label": "Antibiotics", "label_ar": "مضادات حيوية" },
+    { "value": "painkillers", "label": "Painkillers", "label_ar": "مسكنات" },
+    { "value": "antivirals", "label": "Antivirals", "label_ar": "مضادات فيروسات" },
+    { "value": "antifungals", "label": "Antifungals", "label_ar": "مضادات فطريات" },
+    { "value": "antihistamines", "label": "Antihistamines", "label_ar": "مضادات حساسية" },
+    { "value": "digestive_system", "label": "Digestive System", "label_ar": "الجهاز الهضمي" },
+    { "value": "respiratory_system", "label": "Respiratory System", "label_ar": "الجهاز التنفسي" },
+    { "value": "cardiovascular", "label": "Cardiovascular", "label_ar": "القلب والأوعية" },
+    { "value": "diabetes", "label": "Diabetes", "label_ar": "السكري" },
+    { "value": "vitamins", "label": "Vitamins", "label_ar": "فيتامينات" },
+    { "value": "supplements", "label": "Supplements", "label_ar": "مكملات" },
+    { "value": "dermatology", "label": "Dermatology", "label_ar": "جلدية" },
+    { "value": "eye_care", "label": "Eye Care", "label_ar": "العناية بالعين" },
+    { "value": "baby_care", "label": "Baby Care", "label_ar": "عناية الأطفال" },
+    { "value": "first_aid", "label": "First Aid", "label_ar": "إسعافات أولية" },
+    { "value": "medical_devices", "label": "Medical Devices", "label_ar": "أجهزة طبية" }
+  ],
+
+  "units": [
+    { "value": "علبة", "label": "Box", "label_ar": "علبة" },
+    { "value": "شريط", "label": "Strip", "label_ar": "شريط" },
+    { "value": "قطعة", "label": "Piece", "label_ar": "قطعة" },
+    { "value": "مل", "label": "ml", "label_ar": "مل" },
+    { "value": "غ", "label": "g", "label_ar": "غ" },
+    { "value": "كغ", "label": "kg", "label_ar": "كغ" }
+  ],
+
+  "storage_conditions": [
+    { "value": "درجة حرارة الغرفة", "label": "Room Temperature", "label_ar": "درجة حرارة الغرفة" },
+    { "value": "تبريد", "label": "Refrigerated", "label_ar": "تبريد" },
+    { "value": "تجميد", "label": "Frozen", "label_ar": "تجميد" },
+    { "value": "بعيدًا عن الضوء", "label": "Away from Light", "label_ar": "بعيدًا عن الضوء" },
+    { "value": "بعيدًا عن الرطوبة", "label": "Away from Humidity", "label_ar": "بعيدًا عن الرطوبة" }
+  ],
+
+  "fields": [
+    { "name": "branch_name", "label": "اسم الفرع", "label_ar": "اسم الفرع", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع النشاط", "label_ar": "نوع النشاط", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "drug_name", "label": "اسم الدواء", "label_ar": "اسم الدواء", "type": "text", "group": "drug" },
+    { "name": "generic_name", "label": "الاسم العلمي", "label_ar": "الاسم العلمي", "type": "text", "group": "drug" },
+    { "name": "drug_category", "label": "الفئة الدوائية", "label_ar": "الفئة الدوائية", "type": "select", "options_ref": "drug_categories", "group": "drug" },
+    { "name": "concentration", "label": "التركيز", "label_ar": "التركيز", "type": "text", "group": "drug" },
+    {
+      "name": "form",
+      "label": "الشكل الدوائي",
+      "label_ar": "الشكل الدوائي",
+      "type": "select",
+      "options": ["أقراص", "كبسولات", "شراب", "مرهم", "جل", "قطرات", "حقن"],
+      "group": "drug"
+    },
+    { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units", "group": "drug" },
+    { "name": "barcode", "label": "الباركود", "label_ar": "الباركود", "type": "text", "group": "drug" },
+
+    { "name": "dosage", "label": "الجرعة", "label_ar": "الجرعة", "type": "text", "group": "usage" },
+    { "name": "usage_instructions", "label": "طريقة الاستخدام", "label_ar": "طريقة الاستخدام", "type": "textarea", "group": "usage" },
+    { "name": "side_effects", "label": "الآثار الجانبية", "label_ar": "الآثار الجانبية", "type": "textarea", "group": "usage" },
+    { "name": "warnings", "label": "التحذيرات", "label_ar": "التحذيرات", "type": "textarea", "group": "usage" },
+
+    { "name": "storage_condition", "label": "ظروف التخزين", "label_ar": "ظروف التخزين", "type": "select", "options_ref": "storage_conditions", "group": "storage" },
+    { "name": "expiry_date", "label": "تاريخ الصلاحية", "label_ar": "تاريخ الصلاحية", "type": "date", "group": "storage" },
+    { "name": "batch_number", "label": "رقم التشغيلة", "label_ar": "رقم التشغيلة", "type": "text", "group": "storage" },
+
+    { "name": "cost_price", "label": "سعر التكلفة", "label_ar": "سعر التكلفة", "type": "number", "group": "pricing" },
+    { "name": "selling_price", "label": "سعر البيع", "label_ar": "سعر البيع", "type": "number", "group": "pricing" },
+    { "name": "discount", "label": "الخصم", "label_ar": "الخصم", "type": "number", "group": "pricing" },
+    {
+      "name": "final_price",
+      "label": "السعر النهائي",
+      "label_ar": "السعر النهائي",
+      "type": "number",
+      "formula": "selling_price - discount",
+      "group": "pricing"
+    },
+
+    { "name": "stock_quantity", "label": "الكمية في المخزون", "label_ar": "الكمية في المخزون", "type": "number", "group": "inventory" },
+    { "name": "min_stock", "label": "حد إعادة الطلب", "label_ar": "حد إعادة الطلب", "type": "number", "group": "inventory" },
+    { "name": "warehouse_location", "label": "موقع التخزين", "label_ar": "موقع التخزين", "type": "text", "group": "inventory" },
+
+    { "name": "prescription_required", "label": "يحتاج وصفة طبية", "label_ar": "يحتاج وصفة طبية", "type": "boolean", "group": "regulation" },
+    { "name": "controlled_drug", "label": "دواء مراقب", "label_ar": "دواء مراقب", "type": "boolean", "group": "regulation" },
+
+    {
+      "name": "alternative_drugs",
+      "label": "بدائل الدواء",
+      "label_ar": "بدائل الدواء",
+      "type": "table",
+      "group": "alternatives",
+      "columns": [
+        { "name": "alternative_name", "label": "اسم البديل", "label_ar": "اسم البديل", "type": "text" },
+        { "name": "concentration", "label": "التركيز", "label_ar": "التركيز", "type": "text" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" }
+      ]
+    },
+
+    { "name": "customer_notes", "label": "ملاحظات الزبون", "label_ar": "ملاحظات الزبون", "type": "textarea", "group": "meta" },
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text" },
+    { "name": "drug_category", "label": "الفئة الدوائية", "label_ar": "الفئة الدوائية", "type": "select", "options_ref": "drug_categories" },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number" },
+    { "name": "min_order_qty", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "pharmacy",
+    "color": "#8e24aa",
+    "icons": {
+      "drug": "capsules",
+      "pricing": "tags",
+      "inventory": "boxes",
+      "storage": "temperature-low",
+      "regulation": "shield",
+      "reports": "chart-area"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "drug": "بيانات الدواء",
+      "usage": "الاستخدام",
+      "storage": "التخزين",
+      "pricing": "الأسعار",
+      "inventory": "المخزون",
+      "regulation": "الضوابط",
+      "alternatives": "البدائل",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "top_selling_drugs": true,
+    "near_expiry": true,
+    "expired_stock": true,
+    "controlled_drugs_report": true,
+    "stock_levels": true,
+    "profit_margin_report": true
+  },
+
+  "workflows": {
+    "pharmacy_flow": [
+      "استلام الدواء",
+      "فحص الصلاحية",
+      "التخزين",
+      "عرض المنتج",
+      "البيع",
+      "تحديث المخزون"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "community_pharmacy": [
+        "general",
+        "drug",
+        "usage",
+        "storage",
+        "pricing",
+        "inventory",
+        "regulation",
+        "alternatives",
+        "meta"
+      ],
+      "medical_supplies": [
+        "general",
+        "drug",
+        "pricing",
+        "inventory",
+        "meta"
+      ]
+    }
+  }
+}

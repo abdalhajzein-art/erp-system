@@ -1,0 +1,91 @@
+/* ============================
+   SHIPMENTS PAGE
+============================ */
+
+#shipments-modal-content {
+    padding: 10px;
+}
+
+/* Smart search results */
+#shp-item-results {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 20;
+}
+
+#shp-item-results div {
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+#shp-item-results div:hover {
+    background: #f0f0f0;
+}
+
+/* Table */
+#shp-table tbody tr {
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#shp-table tbody tr:hover {
+    background: #f7f7f7;
+}
+
+/* Modal (details) */
+.shipment-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.shipment-modal-content {
+    background: white;
+    padding: 20px;
+    width: 420px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    animation: fadeIn 0.25s ease;
+}
+
+.shipment-modal-content h3 {
+    margin-bottom: 15px;
+}
+
+.shipment-modal-content .row {
+    margin-bottom: 10px;
+}
+
+.shipment-modal-content .label {
+    font-weight: bold;
+    color: #444;
+}
+
+.shipment-modal-content .value {
+    color: #222;
+}
+
+.shipment-modal-close {
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}

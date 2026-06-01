@@ -1,0 +1,95 @@
+/* ============================================================
+   SUPPLIER ARCHIVE MODAL — UIE CORE DARK GLASS
+============================================================ */
+
+/* نطبّق الستايل فقط على محتوى المودال */
+.uie-modal-card.supplier-archive {
+    width: min(420px, 92vw);
+    background: rgba(22, 22, 28, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 18px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    animation: fadeIn 0.25s ease;
+}
+
+/* HEADER */
+.uie-modal-card.supplier-archive .uie-modal-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.uie-modal-card.supplier-archive .uie-modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: 0.2s;
+}
+
+.uie-modal-card.supplier-archive .uie-modal-close:hover {
+    opacity: 1;
+}
+
+/* SEARCH */
+.uie-modal-card.supplier-archive .archive-search input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* COUNTER */
+.uie-modal-card.supplier-archive .archive-counter {
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 10px;
+}
+
+/* LIST */
+.uie-modal-card.supplier-archive .archive-list {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.uie-modal-card.supplier-archive .archive-item,
+.uie-modal-card.supplier-archive .uie-card {
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.uie-modal-card.supplier-archive .archive-item:hover,
+.uie-modal-card.supplier-archive .uie-card:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* EMPTY */
+.uie-modal-card.supplier-archive .archive-empty {
+    text-align: center;
+    padding: 20px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

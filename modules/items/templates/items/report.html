@@ -1,0 +1,46 @@
+<div class="report-modal">
+
+    <!-- FILTERS -->
+    <div class="uie-grid-2">
+
+        <div class="form-group">
+            <label>النوع</label>
+            <select id="rep-type">
+                <option value="">الكل</option>
+                <option value="product">منتج</option>
+                <option value="service">خدمة</option>
+                <option value="raw">مادة خام</option>
+                <option value="asset">أصل</option>
+                <option value="subscription">اشتراك</option>
+                <option value="package">حزمة</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>السلوك</label>
+            <select id="rep-behavior">
+                <option value="">الكل</option>
+                <option value="expirable">له صلاحية</option>
+                <option value="batch">دفعات</option>
+                <option value="serial">تسلسلي</option>
+                <option value="composite">مركّب</option>
+                <option value="virtual">افتراضي</option>
+            </select>
+        </div>
+
+        <div class="form-group uie-field full">
+            <label>الحالة</label>
+            <select id="rep-status">
+                <option value="">الكل</option>
+                <option value="active">نشط</option>
+                <option value="archived">مؤرشف</option>
+                <option value="deleted">محذوف</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- RESULTS -->
+    <div id="report-results"></div>
+
+</div>

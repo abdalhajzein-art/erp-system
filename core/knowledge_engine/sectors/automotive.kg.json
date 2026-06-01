@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "sector": "automotive",
+    "version": "1.0.0",
+    "description": "Knowledge graph for automotive service & parts businesses (workshops, maintenance, oils, repairs).",
+    "description_ar": "موسوعة قطاع السيارات: الورش، الصيانة، الزيوت، الإصلاحات، قطع الغيار."
+  },
+
+  "keywords": [
+    "automotive",
+    "auto",
+    "car",
+    "cars",
+    "vehicle",
+    "garage",
+    "workshop",
+    "service",
+    "maintenance",
+    "repair",
+    "parts",
+    "spare parts",
+    "oil",
+    "battery",
+    "tires",
+    "diagnostics",
+    "mechanic",
+    "electrical",
+    "body",
+    "paint",
+    "سيارات",
+    "ورشة",
+    "كراج",
+    "صيانة",
+    "ميكانيك",
+    "كهرباء",
+    "دهان",
+    "سمكرة",
+    "إطارات",
+    "بطارية",
+    "قطع غيار",
+    "فحص",
+    "زيوت",
+    "معرض",
+    "وكالة"
+  ],
+
+  "sub_sectors": [
+    { "value": "general_workshop", "label": "General Workshop", "label_ar": "ورشة عامة" },
+    { "value": "mechanical", "label": "Mechanical", "label_ar": "ميكانيك" },
+    { "value": "electrical", "label": "Electrical", "label_ar": "كهرباء" },
+    { "value": "body_paint", "label": "Body & Paint", "label_ar": "سمكرة ودهان" },
+    { "value": "tires_battery", "label": "Tires & Battery", "label_ar": "إطارات وبطاريات" },
+    { "value": "oil_change", "label": "Oil Change", "label_ar": "تبديل زيوت" },
+    { "value": "diagnostics", "label": "Diagnostics", "label_ar": "فحص كمبيوتر" },
+    { "value": "ac_service", "label": "AC Service", "label_ar": "خدمة التكييف" },
+    { "value": "wash_lube", "label": "Wash & Lube", "label_ar": "غسيل وتشحيم" },
+    { "value": "mobile_garage", "label": "Mobile Garage", "label_ar": "ورشة متنقلة" },
+    { "value": "spare_parts", "label": "Spare Parts", "label_ar": "قطع غيار" }
+  ],
+
+  "service_types": [
+    { "value": "oil_change", "label": "Oil Change", "label_ar": "تبديل زيت" },
+    { "value": "periodic_maintenance", "label": "Periodic Maintenance", "label_ar": "صيانة دورية" },
+    { "value": "engine_repair", "label": "Engine Repair", "label_ar": "إصلاح المحرك" },
+    { "value": "gearbox_repair", "label": "Gearbox Repair", "label_ar": "إصلاح الجير" },
+    { "value": "suspension", "label": "Suspension", "label_ar": "تعليق" },
+    { "value": "brakes", "label": "Brakes", "label_ar": "فرامل" },
+    { "value": "electrical_repair", "label": "Electrical Repair", "label_ar": "إصلاح كهرباء" },
+    { "value": "battery_change", "label": "Battery Change", "label_ar": "تبديل بطارية" },
+    { "value": "tire_change", "label": "Tire Change", "label_ar": "تبديل إطارات" },
+    { "value": "alignment_balance", "label": "Alignment & Balance", "label_ar": "ترصيص وميزان" },
+    { "value": "ac_repair", "label": "AC Repair", "label_ar": "إصلاح تكييف" },
+    { "value": "computer_diagnosis", "label": "Computer Diagnosis", "label_ar": "فحص كمبيوتر" },
+    { "value": "body_repair", "label": "Body Repair", "label_ar": "سمكرة" },
+    { "value": "paint_job", "label": "Paint Job", "label_ar": "دهان" },
+    { "value": "inspection_only", "label": "Inspection Only", "label_ar": "فحص فقط" },
+    { "value": "pre_purchase_check", "label": "Pre-Purchase Check", "label_ar": "فحص قبل الشراء" }
+  ],
+
+  "vehicle_categories": [
+    { "value": "passenger_car", "label": "Passenger Car", "label_ar": "سيارة ركاب" },
+    { "value": "suv", "label": "SUV", "label_ar": "دفع رباعي" },
+    { "value": "pickup", "label": "Pickup", "label_ar": "بيك أب" },
+    { "value": "light_truck", "label": "Light Truck", "label_ar": "شاحنة خفيفة" },
+    { "value": "heavy_truck", "label": "Heavy Truck", "label_ar": "شاحنة ثقيلة" },
+    { "value": "bus", "label": "Bus", "label_ar": "باص" },
+    { "value": "van", "label": "Van", "label_ar": "فان" },
+    { "value": "motorcycle", "label": "Motorcycle", "label_ar": "دراجة نارية" }
+  ],
+
+  "fuel_types": [
+    { "value": "gasoline", "label": "Gasoline", "label_ar": "بنزين" },
+    { "value": "diesel", "label": "Diesel", "label_ar": "ديزل" },
+    { "value": "hybrid", "label": "Hybrid", "label_ar": "هايبرد" },
+    { "value": "electric", "label": "Electric", "label_ar": "كهرباء" },
+    { "value": "lpg", "label": "LPG", "label_ar": "غاز" }
+  ],
+
+  "fault_categories": [
+    { "value": "engine", "label": "Engine", "label_ar": "محرك" },
+    { "value": "gearbox", "label": "Gearbox", "label_ar": "جير" },
+    { "value": "suspension", "label": "Suspension", "label_ar": "تعليق" },
+    { "value": "brakes", "label": "Brakes", "label_ar": "فرامل" },
+    { "value": "steering", "label": "Steering", "label_ar": "توجيه" },
+    { "value": "electrical", "label": "Electrical", "label_ar": "كهرباء" },
+    { "value": "cooling", "label": "Cooling", "label_ar": "تبريد" },
+    { "value": "fuel_system", "label": "Fuel System", "label_ar": "نظام الوقود" },
+    { "value": "ac_system", "label": "AC System", "label_ar": "نظام التكييف" },
+    { "value": "body", "label": "Body", "label_ar": "هيكل" },
+    { "value": "paint", "label": "Paint", "label_ar": "دهان" },
+    { "value": "tires", "label": "Tires", "label_ar": "إطارات" },
+    { "value": "battery", "label": "Battery", "label_ar": "بطارية" }
+  ],
+
+  "part_categories": [
+    { "value": "engine_parts", "label": "Engine Parts", "label_ar": "قطع محرك" },
+    { "value": "filters", "label": "Filters", "label_ar": "فلاتر" },
+    { "value": "oils_fluids", "label": "Oils & Fluids", "label_ar": "زيوت وسوائل" },
+    { "value": "brake_parts", "label": "Brake Parts", "label_ar": "قطع فرامل" },
+    { "value": "suspension_parts", "label": "Suspension Parts", "label_ar": "قطع تعليق" },
+    { "value": "electrical_parts", "label": "Electrical Parts", "label_ar": "قطع كهرباء" },
+    { "value": "body_parts", "label": "Body Parts", "label_ar": "قطع هيكل" },
+    { "value": "ac_parts", "label": "AC Parts", "label_ar": "قطع تكييف" },
+    { "value": "tires", "label": "Tires", "label_ar": "إطارات" },
+    { "value": "batteries", "label": "Batteries", "label_ar": "بطاريات" },
+    { "value": "accessories", "label": "Accessories", "label_ar": "إكسسوارات" }
+  ],
+
+  "maintenance_packages": [
+    { "code": "P10K", "label": "10,000 KM Service", "label_ar": "صيانة 10,000 كم", "includes": ["oil_change", "oil_filter", "general_check"] },
+    { "code": "P20K", "label": "20,000 KM Service", "label_ar": "صيانة 20,000 كم", "includes": ["oil_change", "filters", "brake_check", "suspension_check"] },
+    { "code": "P50K", "label": "50,000 KM Service", "label_ar": "صيانة 50,000 كم", "includes": ["oil_change", "filters", "brake_service", "suspension_service", "ac_check"] }
+  ],
+
+  "fields": [
+    { "name": "vehicle_type", "label": "نوع السيارة", "label_ar": "نوع السيارة", "type": "text", "group": "vehicle" },
+    { "name": "vehicle_category", "label": "تصنيف المركبة", "label_ar": "تصنيف المركبة", "type": "select", "options_ref": "vehicle_categories", "group": "vehicle" },
+    { "name": "brand", "label": "الماركة", "label_ar": "الماركة", "type": "text", "group": "vehicle" },
+    { "name": "model", "label": "الموديل", "label_ar": "الموديل", "type": "text", "group": "vehicle" },
+    { "name": "model_year", "label": "سنة الصنع", "label_ar": "سنة الصنع", "type": "number", "group": "vehicle" },
+    { "name": "plate_number", "label": "رقم اللوحة", "label_ar": "رقم اللوحة", "type": "text", "group": "vehicle" },
+    { "name": "chassis_number", "label": "رقم الهيكل", "label_ar": "رقم الهيكل", "type": "text", "group": "vehicle" },
+    { "name": "engine_number", "label": "رقم المحرك", "label_ar": "رقم المحرك", "type": "text", "group": "vehicle" },
+    { "name": "color", "label": "اللون", "label_ar": "اللون", "type": "text", "group": "vehicle" },
+    { "name": "fuel_type", "label": "نوع الوقود", "label_ar": "نوع الوقود", "type": "select", "options_ref": "fuel_types", "group": "vehicle" },
+    { "name": "odometer", "label": "عداد الكيلومترات", "label_ar": "عداد الكيلومترات", "type": "number", "group": "vehicle" },
+
+    { "name": "sub_sector", "label": "نوع الورشة / التخصص", "label_ar": "نوع الورشة / التخصص", "type": "select", "options_ref": "sub_sectors", "group": "service" },
+    { "name": "service_type", "label": "نوع الخدمة", "label_ar": "نوع الخدمة", "type": "select", "options_ref": "service_types", "group": "service" },
+    { "name": "maintenance_package", "label": "بكج الصيانة", "label_ar": "بكج الصيانة", "type": "select", "options_ref": "maintenance_packages", "group": "service" },
+    { "name": "complaint_description", "label": "وصف شكوى العميل", "label_ar": "وصف شكوى العميل", "type": "textarea", "group": "service" },
+    { "name": "diagnosis_notes", "label": "ملاحظات الفحص", "label_ar": "ملاحظات الفحص", "type": "textarea", "group": "service" },
+    { "name": "fault_category", "label": "تصنيف العطل", "label_ar": "تصنيف العطل", "type": "select", "options_ref": "fault_categories", "group": "service" },
+    { "name": "priority", "label": "الأولوية", "label_ar": "الأولوية", "type": "select", "options": ["منخفضة", "عادية", "عالية", "طارئة"], "group": "service" },
+    { "name": "estimated_duration", "label": "المدة التقديرية (ساعات)", "label_ar": "المدة التقديرية (ساعات)", "type": "number", "group": "service" },
+    { "name": "estimated_cost", "label": "التكلفة التقديرية", "label_ar": "التكلفة التقديرية", "type": "number", "group": "service" },
+
+    { "name": "received_at", "label": "تاريخ ووقت الاستلام", "label_ar": "تاريخ ووقت الاستلام", "type": "datetime", "group": "workflow" },
+    { "name": "delivered_at", "label": "تاريخ ووقت التسليم", "label_ar": "تاريخ ووقت التسليم", "type": "datetime", "group": "workflow" },
+    { "name": "service_status", "label": "حالة أمر الخدمة", "label_ar": "حالة أمر الخدمة", "type": "select", "options": ["جديد", "قيد الفحص", "قيد الصيانة", "بانتظار قطع", "جاهز للتسليم", "مسلّم"], "group": "workflow" },
+    { "name": "assigned_technician", "label": "الفني المسؤول", "label_ar": "الفني المسؤول", "type": "text", "group": "workflow" },
+    { "name": "test_drive_done", "label": "تم إجراء تجربة قيادة", "label_ar": "تم إجراء تجربة قيادة", "type": "boolean", "group": "workflow" },
+
+    {
+      "name": "used_parts",
+      "label": "القطع المستخدمة",
+      "label_ar": "القطع المستخدمة",
+      "type": "table",
+      "group": "parts",
+      "columns": [
+        { "name": "part_name", "label": "اسم القطعة", "label_ar": "اسم القطعة", "type": "text" },
+        { "name": "part_category", "label": "فئة القطعة", "label_ar": "فئة القطعة", "type": "select", "options_ref": "part_categories" },
+        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" },
+        { "name": "unit_price", "label": "سعر الوحدة", "label_ar": "سعر الوحدة", "type": "number" },
+        { "name": "total_price", "label": "الإجمالي", "label_ar": "الإجمالي", "type": "number", "formula": "quantity * unit_price" }
+      ]
+    },
+
+    {
+      "name": "labor_items",
+      "label": "أجور اليد العاملة",
+      "label_ar": "أجور اليد العاملة",
+      "type": "table",
+      "group": "labor",
+      "columns": [
+        { "name": "task", "label": "العمل المنفذ", "label_ar": "العمل المنفذ", "type": "text" },
+        { "name": "hours", "label": "عدد الساعات", "label_ar": "عدد الساعات", "type": "number" },
+        { "name": "rate_per_hour", "label": "أجرة الساعة", "label_ar": "أجرة الساعة", "type": "number" },
+        { "name": "total_labor", "label": "الإجمالي", "label_ar": "الإجمالي", "type": "number", "formula": "hours * rate_per_hour" }
+      ]
+    },
+
+    { "name": "oil_type", "label": "نوع الزيت", "label_ar": "نوع الزيت", "type": "text", "group": "oil" },
+    { "name": "oil_viscosity", "label": "لزوجة الزيت", "label_ar": "لزوجة الزيت", "type": "text", "group": "oil" },
+    { "name": "oil_brand", "label": "ماركة الزيت", "label_ar": "ماركة الزيت", "type": "text", "group": "oil" },
+    { "name": "oil_quantity", "label": "كمية الزيت (لتر)", "label_ar": "كمية الزيت (لتر)", "type": "number", "group": "oil" },
+    { "name": "filter_changed", "label": "تم تغيير الفلتر", "label_ar": "تم تغيير الفلتر", "type": "boolean", "group": "oil" },
+
+    { "name": "battery_brand", "label": "ماركة البطارية", "label_ar": "ماركة البطارية", "type": "text", "group": "battery" },
+    { "name": "battery_capacity", "label": "سعة البطارية (Ah)", "label_ar": "سعة البطارية (Ah)", "type": "number", "group": "battery" },
+    { "name": "battery_warranty_months", "label": "ضمان البطارية (أشهر)", "label_ar": "ضمان البطارية (أشهر)", "type": "number", "group": "battery" },
+
+    { "name": "tire_brand", "label": "ماركة الإطارات", "label_ar": "ماركة الإطارات", "type": "text", "group": "tires" },
+    { "name": "tire_size", "label": "مقاس الإطارات", "label_ar": "مقاس الإطارات", "type": "text", "group": "tires" },
+    { "name": "tire_count", "label": "عدد الإطارات المستبدلة", "label_ar": "عدد الإطارات المستبدلة", "type": "number", "group": "tires" },
+
+    { "name": "ac_gas_type", "label": "نوع غاز التكييف", "label_ar": "نوع غاز التكييف", "type": "text", "group": "ac" },
+    { "name": "ac_gas_quantity", "label": "كمية الغاز", "label_ar": "كمية الغاز", "type": "number", "group": "ac" },
+
+    { "name": "customer_notes", "label": "ملاحظات العميل", "label_ar": "ملاحظات العميل", "type": "textarea", "group": "meta" },
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [
+    { "name": "part_category", "label": "فئة القطعة", "label_ar": "فئة القطعة", "type": "select", "options_ref": "part_categories" },
+    { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+    { "name": "brand", "label": "الماركة", "label_ar": "الماركة", "type": "text" },
+    { "name": "warranty_months", "label": "مدة الضمان (أشهر)", "label_ar": "مدة الضمان (أشهر)", "type": "number" },
+    { "name": "min_order_qty", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" }
+  ],
+
+  "ui": {
+    "theme": "automotive",
+    "color": "#1e88e5",
+    "icons": {
+      "customer": "car",
+      "supplier": "wrench",
+      "service_order": "tools",
+      "parts": "cog",
+      "reports": "chart-line"
+    },
+    "groups": {
+      "vehicle": "بيانات السيارة",
+      "service": "بيانات الخدمة",
+      "workflow": "سير العمل",
+      "parts": "القطع المستخدمة",
+      "labor": "أجور اليد العاملة",
+      "oil": "تفاصيل الزيت",
+      "battery": "تفاصيل البطارية",
+      "tires": "تفاصيل الإطارات",
+      "ac": "تفاصيل التكييف",
+      "meta": "ملاحظات إضافية"
+    }
+  },
+
+  "reports": {
+    "top_services": true,
+    "vehicle_history": true,
+    "top_parts": true,
+    "vehicle_types": true,
+    "revenue_by_service_type": true,
+    "revenue_by_vehicle_brand": true,
+    "labor_vs_parts_ratio": true,
+    "repeat_visits": true
+  },
+
+  "workflows": {
+    "service_order": [
+      "استلام",
+      "قيد الفحص",
+      "بانتظار موافقة العميل",
+      "قيد الصيانة",
+      "بانتظار قطع",
+      "فحص نهائي",
+      "جاهز للتسليم",
+      "مسلّم"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "oil_change": ["vehicle", "service", "oil", "workflow", "meta"],
+      "mechanical": ["vehicle", "service", "parts", "labor", "workflow", "meta"],
+      "electrical": ["vehicle", "service", "battery", "parts", "labor", "workflow", "meta"],
+      "tires_battery": ["vehicle", "tires", "battery", "workflow", "meta"],
+      "ac_service": ["vehicle", "ac", "service", "workflow", "meta"]
+    }
+  }
+}

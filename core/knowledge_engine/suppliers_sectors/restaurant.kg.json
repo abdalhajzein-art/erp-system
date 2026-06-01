@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "sector": "restaurant_suppliers",
+    "version": "1.0.0",
+    "description": "Knowledge graph for suppliers of food ingredients, beverages, packaging, kitchen equipment, cleaning supplies, and restaurant operations.",
+    "description_ar": "موسوعة قطاع موردي المطاعم: المواد الغذائية، المشروبات، مواد التغليف، معدات المطبخ، مواد التنظيف، ودعم تشغيل المطاعم."
+  },
+
+  "keywords": [
+    "restaurant suppliers",
+    "food ingredients",
+    "beverages",
+    "kitchen equipment",
+    "packaging",
+    "cleaning supplies",
+    "توريد مطاعم",
+    "مواد غذائية",
+    "مشروبات",
+    "معدات مطبخ",
+    "تغليف",
+    "تنظيف"
+  ],
+
+  "sub_sectors": [
+    { "value": "food_supplier", "label": "Food Supplier", "label_ar": "مورد مواد غذائية" },
+    { "value": "meat_supplier", "label": "Meat Supplier", "label_ar": "مورد لحوم" },
+    { "value": "vegetable_supplier", "label": "Vegetable Supplier", "label_ar": "مورد خضار" },
+    { "value": "bakery_supplier", "label": "Bakery Supplier", "label_ar": "مورد مخبوزات" },
+    { "value": "beverage_supplier", "label": "Beverage Supplier", "label_ar": "مورد مشروبات" },
+    { "value": "packaging_supplier", "label": "Packaging Supplier", "label_ar": "مورد تغليف" },
+    { "value": "kitchen_equipment", "label": "Kitchen Equipment", "label_ar": "معدات مطبخ" },
+    { "value": "cleaning_materials", "label": "Cleaning Materials", "label_ar": "مواد تنظيف" }
+  ],
+
+  "ingredient_categories": [
+    { "value": "vegetables", "label": "Vegetables", "label_ar": "خضار" },
+    { "value": "fruits", "label": "Fruits", "label_ar": "فواكه" },
+    { "value": "meat", "label": "Meat", "label_ar": "لحوم" },
+    { "value": "chicken", "label": "Chicken", "label_ar": "دجاج" },
+    { "value": "fish", "label": "Fish", "label_ar": "أسماك" },
+    { "value": "dairy", "label": "Dairy", "label_ar": "ألبان" },
+    { "value": "spices", "label": "Spices", "label_ar": "بهارات" },
+    { "value": "dry_goods", "label": "Dry Goods", "label_ar": "مواد جافة" },
+    { "value": "frozen", "label": "Frozen", "label_ar": "مجمّدات" },
+    { "value": "beverages", "label": "Beverages", "label_ar": "مشروبات" },
+    { "value": "packaging", "label": "Packaging", "label_ar": "تغليف" },
+    { "value": "cleaning", "label": "Cleaning", "label_ar": "تنظيف" }
+  ],
+
+  "units": ["كغ","غ","لتر","قطعة","علبة","رول","كرتونة"],
+
+  "fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "التخصص", "label_ar": "التخصص", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "الحالة", "label_ar": "الحالة", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+    { "name": "website", "label": "الموقع الإلكتروني", "label_ar": "الموقع الإلكتروني", "type": "text", "group": "company" },
+    { "name": "years_in_business", "label": "عدد سنوات العمل", "label_ar": "عدد سنوات العمل", "type": "number", "group": "company" },
+
+    {
+      "name": "supplied_items",
+      "label": "المواد الموردة",
+      "label_ar": "المواد الموردة",
+      "type": "table",
+      "group": "items",
+      "columns": [
+        { "name": "item_name", "label": "اسم المادة", "label_ar": "اسم المادة", "type": "text" },
+        { "name": "category", "label": "الفئة", "label_ar": "الفئة", "type": "select", "options_ref": "ingredient_categories" },
+        { "name": "unit", "label": "الوحدة", "label_ar": "الوحدة", "type": "select", "options_ref": "units" },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+        { "name": "storage_type", "label": "نوع التخزين", "label_ar": "نوع التخزين", "type": "select", "options": ["تبريد","تجميد","جاف"] }
+      ]
+    },
+
+    {
+      "name": "equipment",
+      "label": "معدات مطبخ",
+      "label_ar": "معدات مطبخ",
+      "type": "table",
+      "group": "equipment",
+      "columns": [
+        { "name": "equipment_name", "label": "اسم المعدة", "label_ar": "اسم المعدة", "type": "text" },
+        { "name": "specs", "label": "المواصفات", "label_ar": "المواصفات", "type": "textarea" },
+        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" },
+        { "name": "warranty_months", "label": "الضمان (أشهر)", "label_ar": "الضمان (أشهر)", "type": "number" }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "delivery_method", "label": "طريقة التسليم", "label_ar": "طريقة التسليم", "type": "select", "options": ["محلي","بري","جوي"], "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","دفعات"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "iso_certifications", "label": "شهادات ISO", "label_ar": "شهادات ISO", "type": "textarea", "group": "compliance" },
+    { "name": "quality_standards", "label": "معايير الجودة", "label_ar": "معايير الجودة", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"] },
+
+    { "name": "contact_person", "label": "اسم جهة الاتصال", "label_ar": "اسم جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text" },
+    { "name": "contact_phone", "label": "رقم الهاتف", "label_ar": "رقم الهاتف", "type": "text" },
+
+    { "name": "trade_license", "label": "الرخصة التجارية", "label_ar": "الرخصة التجارية", "type": "file", "group": "documents" },
+    { "name": "tax_certificate", "label": "الشهادة الضريبية", "label_ar": "الشهادة الضريبية", "type": "file", "group": "documents" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "restaurant",
+    "color": "#e53935",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "items": "boxes",
+      "equipment": "tools",
+      "logistics": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "communication": "envelope",
+      "documents": "file",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "items": "المواد الغذائية",
+      "equipment": "معدات المطبخ",
+      "logistics": "اللوجستيات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "communication": "التواصل",
+      "documents": "الوثائق",
+      "meta": "ملاحظات"
+    },
+    "order": [
+      "general",
+      "company",
+      "items",
+      "equipment",
+      "logistics",
+      "finance",
+      "compliance",
+      "communication",
+      "documents",
+      "meta"
+    ]
+  },
+
+  "reports": {
+    "top_supplied_items": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true,
+    "quality_compliance": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة المواد / المعدات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "food_supplier": ["general","company","items","logistics","finance","communication","documents","meta"],
+      "meat_supplier": ["general","company","items","logistics","finance","communication","documents","meta"],
+      "vegetable_supplier": ["general","company","items","logistics","finance","communication","documents","meta"],
+      "bakery_supplier": ["general","company","items","logistics","finance","communication","documents","meta"],
+      "beverage_supplier": ["general","company","items","logistics","finance","communication","documents","meta"],
+      "packaging_supplier": ["general","company","items","logistics","finance","communication","documents","meta"],
+      "kitchen_equipment": ["general","company","equipment","logistics","finance","communication","documents","meta"],
+      "cleaning_materials": ["general","company","items","logistics","finance","communication","documents","meta"]
+    }
+  }
+}

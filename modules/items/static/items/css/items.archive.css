@@ -1,0 +1,134 @@
+/* ============================================================
+   ARCHIVE & RECYCLE — Unified Clean UI
+   مطابق لهوية صفحة الأصناف الرئيسية
+============================================================ */
+
+/* الصفحة */
+.uie-page-items {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* العنوان */
+.uie-header .uie-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.uie-header .uie-subtitle {
+    font-size: 14px;
+    opacity: 0.75;
+    color: #ccc;
+}
+
+/* بطاقة العنصر */
+.item-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.item-type {
+    font-size: 13px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.08);
+    color: #ddd;
+}
+
+.item-card-body {
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* أزرار العنصر */
+.item-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.item-card-actions .uie-btn.small {
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+/* KPI */
+.items-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.kpi-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.kpi-label {
+    font-size: 13px;
+    opacity: 0.7;
+    color: #ccc;
+}
+
+.kpi-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 4px;
+}
+
+.kpi-foot {
+    font-size: 12px;
+    opacity: 0.6;
+    margin-top: 4px;
+}
+
+/* حالة لا يوجد عناصر */
+.empty-state {
+    text-align: center;
+    padding: 40px 0;
+    color: #aaa;
+    font-size: 15px;
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+    .item-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .items-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .item-card-actions {
+        flex-wrap: wrap;
+    }
+}

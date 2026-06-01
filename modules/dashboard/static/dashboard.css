@@ -1,0 +1,216 @@
+/* ============================================================
+   DASHBOARD SCOPE — منع أي تأثير خارج الصفحة
+============================================================ */
+
+.dashboard-page {
+    /* ROOT COLORS — UIE CALM PRO (DARK MODE) */
+    --bg: #0f1115;
+    --bg-card: #1a1d23;
+    --bg-hover: #22262e;
+    --border: #2a2e36;
+    --border-soft: rgba(255,255,255,0.06);
+    --text: #e5e7eb;
+    --text-soft: #9ca3af;
+    --accent: #3b82f6;
+    --accent-soft: rgba(59, 130, 246, 0.15);
+    --radius: 12px;
+    --shadow: 0 6px 16px rgba(0,0,0,0.45);
+
+    background: transparent;
+    padding: 20px;
+    min-height: calc(100vh - 60px);
+    color: var(--text);
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+.dashboard-page .dashboard-header {
+    margin-bottom: 20px;
+}
+
+.dashboard-page .page-title {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.dashboard-page .page-subtitle {
+    font-size: 14px;
+    color: var(--text-soft);
+}
+
+
+/* ============================================================
+   BOX STYLE
+============================================================ */
+.dashboard-page .dashboard-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+    margin-bottom: 22px;
+}
+
+.dashboard-page .dashboard-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.55);
+}
+
+/* Titles */
+.dashboard-page .box-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.dashboard-page .box-subtitle {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-bottom: 16px;
+}
+
+/* ============================================================
+   BOX LIST
+============================================================ */
+.dashboard-page .box-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dashboard-page .box-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-hover);
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-soft);
+    transition: background .25s ease, transform .25s ease;
+}
+
+.dashboard-page .box-row:hover {
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-2px);
+}
+
+.dashboard-page .box-icon {
+    font-size: 18px;
+    margin-left: 6px;
+}
+
+.dashboard-page .box-label {
+    flex: 1;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.dashboard-page .box-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 40px;
+    text-align: center;
+    transition: background .25s ease, transform .25s ease;
+}
+
+/* Pulse effect */
+.dashboard-page .box-badge.updated {
+    animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* ============================================================
+   COLLAPSE
+============================================================ */
+.dashboard-page .smart-collapse {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.dashboard-page .smart-collapse-header {
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text);
+    font-weight: 600;
+    transition: background .25s ease;
+}
+
+.dashboard-page .smart-collapse-header:hover {
+    background: var(--bg-hover);
+}
+
+.dashboard-page .smart-collapse-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-page .collapse-icon {
+    font-size: 18px;
+}
+
+.dashboard-page .smart-collapse-toggle {
+    font-size: 20px;
+    transition: transform 0.2s ease;
+}
+
+.dashboard-page .smart-collapse-header.open .smart-collapse-toggle {
+    transform: rotate(45deg);
+}
+
+.dashboard-page .smart-collapse-body {
+    display: none;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+}
+
+.dashboard-page .smart-collapse-body.open {
+    display: block;
+}
+
+/* ============================================================
+   CARD GRID
+============================================================ */
+.dashboard-page .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.dashboard-page .card {
+    background: var(--bg-hover);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 14px;
+}
+
+.dashboard-page .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+@media (max-width: 600px) {
+    .dashboard-page .card-grid {
+        grid-template-columns: 1fr;
+    }
+}

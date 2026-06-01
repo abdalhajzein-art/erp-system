@@ -1,0 +1,35 @@
+<!-- ============================================================
+     ROLE ARABIC MAP — Inject into Frontend
+============================================================ -->
+<script>
+    window.ROLE_ARABIC_MAP = {{ ROLE_ARABIC_MAP | tojson }};
+</script>
+
+<div class="uie-tabs">
+
+    <!-- ============================
+         التابات
+    ============================= -->
+    <div class="uie-tabs-header">
+        <div class="uie-tab active" data-tab="role">الدور</div>
+        <div class="uie-tab" data-tab="permissions">الصلاحيات</div>
+    </div>
+
+    <div class="uie-tabs-body">
+
+        <!-- ============================
+             تبويب الدور
+        ============================= -->
+        <div class="uie-tab-content" id="tab-role">
+            <div id="roleTabContent">جاري التحميل...</div>
+        </div>
+
+        <!-- ============================
+             تبويب الصلاحيات
+        ============================= -->
+        <div class="uie-tab-content hidden" id="tab-permissions">
+            <div id="permissionsTabContent">جاري التحميل...</div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "sector": "media",
+    "version": "1.0.0",
+    "description": "Knowledge graph for media production, publishing, broadcasting, journalism, and digital content.",
+    "description_ar": "موسوعة قطاع الإعلام: الإنتاج، النشر، البث، الصحافة، وصناعة المحتوى الرقمي."
+  },
+
+  "keywords": [
+    "media",
+    "production",
+    "broadcast",
+    "publishing",
+    "journalism",
+    "digital content",
+    "tv",
+    "radio",
+    "newspaper",
+    "magazine",
+    "film",
+    "photography",
+    "content agency",
+    "editing",
+    "filming",
+    "إعلام",
+    "إنتاج",
+    "بث",
+    "صحافة",
+    "مونتاج",
+    "قنوات",
+    "إعلانات",
+    "تسويق"
+  ],
+
+  "synonyms": [],
+
+  "sub_sectors": [
+    { "value": "tv_channel", "label": "TV Channel", "label_ar": "قناة تلفزيونية" },
+    { "value": "radio_station", "label": "Radio Station", "label_ar": "محطة إذاعية" },
+    { "value": "newspaper", "label": "Newspaper", "label_ar": "صحيفة" },
+    { "value": "magazine", "label": "Magazine", "label_ar": "مجلة" },
+    { "value": "digital_media", "label": "Digital Media", "label_ar": "إعلام رقمي" },
+    { "value": "podcast", "label": "Podcast", "label_ar": "بودكاست" },
+    { "value": "film_production", "label": "Film Production", "label_ar": "إنتاج أفلام" },
+    { "value": "photography", "label": "Photography", "label_ar": "تصوير" },
+    { "value": "content_agency", "label": "Content Agency", "label_ar": "وكالة محتوى" }
+  ],
+
+  "content_types": [
+    { "value": "article", "label": "Article", "label_ar": "مقال" },
+    { "value": "video", "label": "Video", "label_ar": "فيديو" },
+    { "value": "audio", "label": "Audio", "label_ar": "صوت" },
+    { "value": "photo", "label": "Photo", "label_ar": "صورة" },
+    { "value": "short_form", "label": "Short Form", "label_ar": "محتوى قصير" },
+    { "value": "long_form", "label": "Long Form", "label_ar": "محتوى طويل" },
+    { "value": "live_stream", "label": "Live Stream", "label_ar": "بث مباشر" }
+  ],
+
+  "fields": [
+    { "name": "project_title", "label": "عنوان المحتوى", "label_ar": "عنوان المحتوى", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "نوع الجهة الإعلامية", "label_ar": "نوع الجهة الإعلامية", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+
+    { "name": "content_type", "label": "نوع المحتوى", "label_ar": "نوع المحتوى", "type": "select", "options_ref": "content_types", "group": "content" },
+    { "name": "script", "label": "النص / السيناريو", "label_ar": "النص / السيناريو", "type": "textarea", "group": "content" },
+    { "name": "duration", "label": "المدة (دقائق)", "label_ar": "المدة (دقائق)", "type": "number", "group": "content" },
+
+    { "name": "client_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "client" },
+    { "name": "client_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "client" },
+
+    {
+      "name": "production_team",
+      "label": "فريق الإنتاج",
+      "label_ar": "فريق الإنتاج",
+      "type": "table",
+      "group": "production",
+      "columns": [
+        { "name": "name", "label": "الاسم", "label_ar": "الاسم", "type": "text" },
+        { "name": "role", "label": "الدور", "label_ar": "الدور", "type": "text" }
+      ]
+    },
+
+    { "name": "equipment", "label": "المعدات", "label_ar": "المعدات", "type": "textarea", "group": "production" },
+
+    { "name": "publish_date", "label": "تاريخ النشر", "label_ar": "تاريخ النشر", "type": "datetime", "group": "publish" },
+    { "name": "platform", "label": "المنصة", "label_ar": "المنصة", "type": "text", "group": "publish" },
+
+    { "name": "cost", "label": "التكلفة", "label_ar": "التكلفة", "type": "number", "group": "payment" },
+    { "name": "paid", "label": "المدفوع", "label_ar": "المدفوع", "type": "number", "group": "payment" },
+
+    {
+      "name": "remaining",
+      "label": "المتبقي",
+      "label_ar": "المتبقي",
+      "type": "number",
+      "formula": "cost - paid",
+      "group": "payment"
+    },
+
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+  ],
+
+  "supplier_fields": [],
+
+  "ui": {
+    "theme": "media",
+    "color": "#8e24aa",
+    "icons": {
+      "general": "star",
+      "client": "user",
+      "content": "film",
+      "production": "video",
+      "publish": "calendar-star",
+      "payment": "credit-card",
+      "meta": "note-sticky"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "content": "المحتوى",
+      "client": "بيانات العميل",
+      "production": "الإنتاج",
+      "publish": "النشر",
+      "payment": "الدفع",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "top_content_types": true,
+    "production_costs": true,
+    "client_activity": true,
+    "publishing_schedule": true
+  },
+
+  "workflows": {
+    "media_flow": [
+      "استلام الطلب",
+      "كتابة المحتوى",
+      "الإنتاج",
+      "المونتاج",
+      "النشر",
+      "الإغلاق"
+    ]
+  },
+
+  "rules": {}
+}

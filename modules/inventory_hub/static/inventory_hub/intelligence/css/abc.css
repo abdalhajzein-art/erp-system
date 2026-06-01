@@ -1,0 +1,264 @@
+#abc-dashboard {
+    direction: rtl;
+    font-family: "Tajawal", sans-serif;
+    color: #f2f2f2;
+}
+
+/* LOAD BUTTON */
+#abc-load {
+    width: 100%;
+    padding: 10px 0;
+    background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+    border: 1px solid #444;
+    border-radius: 12px;
+    color: #eaeaea;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    margin-bottom: 12px;
+}
+
+#abc-load:hover {
+    background: linear-gradient(135deg, #4a4a4a, #333);
+    border-color: #666;
+    color: #fff;
+}
+
+#abc-load:active {
+    transform: scale(0.97);
+    background: linear-gradient(135deg, #222, #1a1a1a);
+}
+
+/* KPI ROW */
+.abc-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.abc-kpi-card {
+    background: #1f1f1f;
+    border-radius: 14px;
+    padding: 10px 12px;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: 0.25s ease;
+}
+
+.abc-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: #555;
+}
+
+.kpi-label {
+    font-size: 12px;
+    color: #b5b5b5;
+}
+
+.kpi-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.kpi-sub {
+    font-size: 11px;
+    color: #c5c5c5;
+}
+
+/* KPI COLORS */
+.kpi-a {
+    border-color: #6A8EAE;
+}
+.kpi-b {
+    border-color: #88C0A8;
+}
+.kpi-c {
+    border-color: #E0A96D;
+}
+.kpi-total {
+    border-color: #7B6F9E;
+}
+
+/* INSIGHTS */
+.abc-insights-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.insight-card {
+    background: #1b1b1b;
+    border-radius: 14px;
+    border: 1px solid #333;
+    padding: 10px 12px;
+}
+
+.insight-title {
+    font-size: 13px;
+    color: #e0e0e0;
+    margin-bottom: 6px;
+}
+
+.insight-body {
+    font-size: 12px;
+    color: #c0c0c0;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+.abc-nav {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 8px 0;
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 999px;
+    color: #b5b5b5;
+    font-size: 13px;
+}
+
+.nav-btn.active {
+    background: #222;
+    color: #fff;
+    border-color: #555;
+}
+
+/* CARDS */
+.card {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+}
+
+/* MINI TABLE */
+.table-preview-wrapper {
+    overflow-x: auto;
+}
+
+.abc-mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.abc-mini-table th,
+.abc-mini-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #2a2a2a;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* FULL TABLE */
+.full-table-wrapper {
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+#abc-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+/* Sticky Header */
+#abc-table thead th {
+    background: #222;
+    color: #fff;
+    padding: 12px 10px;
+    border-bottom: 1px solid #333;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+}
+
+/* Table Cells */
+#abc-table td {
+    padding: 10px;
+    border-bottom: 1px solid #2a2a2a;
+    white-space: nowrap;
+    color: #b5b5b5;
+    text-align: center;
+}
+
+#abc-table td:first-child {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Force Table Layout */
+#abc-table,
+#abc-table thead,
+#abc-table tbody,
+#abc-table tr,
+#abc-table th,
+#abc-table td {
+    display: revert !important;
+}
+
+/* Column Widths */
+#abc-table th:nth-child(1),
+#abc-table td:nth-child(1) {
+    width: 120px;
+}
+
+#abc-table th:nth-child(2),
+#abc-table td:nth-child(2) {
+    width: 200px;
+}
+
+#abc-table th:nth-child(3),
+#abc-table td:nth-child(3),
+#abc-table th:nth-child(4),
+#abc-table td:nth-child(4),
+#abc-table th:nth-child(5),
+#abc-table td:nth-child(5),
+#abc-table th:nth-child(6),
+#abc-table td:nth-child(6) {
+    width: 120px;
+}
+
+#abc-table th:nth-child(7),
+#abc-table td:nth-child(7) {
+    width: 80px;
+}
+
+#abc-table th:nth-child(8),
+#abc-table td:nth-child(8) {
+    width: 120px;
+}
+
+/* Row coloring by class */
+.abc-row-A td {
+    background: #1f2733;
+}
+.abc-row-B td {
+    background: #1f2b26;
+}
+.abc-row-C td {
+    background: #2b241c;
+}
+
+.hidden {
+    display: none !important;
+}

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "sector": "water_filters_suppliers",
+    "version": "2.0.0",
+    "description": "Balanced supplier KG for water filtration components: cartridges, membranes, pumps, tanks, fittings, logistics, pricing, and wholesale operations.",
+    "description_ar": "موسوعة متوازنة لموردي قطاع فلاتر المياه: الشمعات، الممبرين، المضخات، الخزانات، الوصلات، اللوجستيات، التسعير، والتوريد بالجملة."
+  },
+
+  "keywords": [
+    "توريد فلاتر", "مورد فلاتر", "مورد RO", "شمعات جملة",
+    "مضخات فلاتر", "خزانات فلاتر", "ممبرين RO", "UV",
+    "قطع غيار فلاتر", "توريد قطع", "مخزون فلاتر", "سعر جملة"
+  ],
+
+  "sub_sectors": [
+    { "value": "cartridges", "label": "Cartridge Supply and Wholesale", "label_ar": "توريد الشمعات بالجملة" },
+    { "value": "membranes", "label": "RO Membrane Supply and Distribution", "label_ar": "توريد أغشية RO وتوزيعها" },
+    { "value": "pumps", "label": "Pump Supply and Spare Parts", "label_ar": "توريد مضخات وقطع غيار" },
+    { "value": "tanks", "label": "Tank Supply and Accessories", "label_ar": "توريد خزانات وإكسسوارات" },
+    { "value": "fittings", "label": "Fittings and Connectors Supply", "label_ar": "توريد الوصلات والمحابس" },
+    { "value": "commercial_ro", "label": "Commercial RO Components", "label_ar": "مكونات RO التجارية" }
+  ],
+
+  "product_categories": [
+    { "value": "pp_cartridge", "label": "PP Cartridge", "label_ar": "شمعة PP" },
+    { "value": "carbon_block", "label": "Carbon Block Cartridge", "label_ar": "شمعة كربون" },
+    { "value": "inline_filter", "label": "Inline Filter", "label_ar": "فلتر إنلاين" },
+    { "value": "ro_membrane", "label": "RO Membrane", "label_ar": "غشاء RO" },
+    { "value": "booster_pump", "label": "Booster Pump", "label_ar": "مضخة RO" },
+    { "value": "pressure_tank", "label": "Pressure Tank", "label_ar": "خزان ضغط" },
+    { "value": "uv_lamp", "label": "UV Lamp", "label_ar": "لمبة UV" },
+    { "value": "fitting", "label": "Fitting / Connector", "label_ar": "وصلة / محبس" }
+  ],
+
+  "supplier_fields": [
+    { "name": "supplier_name", "label": "اسم المورد", "label_ar": "اسم المورد", "type": "text", "group": "general" },
+    { "name": "supplier_code", "label": "كود المورد", "label_ar": "كود المورد", "type": "text", "group": "general" },
+    { "name": "sub_sector", "label": "تخصص التوريد", "label_ar": "تخصص التوريد", "type": "select", "options_ref": "sub_sectors", "group": "general" },
+    { "name": "active_status", "label": "حالة المورد", "label_ar": "حالة المورد", "type": "select", "options": ["فعال","متوقف"], "group": "general" },
+
+    { "name": "legal_name", "label": "الاسم القانوني", "label_ar": "الاسم القانوني", "type": "text", "group": "company" },
+    { "name": "registration_number", "label": "رقم السجل التجاري", "label_ar": "رقم السجل التجاري", "type": "text", "group": "company" },
+    { "name": "tax_number", "label": "الرقم الضريبي", "label_ar": "الرقم الضريبي", "type": "text", "group": "company" },
+    { "name": "country", "label": "الدولة", "label_ar": "الدولة", "type": "text", "group": "company" },
+    { "name": "city", "label": "المدينة", "label_ar": "المدينة", "type": "text", "group": "company" },
+    { "name": "address", "label": "العنوان", "label_ar": "العنوان", "type": "textarea", "group": "company" },
+
+    {
+      "name": "supplied_products",
+      "label": "المنتجات الموردة",
+      "label_ar": "المنتجات الموردة",
+      "type": "table",
+      "group": "products",
+      "columns": [
+        { "name": "product_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text" },
+        { "name": "category", "label": "فئة المنتج", "label_ar": "فئة المنتج", "type": "select", "options_ref": "product_categories" },
+        { "name": "brand", "label": "الماركة", "label_ar": "الماركة", "type": "text" },
+        { "name": "origin_country", "label": "بلد المنشأ", "label_ar": "بلد المنشأ", "type": "text" },
+        { "name": "moq", "label": "الحد الأدنى للطلب", "label_ar": "الحد الأدنى للطلب", "type": "number" },
+        { "name": "price", "label": "سعر الجملة", "label_ar": "سعر الجملة", "type": "number" },
+        { "name": "warranty_months", "label": "الضمان (أشهر)", "label_ar": "الضمان (أشهر)", "type": "number" }
+      ]
+    },
+
+    { "name": "lead_time_days", "label": "مدة التوريد (أيام)", "label_ar": "مدة التوريد (أيام)", "type": "number", "group": "logistics" },
+    { "name": "warehouse_locations", "label": "مواقع المستودعات", "label_ar": "مواقع المستودعات", "type": "textarea", "group": "logistics" },
+
+    { "name": "payment_terms", "label": "شروط الدفع", "label_ar": "شروط الدفع", "type": "select", "options": ["نقدي","تحويل بنكي","شيكات","دفعة مقدمة"], "group": "finance" },
+    { "name": "credit_limit", "label": "حد الائتمان", "label_ar": "حد الائتمان", "type": "number", "group": "finance" },
+    { "name": "currency", "label": "العملة", "label_ar": "العملة", "type": "select", "options": ["USD","EUR","AED","SAR","TRY"] },
+
+    { "name": "quality_standards", "label": "معايير الجودة", "label_ar": "معايير الجودة", "type": "textarea", "group": "compliance" },
+    { "name": "risk_level", "label": "مستوى المخاطر", "label_ar": "مستوى المخاطر", "type": "select", "options": ["منخفض","متوسط","مرتفع"], "group": "compliance" },
+
+    { "name": "on_time_delivery_rate", "label": "نسبة الالتزام بالتوريد", "label_ar": "نسبة الالتزام بالتوريد", "type": "number", "group": "performance" },
+    { "name": "reliability_score", "label": "درجة الاعتمادية", "label_ar": "درجة الاعتمادية", "type": "number", "group": "performance" },
+
+    { "name": "contact_person", "label": "جهة الاتصال", "label_ar": "جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_phone", "label": "هاتف جهة الاتصال", "label_ar": "هاتف جهة الاتصال", "type": "text", "group": "communication" },
+    { "name": "contact_email", "label": "البريد الإلكتروني", "label_ar": "البريد الإلكتروني", "type": "text", "group": "communication" },
+
+    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+  ],
+
+  "ui": {
+    "theme": "water",
+    "color": "#2196f3",
+    "icons": {
+      "general": "user",
+      "company": "building",
+      "products": "boxes",
+      "logistics": "truck",
+      "finance": "credit-card",
+      "compliance": "shield",
+      "performance": "chart-line",
+      "communication": "envelope",
+      "meta": "note"
+    },
+    "groups": {
+      "general": "بيانات عامة",
+      "company": "بيانات الشركة",
+      "products": "المنتجات الموردة",
+      "logistics": "اللوجستيات",
+      "finance": "المالية",
+      "compliance": "الامتثال والجودة",
+      "performance": "الأداء",
+      "communication": "التواصل",
+      "meta": "ملاحظات"
+    }
+  },
+
+  "reports": {
+    "top_supplied_products": true,
+    "supplier_performance": true,
+    "delivery_times": true,
+    "pricing_analysis": true,
+    "supply_frequency": true
+  },
+
+  "workflows": {
+    "supplier_onboarding": [
+      "تسجيل المورد",
+      "مراجعة الوثائق",
+      "اعتماد المورد",
+      "إضافة المنتجات",
+      "جاهز للتعامل"
+    ]
+  },
+
+  "rules": {
+    "show_groups_by_sub_sector": {
+      "cartridges": ["general","company","products","logistics","finance","performance","communication","meta"],
+      "membranes": ["general","company","products","logistics","finance","performance","communication","meta"],
+      "pumps": ["general","company","products","logistics","finance","performance","communication","meta"],
+      "tanks": ["general","company","products","logistics","finance","performance","communication","meta"],
+      "fittings": ["general","company","products","logistics","finance","performance","communication","meta"],
+      "commercial_ro": ["general","company","products","logistics","finance","performance","communication","meta"]
+    }
+  }
+}

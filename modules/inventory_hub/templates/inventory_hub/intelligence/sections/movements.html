@@ -1,0 +1,180 @@
+<div id="movements-modal-content">
+
+    <!-- ============================
+         FILTERS
+    ============================= -->
+    <div class="uie-form-grid">
+
+        <!-- Warehouse -->
+        <div class="uie-form-group">
+            <label>المستودع</label>
+            <select id="mov-warehouse" class="uie-input"></select>
+        </div>
+
+        <!-- Smart Search -->
+        <div class="uie-form-group" style="position: relative;">
+            <label>الصنف</label>
+            <input type="text" id="mov-item-search" class="uie-input" placeholder="ابحث عن صنف...">
+            <div id="mov-item-results" class="smart-results hidden"></div>
+        </div>
+
+        <!-- Date From -->
+        <div class="uie-form-group">
+            <label>من تاريخ</label>
+            <input type="date" id="mov-date-from" class="uie-input">
+        </div>
+
+        <!-- Date To -->
+        <div class="uie-form-group">
+            <label>إلى تاريخ</label>
+            <input type="date" id="mov-date-to" class="uie-input">
+        </div>
+
+        <!-- Movement Type -->
+        <div class="uie-form-group">
+            <label>نوع الحركة</label>
+            <select id="mov-type" class="uie-input">
+                <option value="">الكل</option>
+
+                <!-- الإدخال -->
+                <option value="IN">إدخال</option>
+                <option value="TR_IN">تحويل (دخول)</option>
+                <option value="CC_IN">جرد (زيادة)</option>
+                <option value="ADJ_IN">تعديل (زيادة)</option>
+                <option value="CORR_IN">تصحيح (زيادة)</option>
+                <option value="REV_OUT">عكس إخراج</option>
+
+                <!-- الإخراج -->
+                <option value="OUT">إخراج</option>
+                <option value="TR_OUT">تحويل (خروج)</option>
+                <option value="CC_OUT">جرد (نقص)</option>
+                <option value="ADJ_OUT">تعديل (نقص)</option>
+                <option value="CORR_OUT">تصحيح (نقص)</option>
+                <option value="REV_IN">عكس إدخال</option>
+
+                <!-- الحجز -->
+                <option value="RSV">حجز</option>
+                <option value="REV_URS">عكس فك حجز</option>
+
+                <!-- فك الحجز -->
+                <option value="URS">فك حجز</option>
+                <option value="REV_RSV">عكس حجز</option>
+
+                <!-- التسليم -->
+                <option value="COM">تسليم محجوز</option>
+                <option value="REV_COM">عكس تسليم</option>
+
+                <!-- عكس التحويل -->
+                <option value="REV_TR_IN">عكس تحويل (دخول)</option>
+                <option value="REV_TR_OUT">عكس تحويل (خروج)</option>
+
+                <!-- عكس الجرد -->
+                <option value="REV_CC_IN">عكس جرد (زيادة)</option>
+                <option value="REV_CC_OUT">عكس جرد (نقص)</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- ============================
+         RUN BUTTON
+    ============================= -->
+    <div class="uie-form-group" style="margin-top: 12px;">
+        <button id="mov-run" class="uie-btn primary" style="width: 100%;">
+            عرض الحركات
+        </button>
+    </div>
+
+    <!-- ============================
+         RESULTS SECTION
+    ============================= -->
+    <div id="mov-results" class="hidden" style="margin-top: 20px;">
+
+        <!-- KPIs -->
+        <div class="uie-kpi-grid">
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي الإدخالات</div>
+                <div class="uie-kpi-value" id="mov-total-in">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">إجمالي الإخراجات</div>
+                <div class="uie-kpi-value" id="mov-total-out">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">صافي الحركة</div>
+                <div class="uie-kpi-value" id="mov-net">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">عدد الحركات</div>
+                <div class="uie-kpi-value" id="mov-count">0</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">آخر حركة</div>
+                <div class="uie-kpi-value" id="mov-last">-</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">نوع الحركة المسيطر</div>
+                <div class="uie-kpi-value" id="mov-dominant-type">-</div>
+            </div>
+
+            <div class="uie-kpi">
+                <div class="uie-kpi-label">مستوى النشاط</div>
+                <div class="uie-kpi-value" id="mov-activity-level">-</div>
+            </div>
+
+        </div>
+
+        <!-- INTELLIGENCE INSIGHTS -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">تحليل ذكي لحركة الصنف</h3>
+            <div class="uie-intel-grid">
+                <div class="uie-intel-block">
+                    <div class="uie-intel-title">نمط الحركة</div>
+                    <div class="uie-intel-text" id="mov-insight-activity">
+                        سيتم تحليل نمط الحركة بعد تحميل البيانات...
+                    </div>
+                </div>
+                <div class="uie-intel-block">
+                    <div class="uie-intel-title">ملاحظات غير اعتيادية</div>
+                    <div class="uie-intel-text" id="mov-insight-anomalies">
+                        سيتم رصد أي حركات غير طبيعية أو غير منطقية...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">الخط الزمني للحركات</h3>
+            <div id="mov-timeline" class="timeline"></div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="uie-card" style="margin-top: 20px;">
+            <h3 class="uie-card-title">جدول الحركات</h3>
+            <div class="table-wrapper">
+                <table id="mov-table">
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>النوع</th>
+                            <th>الكمية</th>
+                            <th>المستودع</th>
+                            <th>المستخدم</th>
+                            <th>المرجع</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mov-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>
