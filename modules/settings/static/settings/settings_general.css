@@ -1,55 +1,94 @@
-/* GENERAL — System Settings (Typography Polished) */
+/* ========================================================
+   🛠️ SYSTEM GENERAL SETTINGS — SCOPED & PROTECTED
+   Isolated from Global CSS Overrides & Theme Collision
+   ======================================================== */
 
-.card-content {
+/* الغلاف الأبوي الفريد لمنع أي تضارب بصري بالسيستم */
+.general-settings-wrapper {
+    display: block;
+    width: 100%;
+}
+
+/* تخصيص محتوى الكارد داخل صفحة الإعدادات العامة حصراً */
+.general-settings-wrapper .card-content {
     padding: 30px 28px;
 }
 
-.card-title {
+.general-settings-wrapper .card-title {
     font-size: 19px;
     font-weight: 700;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     letter-spacing: 0.2px;
     color: var(--text);
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 12px;
 }
 
-/* Info Box */
-.settings-info-box {
+/* صندوق التوصيات الذكية والمتحركة حسب الـ DNA */
+.general-settings-wrapper .settings-info-box {
     background: var(--bg-soft);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 20px 24px;
-    margin-bottom: 26px;
+    margin-bottom: 28px;
     line-height: 1.95;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.15);
 }
 
-.settings-info-box strong {
+/* لمسة شريط التوجيه الأيمن الراقية */
+.general-settings-wrapper .settings-info-box::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent);
+}
+
+.general-settings-wrapper .settings-info-box strong {
     font-size: 15.8px;
     font-weight: 700;
     color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
 }
 
-.settings-info-box li {
-    font-size: 14.6px;
+.general-settings-wrapper .settings-info-box ul {
+    margin: 0;
+    padding-right: 20px;
+    list-style-type: disc;
+}
+
+.general-settings-wrapper .settings-info-box li {
+    font-size: 14.2px;
     color: var(--text-soft);
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 }
 
-/* Form */
-.form-group {
+.general-settings-wrapper .settings-info-box li::marker {
+    color: var(--accent);
+}
+
+/* هيكلة عناصر الاستمارة الذكية */
+.general-settings-wrapper .form-group {
     margin-bottom: 24px;
 }
 
-.form-group label {
+.general-settings-wrapper .form-group label {
     font-size: 14.8px;
     font-weight: 600;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
     display: block;
     color: var(--text);
     letter-spacing: 0.1px;
 }
 
-.form-group input,
-.form-group select {
+.general-settings-wrapper .form-group input,
+.general-settings-wrapper .form-group select {
+    width: 100%;
     padding: 13px 15px;
     border-radius: 8px;
     border: 1px solid var(--border);
@@ -57,20 +96,46 @@
     color: var(--text);
     font-size: 14.6px;
     line-height: 1.6;
-    transition: 0.2s ease;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.form-group input:focus,
-.form-group select:focus {
+.general-settings-wrapper .form-group input:focus,
+.general-settings-wrapper .form-group select:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent-soft);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* Save Button */
-.settings-save-btn {
+/* زر الحفظ التفاعلي مع حالات التحميل وسيرفر الـ API */
+.general-settings-wrapper .settings-save-btn {
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     font-size: 15.4px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.3px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px var(--accent-soft);
+}
+
+.general-settings-wrapper .settings-save-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px var(--accent-soft);
+}
+
+.general-settings-wrapper .settings-save-btn:active {
+    transform: translateY(0);
+}
+
+.general-settings-wrapper .settings-save-btn:disabled {
+    background: #444 !important;
+    color: #888 !important;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
 }

@@ -1,44 +1,111 @@
-/* INDEX — Settings Dashboard */
+/* ========================================================
+   ⚙️ SETTINGS DASHBOARD GRID — PREMIUM MODERN UI
+   ======================================================== */
 
 .settings-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 16px;
-    margin-top: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 22px;
 }
 
 .settings-item {
-    padding: 22px;
+    /* جعل الـ anchor يعمل كبطاقة block */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
     border-radius: 12px;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    transition: 0.25s ease;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    text-decoration: none;
+    text-decoration: none; /* إزالة خط الرابط الافتراضي */
     color: var(--text);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                border-color 0.3s ease, 
+                background 0.3s ease, 
+                box-shadow 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
+/* تأثير التمرير الفاخر (Hover FX) */
 .settings-item:hover {
-    background: var(--bg-soft);
+    background: linear-gradient(145deg, var(--bg-card), var(--bg-soft));
     border-color: var(--accent);
-    transform: translateY(-3px);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 
+                0 0 0 1px var(--accent-soft);
 }
 
+/* حركة ذكية خفية للخلفية عند الـ Hover */
+.settings-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.25s ease;
+    transform-origin: bottom;
+}
+
+.settings-item:hover::before {
+    transform: scaleY(1);
+}
+
+/* الأيقونات التفاعلية */
 .settings-icon {
-    font-size: 30px;
-    opacity: 0.95;
+    font-size: 32px;
+    background: var(--bg-soft);
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, background 0.3s ease;
 }
 
+.settings-item:hover .settings-icon {
+    transform: scale(1.08) rotate(3deg);
+    background: var(--bg-card);
+    border-color: var(--accent-soft);
+}
+
+/* النصوص والعناوين */
 .settings-title {
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 16.5px;
+    font-weight: 700;
     color: var(--text);
+    margin-top: 4px;
+    transition: color 0.2s ease;
+}
+
+.settings-item:hover .settings-title {
+    color: #fff; /* إبراز العنوان بلون ناصع عند التفاعل */
 }
 
 .settings-desc {
     font-size: 13px;
     color: var(--text-soft);
     line-height: 1.7;
+    margin: 0;
+}
+
+/* ========================================================
+   RESPONSIVE OVERRIDES
+   ======================================================== */
+@media (max-width: 576px) {
+    .settings-grid {
+        grid-template-columns: 1fr; /* رصف البطاقات رأسيًا في الشاشات الصغيرة */
+        gap: 16px;
+    }
+    
+    .settings-item {
+        padding: 20px;
+    }
 }

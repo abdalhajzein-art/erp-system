@@ -1,7 +1,6 @@
 from flask import Blueprint, request, jsonify
 from rbac.middleware.access_control import permission_required
 
-
 from modules.settings.services.services import (
     get_settings,
     set_settings,
@@ -33,9 +32,18 @@ def api_get_section(section):
             "timezone": "Asia/Damascus",
         },
         "company": {
-            "company_name": "",
-            "company_address": "",
-            "company_phone": "",
+            "legal_name": "",
+            "display_name": "",
+            "tax_id": "",
+            "business_description": "",
+            "entity_type": "company",
+            "country": "",
+            "currency": "",
+            "business_model": "",
+            "business_path": "",
+            "has_inventory": "no",
+            "needs_crm": "no",
+            "needs_pos": "no"
         },
         "security": {
             "password_min_length": "8",
@@ -57,127 +65,49 @@ def api_get_section(section):
 
 
 # ============================================================
-#   3) تحديث إعدادات قسم معيّن
+#   3) تحديث إعدادات قسم معيّن (محصن هندسياً بفلترة صارمة للبيانات)
 # ============================================================
 @bp.put("/<section>")
 @permission_required("SETTINGS_EDIT")
 def api_update_section(section):
-    data = request.get_json() or {}
+    raw_data = request.get_json() or {}
 
     valid_sections = ["general", "company", "security", "notifications"]
     if section not in valid_sections:
         return jsonify({"ok": False, "error": "invalid_section"}), 400
 
-    set_settings(data)
+    # 🛡️ نظام الفلترة والأمان الاستراتيجي للباك إند (Data Whitelisting)
+    # نحدد بدقة ما يحق للمستخدم تعديله حراً، وما يُمنع تعديله لمنع كسر الجداول وقواعد البيانات
+    filtered_data = {}
+
+    if section == "company":
+        # الحقول المسموح بتعديلها حراً دون المساس بالـ DNA والهيكلية التحتية
+        allowed_keys = ["legal_name", "display_name", "tax_id", "business_description"]
+        for key in allowed_keys:
+            if key in raw_data:
+                filtered_data[key] = raw_data[key]
+                
+        # إذا كانت الداتا المفلترة فارغة تماماً، نتجنب الحفظ الأعمى
+        if not filtered_data:
+            return jsonify({"ok": True, "message": "no_updatable_fields_provided"})
+    else:
+        # باقي الأقسام مثل الحماية والإشعارات نتركها تعمل كالمعتاد لعدم ارتباطها بالـ DNA المعماري للشركة
+        filtered_data = raw_data
+
+    # تمرير البيانات الآمنة والمفلترة فقط لقاعدة البيانات
+    set_settings(filtered_data)
     return jsonify({"ok": True})
-    
+
+
 # ============================================================
-#   AI Business Description Assistant — النسخة المحترفة
+#   4) مسار الذكاء الاصطناعي (تم قفله وتأمينه لحماية ميثاق الـ DNA الحلي)
 # ============================================================
 @bp.post("/ai/chat")
 @permission_required("settings.edit")
 def ai_chat():
-    data = request.get_json() or {}
-    message = data.get("message", "").strip()
-    mode = (data.get("mode") or "initial").strip()
-    original_description = (data.get("original_description") or "").strip()
-
-    if not message and mode == "initial":
-        return jsonify({
-            "ok": False,
-            "reply": "يرجى كتابة وصف لنشاط الشركة.",
-            "final_description": None,
-            "next_mode": "initial"
-        })
-
-    from core.llm.engine import run_llm
-    from core.knowledge_engine.loader import load_kg_lite
-
-    kg_data = load_kg_lite()
-
-    # --------------------------------------------------------
-    # 1) المرحلة الأولى — فهم النشاط
-    # --------------------------------------------------------
-    if mode == "initial":
-        prompt = f"""
-أنت مساعد ذكاء اصطناعي داخل نظام ERP/CRM.
-
-مهمتك:
-- فهم نشاط الشركة فقط.
-- عدم اختراع أي نشاط أو خدمة أو قطاع غير موجود في كلام المستخدم.
-- عدم استخدام أي sub_sector غير موجود في بيانات الـ KG.
-- إذا كان كلام المستخدم عاماً مثل: "مجال X" أو "تجارة X" أو "صناعة X" أو "زراعة X"، فهذا قطاع وليس نشاطاً.
-- في هذه الحالة يجب طرح سؤال واحد قصير جداً لتحديد طبيعة النشاط (بيع، شراء، تصنيع، تأجير، صيانة، استيراد، تصدير…).
-- السؤال يجب أن يكون بكلمتين أو ثلاث فقط، بدون شرح، بدون مقدمات، بدون إعادة صياغة كلام المستخدم.
-- إذا كان النشاط واضحاً ومحدداً، اكتب الوصف الرسمي مباشرة.
-- ممنوع الترحيب، ممنوع الشرح، ممنوع الجمل الطويلة.
-- ممنوع إضافة أي معلومة غير موجودة في كلام المستخدم.
-- الوصف الرسمي يجب أن يكون جملة واحدة أو جملتين فقط.
-
-بيانات الـ KG:
-{kg_data}
-
-رسالة المستخدم:
-{message}
-"""
-
-        ai_reply = run_llm(prompt, kg_data)
-
-        return jsonify({
-            "ok": True,
-            "reply": ai_reply,
-            "final_description": None,
-            "next_mode": "final",
-            "original_description": message
-        })
-
-    # --------------------------------------------------------
-    # 2) المرحلة الثانية — كتابة الوصف النهائي
-    # --------------------------------------------------------
-    if mode == "final":
-        if not original_description:
-            original_description = message
-
-        clarification = message
-
-        prompt = f"""
-أنت مساعد ذكاء اصطناعي داخل نظام ERP/CRM.
-
-مهمتك:
-- كتابة وصف رسمي مختصر جداً لنشاط الشركة.
-- الوصف يجب أن يعتمد فقط على:
-  1) الوصف الأول من المستخدم
-  2) التوضيح الإضافي من المستخدم
-- ممنوع اختراع أي نشاط أو خدمة غير مذكورة.
-- ممنوع إضافة أي sub_sector غير موجود في الـ KG.
-- ممنوع طرح أسئلة.
-- ممنوع الترحيب.
-- ممنوع الشرح.
-- الوصف يجب أن يكون جملة واحدة أو جملتين فقط.
-
-الوصف الأول:
-{original_description}
-
-التوضيح:
-{clarification}
-
-بيانات الـ KG:
-{kg_data}
-
-اكتب الوصف الآن فقط.
-"""
-
-        ai_reply = run_llm(prompt, kg_data)
-
-        return jsonify({
-            "ok": True,
-            "reply": ai_reply.strip(),
-            "final_description": ai_reply.strip(),
-            "next_mode": "done"
-        })
-
     return jsonify({
         "ok": False,
-        "error": "invalid_mode",
-        "next_mode": "initial"
-    }), 400
+        "reply": "عذراً، ميزة محاكاة الـ DNA عبر المساعد الصوتي مقفلة حالياً لضمان استقرار البنية التحتية للمنشأة.",
+        "final_description": None,
+        "next_mode": "done"
+    }), 403

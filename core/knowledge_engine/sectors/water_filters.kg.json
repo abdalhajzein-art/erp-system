@@ -1,41 +1,52 @@
 {
   "meta": {
     "sector": "water_filters",
-    "version": "3.1.0",
-    "description": "Unified KG for water filtration businesses: RO systems, cartridges, pumps, tanks, diagnostics, maintenance, repairs, spare parts, sales, logistics, installation.",
-    "description_ar": "موسوعة موحّدة لقطاع فلاتر المياه: أنظمة RO، الشمعات، المضخات، الخزانات، التشخيص، الصيانة، الإصلاحات، قطع الغيار، المبيعات، اللوجستيات، التركيب."
+    "version": "4.0.0",
+    "description": "Scientific KG for water purification systems: RO membranes, filtration stages, pumps, tanks, TDS diagnostics, cartridges, and water treatment.",
+    "description_ar": "موسوعة علمية لقطاع معالجة المياه: الممبرين، مراحل الفلترة، المضخات، الخزانات، فحص TDS، الشمعات، وأنظمة معالجة المياه."
   },
 
   "keywords": [
-    "فلتر", "فلاتر", "مياه", "تنقية", "RO", "شمعات",
-    "مضخة", "خزان", "TDS", "صيانة", "فحص", "تشخيص",
-    "تبديل", "قطع غيار", "زيارة منزلية", "جودة المياه",
-    "ضغط", "تسريب", "ممبرين", "UV", "تعقيم",
-    "فلاتر تجارية", "فلاتر منزلية", "RO تجاري", "RO منزلي",
-    "بيع فلاتر", "بيع شمعات", "بيع مضخات", "تركيب فلاتر",
-    "توصيل", "شحن", "لوجستيات", "خدمة منزلية"
+    "فلتر",
+    "فلاتر",
+    "مياه",
+    "تنقية",
+    "RO",
+    "ممبرين",
+    "Membrane",
+    "TDS",
+    "شمعات",
+    "Cartridges",
+    "مضخة RO",
+    "خزان RO",
+    "محطة RO",
+    "معالجة مياه",
+    "Water Treatment",
+    "Softener",
+    "UV Sterilizer",
+    "Inline Filter"
   ],
 
   "sub_sectors": [
-    { "value": "home_filters", "label": "Home Water Filter Maintenance and Diagnostics", "label_ar": "صيانة وتشخيص الفلاتر المنزلية" },
-    { "value": "commercial_filters", "label": "Commercial Water Filter Maintenance and Repairs", "label_ar": "صيانة وإصلاح الفلاتر التجارية" },
-    { "value": "ro_systems", "label": "RO Systems Diagnostics, Service and Membrane Replacement", "label_ar": "تشخيص وصيانة أنظمة RO وتبديل الممبرين" },
-    { "value": "maintenance", "label": "Filter Maintenance, Cartridge Replacement and Leakage Checks", "label_ar": "صيانة الفلتر وتبديل الشمعات وفحص التسريب" },
-    { "value": "spare_parts", "label": "Filter Spare Parts, Pumps, Tanks and Repair Services", "label_ar": "قطع غيار الفلاتر والمضخات والخزانات وخدمات الإصلاح" },
-    { "value": "water_quality", "label": "Water Quality Testing and Diagnostics", "label_ar": "اختبارات جودة المياه والتشخيص" },
-    { "value": "installation", "label": "Filter Installation and System Setup", "label_ar": "تركيب الفلاتر وتجهيز الأنظمة" },
-    { "value": "sales", "label": "Filter Sales and Spare Parts", "label_ar": "بيع الفلاتر وقطع الغيار" },
-    { "value": "logistics", "label": "Delivery and Field Operations", "label_ar": "التوصيل والعمليات الميدانية" }
+    { "value": "filtration", "label": "Filtration Systems", "label_ar": "أنظمة الفلترة" },
+    { "value": "ro_systems", "label": "RO Systems", "label_ar": "أنظمة RO" },
+    { "value": "commercial_ro", "label": "Commercial RO Plants", "label_ar": "محطات RO التجارية" },
+    { "value": "softeners", "label": "Water Softeners", "label_ar": "أنظمة تليين المياه" },
+    { "value": "uv_systems", "label": "UV Sterilization Systems", "label_ar": "أنظمة تعقيم UV" }
   ],
 
   "filter_types": [
-    { "value": "ro_5_stage", "label": "RO 5 Stage System", "label_ar": "نظام RO خمس مراحل" },
-    { "value": "ro_6_stage", "label": "RO 6 Stage System", "label_ar": "نظام RO ست مراحل" },
-    { "value": "ro_7_stage", "label": "RO 7 Stage System", "label_ar": "نظام RO سبع مراحل" },
-    { "value": "inline_filters", "label": "Inline Filter System", "label_ar": "نظام فلاتر إنلاين" },
-    { "value": "commercial_ro", "label": "Commercial RO Plant", "label_ar": "محطة RO تجارية" },
-    { "value": "uv_system", "label": "UV Sterilization System", "label_ar": "نظام تعقيم UV" },
-    { "value": "softener", "label": "Water Softener System", "label_ar": "نظام تليين المياه" }
+    { "value": "filtration_3_stage", "label": "3-Stage Filtration", "label_ar": "فلترة 3 مراحل", "category": "Filtration" },
+    { "value": "filtration_5_stage", "label": "5-Stage Filtration", "label_ar": "فلترة 5 مراحل", "category": "Filtration" },
+    { "value": "filtration_6_stage", "label": "6-Stage Filtration", "label_ar": "فلترة 6 مراحل", "category": "Filtration" },
+
+    { "value": "ro_7_stage", "label": "RO 7 Stage System", "label_ar": "نظام RO سبع مراحل", "category": "RO" },
+    { "value": "ro_8_stage", "label": "RO 8 Stage System", "label_ar": "نظام RO ثمان مراحل", "category": "RO" },
+    { "value": "ro_9_stage", "label": "RO 9 Stage System", "label_ar": "نظام RO تسع مراحل", "category": "RO" },
+
+    { "value": "commercial_ro", "label": "Commercial RO Plant", "label_ar": "محطة RO تجارية", "category": "RO" },
+    { "value": "softener", "label": "Water Softener System", "label_ar": "نظام تليين المياه", "category": "Softener" },
+    { "value": "uv_system", "label": "UV Sterilizer", "label_ar": "نظام تعقيم UV", "category": "UV" }
   ],
 
   "fields": [
@@ -43,26 +54,22 @@
     { "name": "customer_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "customer" },
     { "name": "customer_address", "label": "عنوان العميل", "label_ar": "عنوان العميل", "type": "text", "group": "customer" },
 
-    { "name": "filter_type", "label": "نوع الفلتر", "label_ar": "نوع الفلتر", "type": "select", "options_ref": "filter_types", "group": "filter" },
-    { "name": "stages_count", "label": "عدد مراحل الفلتر", "label_ar": "عدد مراحل الفلتر", "type": "number", "group": "filter" },
-    { "name": "installation_date", "label": "تاريخ تركيب الفلتر", "label_ar": "تاريخ تركيب الفلتر", "type": "date", "group": "filter" },
-    { "name": "last_service_date", "label": "تاريخ آخر صيانة", "label_ar": "تاريخ آخر صيانة", "type": "date", "group": "filter" },
-    { "name": "service_interval_days", "label": "فترة الصيانة الموصى بها (أيام)", "label_ar": "فترة الصيانة الموصى بها (أيام)", "type": "number", "group": "filter" },
+    { "name": "filter_type", "label": "نوع النظام", "label_ar": "نوع النظام", "type": "select", "options_ref": "filter_types", "group": "system" },
+    { "name": "membrane_type", "label": "نوع الممبرين", "label_ar": "نوع الممبرين", "type": "text", "group": "system" },
+    { "name": "pump_model", "label": "موديل المضخة", "label_ar": "موديل المضخة", "type": "text", "group": "system" },
+    { "name": "tank_capacity", "label": "سعة الخزان", "label_ar": "سعة الخزان", "type": "number", "group": "system" },
 
-    { "name": "tds_before", "label": "TDS قبل الصيانة", "label_ar": "TDS قبل الصيانة", "type": "number", "group": "diagnostics" },
-    { "name": "tds_after", "label": "TDS بعد الصيانة", "label_ar": "TDS بعد الصيانة", "type": "number", "group": "diagnostics" },
-    { "name": "pressure_reading", "label": "قراءة ضغط الفلتر", "label_ar": "قراءة ضغط الفلتر", "type": "number", "group": "diagnostics" },
-    { "name": "flow_rate", "label": "معدل تدفق المياه", "label_ar": "معدل تدفق المياه", "type": "number", "group": "diagnostics" },
-    { "name": "pump_status", "label": "حالة المضخة", "label_ar": "حالة المضخة", "type": "select", "options": ["جيدة", "ضعيفة", "تحتاج تبديل"], "group": "diagnostics" },
-    { "name": "tank_status", "label": "حالة الخزان", "label_ar": "حالة الخزان", "type": "select", "options": ["جيد", "تسريب", "تالف"], "group": "diagnostics" },
-    { "name": "leakage_check", "label": "فحص التسريب", "label_ar": "فحص التسريب", "type": "select", "options": ["لا يوجد", "يوجد"], "group": "diagnostics" },
+    { "name": "tds_before", "label": "TDS قبل", "label_ar": "TDS قبل", "type": "number", "group": "diagnostics" },
+    { "name": "tds_after", "label": "TDS بعد", "label_ar": "TDS بعد", "type": "number", "group": "diagnostics" },
+    { "name": "pressure_reading", "label": "ضغط النظام", "label_ar": "ضغط النظام", "type": "number", "group": "diagnostics" },
+    { "name": "flow_rate", "label": "معدل التدفق", "label_ar": "معدل التدفق", "type": "number", "group": "diagnostics" },
 
     {
       "name": "cartridges",
-      "label": "الشمعات المستبدلة",
-      "label_ar": "الشمعات المستبدلة",
+      "label": "الشمعات",
+      "label_ar": "الشمعات",
       "type": "table",
-      "group": "maintenance",
+      "group": "cartridges",
       "columns": [
         { "name": "stage", "label": "مرحلة", "label_ar": "مرحلة", "type": "number" },
         { "name": "cartridge_type", "label": "نوع الشمعة", "label_ar": "نوع الشمعة", "type": "text" },
@@ -71,35 +78,7 @@
       ]
     },
 
-    { "name": "sale_type", "label": "نوع عملية البيع", "label_ar": "نوع عملية البيع", "type": "select", "options": ["بيع قطع غيار", "بيع فلتر كامل", "بيع مضخة", "بيع خزان"], "group": "sales" },
-    { "name": "product_name", "label": "اسم المنتج", "label_ar": "اسم المنتج", "type": "text", "group": "sales" },
-    { "name": "product_category", "label": "فئة المنتج", "label_ar": "فئة المنتج", "type": "select", "options": ["شمعة", "مضخة", "خزان", "فلتر كامل", "UV", "Softener"], "group": "sales" },
-    { "name": "unit_price", "label": "سعر الوحدة", "label_ar": "سعر الوحدة", "type": "number", "group": "sales" },
-    { "name": "quantity_sold", "label": "الكمية المباعة", "label_ar": "الكمية المباعة", "type": "number", "group": "sales" },
-    { "name": "total_sale_amount", "label": "إجمالي البيع", "label_ar": "إجمالي البيع", "type": "number", "formula": "unit_price * quantity_sold", "group": "sales" },
-
-    { "name": "delivery_required", "label": "هل يحتاج لتوصيل؟", "label_ar": "هل يحتاج لتوصيل؟", "type": "select", "options": ["نعم", "لا"], "group": "logistics" },
-    { "name": "delivery_date", "label": "تاريخ التوصيل", "label_ar": "تاريخ التوصيل", "type": "date", "group": "logistics" },
-    { "name": "delivery_window", "label": "فترة التوصيل", "label_ar": "فترة التوصيل", "type": "select", "options": ["صباحًا", "ظهرًا", "مساءً"], "group": "logistics" },
-    { "name": "delivery_address", "label": "عنوان التوصيل", "label_ar": "عنوان التوصيل", "type": "text", "group": "logistics" },
-    { "name": "assigned_driver", "label": "السائق المكلّف", "label_ar": "السائق المكلّف", "type": "text", "group": "logistics" },
-
-    { "name": "shipping_method", "label": "طريقة الشحن", "label_ar": "طريقة الشحن", "type": "select", "options": ["بري", "بحري", "جوي"], "group": "shipping" },
-    { "name": "tracking_number", "label": "رقم التتبع", "label_ar": "رقم التتبع", "type": "text", "group": "shipping" },
-    { "name": "shipping_cost", "label": "تكلفة الشحن", "label_ar": "تكلفة الشحن", "type": "number", "group": "shipping" },
-
-    { "name": "installation_required", "label": "هل يحتاج لتركيب؟", "label_ar": "هل يحتاج لتركيب؟", "type": "select", "options": ["نعم", "لا"], "group": "installation" },
-    { "name": "installation_date", "label": "تاريخ التركيب", "label_ar": "تاريخ التركيب", "type": "date", "group": "installation" },
-    { "name": "installation_location", "label": "موقع التركيب", "label_ar": "موقع التركيب", "type": "text", "group": "installation" },
-    { "name": "assigned_technician", "label": "الفني المكلّف", "label_ar": "الفني المكلّف", "type": "text", "group": "installation" },
-
-    { "name": "service_cost", "label": "تكلفة الخدمة", "label_ar": "تكلفة الخدمة", "type": "number", "group": "payment" },
-    { "name": "parts_cost", "label": "تكلفة القطع", "label_ar": "تكلفة القطع", "type": "number", "group": "payment" },
-    { "name": "shipping_cost_total", "label": "تكلفة الشحن", "label_ar": "تكلفة الشحن", "type": "number", "group": "payment" },
-    { "name": "total_amount", "label": "الإجمالي النهائي", "label_ar": "الإجمالي النهائي", "type": "number", "formula": "service_cost + parts_cost + shipping_cost_total", "group": "payment" },
-
-    { "name": "technician_notes", "label": "ملاحظات الفني", "label_ar": "ملاحظات الفني", "type": "textarea", "group": "meta" },
-    { "name": "internal_notes", "label": "ملاحظات داخلية", "label_ar": "ملاحظات داخلية", "type": "textarea", "group": "meta" }
+    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
   ],
 
   "ui": {
@@ -107,81 +86,24 @@
     "color": "#2196f3",
     "icons": {
       "customer": "user",
-      "filter": "water",
+      "system": "water",
       "diagnostics": "search",
-      "maintenance": "tools",
-      "sales": "shopping-cart",
-      "logistics": "truck",
-      "shipping": "ship",
-      "installation": "wrench",
-      "payment": "credit-card",
+      "cartridges": "tools",
       "meta": "note"
     },
     "groups": {
       "customer": "بيانات العميل",
-      "filter": "بيانات الفلتر",
-      "diagnostics": "الفحص والتشخيص",
-      "maintenance": "الصيانة وتبديل الشمعات",
-      "sales": "المبيعات وقطع الغيار",
-      "logistics": "اللوجستيات والتوصيل",
-      "shipping": "الشحن",
-      "installation": "التركيب",
-      "payment": "الدفع والتكاليف",
+      "system": "بيانات النظام",
+      "diagnostics": "الفحص",
+      "cartridges": "الشمعات",
       "meta": "ملاحظات"
     }
   },
 
   "reports": {
-    "filters_by_type": true,
-    "maintenance_frequency": true,
     "tds_improvement": true,
-    "top_sold_cartridges": true,
-    "pump_failure_rate": true,
-    "leakage_frequency": true,
-    "water_quality_trends": true,
-    "sales_summary": true,
-    "delivery_performance": true,
-    "installation_statistics": true
-  },
-
-  "workflows": {
-    "service_flow": [
-      "استلام طلب الصيانة",
-      "زيارة منزلية لفحص الفلتر",
-      "تشخيص حالة الفلتر والمضخة والخزان",
-      "تبديل الشمعات وقطع الغيار",
-      "اختبار TDS بعد الصيانة",
-      "فحص التسريب والضغط",
-      "إغلاق خدمة الصيانة"
-    ],
-    "sales_flow": [
-      "تحديد المنتج المطلوب",
-      "تأكيد السعر والكمية",
-      "الدفع",
-      "تجهيز الطلب",
-      "التوصيل أو الاستلام"
-    ],
-    "installation_flow": [
-      "تأكيد طلب التركيب",
-      "تحديد موعد التركيب",
-      "زيارة الفني",
-      "تركيب الفلتر",
-      "اختبار التشغيل",
-      "إغلاق عملية التركيب"
-    ]
-  },
-
-  "rules": {
-    "show_groups_by_sub_sector": {
-      "home_filters": ["customer", "filter", "diagnostics", "maintenance", "payment", "meta"],
-      "commercial_filters": ["customer", "filter", "diagnostics", "maintenance", "payment", "meta"],
-      "ro_systems": ["customer", "filter", "diagnostics", "maintenance", "payment", "meta"],
-      "maintenance": ["customer", "filter", "diagnostics", "maintenance", "payment", "meta"],
-      "spare_parts": ["customer", "sales", "payment", "meta"],
-      "water_quality": ["customer", "diagnostics", "meta"],
-      "installation": ["customer", "installation", "payment", "meta"],
-      "sales": ["customer", "sales", "logistics", "payment", "meta"],
-      "logistics": ["customer", "logistics", "shipping", "installation", "meta"]
-    }
+    "membrane_performance": true,
+    "cartridge_usage": true,
+    "system_types_distribution": true
   }
 }

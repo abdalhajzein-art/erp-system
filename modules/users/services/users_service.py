@@ -17,9 +17,23 @@ def user_to_dict(u):
         r = Role.query.get(role_id)
         role_name = r.name if r else None
 
+    # 🌟 معالجة ذكية لحقل الاسم: تفادي ظهور None أو Null نهائياً في الواجهات والـ JSON
+    db_name = getattr(u, "name", None)
+    if not db_name:
+        is_owner_flag = getattr(u, "is_owner", False) or (u.email and "owner" in u.email.lower())
+        if is_owner_flag:
+            display_name = "مالك الشركة"
+        elif u.email:
+            display_name = u.email.split('@')[0]
+        else:
+            display_name = u.username
+    else:
+        display_name = db_name
+
     return {
         "id": u.id,
-        "username": u.username,   # ← بدل name
+        "username": u.username,
+        "name": display_name,  # 🌟 تأمين حقل الاسم هنا ليعمل في القاموس بشكل سليم
         "email": u.email,
         "is_active": u.is_active,
         "role_id": role_id,
@@ -52,6 +66,7 @@ def list_users():
 # GET USER
 # ============================
 def get_user(user_id):
+    # نرجع الكائن مباشرة مع تأمين الخصائص ديناميكياً إذا دعت الحاجة في مكان آخر
     return User.query.get_or_404(user_id)
 
 
@@ -86,6 +101,7 @@ def get_user_role(user_id):
 # ============================
 def create_user(data):
     username = data.get("username")
+    name = data.get("name") or username  # تأمين حفظ الاسم عند الإضافة
     email = data.get("email")
     raw_password = data.get("password")
     role_id = data.get("role_id")
@@ -112,6 +128,7 @@ def create_user(data):
 
     user = User(
         username=username,
+        name=name,  # حفظ حقل الاسم في قاعدة البيانات
         email=email,
         password_fingerprint=fingerprint,
         is_active=True,
@@ -140,6 +157,7 @@ def update_user(user_id, data):
     user = User.query.get_or_404(user_id)
 
     new_username = data.get("username", user.username)
+    new_name = data.get("name", getattr(user, "name", new_username))
     new_email = data.get("email", user.email)
     raw_password = data.get("password")
 
@@ -156,6 +174,8 @@ def update_user(user_id, data):
         raise ValueError("email_exists")
 
     user.username = new_username
+    if hasattr(user, "name"):
+        user.name = new_name
     user.email = new_email
 
     if raw_password:

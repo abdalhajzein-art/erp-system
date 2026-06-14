@@ -5,22 +5,21 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='users/css/users.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='users/css/user_permissions_modal.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='users/css/user_sessions_modal.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='users/css/create_company_public.css') }}">
+
 {% endblock %}
 
 {% block content %}
 
 <div class="uie-page uie-page-users">
 
-    <!-- HEADER -->
     <div class="uie-header">
         <h1 class="uie-title">👥 المستخدمون</h1>
         <p class="uie-subtitle">إدارة المستخدمين — عرض، تعديل، صلاحيات، وتعطيل الحسابات</p>
     </div>
 
-    <!-- SEARCH + ACTIONS -->
     <div class="uie-flex-between" style="gap:10px; margin-bottom:12px; align-items:center;">
 
-        <!-- SEARCH -->
         <input 
             id="user_search"
             type="text"
@@ -29,7 +28,6 @@
             style="flex:1;"
         >
 
-        <!-- ACTION BUTTONS -->
         <div style="display:flex; gap:8px;">
 
             {% if can("users.add") %}
@@ -41,7 +39,6 @@
         </div>
     </div>
 
-    <!-- USERS LIST -->
     <div id="users_list" class="smart-line-list">
 
         {# ============================
@@ -69,20 +66,17 @@
             data-owner="{{ 1 if u.is_owner else 0 }}"
         >
 
-            <!-- الاسم -->
             <div class="col-name">
                 <span class="name-icon">👤</span>
-                <span>{{ u.username }}</span>
+                <span>{{ u.name or u.username or "مالك الشركة" }}</span>
             </div>
 
-            <!-- الدور -->
             <div class="col-type">
                 <span class="role-badge {{ role_classes.get(u.role_name, 'role-viewer') }}">
-                    {{ ROLE_ARABIC_MAP.get(u.role_name, u.role_name) }}
+                    {{ ROLE_ARABIC_MAP.get(u.role_name, u.role_name) or "المالك" }}
                 </span>
             </div>
 
-            <!-- البريد -->
             <div class="col-phone">
                 <span class="phone-icon">📧</span>
                 <span>{{ u.email or "-" }}</span>
@@ -98,9 +92,6 @@
 </div>
 
 
-<!-- ================================
-     مودال إدارة الجلسات
-================================ -->
 <div id="user-sessions-modal" class="uie-modal" style="display:none;">
     <div class="uie-modal-content uie-modal-medium">
 
@@ -110,8 +101,7 @@
         </div>
 
         <div class="uie-modal-body" id="user-sessions-body">
-            <!-- يتم تعبئته ديناميكياً عبر JS -->
-        </div>
+            </div>
 
         <div class="uie-modal-footer">
             <button class="uie-btn danger" onclick="UserSessionsModal.terminateAll()">
@@ -123,7 +113,6 @@
     </div>
 </div>
 
-<!-- SCRIPTS -->
 <script src="{{ url_for('static', filename='users/js/user_modal.js') }}"></script>
 <script src="{{ url_for('static', filename='users/js/user_listing.js') }}"></script>
 <script src="{{ url_for('static', filename='users/js/user_sessions_modal.js') }}"></script>

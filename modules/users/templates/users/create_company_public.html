@@ -1,124 +1,124 @@
 {% extends "base.html" %}
-{% block title %}إنشاء شركة جديدة{% endblock %}
+{% block title %}تأسيس المنشأة الرقمية{% endblock %}
 
 {% block styles %}
-<style>
-    body {
-        background: #1c1c1c !important;
-    }
-
-    .public-card {
-        max-width: 600px;
-        margin: 40px auto;
-        padding: 28px;
-        background: #2a2a2a;
-        border-radius: 10px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.4);
-        color: #e6e6e6;
-    }
-
-    .public-input,
-    .public-textarea,
-    .public-select {
-        width: 100%;
-        padding: 10px;
-        border-radius: 6px;
-        border: 1px solid #444;
-        background: #1f1f1f;
-        color: #e6e6e6;
-        margin-top: 6px;
-    }
-
-    .public-input::placeholder,
-    .public-textarea::placeholder {
-        color: #888;
-    }
-
-    .public-section-title {
-        font-weight: bold;
-        margin-top: 25px;
-        margin-bottom: 10px;
-        font-size: 17px;
-        color: #f0f0f0;
-    }
-
-    label {
-        margin-top: 12px;
-        display: block;
-        color: #dcdcdc;
-    }
-
-    .uie-btn.primary {
-        background: #4a90e2;
-        border: none;
-        color: white;
-        padding: 12px;
-        border-radius: 6px;
-        font-size: 15px;
-        cursor: pointer;
-    }
-
-    .uie-btn.primary:hover {
-        background: #3b7ac0;
-    }
-</style>
+<!-- ربط نفس ملف التنسيق الفاخر لتوحيد الهوية البصرية -->
+<link rel="stylesheet" href="{{ url_for('system_owner.static', filename='css/company_builder.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 {% endblock %}
 
 {% block content %}
+<div class="main-content">
+    <div class="system-owner-page builder-page">
+        
+        <!-- شريط التقدم الفاخر للمستخدم العادي -->
+        <div class="builder-progress-container">
+            <div class="progress-bar-wrapper">
+                <div id="builder-progress-line" class="progress-line" style="width: 15%;"></div>
+            </div>
+            <div class="progress-steps-badges">
+                <span class="p-badge active" id="badge-step-0">📝 الأساسيات</span>
+                <span class="p-badge" id="badge-step-1">🌐 القطاع</span>
+                <span class="p-badge" id="badge-step-2">⚙️ النموذج</span>
+                <span class="p-badge" id="badge-step-3">⚡ القدرات</span>
+            </div>
+        </div>
 
-<div class="public-card">
+        <div class="builder-mobile-wrapper">
+            
+            <!-- لوحة الخيارات التفاعلية المحدثة حياً -->
+            <div class="builder-options-panel-premium">
+                <div id="builder-steps" class="options-scroll-box">
 
-    <h2 style="text-align:center; margin-bottom:10px; color:#fff;">إنشاء شركة جديدة</h2>
-    <p style="text-align:center; margin-bottom:25px; color:#bbb;">
-        قم بإنشاء شركتك الجديدة عبر إدخال المعلومات الأساسية فقط.
-        سيقوم النظام بتحليل النشاط (DNA) وتوليد الإعدادات تلقائيًا.
-    </p>
+                    <!-- الخطوة الأولى: البيانات الأساسية وحساب المالك -->
+                    <div class="builder-step active" data-step="0" id="step-zero-container">
+                        <div class="step-header-block">
+                            <h3 class="step-title">📌 تأسيس الكيان الهيكلي</h3>
+                            <p class="step-desc">أدخل المعلومات الأساسية لمنشأتك وحساب المدير المسؤول لتوليد النظام.</p>
+                        </div>
 
-    <form action="/register-company" method="POST">
+                        <div class="modern-form-group">
+                            <label><i class="fa fa-building"></i> الاسم التجاري للمنشأة</label>
+                            <input id="company_display_name" class="so-input-premium" placeholder="مثال: شركة الشرق للتجارة">
+                        </div>
 
-        <!-- SECTION 1: Legal Identity -->
-        <div class="public-section-title">الهوية الأساسية</div>
+                        <div class="modern-form-group">
+                            <label><i class="fa fa-balance-scale"></i> الاسم القانوني الرسمي</label>
+                            <input id="company_legal_name" class="so-input-premium" placeholder="مثال: شركة الشرق المحدودة المسؤولية">
+                        </div>
 
-        <label>اسم الشركة القانوني</label>
-        <input type="text" name="legal_name" class="public-input" required>
+                        <div class="modern-grid-inputs">
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-envelope"></i> البريد الإلكتروني للمدير</label>
+                                <input id="owner_email" class="so-input-premium" placeholder="owner@example.com">
+                            </div>
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-lock"></i> كلمة السر</label>
+                                <input id="owner_password" type="password" class="so-input-premium" placeholder="••••••••">
+                            </div>
+                        </div>
 
-        <label>الاسم التجاري (الظاهر بالنظام)</label>
-        <input type="text" name="display_name" class="public-input" required>
+                        <div class="modern-grid-inputs">
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-globe"></i> الدولة</label>
+                                <select id="company_country" class="so-input-premium">
+                                    <option value="SY">سوريا</option>
+                                    <option value="AE">الإمارات</option>
+                                    <option value="SA">السعودية</option>
+                                    <option value="EG">مصر</option>
+                                </select>
+                            </div>
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-money"></i> عملة النظام الرئيسية</label>
+                                <select id="company_currency" class="so-input-premium">
+                                    <option value="SYP">SYP</option>
+                                    <option value="AED">AED</option>
+                                    <option value="SAR">SAR</option>
+                                    <option value="EGP">EGP</option>
+                                </select>
+                            </div>
+                        </div>
 
-        <label>الدولة</label>
-        <select name="country" class="public-input" required>
-            <option value="">اختر الدولة</option>
-            <option value="SY">سوريا</option>
-        </select>
+                        <div class="modern-grid-inputs">
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-id-card"></i> نوع الكيان</label>
+                                <select id="entity_type" class="so-input-premium">
+                                    <option value="company">شركة</option>
+                                    <option value="establishment">مؤسسة</option>
+                                    <option value="individual">فرد</option>
+                                </select>
+                            </div>
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-percent"></i> الرقم الضريبي (إن وجد)</label>
+                                <input id="tax_id" class="so-input-premium" placeholder="اختياري...">
+                            </div>
+                        </div>
 
-        <label>العملة</label>
-        <input type="text" name="currency" class="public-input" placeholder="SYP - USD - EUR ..." required>
+                        <button id="basic-next-btn" class="btn-builder-primary">
+                            التالي: بناء ميثاق الـ DNA <i class="fa fa-chevron-left"></i>
+                        </button>
+                    </div>
 
-        <!-- SECTION 2: Business DNA -->
-        <div class="public-section-title">وصف النشاط (DNA)</div>
+                </div>
+            </div>
 
-        <label>وصف النشاط</label>
-        <textarea name="business_description" class="public-textarea"
-                  placeholder="مثال: نعمل في تجارة الأجهزة الكهربائية المنزلية وقطع الغيار."
-                  required></textarea>
+            <!-- الـ Floating Drawer لمشاهدة الـ DNA يتشكل حياً عند العميل العادي -->
+            <div class="builder-preview-drawer" id="preview-drawer">
+                <div class="drawer-handler" id="drawer-toggle">
+                    <span class="handler-line"></span>
+                    <div class="drawer-summary-text">
+                        <span class="title">🧬 ميثاق الـ DNA المشكل حياً</span>
+                        <span class="status-badge" id="drawer-badge-count">الأساسيات جاهزة</span>
+                    </div>
+                </div>
+                <div class="drawer-content-inner">
+                    <div id="dna-live-preview" class="preview-box-premium">في انتظار توليد خارطة هيكلة البيانات...</div>
+                </div>
+            </div>
 
-        <!-- SECTION 3: Owner Account -->
-        <div class="public-section-title">حساب مالك الشركة</div>
-
-        <label>البريد الإلكتروني للمالك</label>
-        <input type="email" name="owner_email" class="public-input" required>
-
-        <label>كلمة سر المالك</label>
-        <input type="password" name="owner_password" class="public-input" required>
-
-        <button class="uie-btn primary" style="width:100%; margin-top:25px;">
-            إنشاء الشركة
-        </button>
-
-    </form>
-
+        </div>
+    </div>
 </div>
 
 <script src="/static/users/js/create_company_public.js"></script>
-
 {% endblock %}

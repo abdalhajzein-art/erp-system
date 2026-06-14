@@ -1,285 +1,22 @@
-/* ============================
-   COMPANY PROFILE — DARK GRAY
-   Compatible with theme.css
-============================ */
+/* ========================================================
+   COMPANY PROFILE & ARCHITECTURE DNA — PREMIUM DARK GRAY
+   Fully Optimized for Dynamic UI Elements & Micro-Layouts
+   ======================================================== */
 
-/* Page title override */
+/* --- الهيكل والعناوين --- */
 .page-title {
     color: var(--text);
     font-size: 20px;
     margin-bottom: 20px;
 }
 
-/* Card override (theme.css already defines card) */
-.card {
-    padding: 0 !important;
-}
-
-/* ============================
-   TABS BAR (Horizontal)
-============================ */
-
-.tabs-bar {
-    display: flex;
-    gap: 10px;
-    padding: 14px 18px;
-    background: var(--bg-soft);
-    border-bottom: 1px solid var(--border);
-    overflow-x: auto;
-    white-space: nowrap;
-}
-
-.settings-tab {
-    padding: 8px 14px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text-soft);
-    cursor: pointer;
-    transition: 0.2s ease;
-    font-size: 14px;
-    flex-shrink: 0;
-}
-
-.settings-tab:hover {
-    background: #2e2e2e;
-    color: var(--text);
-}
-
-.settings-tab.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-}
-
-/* ============================
-   CONTENT AREA
-============================ */
-
-.card-content {
-    padding: 20px 18px;
-}
-
-.tab-content {
-    display: none;
-    padding-top: 20px;
-    animation: fadeIn 0.15s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ============================
-   FORM ELEMENTS
-============================ */
-
-.form-group label {
-    color: var(--text-soft);
-    font-size: 14px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 14px;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent-soft);
-}
-
-/* Save button */
-.uie-btn.primary {
-    width: 100%;
-    margin-top: 20px;
-}
-
-/* ============================
-   MOBILE FIRST
-============================ */
-
-@media (max-width: 768px) {
-
-    .tabs-bar {
-        padding: 12px;
-        gap: 8px;
-    }
-
-    .settings-tab {
-        font-size: 13px;
-        padding: 7px 12px;
-    }
-
-    .card-content {
-        padding: 16px 14px;
-    }
-}
-/* ============================
-   DNA BOXES — MATCH THE THEME
-============================ */
-
-.dna-summary-box,
-.dna-impact-box {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-top: 12px;
-    line-height: 1.9;
-    color: var(--text);
-}
-
-.dna-summary-box ul,
-.dna-impact-box ul {
-    margin: 0;
-    padding-left: 20px;
-}
-
-.dna-summary-box li,
-.dna-impact-box li {
-    margin-bottom: 6px;
-    color: var(--text-soft);
-}
-
-.dna-summary-box strong,
-.dna-impact-box strong {
-    color: var(--accent);
-    font-weight: 600;
-}
-
-.dna-impact-box li::marker {
-    color: var(--accent);
-}
-
-.card-title {
-    margin-bottom: 15px;
-    color: var(--text);
-}
-
-.form-group label {
-    font-weight: bold;
-    color: var(--text);
-}
-/* ============================
-   UNIVERSAL SETTINGS STYLES
-   Applies to: index, general, security, company
-============================ */
-
-/* Section wrapper */
-.settings-section {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 25px;
-}
-
-/* Info box (recommendations) */
-.settings-info-box {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 20px;
-    line-height: 1.9;
-    color: var(--text);
-}
-
-.settings-info-box strong {
-    color: var(--accent);
-    font-weight: 600;
-}
-
-.settings-info-box ul {
-    margin: 0;
-    padding-left: 20px;
-}
-
-.settings-info-box li {
-    margin-bottom: 6px;
-    color: var(--text-soft);
-}
-
-.settings-info-box li::marker {
-    color: var(--accent);
-}
-
-/* Settings grid (index page) */
-.settings-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 16px;
-    margin-top: 20px;
-}
-
-.settings-item {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px;
-    text-decoration: none;
-    color: var(--text);
-    transition: 0.2s ease;
-}
-
-.settings-item:hover {
-    border-color: var(--accent);
-    background: var(--bg-soft);
-}
-
-.settings-icon {
-    font-size: 26px;
-    margin-bottom: 10px;
-}
-
-.settings-title {
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 6px;
-}
-
-.settings-desc {
-    font-size: 13px;
-    color: var(--text-soft);
-}
-
-/* Form spacing */
-.form-group {
-    margin-bottom: 18px;
-}
-
-.settings-save-btn {
-    width: 100%;
-    margin-top: 20px;
-}
-/* ============================
-   PAGE TITLE
-============================ */
-.page-title {
-    color: var(--text);
-    font-size: 20px;
-    margin-bottom: 20px;
-}
-
-/* ============================
-   CARD
-============================ */
 .card {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 10px;
-    box-shadow: 0 0 8px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     margin-bottom: 28px;
+    padding: 0 !important;
 }
 
 .card-content {
@@ -293,9 +30,7 @@
     color: var(--text);
 }
 
-/* ============================
-   TABS
-============================ */
+/* --- شريط التبويبات الفاخر (Horizontal Tabs Bar) --- */
 .tabs-bar {
     display: flex;
     gap: 10px;
@@ -304,16 +39,17 @@
     border-bottom: 1px solid var(--border);
     overflow-x: auto;
     white-space: nowrap;
+    scrollbar-width: thin;
 }
 
 .settings-tab {
-    padding: 8px 14px;
+    padding: 8px 16px;
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 8px;
     color: var(--text-soft);
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: all 0.25s ease;
     font-size: 14px;
     flex-shrink: 0;
 }
@@ -321,223 +57,248 @@
 .settings-tab:hover {
     background: #2e2e2e;
     color: var(--text);
+    border-color: #444;
 }
 
 .settings-tab.active {
     background: var(--accent);
     border-color: var(--accent);
     color: #fff;
+    font-weight: bold;
+    box-shadow: 0 2px 6px var(--accent-soft);
 }
 
-/* ============================
-   FORMS
-============================ */
+/* --- محتوى التبويبات والحركة التفاعلية --- */
+.tab-content {
+    display: none;
+    padding-top: 10px;
+    animation: uieFadeInSlide 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes uieFadeInSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- حقول الاستمارات الأساسية والذكية --- */
 .form-group {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .form-group label {
+    display: block;
     font-weight: bold;
     color: var(--text);
     font-size: 14px;
+    margin-bottom: 8px;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
+    width: 100%;
     background: var(--bg-card);
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 8px;
-    padding: 10px 12px;
+    padding: 11px 14px;
     font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent-soft);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.settings-save-btn {
-    width: 100%;
-    margin-top: 20px;
+.form-group textarea {
+    min-height: 90px;
+    resize: vertical;
 }
 
-/* ============================
-   INFO BOXES
-============================ */
-.settings-info-box,
-.dna-summary-box,
-.dna-impact-box {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 20px;
-    line-height: 1.9;
-    color: var(--text);
+/* --- الحماية المعمارية والأقفال الذكية --- */
+.field-locked {
+    background: #1e2225 !important;
+    color: #8a99a6 !important;
+    cursor: not-allowed;
+    border: 1px dashed var(--border) !important;
+    font-weight: 500;
 }
 
-.settings-info-box strong,
-.dna-summary-box strong,
-.dna-impact-box strong {
-    color: var(--accent);
-    font-weight: 600;
+.security-dashed-divider {
+    border: 0;
+    border-top: 1px dashed var(--border);
+    margin: 25px 0 15px 0;
 }
 
-.settings-info-box ul,
-.dna-summary-box ul,
-.dna-impact-box ul {
-    margin: 0;
-    padding-left: 20px;
-}
-
-.settings-info-box li,
-.dna-summary-box li,
-.dna-impact-box li {
-    margin-bottom: 6px;
-    color: var(--text-soft);
-}
-
-.dna-impact-box li::marker {
-    color: var(--accent);
-}
-
-/* ============================
-   AI CHAT ASSISTANT — CLEAN MINIMAL STYLE
-============================ */
-
-.ai-chat-wrapper {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 20px;
-    margin-bottom: 22px;
-}
-
-.ai-label {
-    font-weight: bold;
-    color: var(--text);
-    margin-bottom: 12px;
-    display: block;
-}
-
-/* سجل الدردشة */
-.ai-chat-log {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px 16px;
-    height: 220px;
-    overflow-y: auto;
-    margin-bottom: 14px;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* رسالة واحدة */
-.ai-msg {
-    margin-bottom: 14px;
-}
-
-.ai-msg-label {
+.locked-fields-notice {
+    color: #e0a800;
     font-size: 13px;
-    font-weight: bold;
-    color: var(--accent);
-    margin-bottom: 4px;
-}
-
-.ai-msg-body {
-    color: var(--text);
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    border-radius: 6px;
-}
-
-/* إدخال المستخدم */
-.ai-chat-input {
+    margin-bottom: 18px;
     display: flex;
-    gap: 10px;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
 }
 
-.ai-chat-input textarea {
-    flex: 1;
-    resize: none;
-    height: 60px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 14px;
-}
-
-.ai-chat-input textarea:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent-soft);
-}
-
-/* زر الإرسال */
-#ai_send_btn {
-    flex-shrink: 0;
-    height: 60px;
-}
-
-/* الوصف النهائي */
-#ai_final_description {
-    height: 120px;
-    resize: none;
-    margin-bottom: 10px;
-}
-/* ============================
-   AI FINAL DESCRIPTION — DARK THEME
-============================ */
-
-#ai_final_description[readonly] {
-    background: var(--bg-card) !important;
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 14px;
-    height: 120px;
-    resize: none;
-}
-/* ============================
-   DNA EFFECTS BOX — NEW
-============================ */
-
-.dna-effects-box {
+/* --- صناديق استعراض الـ DNA والبنية الأساسية --- */
+.dna-summary-box-wrapper,
+.dna-health-shield-box {
     background: var(--bg-soft);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 18px 22px;
-    margin-top: 18px;
     line-height: 1.9;
     color: var(--text);
 }
 
-.dna-effects-box h4 {
-    margin-top: 18px;
-    margin-bottom: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--accent);
-}
-
-.dna-effects-box ul {
+.dna-summary-box-wrapper ul {
     margin: 0;
-    padding-left: 22px;
+    padding-right: 20px;
+    list-style-type: square;
 }
 
-.dna-effects-box li {
-    margin-bottom: 6px;
+.dna-summary-box-wrapper li {
+    margin-bottom: 8px;
     color: var(--text-soft);
 }
 
-.dna-effects-box li::marker {
+.dna-summary-box-wrapper strong {
     color: var(--accent);
+    font-weight: 600;
+}
+
+/* حقل الدرع الأمني للـ DB المستقر */
+.dna-health-shield-box {
+    background: rgba(13, 71, 161, 0.15);
+    border-color: #0d47a1;
+    color: var(--text);
+}
+
+.dna-health-shield-box h4 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #4dabf7;
+}
+
+.dna-health-shield-box p {
+    font-size: 13.5px;
+    margin: 0;
+    color: var(--text-soft);
+    line-height: 1.7;
+}
+
+/* --- لوحة مصفوفة تجميع القدرات الذكية (Operations Capability Grid) --- */
+.ops-header-description {
+    color: var(--text-soft);
+    font-size: 13.5px;
+    margin-bottom: 22px;
+}
+
+.capability-status-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+}
+
+.capability-status-box:hover {
+    border-color: #444;
+}
+
+.capability-row-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.capability-row-flex strong {
+    color: var(--text);
+    font-size: 14.5px;
+}
+
+/* بادجات الحالات الفورية (نشط/معطل) */
+.badge-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12.5px;
+    font-weight: bold;
+}
+
+.badge-active {
+    background: rgba(30, 126, 52, 0.15);
+    color: #28a745;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.badge-inactive {
+    background: rgba(189, 33, 48, 0.15);
+    color: #dc3545;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+/* --- الهوية البصرية --- */
+.branding-coming-soon {
+    color: var(--text-soft);
+    padding: 20px;
+    background: var(--bg-soft);
+    border-radius: 8px;
+    border: 1px dashed var(--border);
+    font-size: 13.5px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* --- أزرار التحكم السفلية بالاستمارة --- */
+.settings-form-actions {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.settings-form-actions .uie-btn.primary {
+    min-width: 160px;
+    padding: 12px 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ========================================================
+   RESPONSIVE DESIGN (MOBILE FIRST OVERRIDES)
+   ======================================================== */
+@media (max-width: 768px) {
+    .tabs-bar {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .settings-tab {
+        font-size: 13px;
+        padding: 7px 12px;
+    }
+
+    .card-content {
+        padding: 18px 16px;
+    }
+
+    .capability-row-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .badge-status {
+        align-self: flex-end;
+    }
+
+    .settings-form-actions .uie-btn.primary {
+        width: 100%;
+    }
 }

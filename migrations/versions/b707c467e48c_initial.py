@@ -1,8 +1,8 @@
 """initial
 
-Revision ID: ed273e686d65
+Revision ID: b707c467e48c
 Revises: 
-Create Date: 2026-05-10 04:52:26.677196
+Create Date: 2026-06-02 02:43:40.681623
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'ed273e686d65'
+revision = 'b707c467e48c'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -56,6 +56,19 @@ def upgrade():
     with op.batch_alter_table('customers', schema=None) as batch_op:
         batch_op.create_index(batch_op.f('ix_customers_tenant_id'), ['tenant_id'], unique=False)
 
+    op.create_table('files',
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.Column('entity_type', sa.String(length=50), nullable=False),
+    sa.Column('entity_id', sa.Integer(), nullable=False),
+    sa.Column('name', sa.String(length=255), nullable=False),
+    sa.Column('path', sa.String(length=500), nullable=False),
+    sa.Column('mimetype', sa.String(length=100), nullable=True),
+    sa.Column('size', sa.Integer(), nullable=True),
+    sa.Column('tenant_id', sa.Integer(), nullable=True),
+    sa.Column('created_at', sa.DateTime(), nullable=False),
+    sa.Column('updated_at', sa.DateTime(), nullable=False),
+    sa.PrimaryKeyConstraint('id')
+    )
     op.create_table('financial_transactions',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('tenant_id', sa.Integer(), nullable=False),
@@ -137,13 +150,27 @@ def upgrade():
 
     op.create_table('suppliers',
     sa.Column('id', sa.Integer(), nullable=False),
-    sa.Column('name', sa.String(length=200), nullable=False),
-    sa.Column('company', sa.String(length=200), nullable=True),
-    sa.Column('phone', sa.String(length=100), nullable=True),
-    sa.Column('email', sa.String(length=200), nullable=True),
-    sa.Column('address', sa.String(length=300), nullable=True),
-    sa.Column('tax_number', sa.String(length=100), nullable=True),
-    sa.Column('notes', sa.String(length=500), nullable=True),
+    sa.Column('name', sa.String(length=150), nullable=False),
+    sa.Column('phone', sa.String(length=50), nullable=True),
+    sa.Column('address', sa.String(length=255), nullable=True),
+    sa.Column('notes', sa.Text(), nullable=True),
+    sa.Column('email', sa.String(length=255), nullable=True),
+    sa.Column('is_archived', sa.Boolean(), nullable=True),
+    sa.Column('type', sa.String(length=50), nullable=True),
+    sa.Column('status', sa.String(length=50), nullable=True),
+    sa.Column('tags', sa.String(length=255), nullable=True),
+    sa.Column('grade', sa.String(length=10), nullable=True),
+    sa.Column('is_recent', sa.Boolean(), nullable=True),
+    sa.Column('dynamic_fields', sa.JSON(), nullable=True),
+    sa.Column('specialty', sa.String(length=150), nullable=True),
+    sa.Column('clinic_phone', sa.String(length=50), nullable=True),
+    sa.Column('clinic_address', sa.String(length=255), nullable=True),
+    sa.Column('company_name', sa.String(length=150), nullable=True),
+    sa.Column('registration', sa.String(length=100), nullable=True),
+    sa.Column('contact_person', sa.String(length=150), nullable=True),
+    sa.Column('contact_phone', sa.String(length=50), nullable=True),
+    sa.Column('supply_type', sa.String(length=150), nullable=True),
+    sa.Column('medical_id', sa.String(length=150), nullable=True),
     sa.Column('tenant_id', sa.Integer(), nullable=True),
     sa.Column('created_at', sa.DateTime(), nullable=True),
     sa.Column('updated_at', sa.DateTime(), nullable=True),
@@ -168,9 +195,16 @@ def upgrade():
     sa.Column('country', sa.String(length=10), nullable=False),
     sa.Column('currency', sa.String(length=10), nullable=False),
     sa.Column('tax_id', sa.String(length=120), nullable=True),
-    sa.Column('business_description', sa.Text(), nullable=False),
+    sa.Column('business_description', sa.Text(), nullable=True),
     sa.Column('business_path', sa.String(length=500), nullable=True),
     sa.Column('business_model', sa.String(length=255), nullable=False),
+    sa.Column('sector', sa.String(length=120), nullable=True),
+    sa.Column('sub_sector', sa.String(length=120), nullable=True),
+    sa.Column('dna_json', sa.JSON(), nullable=True),
+    sa.Column('ui_schema', sa.JSON(), nullable=True),
+    sa.Column('billing_model', sa.String(length=120), nullable=True),
+    sa.Column('inventory_type', sa.String(length=120), nullable=True),
+    sa.Column('customer_types', sa.JSON(), nullable=True),
     sa.Column('has_inventory', sa.Boolean(), nullable=True),
     sa.Column('has_services', sa.Boolean(), nullable=True),
     sa.Column('needs_pos', sa.Boolean(), nullable=True),
@@ -192,27 +226,29 @@ def upgrade():
     with op.batch_alter_table('warehouses', schema=None) as batch_op:
         batch_op.create_index(batch_op.f('ix_warehouses_tenant_id'), ['tenant_id'], unique=False)
 
-    op.create_table('customer_files',
+    op.create_table('customer_services',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('customer_id', sa.Integer(), nullable=False),
-    sa.Column('name', sa.String(length=255), nullable=False),
-    sa.Column('path', sa.String(length=500), nullable=False),
-    sa.Column('mimetype', sa.String(length=100), nullable=False),
-    sa.Column('size', sa.Integer(), nullable=False),
-    sa.Column('tenant_id', sa.Integer(), nullable=True),
+    sa.Column('date', sa.DateTime(), nullable=True),
+    sa.Column('dynamic_fields', sa.Text(), nullable=True),
+    sa.Column('total_amount', sa.Float(), nullable=True),
     sa.Column('created_at', sa.DateTime(), nullable=True),
-    sa.Column('updated_at', sa.DateTime(), nullable=True),
-    sa.ForeignKeyConstraint(['customer_id'], ['customers.id'], ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['customer_id'], ['customers.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
-    with op.batch_alter_table('customer_files', schema=None) as batch_op:
-        batch_op.create_index(batch_op.f('ix_customer_files_tenant_id'), ['tenant_id'], unique=False)
+    with op.batch_alter_table('customer_services', schema=None) as batch_op:
+        batch_op.create_index(batch_op.f('ix_customer_services_customer_id'), ['customer_id'], unique=False)
 
     op.create_table('customer_timeline',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('customer_id', sa.Integer(), nullable=False),
     sa.Column('title', sa.String(length=255), nullable=False),
     sa.Column('text', sa.Text(), nullable=False),
+    sa.Column('type', sa.String(length=50), nullable=True),
+    sa.Column('channel', sa.String(length=50), nullable=True),
+    sa.Column('user_id', sa.Integer(), nullable=True),
+    sa.Column('priority', sa.String(length=20), nullable=True),
+    sa.Column('sentiment', sa.String(length=20), nullable=True),
     sa.Column('tenant_id', sa.Integer(), nullable=True),
     sa.Column('created_at', sa.DateTime(), nullable=True),
     sa.Column('updated_at', sa.DateTime(), nullable=True),
@@ -374,9 +410,21 @@ def upgrade():
         batch_op.create_index('ix_transfer_tenant', ['tenant_id'], unique=False)
         batch_op.create_index('ix_transfer_to_wh', ['to_warehouse_id'], unique=False)
 
+    op.create_table('supplier_timeline',
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.Column('supplier_id', sa.Integer(), nullable=False),
+    sa.Column('title', sa.String(length=255), nullable=False),
+    sa.Column('text', sa.Text(), nullable=False),
+    sa.Column('tenant_id', sa.Integer(), nullable=True),
+    sa.Column('created_at', sa.DateTime(), nullable=True),
+    sa.Column('updated_at', sa.DateTime(), nullable=True),
+    sa.ForeignKeyConstraint(['supplier_id'], ['suppliers.id'], ondelete='CASCADE'),
+    sa.PrimaryKeyConstraint('id')
+    )
     op.create_table('users',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('username', sa.String(length=80), nullable=True),
+    sa.Column('name', sa.String(length=120), nullable=True),
     sa.Column('email', sa.String(length=120), nullable=True),
     sa.Column('password_hash', sa.String(length=255), nullable=False),
     sa.Column('password_fingerprint', sa.String(length=64), nullable=True),
@@ -592,6 +640,7 @@ def upgrade():
     sa.Column('order_date', sa.DateTime(), nullable=True),
     sa.Column('notes', sa.Text(), nullable=True),
     sa.Column('total_amount', sa.Float(), nullable=True),
+    sa.Column('operational_data', sa.JSON(), nullable=True),
     sa.Column('created_at', sa.DateTime(), nullable=True),
     sa.Column('updated_at', sa.DateTime(), nullable=True),
     sa.ForeignKeyConstraint(['created_by_id'], ['users.id'], ondelete='SET NULL'),
@@ -1305,6 +1354,7 @@ def downgrade():
         batch_op.drop_index(batch_op.f('ix_users_email'))
 
     op.drop_table('users')
+    op.drop_table('supplier_timeline')
     with op.batch_alter_table('stock_transfers', schema=None) as batch_op:
         batch_op.drop_index('ix_transfer_to_wh')
         batch_op.drop_index('ix_transfer_tenant')
@@ -1349,10 +1399,10 @@ def downgrade():
 
     op.drop_table('expenses')
     op.drop_table('customer_timeline')
-    with op.batch_alter_table('customer_files', schema=None) as batch_op:
-        batch_op.drop_index(batch_op.f('ix_customer_files_tenant_id'))
+    with op.batch_alter_table('customer_services', schema=None) as batch_op:
+        batch_op.drop_index(batch_op.f('ix_customer_services_customer_id'))
 
-    op.drop_table('customer_files')
+    op.drop_table('customer_services')
     with op.batch_alter_table('warehouses', schema=None) as batch_op:
         batch_op.drop_index(batch_op.f('ix_warehouses_tenant_id'))
 
@@ -1386,6 +1436,7 @@ def downgrade():
 
     op.drop_table('items')
     op.drop_table('financial_transactions')
+    op.drop_table('files')
     with op.batch_alter_table('customers', schema=None) as batch_op:
         batch_op.drop_index(batch_op.f('ix_customers_tenant_id'))
 

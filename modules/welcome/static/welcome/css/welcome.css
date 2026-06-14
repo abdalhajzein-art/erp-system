@@ -1,0 +1,122 @@
+/* تحسينات الشعار والواجهة الاحترافية */
+
+.welcome-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 120px);
+    padding: 20px;
+    animation: fadeInPage 1s ease-out; /* ظهور كامل الصفحة */
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* الشعار: تحويله ليكون Brand احترافي */
+.dna-brand {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* خط عصري */
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 40px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -1px;
+    
+    /* حركة الدخول: الشعار ينزلق ويظهر */
+    animation: slideDown 1s ease-out, dna-pulse 3s infinite ease-in-out 1s;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dna-icon {
+    font-size: 50px;
+    filter: drop-shadow(0 0 10px var(--primary-color));
+}
+
+.brand-text span { color: var(--primary-color); }
+
+/* البطاقة */
+.welcome-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 30px; /* قمنا بتصغير الـ padding من 50px إلى 30px لضغط المحتوى */
+    border-radius: 20px;
+    text-align: center;
+    width: 90%; /* عرض مرن بالنسبة للشاشة */
+    max-width: 350px; /* هنا قمت بتصغير العرض الأقصى من 460px إلى 350px ليصبح الصندوق أصغر */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+
+.welcome-box h1 {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    color: var(--text);
+}
+
+.welcome-box p {
+    color: var(--text-soft);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.welcome-box .uie-btn.primary {
+    padding: 14px 40px;
+    font-size: 1.05rem;
+    border-radius: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(var(--primary-color-rgb, 0, 123, 255), 0.2);
+}
+/* استعادة حيوية الشعار */
+.dna-brand {
+    font-size: 35px; /* تكبير الشعار ليكون محور التركيز */
+    font-weight: 800;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: default;
+    /* النبض القوي هنا */
+    animation: dna-pulse 2s infinite ease-in-out; 
+}
+
+/* تأثير النبض المتوهج */
+@keyframes dna-pulse {
+    0%, 100% { 
+        transform: scale(1); 
+        filter: drop-shadow(0 0 8px var(--primary-color)); 
+        opacity: 0.9;
+    }
+    50% { 
+        transform: scale(1.08); /* توسع أكبر */
+        filter: drop-shadow(0 0 20px var(--primary-color)); /* توهج أقوى */
+        opacity: 1;
+    }
+}
+
+/* إعادة الخط ليكون أقل رسمية وأكثر حداثة */
+.dna-brand .brand-text {
+    font-family: 'Poppins', sans-serif; /* خط 'Poppins' يعطي حيوية ونعومة */
+    letter-spacing: 2px;
+}
+
+/* إضافة لمعة خفيفة عند التمرير */
+.dna-brand:hover {
+    animation: none; /* إيقاف النبض عند تمرير الماوس */
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+/* هذا الكود يبحث عن وجود كلاس welcome-page في أي مكان بالصفحة */
+/* إذا وجده، سيقوم بإخفاء الشعار فوراً */
+body:has(.welcome-page) .system-brand-corner {
+    display: none !important;
+}

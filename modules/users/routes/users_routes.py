@@ -2,7 +2,6 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_required, current_user
 
 from rbac.middleware.access_control import permission_required
-
 from rbac.utils.permission_map import ROLE_ARABIC_MAP
 
 from modules.users.services.users_service import (
@@ -63,6 +62,7 @@ def get_tenant_roles_for_current_user():
 @login_required
 @permission_required("users.view")
 def index():
+    # 🌟 تم إصلاح الخطأ: الـ Service الآن يتكفل تماماً بإرجاع حقل name معالج وجاهز كقاموس ونظيف من الـ None
     users = list_users()
 
     # جلب أدوار الشركة الحالية (بدون Owner)
@@ -79,6 +79,15 @@ def index():
 @permission_required("users.view")
 def profile(id):
     user = get_user(id)
+
+    # 🌟 تأمين حقل الاسم داخل صفحة البروفايل أيضاً في حال كان كائناً
+    if user and not getattr(user, "name", None):
+        if getattr(user, "is_owner", False):
+            user.name = "مالك الشركة"
+        elif getattr(user, "email", None):
+            user.name = user.email.split('@')[0]
+        else:
+            user.name = getattr(user, "username", "مستخدم النظام")
 
     # أدوار الشركة الحالية فقط
     roles = get_tenant_roles_for_current_user()
@@ -126,6 +135,7 @@ def add():
 
         data = {
             "username": request.form.get("username"),
+            "name": request.form.get("username"),  # تخزين اسم العرض الافتراضي للمستخدم الجديد لضمان عدم تركه None
             "email": request.form.get("email"),
             "password": request.form.get("password"),
             "role_id": role_id,
@@ -204,6 +214,7 @@ def edit(id):
 
         data = {
             "username": request.form.get("username"),
+            "name": request.form.get("username"),  # تحديث حقل الاسم منعاً لظهور فارغ
             "email": request.form.get("email"),
             "password": request.form.get("password"),
             "role_id": role_id,
@@ -319,7 +330,7 @@ def delete(id):
 
 
 # ============================
-#   إنهاء كل الجلسات لمستخدم معيّن
+#   إنهاء كل الجلسات لمخدم معيّن
 # ============================
 @bp.route("/terminate_sessions/<int:id>", methods=["POST"])
 @login_required
@@ -431,4 +442,3 @@ def terminate_all_sessions_api(id):
     terminate_sessions(id)
 
     return {"status": "ok"}, 200
-    

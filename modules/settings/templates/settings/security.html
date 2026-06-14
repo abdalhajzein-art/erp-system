@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% block page_title %}إعدادات الأمان{% endblock %}
 
-<link rel="stylesheet" href="{{ url_for('static', filename='settings/settings_security.css') }}">
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('settings.static', filename='settings_security.css') }}">
+{% endblock %}
+
 
 {% block content %}
 

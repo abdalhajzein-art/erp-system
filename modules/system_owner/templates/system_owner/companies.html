@@ -6,11 +6,12 @@
 <style>
     .info-box p { margin: 3px 0; }
     .info-title { font-weight: bold; margin-bottom: 6px; }
+    .cap-list li { margin: 2px 0; }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="system-owner-page">
+<div class="system-owner-page so-page">
 
     <h2 class="page-title">إدارة الشركات</h2>
     <p class="page-subtitle">عرض وتعديل الشركات المسجلة في النظام.</p>
@@ -45,38 +46,24 @@
                         <p><strong>الرقم الضريبي:</strong> {{ t.tax_id or "-" }}</p>
                     </div>
 
-                    <!-- DNA -->
+                    <!-- 🧬 DNA الجديد -->
                     <div class="info-box">
-                        <p class="info-title">🧬 النشاط (DNA)</p>
-                        <p><strong>الوصف:</strong> {{ t.business_description }}</p>
-                        <p><strong>المسار التشغيلي:</strong> {{ t.business_path or "-" }}</p>
-                        <p><strong>نموذج العمل:</strong> {{ t.business_model }}</p>
-                    </div>
+                        <p class="info-title">🧬 بيانات الشركة (DNA)</p>
 
-                    <!-- 🔥 تحليل الذكاء الاصطناعي -->
-                    {% if t.settings_json.llm_analysis %}
-                    <div class="info-box">
-                        <p class="info-title">🤖 تحليل الذكاء الاصطناعي (Gemini)</p>
-                        <p id="llm-box-{{ t.id }}" style="white-space: pre-line; line-height: 1.6;">
-                            {{ t.settings_json.llm_analysis }}
+                        <p><strong>القطاع:</strong> {{ t.settings_json.dna.sector }}</p>
+                        <p><strong>النشاط الفرعي:</strong> {{ t.settings_json.dna.subsector }}</p>
+                        <p><strong>نموذج العمل:</strong> {{ t.settings_json.dna.business_model }}</p>
+
+                        <p><strong>الوصف:</strong> 
+                            {{ t.settings_json.dna.description or "—" }}
                         </p>
 
-                        <!-- زر إعادة التحليل -->
-                        <button class="btn-so btn-so-warning btn-sm"
-                                onclick="event.stopPropagation(); reanalyzeCompany({{ t.id }})">
-                            🔄 إعادة التحليل
-                        </button>
-                    </div>
-                    {% endif %}
-
-                    <!-- إعدادات تشغيلية -->
-                    <div class="info-box">
-                        <p class="info-title">⚙️ إعدادات تشغيلية</p>
-                        <p><strong>مخزون:</strong> {{ "نعم" if t.has_inventory else "لا" }}</p>
-                        <p><strong>خدمات:</strong> {{ "نعم" if t.has_services else "لا" }}</p>
-                        <p><strong>POS:</strong> {{ "نعم" if t.needs_pos else "لا" }}</p>
-                        <p><strong>CRM:</strong> {{ "نعم" if t.needs_crm else "لا" }}</p>
-                        <p><strong>HR:</strong> {{ "نعم" if t.needs_hr else "لا" }}</p>
+                        <p><strong>القدرات التشغيلية:</strong></p>
+                        <ul class="cap-list" style="padding-left: 18px;">
+                            {% for cap in t.settings_json.dna.capabilities %}
+                                <li>{{ cap }}</li>
+                            {% endfor %}
+                        </ul>
                     </div>
 
                 </div>
@@ -123,23 +110,4 @@
 
 {% block scripts %}
 <script src="{{ url_for('system_owner.static', filename='js/system_owner.js') }}"></script>
-
-<script>
-function reanalyzeCompany(id) {
-    const box = document.getElementById("llm-box-" + id);
-    box.innerHTML = "⏳ جاري إعادة التحليل...";
-
-    fetch(`/system-owner/companies/${id}/reanalyze`, {
-        method: "POST"
-    })
-    .then(r => r.json())
-    .then(data => {
-        box.innerHTML = data.analysis || "⚠ لم يتم استلام تحليل جديد";
-    })
-    .catch(() => {
-        box.innerHTML = "⚠ حدث خطأ أثناء إعادة التحليل";
-    });
-}
-</script>
-
 {% endblock %}

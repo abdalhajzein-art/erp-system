@@ -24,7 +24,7 @@ class Tenant(db.Model):
     # -----------------------------------
     # 2) DNA الحر
     # -----------------------------------
-    business_description = db.Column(db.Text, nullable=False)
+    business_description = db.Column(db.Text, nullable=True)
     business_path = db.Column(db.String(500))
     business_model = db.Column(db.String(255), nullable=False)
 

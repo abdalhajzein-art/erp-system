@@ -1,9 +1,15 @@
 {% extends "base.html" %}
+
 {% block content %}
 
 <div class="main-content" style="display:flex; justify-content:center; align-items:center; min-height:70vh;">
 
     <div class="card" style="max-width:420px; width:100%; padding:26px;">
+
+        <div class="dna-brand" style="text-align:center; margin-bottom: 25px; display: flex; justify-content: center; align-items: center; gap: 10px;">
+            <span class="dna-icon" style="font-size: 28px;">🧬</span>
+            <span class="brand-text" style="font-weight: bold; font-size: 1.5em; color: #2c3e50;">DNA ERP</span>
+        </div>
 
         <h2 class="card-title" style="text-align:center; margin-bottom:20px;">
             تسجيل الدخول
@@ -49,7 +55,6 @@
                 نسيت كلمة المرور؟
             </a>
 
-            <!-- زر إنشاء شركة جديدة -->
             <a href="/register-company" class="uie-btn light small">
                 إنشاء شركة جديدة
             </a>

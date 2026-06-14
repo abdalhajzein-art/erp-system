@@ -1,38 +1,32 @@
 {% extends "base.html" %}
 
+{# هذا السطر هو الذي يضع كلاس welcome-page في وسم الـ body #}
+{% block body_class %}welcome-page{% endblock %}
+
 {% block styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='welcome/css/welcome.css') }}">
+<link rel="stylesheet" href="/static/welcome/css/welcome.css">
 {% endblock %}
 
 {% block content %}
-<div class="welcome-container">
-
-    <h1 class="welcome-title">👋 أهلاً وسهلاً</h1>
-    <p class="welcome-subtitle">هذه صفحة ترحيبية بسيطة ريثما نعيد بناء الواجهة الأصلية</p>
-
-    <div class="welcome-stats">
-        <div class="stat-box">
-            <div class="stat-number">{{ stats.total_customers or 0 }}</div>
-            <div class="stat-label">العملاء</div>
+<div class="uie-page">
+    <div class="welcome-container">
+        <div class="dna-brand">
+            <span class="dna-icon">🧬</span>
+            <span class="brand-text">DNA ERP</span>
         </div>
 
-        <div class="stat-box">
-            <div class="stat-number">{{ stats.total_orders or 0 }}</div>
-            <div class="stat-label">الطلبات</div>
+        <div class="uie-card welcome-box">
+            <h1>أهلاً بك يا {{ current_user.name }}</h1>
+            <p>نظامك الحي مستعد لإدارة عملياتك في <strong>{{ tenant.name if tenant else 'منشأتك' }}</strong></p>
+            
+            <a href="{{ url_for('dashboard.index') }}" class="uie-btn primary">
+                الدخول إلى مركز القيادة
+            </a>
         </div>
 
-        <div class="stat-box">
-            <div class="stat-number">{{ stats.total_suppliers or 0 }}</div>
-            <div class="stat-label">الموردين</div>
-        </div>
+        <footer class="welcome-footer">
+            مدعوم بواسطة DNA Architecture Engine
+        </footer>
     </div>
-
-    <div class="welcome-links">
-        <a href="/customers/" class="welcome-btn">📇 إدارة العملاء</a>
-        <a href="/items/" class="welcome-btn">📦 إدارة الأصناف</a>
-        <a href="/sales_orders/" class="welcome-btn">🧾 الطلبات</a>
-        <a href="/dashboard/" class="welcome-btn">📊 لوحة التحكم</a>
-    </div>
-
 </div>
 {% endblock %}

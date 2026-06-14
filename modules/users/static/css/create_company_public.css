@@ -1,0 +1,210 @@
+/* ============================================================
+   Matte Dark - Public Onboarding Sheet
+   جيل التصميم الفاخر المخصص للمستخدمين والأجهزة المحمولة
+============================================================ */
+
+/* غلاف الصفحة الكامل لكسر أي خلفيات بيضاء أو رمادية قديمة */
+.onboarding-wrapper {
+    min-height: 100vh;
+    background-color: #121212 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+/* الكارت الأساسي المطفأ (Matte Card) بنفس عمق لوحة التحكم */
+.onboarding-card {
+    width: 100%;
+    max-width: 580px;
+    background: #1a1a1a;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    padding: 32px 24px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+}
+
+/* الترويسة والعنوان الترحيبي */
+.onboarding-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.brand-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.5px;
+}
+
+.brand-subtitle {
+    font-size: 14px;
+    color: #8a8a8f;
+    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 480px;
+}
+
+/* أقسام الفورم المنظمة (Sections) */
+.form-section {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 24px 20px;
+    margin-bottom: 25px;
+}
+
+/* البادج الصغير المذهب النظيف لترقيم المراحل */
+.section-badge {
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    background: #d4af37; /* لمسة ذهبية ملكية خفيفة */
+    color: #121212;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #e5e5ea;
+    margin: 0 0 20px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* مجموعات الإدخال والحقول الحاضنة */
+.input-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.input-group.half {
+    flex: 1;
+}
+
+/* العناوين فوق الحقول */
+label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #aeaeae;
+    margin-bottom: 8px;
+    text-align: right;
+}
+
+/* التصميم الموحد والفاخر لحقول الإدخال والـ Select والأزرار */
+.matte-input,
+.matte-select,
+.matte-textarea {
+    width: 100%;
+    background: #242424 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 8px !important;
+    color: #ffffff !important;
+    padding: 12px 14px !important;
+    font-size: 14px !important;
+    outline: none !important;
+    box-sizing: border-box;
+    transition: all 0.2s ease-in-out;
+}
+
+/* الحقول المحددة (Focus) بنقاء مذهل */
+.matte-input:focus,
+.matte-select:focus,
+.matte-textarea:focus {
+    border-color: #d4af37 !important; /* الهالة الذهبية الخفيفة للجيل الجديد */
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15) !important;
+    background: #282828 !important;
+}
+
+/* تخصيص الـ Textarea لمنع التمدد المشوه للواجهة */
+.matte-textarea {
+    min-height: 90px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* بليس هولدر خافت واحترافي */
+.matte-input::placeholder,
+.matte-textarea::placeholder {
+    color: #555555;
+    font-size: 13px;
+}
+
+/* زر التأسيس المطور والممتد بالكامل لراحة إبهام المستخدم على الموبايل */
+.action-wrapper {
+    margin-top: 35px;
+}
+
+.matte-btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, #2c2c2c, #1f1f1f);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* حركات تحويم الماوس والضغط للزر الفاخر */
+.matte-btn-submit:hover {
+    background: linear-gradient(135deg, #383838, #262626);
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.matte-btn-submit:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* استعلامات الوسائط لتحسين تجربة الهواتف المحمولة والـ Viewports الصغيرة */
+@media (max-width: 480px) {
+    .onboarding-card {
+        padding: 24px 16px;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .brand-title {
+        font-size: 21px;
+    }
+    
+    .form-section {
+        padding: 20px 14px;
+    }
+}

@@ -2,139 +2,118 @@
 {% block title %}إنشاء شركة جديدة{% endblock %}
 
 {% block styles %}
-<link rel="stylesheet" href="{{ url_for('system_owner.static', filename='css/system_owner.css') }}">
-<style>
-    .so-input { width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; }
-    .so-textarea { width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; min-height:120px; }
-    .so-section-title { font-weight:bold; margin-top:25px; margin-bottom:10px; }
-</style>
+<link rel="stylesheet" href="{{ url_for('system_owner.static', filename='css/company_builder.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-for-awesome/4.7.0/css/font-awesome.min.css">
 {% endblock %}
 
 {% block content %}
-<div class="system-owner-page">
+<div class="main-content">
+    <div class="system-owner-page builder-page">
+        
+        <div class="builder-progress-container">
+            <div class="progress-bar-wrapper">
+                <div id="builder-progress-line" class="progress-line" style="width: 15%;"></div>
+            </div>
+            <div class="progress-steps-badges">
+                <span class="p-badge active" id="badge-step-0">📝 الأساسيات</span>
+                <span class="p-badge" id="badge-step-1">🌐 القطاع</span>
+                <span class="p-badge" id="badge-step-2">⚙️ النموذج</span>
+                <span class="p-badge" id="badge-step-3">⚡ القدرات</span>
+            </div>
+        </div>
 
-    <h2 class="page-title">إنشاء شركة جديدة</h2>
-    <p class="page-subtitle">إضافة شركة جديدة للنظام وربط مالك لها.</p>
+        <div class="builder-mobile-wrapper">
+            
+            <div class="builder-options-panel-premium">
+                <div id="builder-steps" class="options-scroll-box">
 
-    <div class="system-owner-card">
+                    <div class="builder-step active" data-step="0" id="step-zero-container">
+                        <div class="step-header-block">
+                            <h3 class="step-title">📌 تأسيس الكيان الهيكلي</h3>
+                            <p class="step-desc">المعلومات القانونية والتجارية لربط صلاحيات المالك الافتراضية.</p>
+                        </div>
 
-        <form action="/system-owner/companies/create" method="post" class="system-owner-form">
+                        <div class="modern-form-group">
+                            <label><i class="fa fa-building"></i> الاسم التجاري للمنشأة</label>
+                            <input id="company_display_name" class="so-input-premium" placeholder="مثال: شركة الشرق للتجارة">
+                        </div>
 
-            <!-- SECTION 1: Legal Identity -->
-            <div class="so-section-title">الهوية القانونية</div>
+                        <div class="modern-form-group">
+                            <label><i class="fa fa-balance-scale"></i> الاسم القانوني الرسمي</label>
+                            <input id="company_legal_name" class="so-input-premium" placeholder="مثال: شركة الشرق المحدودة المسؤولية">
+                        </div>
 
-            <div class="mb-3">
-                <label>اسم الشركة القانوني</label>
-                <input type="text" name="legal_name" class="so-input" required>
+                        <div class="modern-grid-inputs">
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-envelope"></i> بريد المالك</label>
+                                <input id="owner_email" class="so-input-premium" placeholder="owner@example.com">
+                            </div>
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-lock"></i> كلمة السر للمالك</label>
+                                <input id="owner_password" type="password" class="so-input-premium" placeholder="••••••••">
+                            </div>
+                        </div>
+
+                        <div class="modern-grid-inputs">
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-globe"></i> النطاق الجغرافي (الدولة)</label>
+                                <select id="company_country" class="so-input-premium">
+                                    <option value="SY">سوريا</option>
+                                    <option value="AE">الإمارات</option>
+                                    <option value="SA">السعودية</option>
+                                    <option value="EG">مصر</option>
+                                </select>
+                            </div>
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-money"></i> عملة النظام الرئيسية</label>
+                                <select id="company_currency" class="so-input-premium">
+                                    <option value="SYP">SYP</option>
+                                    <option value="AED">AED</option>
+                                    <option value="SAR">SAR</option>
+                                    <option value="EGP">EGP</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="modern-grid-inputs">
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-id-card"></i> نوع الكيان</label>
+                                <select id="entity_type" class="so-input-premium">
+                                    <option value="company">شركة</option>
+                                    <option value="establishment">مؤسسة</option>
+                                    <option value="individual">فرد</option>
+                                </select>
+                            </div>
+                            <div class="modern-form-group">
+                                <label><i class="fa fa-percent"></i> الرقم الضريبي (إن وجد)</label>
+                                <input id="tax_id" class="so-input-premium" placeholder="اختياري...">
+                            </div>
+                        </div>
+
+                        <button id="basic-next-btn" class="btn-builder-primary">
+                            التالي: بناء ميثاق الـ DNA <i class="fa fa-chevron-left"></i>
+                        </button>
+                    </div>
+
+                </div>
             </div>
 
-            <div class="mb-3">
-                <label>الاسم التجاري (الظاهر بالنظام)</label>
-                <input type="text" name="display_name" class="so-input" required>
+            <div class="builder-preview-drawer" id="preview-drawer">
+                <div class="drawer-handler" id="drawer-toggle">
+                    <span class="handler-line"></span>
+                    <div class="drawer-summary-text">
+                        <span class="title">🧬 ميثاق الـ DNA المشكل حياً</span>
+                        <span class="status-badge" id="drawer-badge-count">الأساسيات جاهزة</span>
+                    </div>
+                </div>
+                <div class="drawer-content-inner">
+                    <div id="dna-live-preview" class="preview-box-premium">في انتظار توليد خارطة هيكلة البيانات...</div>
+                </div>
             </div>
 
-            <div class="mb-3">
-                <label>نوع الكيان</label>
-                <input type="text" name="entity_type" class="so-input" placeholder="شركة - مؤسسة - فرد - متجر ..." required>
-            </div>
-
-            <div class="mb-3">
-                <label>الدولة</label>
-                <select name="country" class="so-input" required>
-                    <option value="">اختر الدولة</option>
-                    <option value="SY">سوريا</option>
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label>العملة الافتراضية</label>
-                <input type="text" name="currency" class="so-input" placeholder="SYP - USD - EUR ..." required>
-            </div>
-
-            <div class="mb-3">
-                <label>الرقم الضريبي / السجل التجاري (اختياري)</label>
-                <input type="text" name="tax_id" class="so-input">
-            </div>
-
-            <!-- SECTION 2: Business DNA -->
-            <div class="so-section-title">وصف النشاط (DNA)</div>
-
-            <div class="mb-3">
-                <label>وصف النشاط</label>
-                <textarea name="business_description" class="so-textarea" placeholder="مثال: نعمل في تجارة السيارات الكورية واليابانية وقطع الغيار والزيوت وخدمات الصيانة." required></textarea>
-            </div>
-
-            <div class="mb-3">
-                <label>المسار التشغيلي (اختياري – إذا بدك تنظّمو يدويًا)</label>
-                <input type="text" name="business_path" class="so-input" placeholder="تجارة > سيارات > كوري/ياباني > قطع غيار">
-            </div>
-
-            <div class="mb-3">
-                <label>نموذج العمل</label>
-                <input type="text" name="business_model" class="so-input" placeholder="بيع منتجات - خدمات - تصنيع - استيراد - تصدير ..." required>
-            </div>
-
-            <!-- SECTION 3: Operational Flags -->
-            <div class="so-section-title">إعدادات تشغيلية</div>
-
-            <div class="mb-3">
-                <label>هل الشركة تتعامل مع مخزون؟</label>
-                <select name="has_inventory" class="so-input">
-                    <option value="yes">نعم</option>
-                    <option value="no">لا</option>
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label>هل الشركة تقدم خدمات؟</label>
-                <select name="has_services" class="so-input">
-                    <option value="yes">نعم</option>
-                    <option value="no">لا</option>
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label>هل تحتاج نظام نقاط بيع (POS)؟</label>
-                <select name="needs_pos" class="so-input">
-                    <option value="no">لا</option>
-                    <option value="yes">نعم</option>
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label>هل تحتاج CRM؟</label>
-                <select name="needs_crm" class="so-input">
-                    <option value="no">لا</option>
-                    <option value="yes">نعم</option>
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label>هل تحتاج HR؟</label>
-                <select name="needs_hr" class="so-input">
-                    <option value="no">لا</option>
-                    <option value="yes">نعم</option>
-                </select>
-            </div>
-
-            <!-- SECTION 4: Owner Account -->
-            <div class="so-section-title">حساب مالك الشركة</div>
-
-            <div class="mb-3">
-                <label>البريد الإلكتروني للمالك</label>
-                <input type="email" name="owner_email" class="so-input" required>
-            </div>
-
-            <div class="mb-3">
-                <label>كلمة سر المالك</label>
-                <input type="password" name="owner_password" class="so-input" required>
-            </div>
-
-            <button class="btn-so btn-so-primary">إنشاء الشركة</button>
-
-        </form>
-
+        </div>
     </div>
-
 </div>
+
+<script src="{{ url_for('system_owner.static', filename='js/create_company.js') }}"></script>
 {% endblock %}

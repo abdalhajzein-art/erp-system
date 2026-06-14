@@ -1,4 +1,3 @@
-
 /* ============================================
    Colors — Matte Dark Palette
 ============================================ */
@@ -7,6 +6,7 @@
     --bg: #1b1b1b;
     --bg-soft: #222222;
     --bg-card: #262626;
+    --bg-hover: #2e2e2e; /* تم تجميع درجات الهوفر هنا لتوحيد النظام */
 
     --text: #e6e6e6;
     --text-soft: #bfbfbf;
@@ -24,6 +24,21 @@
     --danger-color: #e74c3c;
     --font-family: "Cairo", system-ui, sans-serif;
 }
+
+/* فرض مساحة علوية على أي عنوان صفحة */
+/* هذا الكود يضمن أن أي صفحة (مهما كان اسمها) تترك مساحة 80px من الأعلى */
+body {
+    padding-top: 80px !important;
+}
+
+/* في حال كان الموبايل يحتاج مساحة أكبر */
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px !important;
+    }
+}
+
+
 
 /* ============================================
    Reset — Clean & Safe
@@ -63,14 +78,14 @@ a {
 .sidebar {
     position: fixed;
     top: 0;
-    right: 0;
+    right: 0; /* ثابت في اليمين لأن النظام عربي */
     width: 240px;
     height: 100vh;
     background: var(--bg-soft);
     border-left: 1px solid var(--border);
     padding: 0 10px 20px;
-    z-index: 20;
-    transition: 0.25s ease;
+    z-index: 100; /* رفع الـ z-index لضمان ظهوره فوق الهيدر */
+    transition: transform 0.25s ease, cubic-bezier(0.4, 0, 0.2, 1);
     overflow-y: auto;
 }
 
@@ -105,7 +120,7 @@ a {
 }
 
 .logout-btn:hover {
-    background: #2e2e2e;
+    background: var(--bg-hover);
 }
 
 /* Sidebar menu */
@@ -130,7 +145,7 @@ a {
 }
 
 .menu-parent:hover {
-    background: #2e2e2e;
+    background: var(--bg-hover);
     color: var(--text);
 }
 
@@ -163,7 +178,7 @@ a {
 }
 
 .submenu-item:hover {
-    background: #2e2e2e;
+    background: var(--bg-hover);
     color: var(--text);
 }
 
@@ -172,17 +187,18 @@ a {
     position: fixed;
     top: 12px;
     right: 12px;
-    width: 32px;
-    height: 32px;
-    border-radius: 999px;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
     background: var(--bg-soft);
+    border: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 4px;
     cursor: pointer;
-    z-index: 30;
+    z-index: 150;
 }
 
 .sidebar-toggle .bar {
@@ -204,7 +220,7 @@ a {
     .sidebar {
         width: 75%;
         max-width: 200px;
-        transform: translateX(100%);
+        transform: translateX(100%); /* يختفي لليمين في الـ RTL */
     }
 
     .sidebar.open {
@@ -216,11 +232,11 @@ a {
 .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.6);
     opacity: 0;
     pointer-events: none;
-    transition: 0.2s ease;
-    z-index: 15;
+    transition: opacity 0.25s ease;
+    z-index: 90;
 }
 
 .overlay.show {
@@ -238,6 +254,7 @@ a {
 .header {
     position: sticky;
     top: 0;
+    left: 0;
     right: 0;
     height: 58px;
     background: var(--bg-soft);
@@ -247,6 +264,14 @@ a {
     justify-content: space-between;
     padding: 0 18px;
     z-index: 50;
+    margin-right: 240px; /* إزاحة تلقائية في الـ Desktop لحماية مساحة السايدبار */
+}
+
+@media (max-width: 768px) {
+    .header {
+        margin-right: 0; /* إلغاء الإزاحة في الموبايل */
+        padding-right: 60px; /* ترك مساحة لزر القائمة الصغير */
+    }
 }
 
 .header-title {
@@ -297,7 +322,7 @@ a {
 }
 
 .header-icon:hover {
-    background: #2e2e2e;
+    background: var(--bg-hover);
     color: var(--text);
 }
 
@@ -326,7 +351,7 @@ a {
 @media (max-width: 768px) {
     .main-content {
         margin-right: 0;
-        padding-top: 0;
+        padding-top: 20px;
     }
 }
 
@@ -344,7 +369,7 @@ a {
 }
 
 .card:hover {
-    background: #2e2e2e;
+    background: var(--bg-hover);
 }
 
 .card-title {
@@ -402,19 +427,14 @@ a {
     align-items: center;
     justify-content: center;
     gap: 6px;
-
     padding: 10px 18px;
     border-radius: 10px;
-
     font-size: 14px;
     font-weight: 600;
-
     cursor: pointer;
     user-select: none;
-
     transition: 0.22s ease;
     border: 1px solid transparent;
-
     background: var(--bg-card);
     color: var(--text);
     text-decoration: none;
@@ -506,7 +526,7 @@ table {
 }
 
 thead {
-    background: #2e2e2e;
+    background: var(--bg-soft); /* تم ربطه بالـ Token */
 }
 
 th {
@@ -524,7 +544,7 @@ td {
 }
 
 tr:hover td {
-    background: #2a2a2a;
+    background: var(--bg-hover); /* تم ربطه بالـ Token */
 }
 
 .table-empty {
@@ -532,7 +552,6 @@ tr:hover td {
     padding: 20px;
     color: var(--text-soft);
 }
-
 
 /* ============================================================
    FORMS SYSTEM
@@ -590,8 +609,7 @@ textarea {
 
 .form-error {
     font-size: 13px;
-    color: #dc3545;
-    margin-top: -4px;
+    color: var(--danger-color);
 }
 
 .form-row {
@@ -705,11 +723,9 @@ textarea {
     border: 1px solid var(--border);
     padding: 16px;
     border-radius: 12px;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     cursor: pointer;
     transition: background 0.25s ease, transform 0.25s ease;
 }
@@ -738,10 +754,8 @@ textarea {
 .smart-collapse-body {
     max-height: 0;
     overflow: hidden;
-
     opacity: 0;
     transform: translateY(10px);
-
     transition:
         max-height 0.45s cubic-bezier(0.25, 0.8, 0.25, 1),
         opacity 0.35s ease,
@@ -776,15 +790,12 @@ textarea {
     display: flex;
     align-items: center;
     gap: 12px;
-
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 12px 14px;
-
     transition: 0.25s ease;
     overflow: hidden;
-
     opacity: 0;
     transform: translateY(8px);
     animation: smartLineFade 0.35s ease forwards;
@@ -864,36 +875,37 @@ textarea {
 @media (max-width: 768px) {
 
     .main-content {
-        padding: 14px !important;
-        margin-right: 0 !important;
-        padding-top: 70px !important;
+        padding: 14px;
+        margin-right: 0;
+        padding-top: 20px;
     }
 
     .page-title {
-        font-size: 20px !important;
-        margin-top: 20px !important;
-        margin-bottom: 14px !important;
+        font-size: 20px;
+        margin-top: 20px;
+        margin-bottom: 14px;
     }
 
+    /* تعديل الـ Grid للموبايل ليكون مرناً يمنع ضغط النصوص */
     .card-grid,
     .cards-grid,
     .stats-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 12px !important;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
     }
 
     .card {
-        padding: 14px !important;
-        margin-bottom: 12px !important;
+        padding: 14px;
+        margin-bottom: 12px;
     }
 
     .card-title {
-        font-size: 13px !important;
+        font-size: 13px;
     }
 
     .card-number,
     .card-value {
-        font-size: 18px !important;
+        font-size: 18px;
     }
 
     .smart-line {
@@ -910,12 +922,12 @@ textarea {
 
     .collapsible-header,
     .smart-collapse-header {
-        padding: 12px !important;
+        padding: 12px;
     }
 
     .collapsible-body,
     .smart-collapse-body {
-        padding: 12px !important;
+        padding: 12px;
     }
 
     .dashboard-table-limit tbody tr:nth-child(n+4) {
@@ -924,28 +936,28 @@ textarea {
 
     .btn-more,
     .btn-primary.btn-lg {
-        width: 100% !important;
-        text-align: center !important;
-        padding: 12px !important;
-        border-radius: 8px !important;
-        margin-top: 10px !important;
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 10px;
     }
 
     .menu-arrow {
-        display: none !important;
+        display: none;
     }
 
     .menu-parent {
-        justify-content: flex-start !important;
-        gap: 8px !important;
+        justify-content: flex-start;
+        gap: 8px;
     }
 
     .sidebar-toggle {
-        top: 5px !important;
+        top: 11px; /* تم تعديله ليتوسط الهيدر بالمليمتر */
     }
 
     .sidebar {
-        padding-top: 30px !important;
+        padding-top: 60px; /* ترك مساحة كافية لتجنب تداخل الأزرار العلوية */
     }
 }
 
@@ -982,11 +994,11 @@ textarea {
 
 @media (min-width: 769px) {
     .main-content {
-        padding-top: 20px !important;
+        padding-top: 20px;
     }
 
     .page-title {
-        margin-top: 0 !important;
+        margin-top: 0;
     }
 }
 
@@ -996,11 +1008,11 @@ textarea {
 
 @media (max-width: 768px) {
     .po-edit-grid {
-        grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) !important;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
     }
 
     .po-edit-grid .card-items {
-        grid-column: 1 / -1 !important;
+        grid-column: 1 / -1;
     }
 }
 
@@ -1012,5 +1024,48 @@ textarea {
 @media (max-width: 768px) {
     .smart-block {
         width: 100%;
+    }
+}
+
+
+/* الشعار المثبت في الزاوية العلوية اليسرى */
+/* الشعار المثبت في الزاوية العلوية اليسرى */
+.system-brand-corner {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+/* تنسيق الشعار (Bold ولكن بوهج خفيف ونبض ناعم) */
+.system-brand-corner .dna-brand {
+    font-size: 20px !important; /* حجم متوازن */
+    font-weight: 800;           /* عريض لكن ليس ضخماً */
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    /* تأثير النبض الناعم */
+    animation: dna-soft-pulse 4s infinite ease-in-out;
+}
+
+/* الأيقونة مع توهج خفيف جداً */
+.system-brand-corner .dna-icon {
+    font-size: 22px;
+    filter: drop-shadow(0 0 3px rgba(var(--primary-color-rgb, 0, 123, 255), 0.5));
+}
+
+/* حركة نبض هادئة وبطيئة */
+@keyframes dna-soft-pulse {
+    0%, 100% { 
+        transform: scale(1); 
+        filter: drop-shadow(0 0 2px rgba(var(--primary-color-rgb, 0, 123, 255), 0.3)); 
+    }
+    50% { 
+        transform: scale(1.03); /* نبضة صغيرة جداً وغير مزعجة */
+        filter: drop-shadow(0 0 8px rgba(var(--primary-color-rgb, 0, 123, 255), 0.5)); 
     }
 }

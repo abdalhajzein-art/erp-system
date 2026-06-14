@@ -14,7 +14,6 @@ bp = Blueprint(
     template_folder="../templates/auth"
 )
 
-
 # ============================================================
 # تسجيل الدخول
 # ============================================================
@@ -34,23 +33,15 @@ def login():
         # تنظيف الإدخال
         clean_identifier = identifier.strip().lower()
 
-        # ------------------------------------------------------------
-        # 1) البحث عن المستخدم بالإيميل أو اسم المستخدم
-        # ------------------------------------------------------------
+        # 1) البحث عن المستخدم
         user = User.query.filter(
             (func.lower(func.trim(User.email)) == clean_identifier) |
             (func.lower(func.trim(User.username)) == clean_identifier)
         ).first()
 
-        # ------------------------------------------------------------
-        # 2) إذا ما لقيناه → فشل
-        # ------------------------------------------------------------
         if not user:
             return render_template("auth/login.html", error="بيانات الدخول غير صحيحة")
 
-        # ------------------------------------------------------------
-        # حالة الحساب
-        # ------------------------------------------------------------
         if not user.is_active:
             return render_template("auth/login.html", error="الحساب غير مفعل")
 
@@ -61,22 +52,15 @@ def login():
             remaining = int((user.suspended_until - datetime.utcnow()).total_seconds() / 60)
             return render_template("auth/login.html", error=f"تم إيقاف الحساب مؤقتًا. حاول بعد {remaining} دقيقة")
 
-        # ------------------------------------------------------------
-        # التحقق من كلمة المرور
-        # ------------------------------------------------------------
         if not user.check_password(password):
             user.failed_attempts += 1
             user.last_failed_at = datetime.utcnow()
-
             if user.failed_attempts >= 5:
                 user.suspended_until = datetime.utcnow() + timedelta(minutes=10)
-
             db.session.commit()
             return render_template("auth/login.html", error="بيانات الدخول غير صحيحة")
 
-        # ------------------------------------------------------------
         # نجاح تسجيل الدخول
-        # ------------------------------------------------------------
         user.failed_attempts = 0
         user.suspended_until = None
         user.last_login_at = datetime.utcnow()
@@ -88,11 +72,8 @@ def login():
         session["current_tenant_id"] = user.tenant_id
         session.modified = True
 
-        # ------------------------------------------------------------
         # إنشاء جلسة جديدة
-        # ------------------------------------------------------------
         device_token = str(uuid.uuid4())
-
         new_session = Session(
             user_id=user.id,
             tenant_id=getattr(user, "tenant_id", None),
@@ -105,9 +86,7 @@ def login():
             last_rotation_at=datetime.utcnow(),
             expires_at=datetime.utcnow() + timedelta(days=7)
         )
-
         new_session.update_fingerprint()
-
         db.session.add(new_session)
         db.session.commit()
 
@@ -116,9 +95,12 @@ def login():
         session["user_id"] = user.id
 
         # ------------------------------------------------------------
-        # إضافة Cookie X-SESSION-ID للجلسة الحالية
+        # منطق التوجيه الذكي (السيستم أونر إلى الشركات، البقية إلى الترحيب)
         # ------------------------------------------------------------
-        resp = redirect("/welcome")
+        is_owner = (user.email == "abd.alhajzein@gmail.com")
+        target_url = "/system-owner/companies" if is_owner else "/welcome"
+        
+        resp = redirect(target_url)
         resp.set_cookie(
             "X-SESSION-ID",
             str(new_session.id),
@@ -130,25 +112,18 @@ def login():
 
     return render_template("auth/login.html")
 
-
 # ============================================================
 # تسجيل الخروج
 # ============================================================
 @bp.route("/logout")
 def logout():
-
-    # امسح أي impersonation قبل تسجيل الخروج
     session.pop("impersonate_original_user_id", None)
-
     sid = session.get("session_id")
-
     if sid:
         s = Session.query.get(sid)
         if s and not s.logout_at:
             s.mark_logout(by="user")
             db.session.commit()
-
     session.clear()
     logout_user()
-
     return redirect(url_for("auth.login"))

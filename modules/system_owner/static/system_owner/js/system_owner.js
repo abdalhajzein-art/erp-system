@@ -104,26 +104,3 @@ function resetRBAC(tenantId) {
         setTimeout(() => window.location.reload(), 900);
     });
 }
-
-
-
-// ===============================
-//  🔥 RE-ANALYZE COMPANY (LLM)
-// ===============================
-
-function reanalyzeCompany(tenantId) {
-    const box = document.getElementById("llm-box-" + tenantId);
-    box.innerHTML = "⏳ جاري إعادة التحليل...";
-
-    fetch(`/system-owner/companies/${tenantId}/reanalyze`, {
-        method: "POST"
-    })
-    .then(r => r.json())
-    .then(data => {
-        box.innerHTML = data.analysis || "⚠ لم يتم استلام تحليل جديد";
-        showToast("تم تحديث تحليل الذكاء الاصطناعي");
-    })
-    .catch(() => {
-        box.innerHTML = "⚠ حدث خطأ أثناء إعادة التحليل";
-    });
-}

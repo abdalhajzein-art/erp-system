@@ -135,7 +135,7 @@ def create_app():
     mail.init_app(app)
 
     # ============================================================
-    #   Global Multi‑Tenant ORM Enforcement
+    #   Global Multi‑Tenant ORM Enforcement (الحارس المعدل)
     # ============================================================
 
     from sqlalchemy import event
@@ -152,7 +152,8 @@ def create_app():
         if not execute_state.is_select:
             return
 
-        if request.path.startswith("/system-owner"):
+        # 🌟 تعديل ذكي: إذا كان المسار يبدأ بـ system-owner أو كان المستخدم الحالي هو المالك الرئيسي للنظام، نوقف الفلترة تماماً
+        if request.path.startswith("/system-owner") or getattr(g, "is_system_owner", False):
             return
 
         tenant_id = getattr(g, "current_tenant_id", None)
@@ -268,7 +269,6 @@ def create_app():
         customers_full_api_bp,
         sales_orders_full_bp,
         dynamic_api_bp,
-        
     ]
 
     for bp in api_blueprints:
@@ -331,11 +331,17 @@ def create_app():
         app.register_blueprint(bp)
 
     # ============================================================
-    #   Tenant Context Middleware
+    #   Tenant Context Middleware (التأكد من هوية مالك النظام)
     # ============================================================
 
     @app.before_request
     def load_tenant_context():
+        # 🌟 فحص أولي: إذا كان المستخدم مسجلاً ولديه حقل يثبت أنه مالك النظام الرئيسي
+        if current_user.is_authenticated and getattr(current_user, "is_system_owner", False):
+            g.is_system_owner = True
+            g.current_tenant_id = None
+            return
+
         if request.path.startswith("/system-owner"):
             g.current_tenant_id = None
             return
@@ -397,14 +403,14 @@ def create_app():
     def inject_role_map():
         return dict(ROLE_ARABIC_MAP=ROLE_ARABIC_MAP)
 
-# ============================================================
+    # ============================================================
     #   SSE Endpoint
     # ============================================================
 
     @app.route("/sse/session")
     def sse_session():
         from extensions import db
-        db.session.remove()    # 🔥 يمنع أي DB session من البقاء مفتوحة داخل SSE
+        db.session.remove()    
 
         user_id = request.args.get("uid")
         if not user_id:

@@ -1,0 +1,368 @@
+/* ============================================================
+   COMPANY BUILDER — MATTE DARK PREMIUM REDESIGN
+   (Unified with Core System Tokens)
+============================================================ */
+
+:root {
+    /* تم ربط المكون بالكامل بمتغيرات النظام الأساسية لضمان الهوية البصرية الموحدة */
+    --bg-premium: var(--bg);
+    --bg-card-dark: var(--bg-card);
+    --accent-blue: var(--accent);
+    --accent-gold: #d4af37; /* تم خفض سطوع الذهبي ليناسب الرمادي المطفي */
+    --accent-gold-soft: rgba(212, 175, 55, 0.15);
+    --border-premium: var(--border);
+    --text-pure: var(--text);
+    --text-muted: var(--text-soft);
+}
+
+html, body {
+    overflow-x: hidden;
+    background-color: var(--bg-premium);
+    color: var(--text-pure);
+    font-family: var(--font-family);
+}
+
+.builder-page {
+    padding: 16px;
+    max-width: 100%;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 800;
+    text-align: center;
+    color: var(--text-pure);
+    margin-bottom: 4px;
+}
+
+.page-subtitle {
+    font-size: 13px;
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+/* ============================================================
+   PROGRESS BAR — شريط التحكم الفاخر والعلوي للموبايل
+============================================================ */
+.builder-progress-container {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.progress-bar-wrapper {
+    width: 100%;
+    height: 6px;
+    background: var(--bg-soft); /* معتمد على الرمادي الناعم بدلاً من قيمة صلبة */
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-premium);
+}
+
+.progress-line {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-gold));
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-steps-badges {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.p-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--bg-card-dark);
+    border: 1px solid var(--border-premium);
+    transition: all 0.3s ease;
+}
+
+.p-badge.active {
+    color: var(--text-pure);
+    background: var(--accent-soft);
+    border-color: var(--accent-blue);
+}
+
+/* ============================================================
+   OPTIONS BOX — مريحة وضخمة ومعدة للمس
+============================================================ */
+.builder-options-panel-premium {
+    width: 100%;
+    margin-bottom: 120px; /* مسافة أمان لعدم حجب عناصر الهاتف السفلية */
+}
+
+.modern-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.modern-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.so-input-premium {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--bg-card-dark);
+    border: 1px solid var(--border-premium);
+    border-radius: 14px;
+    color: var(--text-pure);
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    font-family: var(--font-family);
+}
+
+.so-input-premium:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.modern-grid-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* ============================================================
+   PREMIUM BUTTONS — أزرار رشيقة بمقاس الإبهام الكامل
+============================================================ */
+.btn-builder-primary {
+    width: 100%;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent-blue), #4a8ad4);
+    border: none;
+    border-radius: 14px;
+    margin-top: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: all 0.2s ease;
+    font-family: var(--font-family);
+}
+
+.btn-builder-primary:hover, 
+.btn-builder-primary:active {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.btn-builder-finalize-gold {
+    width: 100%;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111111;
+    background: linear-gradient(135deg, var(--accent-gold), #bfa52f);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+    transition: all 0.2s ease;
+    font-family: var(--font-family);
+}
+
+.btn-builder-finalize-gold:hover, 
+.btn-builder-finalize-gold:active {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #f3cd44, var(--accent-gold));
+}
+
+/* ============================================================
+   MODERN OPTIONS CARDS — النسخة النظيفة الفاخرة (عربي فقط)
+============================================================ */
+.smart-suggestion-box {
+    background: var(--accent-gold-soft);
+    border: 1px dashed var(--accent-gold);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #f3cd44;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.modern-options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* تقليص المسافة بين البطاقات لتناسب الموبايل */
+    direction: rtl;
+}
+
+.builder-option-card-premium {
+    background: var(--bg-card-dark);
+    border: 1px solid var(--border-premium);
+    padding: 14px 16px; /* حجم رشيق ومثالي للمس بالثنائية الجديدة */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* توسيط النص العربي تماماً كبطل وحيد للبطاقة */
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+/* 1. إخفاء المربع الداخلي تماماً وقطعياً لمنع تضخم الحجم */
+.card-icon-wrapper {
+    display: none !important;
+}
+
+/* 2. تنسيق النص العربي ليصبح متناسقاً وفي المنتصف */
+.card-label-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-pure);
+    text-align: center;
+    width: 100%;
+}
+
+/* 3. حماية إضافية: لو كانت الكلمة الإنجليزية مسربة كنص حر داخل الصندوق، سيتم خنقها وإخفائها */
+.builder-option-card-premium :not(.card-label-text) {
+    display: none !important;
+}
+
+/* تأثيرات اللمس الراقية */
+.builder-option-card-premium:hover {
+    background: var(--bg-hover);
+}
+
+.builder-option-card-premium:active {
+    transform: scale(0.98); /* تأثير ارتداد خفيف ممتع أثناء الضغط */
+}
+
+.builder-option-card-premium.active {
+    border-color: var(--accent-gold);
+    background: linear-gradient(135deg, var(--bg-card-dark), var(--accent-gold-soft));
+}
+
+
+/* ============================================================
+   PREVIEW FLOATING DRAWER — الـ Drawer التفاعلي السفلي الفاخر
+============================================================ */
+.builder-preview-drawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-soft); /* تم ترحيله للـ Matte Gray الموحد لعدم كسر النظام */
+    border-top: 1px solid var(--border-premium);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(calc(100% - 64px));
+}
+
+.builder-preview-drawer.expanded {
+    transform: translateY(0);
+}
+
+.drawer-handler {
+    height: 64px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.01);
+    border-bottom: 1px solid var(--border-premium);
+}
+
+.handler-line {
+    width: 40px;
+    height: 4px;
+    background: var(--border-premium);
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.drawer-summary-text {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.drawer-summary-text .title {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.drawer-summary-text .status-badge {
+    font-size: 11px;
+    background: var(--accent-blue);
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.drawer-content-inner {
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 20px;
+    background: var(--bg-premium);
+}
+
+/* تنسيق الميثاق وهيكلية الـ DNA حياً */
+.preview-box-premium {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.preview-item {
+    padding: 12px;
+    background: var(--bg-card-dark);
+    border-radius: 10px;
+    border-right: 3px solid var(--accent-blue);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.preview-item.model {
+    border-right-color: var(--accent-gold);
+}
+
+.caps-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.cap-pill {
+    font-size: 11px;
+    background: var(--bg-soft);
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border-premium);
+    color: var(--text-muted);
+}
+
+.finalize-wrapper-premium {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.success-blueprint-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    color: var(--accent-gold);
+}

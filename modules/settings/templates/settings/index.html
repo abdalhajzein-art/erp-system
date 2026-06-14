@@ -1,58 +1,49 @@
 {% extends "base.html" %}
-{% block page_title %}الإعدادات{% endblock %}
+{% block page_title %}لوحة التحكم والإعدادات الاستراتيجية{% endblock %}
 
-<link rel="stylesheet" href="{{ url_for('static', filename='settings/settings_index.css') }}">
-
+{% block styles %}
+{# استدعاء الملف الموحد الذي يحتوي على تعريفات البطاقات والأيقونات #}
+<link rel="stylesheet" href="{{ url_for('settings.static', filename='settings_index.css') }}">
+{% endblock %}
 
 {% block content %}
 
-<div class="page-title space-md">الإعدادات</div>
+<div class="page-title space-md">لوحة التحكم والإعدادات المعمارية</div>
 
-<!-- القسم الأول: عنوان + وصف -->
 <div class="card space-lg">
     <div class="card-content">
-
-        <div class="card-title">إعدادات النظام</div>
-
+        <div class="card-title">إدارة تهيئة المنشأة والنظام</div>
         <div class="settings-info-box">
-            <strong>⚙️ لوحة التحكم العامة:</strong>
-            <ul>
-                <li>هنا تجد كل إعدادات النظام الأساسية.</li>
-                <li>اختر القسم الذي تريد تعديله من البطاقات أدناه.</li>
-            </ul>
+            🛡️ <strong>مركز التحكم الآمن:</strong> مرحباً بك في اللوحة المركزية لإدارة النظام. تم تحصين هذه الإعدادات هندسياً للفصل التام بين المدخلات الحرة والبيانات المعمارية المرتبطة بـ ميثاق الـ DNA لضمان استقرار العمليات المالية والمخزنية.
         </div>
-
     </div>
 </div>
 
-<!-- القسم الثاني: أقسام الإعدادات -->
 <div class="card space-lg">
     <div class="card-content">
-
-        <div class="card-title">أقسام الإعدادات</div>
+        <div class="card-title" style="margin-bottom: 22px;">أقسام التحكم المتاحة</div>
 
         <div class="settings-grid">
 
             <a href="{{ url_for('settings.general') }}" class="settings-item">
                 <div class="settings-icon">🛠️</div>
                 <div class="settings-title">الإعدادات العامة</div>
-                <div class="settings-desc">اسم النظام – اللغة – المنطقة الزمنية</div>
+                <div class="settings-desc">اسم النظام، اللغة الافتراضية، وضبط النطاقات الزمنية.</div>
             </a>
 
             <a href="{{ url_for('settings.company') }}" class="settings-item">
                 <div class="settings-icon">🏢</div>
-                <div class="settings-title">إعدادات الشركة</div>
-                <div class="settings-desc">اسم الشركة – العنوان – التواصل</div>
+                <div class="settings-title">ملف الشركة والـ DNA</div>
+                <div class="settings-desc">الهوية القانونية، الرقم الضريبي، وميثاق الـ DNA المعماري.</div>
             </a>
 
             <a href="{{ url_for('settings.security') }}" class="settings-item">
                 <div class="settings-icon">🔐</div>
-                <div class="settings-title">الأمان</div>
-                <div class="settings-desc">كلمات المرور – الجلسات – المحاولات</div>
+                <div class="settings-title">الأمان وبنية الحماية</div>
+                <div class="settings-desc">سياسات كلمات المرور، صلاحية الجلسات، وحظر المحاولات.</div>
             </a>
 
         </div>
-
     </div>
 </div>
 

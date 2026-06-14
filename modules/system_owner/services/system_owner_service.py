@@ -248,168 +248,254 @@ def create_roles_for_tenant(tenant):
 
 
 # ============================================================
-# CREATE COMPANY — MULTI‑TENANT (FINAL VERSION بدون أي استدعاء LLM ثقيل)
+# COMPANY BUILDER — NEW STRATEGY (FIXED + FINAL VERSION)
 # ============================================================
 
-import requests
+from flask import jsonify, current_app, session
 from extensions import db
 from modules.tenants.models.tenant_model import Tenant
 from rbac.models.users import User
 from rbac.models.userroles import UserRole
+from sqlalchemy.ext.mutable import MutableDict
 
-
-
-# ------------------------------------------------------------
-# (اختياري لاحقًا) تحليل الشركة عبر LLM — لا يُستدعى تلقائيًا
-# ------------------------------------------------------------
-def analyze_company_with_llm(tenant):
-    """
-    هذه الدالة لا تُستدعى داخل create_company.
-    خليها لزر مستقل "تحليل بالذكاء الاصطناعي" إذا حبيت لاحقًا.
-    """
-    url = "https://erp-llm-proxy.abd-alhajzein.workers.dev"
-
-    prompt = f"""
-    حلّل الشركة التالية:
-
-    الاسم القانوني: {tenant.legal_name}
-    الاسم التجاري: {tenant.display_name}
-    نوع الكيان: {tenant.entity_type}
-    الدولة: {tenant.country}
-    العملة: {tenant.currency}
-    الرقم الضريبي: {tenant.tax_id}
-
-    وصف العمل:
-    {tenant.business_description}
-
-    نموذج العمل: {tenant.business_model}
-    مسار العمل: {tenant.business_path}
-
-    هل لديها مخزون؟ {tenant.has_inventory}
-    هل تقدم خدمات؟ {tenant.has_services}
-    هل تحتاج POS؟ {tenant.needs_pos}
-    هل تحتاج CRM؟ {tenant.needs_crm}
-    هل تحتاج HR؟ {tenant.needs_hr}
-
-    المطلوب:
-    - تحليل شامل لطبيعة الشركة
-    - تحديد نقاط القوة
-    - تحديد نقاط الضعف
-    - اقتراحات لتحسين نموذج العمل
-    - توصيات تشغيلية مناسبة للقطاع
-    """
-
-    try:
-        resp = requests.post(url, json={"prompt": prompt}, timeout=30)
-        resp.raise_for_status()
-        data = resp.json()
-        return data.get("text", "⚠ لم يتم استلام تحليل من LLM")
-    except Exception as e:
-        return f"⚠ فشل تحليل الشركة عبر LLM: {e}"
+import json
+import os
 
 
 # ------------------------------------------------------------
-# إنشاء شركة جديدة بدون أي استدعاء LLM أثناء العملية
+# تحميل sector_index + KG (مسارات صحيحة)
 # ------------------------------------------------------------
-def create_company(form):
+def get_kg_base_path():
+    return os.path.join(current_app.root_path, "core", "knowledge_engine")
 
-    # -----------------------------------
-    # 1) قراءة الحقول
-    # -----------------------------------
-    legal_name = form["legal_name"]
-    display_name = form["display_name"]
-    entity_type = form["entity_type"]
-    country = form["country"]
-    currency = form["currency"]
-    tax_id = form.get("tax_id")
 
-    business_description = form["business_description"]
-    business_path = form.get("business_path")
-    business_model = form["business_model"]
+def load_sector_index():
+    base = get_kg_base_path()
+    path = os.path.join(base, "sector_index.json")
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)   # dict وليس list
 
-    has_inventory = form["has_inventory"] == "yes"
-    has_services = form["has_services"] == "yes"
-    needs_pos = form["needs_pos"] == "yes"
-    needs_crm = form["needs_crm"] == "yes"
-    needs_hr = form["needs_hr"] == "yes"
 
-    owner_email = form["owner_email"]
-    owner_password = form["owner_password"]
+def load_sector_kg(sector_code):
+    base = get_kg_base_path()
+    path = os.path.join(base, "sectors", f"{sector_code}.kg.json")
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
 
-    # -----------------------------------
-    # 2) إنشاء Tenant جديد (بدون LLM)
-    # -----------------------------------
+
+# ------------------------------------------------------------
+# 1) API — خطوة واحدة من الـ Builder
+# ------------------------------------------------------------
+def company_builder_step(payload):
+
+    step = payload.get("step")
+    value = payload.get("value")
+    state = payload.get("state", {})
+
+    # --------------------------------------------------------
+    # START — عرض القطاعات
+    # --------------------------------------------------------
+    if step == "start":
+        sector_index = load_sector_index()  # dict
+
+        options = []
+        for key, s in sector_index.items():
+            if s.get("enabled", True):
+                options.append({
+                    "label": s["name_ar"],
+                    "value": s["code"],
+                    "icon": s.get("icon", "⬤")
+                })
+
+        return jsonify({
+            "state": state,
+            "dna_preview": {},
+            "next_step": {
+                "name": "sector",
+                "type": "options",
+                "options": options
+            }
+        })
+
+    # --------------------------------------------------------
+    # اختيار القطاع → نعرض sub_sectors
+    # --------------------------------------------------------
+    if step == "sector":
+        state["sector"] = value
+
+        kg = load_sector_kg(value)
+        sub_sectors = kg.get("sub_sectors", [])
+
+        options = []
+        for ss in sub_sectors:
+            label = ss.get("label_ar") or ss.get("label") or ss.get("value") or "بدون اسم"
+            val = ss.get("value") or ss.get("label") or label
+
+            options.append({
+                "label": label,
+                "value": val,
+                "icon": ss.get("icon", "⬤")
+            })
+
+        return jsonify({
+            "state": state,
+            "dna_preview": state,
+            "next_step": {
+                "name": "sub_sector",
+                "type": "options",
+                "options": options
+            }
+        })
+
+    # --------------------------------------------------------
+    # اختيار sub_sector → نعرض business model
+    # --------------------------------------------------------
+    if step == "sub_sector":
+        state["sub_sector"] = value
+
+        options = [
+            {"label": "بيع منتجات", "value": "products", "icon": "📦"},
+            {"label": "خدمات", "value": "services", "icon": "🛠️"},
+            {"label": "مشاريع", "value": "projects", "icon": "🏗️"},
+            {"label": "هجين", "value": "hybrid", "icon": "⚡"},
+        ]
+
+        return jsonify({
+            "state": state,
+            "dna_preview": state,
+            "next_step": {
+                "name": "business_model",
+                "type": "options",
+                "options": options
+            }
+        })
+
+    # --------------------------------------------------------
+    # اختيار business model → نعرض الموديولات المتوفرة فعلياً
+    # --------------------------------------------------------
+    if step == "business_model":
+        state["business_model"] = value
+
+        # 🌟 الخيارات هنا تظهر موديولاتك الحقيقية والمدعومة بنظامك الفعلي
+        options = [
+            {"label": "إدارة المخازن والمخزون", "value": "inventory", "icon": "📦"},
+            {"label": "إدارة المبيعات والطلبات", "value": "sales_orders", "icon": "🧾"},
+            {"label": "إدارة العملاء وطلباتهم", "value": "customers", "icon": "👥"},
+            {"label": "إدارة الموردين والمشتريات", "value": "suppliers", "icon": "🧑‍💼"},
+        ]
+
+        return jsonify({
+            "state": state,
+            "dna_preview": state,
+            "next_step": {
+                "name": "capabilities",
+                "type": "options",
+                "options": options
+            }
+        })
+
+    # --------------------------------------------------------
+    # اختيار capability واحدة (تتراكم)
+    # --------------------------------------------------------
+    if step == "capabilities":
+        caps = state.get("capabilities", [])
+        if value not in caps:
+            caps.append(value)
+        state["capabilities"] = caps
+
+        # إذا اختار المستخدم موديولين أو أكثر نعتبره جاهزاً للخطوة الختامية
+        if len(caps) >= 2:
+            return jsonify({
+                "state": state,
+                "dna_preview": state,
+                "next_step": {
+                    "type": "done"
+                }
+            })
+
+        options = [
+            {"label": "إدارة المخازن والمخزون", "value": "inventory", "icon": "📦"},
+            {"label": "إدارة المبيعات والطلبات", "value": "sales_orders", "icon": "🧾"},
+            {"label": "إدارة العملاء وطلباتهم", "value": "customers", "icon": "👥"},
+            {"label": "إدارة الموردين والمشتريات", "value": "suppliers", "icon": "🧑‍💼"},
+        ]
+
+        return jsonify({
+            "state": state,
+            "dna_preview": state,
+            "next_step": {
+                "name": "capabilities",
+                "type": "options",
+                "options": options
+            }
+        })
+
+
+# ------------------------------------------------------------
+# 2) API — إنهاء وإنشاء الشركة فعليًا بالبيانات الحقيقية
+# ------------------------------------------------------------
+def company_builder_finalize(state):
+
+    # استرجاع البيانات الحقيقية للشركة من الـ state أو المدخلات
+    company_name = state.get("display_name") or session.get("temp_owner_name", "").replace(" Owner", "") or "شركة جديدة"
+    
     tenant = Tenant(
-        legal_name=legal_name,
-        display_name=display_name,
-        entity_type=entity_type,
-        country=country,
-        currency=currency,
-        tax_id=tax_id,
+        legal_name=state.get("legal_name") or company_name,
+        display_name=company_name,
+        entity_type="company",
+        country=state.get("country") or "SY",
+        currency=state.get("currency") or "SYP",
+        tax_id=state.get("tax_id"),
 
-        business_description=business_description,
-        business_path=business_path,
-        business_model=business_model,
+        business_description=state.get("business_description"),
+        business_path=state.get("sector"),
+        business_model=state.get("business_model"),
 
-        has_inventory=has_inventory,
-        has_services=has_services,
-        needs_pos=needs_pos,
-        needs_crm=needs_crm,
-        needs_hr=needs_hr,
+        has_inventory="inventory" in state.get("capabilities", []),
+        has_services=state.get("business_model") == "services",
+        needs_pos="sales_orders" in state.get("capabilities", []),
+        needs_crm="customers" in state.get("capabilities", []),
+        needs_hr="suppliers" in state.get("capabilities", []),
 
-        # نبدأ بإعدادات فارغة، ونملأها تدريجيًا
-        settings_json=MutableDict.as_mutable({})
+        settings_json=MutableDict.as_mutable({
+            "dna": state,
+            "llm_analysis": "pending"
+        })
     )
 
     db.session.add(tenant)
     db.session.commit()
 
-    # ============================================================
-    # 2.5) DNA / PROFILES — بدون LLM داخل الـ Request
-    # ============================================================
-    # مبدئيًا نخزن placeholder فقط، ونخلي التوليد الذكي لزر مستقل لاحقًا
-    tenant.update_settings(
-        dna={},
-        customer_profile=[],
-        supplier_profile=[],
-        customer_ui_profile=[],
-        supplier_ui_profile=[],
-        item_ui_profile=[],
-        reports_profile={},
-        workflows={},
-        merged_sectors=[]
-    )
+    # 🌟 قراءة الإيميل والاسم الحقيقيين مع تأمين الاستخراج الذكي
+    real_email = state.get("owner_email") or session.get("temp_owner_email") or f"owner_{tenant.id}@example.com"
+    real_name = state.get("owner_name") or session.get("temp_owner_name") or ""
+    
+    # 🌟 تطبيق الاستراتيجية غير التقليدية المميزة: دمج اسم الشركة ديناميكياً ليصبح "مالك (اسم الشركة)"
+    if not real_name or "Owner" in real_name or real_name.strip() == "" or real_name == "مالك الشركة":
+        real_name = f"مالك ({company_name})"
+        
+    real_password = state.get("owner_password") or session.get("temp_owner_password") or "123456"
 
-    # ============================================================
-    # 2.6) LLM ANALYSIS — نعلّمه كـ "pending" فقط
-    # ============================================================
-    tenant.update_settings(
-        llm_analysis="pending"  # زر مستقل لاحقًا يشغّل analyze_company_with_llm(tenant)
-    )
-
-    db.session.commit()
-
-    # -----------------------------------
-    # 3) إنشاء Owner User
-    # -----------------------------------
+    # حفظ اليوزرنيم والاسم التنافسي الجديد معاً لتأمين الهوية غير التقليدية للنظام
     owner_user = User(
-        email=owner_email,
+        username=real_email.split('@')[0],  # وضع يوزرنيم افتراضي مستخرج من البريد لتأمين الـ Model
+        name=real_name,                     # تخزين الاسم بصيغة: مالك (اسم الشركة)
+        email=real_email,
         tenant_id=tenant.id,
         is_active=True,
         is_owner=True
     )
-    owner_user.set_password(owner_password)
+    owner_user.set_password(real_password)
 
     db.session.add(owner_user)
     db.session.commit()
 
-    # -----------------------------------
-    # 4) إنشاء الأدوار وربط Owner بالدور Owner
-    # -----------------------------------
+    # ربطه بدور Owner
+    from modules.system_owner.services.system_owner_service import create_roles_for_tenant
     roles = create_roles_for_tenant(tenant)
     owner_role = roles["owner"]
 
     db.session.add(UserRole(user_id=owner_user.id, role_id=owner_role.id))
     db.session.commit()
 
-    return tenant
+    return jsonify({"success": True, "tenant_id": tenant.id})

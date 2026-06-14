@@ -1,5 +1,5 @@
 from extensions import db
-from flask import Blueprint, render_template, request, redirect, flash, url_for, jsonify
+from flask import Blueprint, render_template, request, redirect, flash, url_for, jsonify, session
 from flask_login import login_required, current_user
 
 from modules.tenants.models.tenant_model import Tenant
@@ -156,26 +156,19 @@ def enter_company(tenant_id):
         flash("لا يوجد Owner لهذه الشركة", "error")
         return redirect(url_for("system_owner.companies_list"))
 
-    # حفظ المستخدم الأصلي
     session["impersonate_original_user_id"] = current_user.id
 
-    # تنظيف كامل للسيشن
     for key in list(session.keys()):
         if key not in ["impersonate_original_user_id"]:
             session.pop(key, None)
 
-    # تحديد التينانت الجديد
     session["current_tenant_id"] = tenant.id
-
-    # تسجيل الدخول كمستخدم الشركة الحقيقي
     login_user(owner)
 
-    # تحديد الدور impersonated
     ur = UserRole.query.filter_by(user_id=owner.id).first()
     if ur:
         session["impersonated_role_id"] = ur.role_id
 
-    # تنظيف أي كاش
     session.pop("permissions_cache", None)
     session.pop("role_cache", None)
     session.pop("active_role_id", None)
@@ -205,7 +198,6 @@ def exit_impersonation():
 
     login_user(original_user)
 
-    # تنظيف كامل
     session.pop("impersonate_original_user_id", None)
     session.pop("current_tenant_id", None)
     session.pop("impersonated_role_id", None)
@@ -217,17 +209,13 @@ def exit_impersonation():
 
 
 # ============================================================
-#   CREATE COMPANY (POST) — النسخة الجديدة (DNA حر)
+#   CREATE COMPANY (POST) — النسخة المحدثة للمراحل والأمان
 # ============================================================
 
 @system_owner_bp.route("/companies/create", methods=["POST"])
 @login_required
 @system_owner_required
 def create_company_submit():
-
-    # -----------------------------------
-    # 1) قراءة الحقول الجديدة من الفورم
-    # -----------------------------------
     form = {
         "legal_name": request.form.get("legal_name"),
         "display_name": request.form.get("display_name"),
@@ -246,13 +234,11 @@ def create_company_submit():
         "needs_crm": request.form.get("needs_crm"),
         "needs_hr": request.form.get("needs_hr"),
 
+        "owner_name": request.form.get("owner_name") or request.form.get("display_name") + " Owner",
         "owner_email": request.form.get("owner_email"),
         "owner_password": request.form.get("owner_password"),
     }
 
-    # -----------------------------------
-    # 2) التحقق الأساسي
-    # -----------------------------------
     if not form["legal_name"] or not form["display_name"]:
         flash("الرجاء تعبئة الاسم القانوني والاسم التجاري.", "error")
         return redirect(url_for("system_owner.create_company_form"))
@@ -261,14 +247,12 @@ def create_company_submit():
         flash("يجب إدخال بريد وكلمة سر للمالك.", "error")
         return redirect(url_for("system_owner.create_company_form"))
 
-    # -----------------------------------
-    # 3) استدعاء create_company الحقيقي
-    # -----------------------------------
     from modules.system_owner.services.system_owner_service import create_company
     tenant = create_company(form)
 
-    flash("تم إنشاء الشركة وربط المالك بدور Owner", "success")
+    flash("تم إنشاء الشركة وربط المالك بدور Owner بنجاح", "success")
     return redirect(url_for("system_owner.companies_list"))
+
 
 # ============================================================
 #   RE‑ANALYZE COMPANY (POST)
@@ -278,19 +262,16 @@ def create_company_submit():
 @login_required
 @system_owner_required
 def reanalyze_company(tenant_id):
-
     tenant = Tenant.query.get_or_404(tenant_id)
 
-    # استدعاء دالة التحليل من السيرفس
     from modules.system_owner.services.system_owner_service import analyze_company_with_llm
-
     new_analysis = analyze_company_with_llm(tenant)
 
-    # تخزين التحليل الجديد داخل settings_json
     tenant.update_settings(llm_analysis=new_analysis)
     db.session.commit()
 
     return {"analysis": new_analysis}
+
 
 # ============================================================
 #   FULL TENANT CLEANUP
@@ -300,10 +281,6 @@ from sqlalchemy import text
 
 def full_cleanup_for_tenant(tenant_id):
     from extensions import db
-
-    # ============================
-    # استيراد الموديلات
-    # ============================
 
     # Inventory
     from modules.inventory.models.inventory_model import InventoryItem
@@ -349,14 +326,7 @@ def full_cleanup_for_tenant(tenant_id):
     from modules.tenants.models.tenant_model import Tenant
 
     try:
-        print("\n🚨 تعطيل قيود الـ FK مؤقتًا (SQLite Safe Mode)\n")
         db.session.execute(text("PRAGMA foreign_keys = OFF;"))
-
-        print("\n🚀 بدء الحذف الكامل\n")
-
-        # ============================================================
-        # 1) جلب IDs الأساسية
-        # ============================================================
 
         sales_ids = [s.id for s in SalesOrder.query.filter_by(tenant_id=tenant_id).all()]
         po_ids    = [p.id for p in PurchaseOrder.query.filter_by(tenant_id=tenant_id).all()]
@@ -365,125 +335,55 @@ def full_cleanup_for_tenant(tenant_id):
         user_ids  = [u.id for u in User.query.filter_by(tenant_id=tenant_id).all()]
         role_ids  = [r.id for r in Role.query.filter_by(tenant_id=tenant_id).all()]
 
-        # ============================================================
-        # 2) Receiving
-        # ============================================================
-
         if po_ids:
             receiving_header_ids = [
                 r.id for r in ReceivingHeader.query.filter(ReceivingHeader.po_id.in_(po_ids)).all()
             ]
 
             if receiving_header_ids:
-                ReceivingLine.query.filter(
-                    ReceivingLine.header_id.in_(receiving_header_ids)
-                ).delete(synchronize_session=False)
-
-                ReceivingHeader.query.filter(
-                    ReceivingHeader.id.in_(receiving_header_ids)
-                ).delete(synchronize_session=False)
-
-        # ============================================================
-        # 3) Sales
-        # ============================================================
+                ReceivingLine.query.filter(ReceivingLine.header_id.in_(receiving_header_ids)).delete(synchronize_session=False)
+                ReceivingHeader.query.filter(ReceivingHeader.id.in_(receiving_header_ids)).delete(synchronize_session=False)
 
         if sales_ids:
-            SalesOrderItem.query.filter(
-                SalesOrderItem.sales_order_id.in_(sales_ids)
-            ).delete(synchronize_session=False)
-
-            SalesOrderTimeline.query.filter(
-                SalesOrderTimeline.sales_order_id.in_(sales_ids)
-            ).delete(synchronize_session=False)
-
-            SalesOrder.query.filter(
-                SalesOrder.id.in_(sales_ids)
-            ).delete(synchronize_session=False)
-
-        # ============================================================
-        # 4) Shipments
-        # ============================================================
+            SalesOrderItem.query.filter(SalesOrderItem.sales_order_id.in_(sales_ids)).delete(synchronize_session=False)
+            SalesOrderTimeline.query.filter(SalesOrderTimeline.sales_order_id.in_(sales_ids)).delete(synchronize_session=False)
+            SalesOrder.query.filter(SalesOrder.id.in_(sales_ids)).delete(synchronize_session=False)
 
         ShipmentLine.query.delete(synchronize_session=False)
         ShipmentHeader.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
 
-        # ============================================================
-        # 5) Purchase Orders
-        # ============================================================
-
         if po_ids:
-            PurchaseOrderItem.query.filter(
-                PurchaseOrderItem.purchase_order_id.in_(po_ids)
-            ).delete(synchronize_session=False)
-
-            PurchaseOrderFile.query.filter(
-                PurchaseOrderFile.purchase_order_id.in_(po_ids)
-            ).delete(synchronize_session=False)
-
-            PurchaseOrderTimeline.query.filter(
-                PurchaseOrderTimeline.purchase_order_id.in_(po_ids)
-            ).delete(synchronize_session=False)
-
-            PurchaseOrder.query.filter(
-                PurchaseOrder.id.in_(po_ids)
-            ).delete(synchronize_session=False)
-
-        # ============================================================
-        # 6) Inventory
-        # ============================================================
+            PurchaseOrderItem.query.filter(PurchaseOrderItem.purchase_order_id.in_(po_ids)).delete(synchronize_session=False)
+            PurchaseOrderFile.query.filter(PurchaseOrderFile.purchase_order_id.in_(po_ids)).delete(synchronize_session=False)
+            PurchaseOrderTimeline.query.filter(PurchaseOrderTimeline.purchase_order_id.in_(po_ids)).delete(synchronize_session=False)
+            PurchaseOrder.query.filter(PurchaseOrder.id.in_(po_ids)).delete(synchronize_session=False)
 
         StockMovement.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
         StockTransfer.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
         InventoryItem.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
 
-        # ============================================================
-        # 7) Items
-        # ============================================================
-
         ItemUnit.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
         Item.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
-
-        # ============================================================
-        # 8) Warehouses / Customers / Suppliers
-        # ============================================================
 
         Warehouse.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
         Customer.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
         Supplier.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
 
-        # ============================================================
-        # 9) RBAC (الحذف الصحيح)
-        # ============================================================
-
-        # user_roles → عبر user_id
         if user_ids:
             UserRole.query.filter(UserRole.user_id.in_(user_ids)).delete(synchronize_session=False)
 
-        # role_permissions → عبر role_id
         if role_ids:
             RolePermission.query.filter(RolePermission.role_id.in_(role_ids)).delete(synchronize_session=False)
 
-        # roles
         Role.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
-
-        # users
         User.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
-
-        # ============================================================
-        # 10) Tenant
-        # ============================================================
 
         Tenant.query.filter_by(id=tenant_id).delete()
 
-        print("\n🔄 إعادة تفعيل قيود الـ FK\n")
         db.session.execute(text("PRAGMA foreign_keys = ON;"))
-
         db.session.commit()
-        print("\n✅ تم الحذف الكامل بنجاح — بدون أي FK errors\n")
 
     except Exception as e:
-        print("\n❌ خطأ — Rollback\n")
-        print(e)
         db.session.rollback()
         db.session.execute(text("PRAGMA foreign_keys = ON;"))
         raise
@@ -498,7 +398,6 @@ def full_cleanup_for_tenant(tenant_id):
 @system_owner_required
 def delete_company(tenant_id):
     tenant = Tenant.query.get_or_404(tenant_id)
-
     full_cleanup_for_tenant(tenant_id)
 
     users = User.query.filter_by(tenant_id=tenant_id).all()
@@ -542,7 +441,6 @@ def enter_company_as_user(tenant_id, user_id):
             session.pop(key, None)
 
     session["current_tenant_id"] = tenant_id
-
     login_user(user)
 
     ur = UserRole.query.filter_by(user_id=user.id).first()
@@ -555,19 +453,14 @@ def enter_company_as_user(tenant_id, user_id):
 
     if user.has_role("Owner") or user.has_role("General Manager"):
         return redirect("/dashboard")
-
     if user.has_role("Sales Manager") or user.has_role("Sales Officer"):
         return redirect("/sales-orders")
-
     if user.has_role("Procurement Manager") or user.has_role("Procurement Officer"):
         return redirect("/purchase-orders")
-
     if user.has_role("Warehouse Manager") or user.has_role("Warehouse Keeper"):
         return redirect("/inventory-hub")
-
     if user.has_role("Accountant"):
         return redirect("/expenses")
-
     if user.has_role("HR"):
         return redirect("/users")
 
@@ -583,7 +476,6 @@ def enter_company_as_user(tenant_id, user_id):
 @system_owner_required
 def company_users_json(tenant_id):
     Tenant.query.get_or_404(tenant_id)
-
     users = User.query.filter_by(tenant_id=tenant_id).all()
 
     data = []
@@ -614,3 +506,50 @@ def reset_rbac_for_company(tenant_id):
 
     flash("تم إعادة بناء الأدوار والصلاحيات لهذه الشركة بنجاح", "success")
     return redirect(url_for("system_owner.companies_list"))
+    
+
+# ============================================================
+#   COMPANY BUILDER — API (تثبيت وحفظ بيانات المالك خطوة بخطوة)
+# ============================================================
+
+@system_owner_bp.route("/api/company_builder/step", methods=["POST"])
+@login_required
+@system_owner_required
+def api_company_builder_step():
+    payload = request.get_json() or {}
+    
+    # 🌟 تعديل ذكي: إذا قام المستخدم بكتابة بيانات المالك في الخطوة الأولى، نقوم بحفظها فوراً في الـ Session لكي لا تضيع
+    if "owner_email" in payload:
+        session["temp_owner_email"] = payload.get("owner_email")
+    if "owner_password" in payload:
+        session["temp_owner_password"] = payload.get("owner_password")
+    if "owner_name" in payload:
+        session["temp_owner_name"] = payload.get("owner_name")
+
+    from modules.system_owner.services.system_owner_service import company_builder_step
+    return company_builder_step(payload)
+
+
+@system_owner_bp.route("/api/company_builder/finalize", methods=["POST"])
+@login_required
+@system_owner_required
+def api_company_builder_finalize():
+    state = request.get_json() or {}
+    
+    # 🌟 استرجاع البيانات الآمنة المحفوظة من الخطوة الأولى لضمان عدم ضياعها أو تحول الاسم إلى None
+    if "owner_email" not in state or not state["owner_email"]:
+        state["owner_email"] = session.get("temp_owner_email")
+    if "owner_password" not in state or not state["owner_password"]:
+        state["owner_password"] = session.get("temp_owner_password")
+    if "owner_name" not in state or not state["owner_name"]:
+        state["owner_name"] = session.get("temp_owner_name") or "Company Owner"
+
+    from modules.system_owner.services.system_owner_service import company_builder_finalize
+    response = company_builder_finalize(state)
+    
+    # تنظيف الحقيبة المؤقتة بعد اكتمال البناء بنجاح
+    session.pop("temp_owner_email", None)
+    session.pop("temp_owner_password", None)
+    session.pop("temp_owner_name", None)
+    
+    return response
