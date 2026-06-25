@@ -12,11 +12,16 @@ from extensions import db, migrate
 from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
-
+# ============================================================
+#   تعديل: إضافة PRAGMA المحسنة للأداء
+# ============================================================
 @event.listens_for(Engine, "connect")
 def set_sqlite_pragma(dbapi_connection, connection_record):
     cursor = dbapi_connection.cursor()
     cursor.execute("PRAGMA foreign_keys=ON")
+    cursor.execute("PRAGMA journal_mode=WAL")
+    cursor.execute("PRAGMA synchronous=NORMAL")
+    cursor.execute("PRAGMA busy_timeout=5000")
     cursor.close()
 
 
@@ -123,7 +128,7 @@ def create_app():
     # ============================================================
 
     app.config.from_object(Config)
-    print("DEBUG_SECRET_KEY =", app.config.get("SECRET_KEY"))
+    # print("DEBUG_SECRET_KEY =", app.config.get("SECRET_KEY"))
 
     # ============================================================
     #   Extensions
@@ -179,7 +184,7 @@ def create_app():
         )
 
     # ============================================================
-    #   SQLite PRAGMA
+    #   SQLite PRAGMA (إضافية)
     # ============================================================
 
     from sqlalchemy import text
@@ -331,12 +336,11 @@ def create_app():
         app.register_blueprint(bp)
 
     # ============================================================
-    #   Tenant Context Middleware (التأكد من هوية مالك النظام)
+    #   Tenant Context Middleware
     # ============================================================
 
     @app.before_request
     def load_tenant_context():
-        # 🌟 فحص أولي: إذا كان المستخدم مسجلاً ولديه حقل يثبت أنه مالك النظام الرئيسي
         if current_user.is_authenticated and getattr(current_user, "is_system_owner", False):
             g.is_system_owner = True
             g.current_tenant_id = None
@@ -359,14 +363,18 @@ def create_app():
         g.current_tenant_id = int(tenant_id)
 
     # ============================================================
-    #   Global Session Enforcement
+    #   Global Session Enforcement (المعدل)
     # ============================================================
 
-    from rbac.middleware.auth_middleware import enforce_session_validity
+    from rbac.middleware.auth_middleware import enforce_session_validity, is_auth_path
 
     @app.before_request
     def global_session_check():
+        if getattr(g, '_session_checked', False) or is_auth_path(request.path):
+            return
+        
         result = enforce_session_validity()
+        g._session_checked = True
         if result is not None:
             return result
 
@@ -404,7 +412,7 @@ def create_app():
         return dict(ROLE_ARABIC_MAP=ROLE_ARABIC_MAP)
 
     # ============================================================
-    #   SSE Endpoint
+    #   SSE Endpoint (معدل للإنتاج)
     # ============================================================
 
     @app.route("/sse/session")
@@ -429,7 +437,10 @@ def create_app():
                         msg = queue[last_index]
                         last_index += 1
                         yield f"data: {msg}\n\n"
-                    time.sleep(0.01)
+                    # زيادة وقت التريث لتقليل استهلاك المعالج في بيئة الإنتاج
+                    time.sleep(1.0)
+            except GeneratorExit:
+                pass
             finally:
                 if user_id in sse_connections:
                     del sse_connections[user_id]
@@ -453,7 +464,7 @@ def create_app():
         return response
 
     # ============================================================
-    #   Teardown — إغلاق جلسة SQLAlchemy بعد كل طلب
+    #   Teardown
     # ============================================================
 
     @app.teardown_appcontext
@@ -465,4 +476,5 @@ def create_app():
 
 app = create_app()
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
+    # تم تغيير debug إلى False للإنتاج
+    app.run(debug=False, host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
