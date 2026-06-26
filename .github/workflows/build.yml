@@ -21,10 +21,11 @@ jobs:
         run: pip3 install --upgrade buildozer
 
       - name: Build APK
-        run: buildozer android debug
+        run: buildozer -v android debug  # أضفنا -v للحصول على تفاصيل كاملة (Verbose)
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
+        if: always()  # سنرفع الملفات حتى لو فشل البناء لنرى ماذا حدث
         with:
           name: package
           path: bin/*.apk
