@@ -16,7 +16,7 @@ jobs:
 
       - name: Build APK
         env:
-          # هذا المتغير يحل مشكلة الـ Root التي تسببت في خطأ EOFError
+          # هذا هو المفتاح السحري الذي سيتخطى سؤال y/n
           BUILDOZER_ALLOW_ROOT: '1'
         run: |
           buildozer -v android debug
