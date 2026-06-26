@@ -15,8 +15,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build APK
+        env:
+          # هذا السطر يمنع توقف البناء عند مطالبة الـ root
+          BUILDOZER_ALLOW_ROOT: '1'
         run: |
-          # هذه الحاوية تحتوي على Buildozer جاهز
           buildozer -v android debug
 
       - name: Upload APK
