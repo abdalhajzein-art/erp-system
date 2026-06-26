@@ -16,10 +16,11 @@ jobs:
 
       - name: Build APK
         env:
-          # هذا هو المفتاح السحري الذي سيتخطى سؤال y/n
+          # تخطي فحص الـ Root وتجاوز التأكيد التلقائي
           BUILDOZER_ALLOW_ROOT: '1'
         run: |
-          buildozer -v android debug
+          # تنفيذ البناء مع التجاوز التلقائي للتأكيدات
+          echo "y" | buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
