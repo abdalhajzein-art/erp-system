@@ -2,14 +2,14 @@ name: Build Android APK
 on:
   push:
     branches:
-      - main  # هذا الكود سيعمل تلقائياً عند كل رفع للكود على الفرع الرئيسي
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4  # تم التحديث إلى الإصدار v4
 
       - name: Build with Buildozer
         uses: ArtemSBulgakov/buildozer-action@v1
@@ -19,7 +19,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload APK
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4  # تم التحديث إلى الإصدار v4
         with:
           name: package
           path: bin/*.apk
