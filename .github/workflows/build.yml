@@ -20,24 +20,21 @@ jobs:
       - name: Install Buildozer
         run: pip3 install --upgrade buildozer cython
 
-      - name: Setup Android Environment
+      - name: Prepare Android SDK
         run: |
-          # إنشاء المسارات التي يتوقع Buildozer وجود الأدوات فيها
+          # إنشاء مجلد الـ SDK يدوياً
           mkdir -p /home/runner/.buildozer/android/platform/android-sdk
-          mkdir -p /home/runner/.buildozer/android/platform/android-ndk-r25b
-          
-          # تثبيت أدوات الأندرويد الأساسية يدوياً
+          # تثبيت أدوات سطر الأوامر (Command Line Tools) لضمان وجود sdkmanager
           wget https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
           unzip cmdline-tools.zip -d /home/runner/.buildozer/android/platform/android-sdk/cmdline-tools
           mv /home/runner/.buildozer/android/platform/android-sdk/cmdline-tools/cmdline-tools /home/runner/.buildozer/android/platform/android-sdk/cmdline-tools/latest
+          
+          # قبول التراخيص تلقائياً
+          export PATH=$PATH:/home/runner/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin
+          yes | sdkmanager --licenses || true
 
       - name: Build APK
-        env:
-          # توجيه Buildozer للمسارات المجهزة
-          ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
-          ANDROID_NDK_HOME: /home/runner/.buildozer/android/platform/android-ndk-r25b
         run: |
-          # تشغيل البناء
           buildozer -v android debug
 
       - name: Upload APK
