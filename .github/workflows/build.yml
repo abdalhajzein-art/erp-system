@@ -17,24 +17,30 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
 
-      - name: Install Buildozer and dependencies
+      - name: Install Buildozer
         run: pip3 install --upgrade buildozer cython
 
-      - name: Set up Android SDK Command-line Tools
+      - name: Set up Android SDK
         run: |
-          mkdir -p $HOME/.android/sdk/cmdline-tools
+          mkdir -p $HOME/.android/sdk
           wget https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
           unzip cmdline-tools.zip -d $HOME/.android/sdk/cmdline-tools
           mv $HOME/.android/sdk/cmdline-tools/cmdline-tools $HOME/.android/sdk/cmdline-tools/latest
-          echo "ANDROID_HOME=$HOME/.android/sdk" >> $GITHUB_ENV
-          echo "$HOME/.android/sdk/cmdline-tools/latest/bin" >> $GITHUB_PATH
-
-      - name: Accept Licenses
+          
+      - name: Accept Licenses and Install Tools
         run: |
-          yes | sdkmanager --licenses || true
+          export ANDROID_HOME=$HOME/.android/sdk
+          export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.0"
 
       - name: Build APK
-        run: buildozer -v android debug
+        env:
+          ANDROID_HOME: /home/runner/.android/sdk
+          ANDROID_SDK_HOME: /home/runner/.android/sdk
+        run: |
+          # نمرر مسار الـ SDK مباشرة لـ buildozer
+          buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
