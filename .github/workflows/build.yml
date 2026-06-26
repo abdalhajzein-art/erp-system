@@ -20,12 +20,19 @@ jobs:
       - name: Install Buildozer
         run: pip3 install --upgrade buildozer
 
+      - name: Accept Android SDK Licenses
+        run: |
+          mkdir -p ~/.android
+          touch ~/.android/repositories.cfg
+          # الموافقة التلقائية على جميع التراخيص
+          yes | sdkmanager --licenses || true
+
       - name: Build APK
-        run: buildozer -v android debug  # أضفنا -v للحصول على تفاصيل كاملة (Verbose)
+        run: buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
-        if: always()  # سنرفع الملفات حتى لو فشل البناء لنرى ماذا حدث
+        if: always()
         with:
           name: package
           path: bin/*.apk
