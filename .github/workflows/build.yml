@@ -16,7 +16,7 @@ jobs:
 
       - name: Build APK
         env:
-          # هذا السطر يمنع توقف البناء عند مطالبة الـ root
+          # هذا المتغير يحل مشكلة الـ Root التي تسببت في خطأ EOFError
           BUILDOZER_ALLOW_ROOT: '1'
         run: |
           buildozer -v android debug
