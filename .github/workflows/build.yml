@@ -22,10 +22,11 @@ jobs:
 
       - name: Accept Android SDK Licenses
         run: |
-          mkdir -p ~/.android
-          touch ~/.android/repositories.cfg
-          # الموافقة التلقائية على جميع التراخيص
-          yes | sdkmanager --licenses || true
+          # تحديد مسار الـ SDK الذي يستخدمه buildozer
+          export ANDROID_SDK_HOME=$HOME/.buildozer/android/platform/android-sdk
+          mkdir -p $ANDROID_SDK_HOME
+          # محاولة قبول التراخيص لجميع المكونات
+          yes | sdkmanager --licenses --sdk_root=$ANDROID_SDK_HOME || true
 
       - name: Build APK
         run: buildozer -v android debug
