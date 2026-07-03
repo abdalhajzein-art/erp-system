@@ -156,7 +156,11 @@ class PurchaseOrder(db.Model):
     #   العلاقات
     # --------------------------------------------------------
 
-    supplier = db.relationship("Supplier", backref="purchase_orders")
+    supplier = db.relationship(
+        "Supplier",
+        backref=db.backref("purchase_orders", overlaps="purchases")
+    )
+
     warehouse = db.relationship("Warehouse", backref="purchase_orders")
 
     items = db.relationship(
