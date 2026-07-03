@@ -16,3 +16,4 @@ Werkzeug==2.3.7
 xlsx2html==0.6.4
 gunicorn==21.2.0
 python-dotenv==1.0.1
+Flask-Mail==0.9.1
