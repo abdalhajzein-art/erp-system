@@ -11,6 +11,7 @@ from modules.customers.models.customers_model import Customer
 from modules.items.models.items_model import Item
 from modules.inventory.models.inventory_model import InventoryItem
 
+# force render rebuild
 bp = Blueprint("main_api", __name__, url_prefix="/api/main")
 
 
