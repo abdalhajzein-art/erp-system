@@ -11,7 +11,7 @@ from modules.customers.models.customers_model import Customer
 from modules.items.models.items_model import Item
 from modules.inventory.models.inventory_model import InventoryItem
 
-bp = Blueprint("main_api", url_prefix="/api/main")
+bp = Blueprint("main_api", __name__, url_prefix="/api/main")
 
 
 # ============================================================
@@ -33,7 +33,7 @@ def api_summary():
         try:
             res = requests.get(
                 "https://api.exchangerate.host/latest?base=USD&symbols=SYP",
-                timeout=2  # مهم جداً حتى ما يعلّق الـ worker
+                timeout=2
             ).json()
             usd_rate = round(res["rates"]["SYP"])
         except Exception:
