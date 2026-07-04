@@ -1,12 +1,6 @@
 from flask import Blueprint, jsonify
 from rbac.middleware.access_control import permission_required
 
-# نحاول استيراد requests بشكل آمن
-try:
-    import requests
-except Exception:
-    requests = None
-
 from modules.customers.models.customers_model import Customer
 from modules.items.models.items_model import Item
 from modules.inventory.models.inventory_model import InventoryItem
@@ -27,18 +21,8 @@ def api_summary():
         InventoryItem.quantity <= InventoryItem.min_quantity
     ).count()
 
-    # سعر الدولار
+    # سعر الدولار — تم تعطيله نهائياً
     usd_rate = None
-
-    if requests:
-        try:
-            res = requests.get(
-                "https://api.exchangerate.host/latest?base=USD&symbols=SYP",
-                timeout=2
-            ).json()
-            usd_rate = round(res["rates"]["SYP"])
-        except Exception:
-            usd_rate = None
 
     return jsonify({
         "ok": True,
