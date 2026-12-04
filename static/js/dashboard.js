@@ -75,7 +75,9 @@ document.addEventListener("DOMContentLoaded", () => {
     ============================================================ */
     async function loadBehavior() {
         try {
-            const res = await fetch("/dashboard/api/behavior");
+            // 🔧 إصلاح: المسار الصحيح لسلوك الـ API هو /api/behavior/dashboard
+            // (كان /dashboard/api/behavior → 404 دائم وأخطاء JSON بالمتصفح)
+            const res = await fetch("/api/behavior/dashboard");
             const data = await res.json();
 
             renderRiskyUsers(data.risky_users, data.users);

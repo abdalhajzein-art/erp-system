@@ -19,7 +19,7 @@
     <!-- FILTERS -->
     <div class="uie-card uie-report-filters">
 
-        <form method="GET" action="{{ url_for('purchase_orders.report') }}">
+        <form method="GET" action="{{ url_for('purchase_orders.purchases_report') }}">
 
             <div class="uie-filter-grid">
 
@@ -72,7 +72,7 @@
 
             <div class="uie-actions-bar" style="margin-top: 14px;">
                 <button type="submit" class="uie-btn primary">🔍 عرض التقرير</button>
-                <a href="{{ url_for('purchase_orders.report') }}" class="uie-btn light">مسح الفلاتر</a>
+                <a href="{{ url_for('purchase_orders.purchases_report') }}" class="uie-btn light">مسح الفلاتر</a>
             </div>
 
         </form>

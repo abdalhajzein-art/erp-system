@@ -28,8 +28,13 @@ def welcome():
         InventoryItem.on_hand <= InventoryItem.min_quantity
     ).count()
 
+    # استدعاء خارجي مُقيّد بمدة (timeout) — بلا timeout يمكن أن يعلّق
+    # العامل الوحيد في الإنتاج ويجمّد الموقع كاملاً لساعات.
     try:
-        res = requests.get("https://api.exchangerate.host/latest?base=USD&symbols=SYP").json()
+        res = requests.get(
+            "https://api.exchangerate.host/latest?base=USD&symbols=SYP",
+            timeout=4,
+        ).json()
         usd_rate = round(res["rates"]["SYP"])
     except Exception:
         usd_rate = "—"
@@ -55,24 +60,9 @@ def welcome():
     )
 
 
-@bp.route("/test-mail")
-def test_mail():
-    msg = Message(
-        subject="اختبار الإرسال",
-        recipients=["Abd.alhajzein@outlook.com"],
-        body="إذا وصلتك هالرسالة… فالإرسال شغّال 100٪"
-    )
-    current_app.extensions['mail'].send(msg)
-    return "تم الإرسال"
-
-
 # ============================================================
-# 🔥 Route الفحص — هذا أهم شيء الآن
+# ⛔ تمت إزالة /test-mail و /debug-user (2026-12-04):
+# - /test-mail: أرسل بريداً لعنوان شخصي بدون توثيق — باب إزعاج وإساءة
+# - /debug-user: كشف حالة الجلسة الداخلية بدون توثيق — قطعة تنقيح
+# لا مكان لهما في إنتاج.
 # ============================================================
-@bp.route("/debug-user")
-def debug_user():
-    return jsonify({
-        "is_authenticated": current_user.is_authenticated,
-        "user_id": current_user.get_id(),
-        "type": str(type(current_user))
-    })

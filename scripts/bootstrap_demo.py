@@ -19,7 +19,10 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(BASE_DIR)
 sys.path.insert(0, BASE_DIR)
 
-from app import create_app
+# ملاحظة: لا نستورد create_app هنا على مستوى الوحدة — app.py يستورد
+# bootstrap_if_empty أثناء إقلاعه، وأي استيراد متبادل على هذا المستوى
+# يسبب circular import (تنفيذ app.py مرتين). الاستيراد يجري داخل __main__ فقط.
+
 from extensions import db
 
 from rbac.models.permissions import Permission
@@ -244,6 +247,7 @@ def bootstrap_if_empty():
 
 
 if __name__ == "__main__":
+    from app import create_app
     app = create_app()
     with app.app_context():
         bootstrap_if_empty()

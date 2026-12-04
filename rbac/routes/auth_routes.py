@@ -27,8 +27,13 @@ def login():
         return redirect("/welcome")
 
     if request.method == "POST":
-        identifier = request.form.get("identifier")
-        password = request.form.get("password")
+        # قبول identifier أو email (توافق أوسع مع مديري كلمات السر
+        # وأي عملاء يرسلون email) + تحقق من القيم الناقصة قبل .strip()
+        identifier = request.form.get("identifier") or request.form.get("email") or ""
+        password = request.form.get("password") or ""
+
+        if not identifier or not password:
+            return render_template("auth/login.html", error="يرجى إدخال البريد/اسم المستخدم وكلمة السر")
 
         # تنظيف الإدخال
         clean_identifier = identifier.strip().lower()

@@ -49,9 +49,10 @@ def create_expense(data):
         if date_str else datetime.utcnow()
     )
 
-    # 🔧 إصلاح: تعيين tenant_id من الجلسة (كان مفقوداً ويفشل الإنشاء)
+    # 🔒 أمن: tenant_id من الجلسة فقط — لا يُؤتمن من الحمولة أبداً
+    # (كان: data.get("tenant_id") or current_tenant_id() — ثغرة حقن عبر المستأجرين)
     from modules.tenants.utils import current_tenant_id
-    tenant_id = data.get("tenant_id") or current_tenant_id()
+    tenant_id = current_tenant_id()
 
     expense = Expense(
         tenant_id=tenant_id,

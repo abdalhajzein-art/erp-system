@@ -335,6 +335,9 @@ def create_app():
     from modules.users.routes.users_routes import bp as users_bp
 
     from modules.behavior.routes import bp as behavior_bp
+    # 🔧 تسجيل سلوك الـ API — كان مُعرّفاً بلا تسجيل: قسم سلوك المستخدمين
+    # في لوحة التحكم يفشل صامتاً (404) منذ الأصل
+    from modules.behavior.api.behavior_api import bp as behavior_api_bp
     from modules.inventory_hub.routes.hub_routes import bp as inventory_hub_bp
     from modules.receiving.routes.receiving_pages import receiving_pages
     from modules.reservations.routes.reservations_pages import bp as reservations_pages_bp
@@ -361,6 +364,9 @@ def create_app():
         hr_bp,
     ]
 
+    # 🔧 السلوك الـ API لوحة التحكم الرئيسية تقرأ منه (dashboard.js)
+    html_blueprints.append(behavior_api_bp)
+
     for bp in html_blueprints:
         app.register_blueprint(bp)
 
@@ -386,8 +392,17 @@ def create_app():
         tenant_id = session.get("current_tenant_id")
 
         if tenant_id is None:
-            g.current_tenant_id = None
-            return
+            # 🛡️ حماية احتياطية: مستخدم موثّق بلا مفتاح جلسة (مثل الدخول
+            # التلقائي بعد التأسيس) — نأخذ مستأجره من حسابه بدل ترك
+            # السياق فارغاً فتنكسر الوحدات المعتمدة على current_tenant_id.
+            if current_user.is_authenticated and getattr(current_user, "tenant_id", None) is not None:
+                tenant_id = current_user.tenant_id
+                session["current_tenant_id"] = tenant_id
+                session["tenant_id"] = tenant_id
+                session.modified = True
+            else:
+                g.current_tenant_id = None
+                return
 
         g.current_tenant_id = int(tenant_id)
 
@@ -511,6 +526,29 @@ def create_app():
 
 
 app = create_app()
+
+# ============================================================
+#   تهيئة قاعدة البيانات عند الإقلاع (مطابقة لسلوك wsgi.py)
+#   python app.py و flask run هما مدخلا التطوير الموثقان في README —
+#   من دونهما تُنشأ قاعدة فارغة بلا جداول ويتكسر أي إدخال (500).
+#   العمليات الثلاث idempotent: آمنة للتكرار مع wsgi.py.
+# ============================================================
+with app.app_context():
+    try:
+        db.create_all()
+    except Exception as e:
+        print(f"⚠ تعذر إنشاء الجداول: {e}")
+    try:
+        from rbac.utils.permission_map import sync_permissions_to_db
+        sync_permissions_to_db()
+    except Exception as e:
+        print(f"⚠ تخطي مزامنة الصلاحيات: {e}")
+    try:
+        from scripts.bootstrap_demo import bootstrap_if_empty
+        bootstrap_if_empty()
+    except Exception as e:
+        print(f"⚠ تخطي التهيئة التجريبية: {e}")
+
 if __name__ == "__main__":
     # تم تغيير debug إلى False للإنتاج
     app.run(debug=False, host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))

@@ -109,6 +109,8 @@ def profile(id):
 # ============================================================
 
 @bp.route("/archive/<int:id>", methods=["POST"])
+@login_required
+@permission_required("warehouses.edit")
 def archive_save(id):
     try:
         archive_warehouse(id)

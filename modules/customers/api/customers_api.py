@@ -582,8 +582,11 @@ import json
 
 # ============================================================
 # ADD SERVICE (POST)
+# 🔒 محمي: كان مكشوفاً — كتابة سجلات خدمة على أي عميل بلا توثيق
 # ============================================================
 @bp.post("/<int:customer_id>/services")
+@login_required
+@permission_required("customers.edit")
 def api_add_service(customer_id):
     data = request.json or {}
 
@@ -774,6 +777,8 @@ from modules.reports.services.excel_to_html import excel_to_html_bytes
 from flask import request
 
 @bp.post("/<int:customer_id>/report/pdf-excel")
+@login_required
+@permission_required("customers.view")
 def customer_report_pdf_excel(customer_id):
     file = request.files.get("file")
     if not file:

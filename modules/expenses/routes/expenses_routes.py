@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, send_file
-from flask_login import login_required
+from flask_login import login_required, current_user
 from rbac.middleware.access_control import permission_required
 
 from modules.suppliers.models.suppliers_model import Supplier
@@ -247,8 +247,11 @@ def delete(id):
 
 # ============================================================
 #   ⭐ API — Add (required by test)
+#   🔒 محمية: كانت مكشوفة بلا توثيق — تسمح بحقن مصاريف عبر أي عميل
 # ============================================================
 @bp.post("/api/add")
+@login_required
+@permission_required("expenses.add")
 def api_add_expense():
     data = request.get_json() or {}
 
@@ -261,8 +264,11 @@ def api_add_expense():
 
 # ============================================================
 #   ⭐ API — Update (required by test)
+#   🔒 محمية بنفس الطريقة
 # ============================================================
 @bp.route("/api/update/<int:expense_id>", methods=["PUT"])
+@login_required
+@permission_required("expenses.edit")
 def api_update_expense(expense_id):
     data = request.get_json(silent=True) or request.json or {}
 
@@ -275,8 +281,11 @@ def api_update_expense(expense_id):
 
 # ============================================================
 #   ⭐ API — Details (required by test)
+#   🔒 محمية: تفاصيل المصروف بلا توثيق = تسريب بيانات مالية
 # ============================================================
 @bp.get("/api/details/<int:expense_id>")
+@login_required
+@permission_required("expenses.view")
 def api_expense_details(expense_id):
     expense = get_expense(expense_id)
 
@@ -294,8 +303,11 @@ def api_expense_details(expense_id):
 
 # ============================================================
 #   ⭐ API — Delete (required by test)
+#   🔒 محمية: حذف بلا توثيق = تخريب مالي عبر أي عميل
 # ============================================================
 @bp.delete("/api/delete/<int:expense_id>")
+@login_required
+@permission_required("expenses.delete")
 def api_delete_expense(expense_id):
     try:
         delete_expense(expense_id)

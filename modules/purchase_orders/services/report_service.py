@@ -102,7 +102,10 @@ def report_purchases(filters=None):
             "avg_delay_days": avg_delay,
         })
 
-    return results
+    # الإجمالي الكلي للفلاتر المطبقة — المسار يفكّ (report, total)
+    total = sum(float(r["grand_total"] or 0) for r in results)
+
+    return results, total
 
 
 # ============================================================

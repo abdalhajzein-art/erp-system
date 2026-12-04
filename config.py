@@ -88,6 +88,16 @@ class Config:
         os.makedirs(INSTANCE_DIR, exist_ok=True)
         SQLALCHEMY_DATABASE_URI = f"sqlite:///{os.path.join(INSTANCE_DIR, 'dev.db')}"
 
+    # حماية: رابط غير قابل للتحليل من SQLAlchemy ← تراجع آمن مع رسالة واضحة
+    # (منصات مثل Render قد تحقن DATABASE_URL بصيغ غير متوقعة)
+    try:
+        from sqlalchemy.engine import make_url
+        make_url(SQLALCHEMY_DATABASE_URI)
+    except Exception:
+        print(f"⚠ متغير قاعدة البيانات المضبوط غير قابل للتحليل — التراجع إلى SQLite المحلية")
+        os.makedirs(INSTANCE_DIR, exist_ok=True)
+        SQLALCHEMY_DATABASE_URI = f"sqlite:///{os.path.join(INSTANCE_DIR, 'dev.db')}"
+
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # ============================================================

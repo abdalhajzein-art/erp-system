@@ -283,10 +283,22 @@ def purchases_report():
     suppliers = Supplier.query.all()
     warehouses = Warehouse.query.all()
 
+    # 🔧 الإحصاءات التي يعرضها القالب (stats.*) — كانت مفقودة من الرندر
+    # ما بعد الريفاكتور فكانت الصفحة تنهار (UndefinedError: stats)
+    stats = {
+        "total_orders": len(report),
+        "total_amount": float(total or 0),
+        "draft": sum(1 for r in report if (r.get("status") or "") == "draft"),
+        "approved": sum(1 for r in report if (r.get("approval_status") or "") == "approved"),
+        "received": sum(1 for r in report if (r.get("status") or "") == "received"),
+        "cancelled": sum(1 for r in report if (r.get("status") or "") == "cancelled"),
+    }
+
     return render_template(
         "purchase_orders/report.html",
         report=report,
         total=total,
+        stats=stats,
         suppliers=suppliers,
         warehouses=warehouses,
         selected_supplier=supplier_id,

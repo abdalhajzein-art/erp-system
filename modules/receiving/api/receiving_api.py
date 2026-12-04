@@ -1,5 +1,8 @@
 from flask import Blueprint, request, jsonify
+from flask_login import login_required
 from extensions import db
+
+from rbac.middleware.access_control import permission_required
 
 from modules.receiving.services.receiving_service import ReceivingService
 from modules.receiving.models.receiving_header import ReceivingHeader
@@ -9,8 +12,11 @@ receiving_api = Blueprint("receiving_api", __name__, url_prefix="/api")
 
 # ============================================================
 #   إنشاء مستند استلام جديد (GRN)
+#   🔒 محمي: كان مكشوفاً بلا توثيق — كتابة مخزون عبر أي عميل
 # ============================================================
 @receiving_api.route("/receiving/create", methods=["POST"])
+@login_required
+@permission_required("purchase_orders.receive")
 def create_receiving():
     data = request.get_json() or {}
     po_id = data.get("po_id")
@@ -33,8 +39,11 @@ def create_receiving():
 
 # ============================================================
 #   تأكيد الاستلام — إنشاء سطور الاستلام وتحديث المخزون
+#   🔒 محمي بنفس الطريقة (كتابة مخزون)
 # ============================================================
 @receiving_api.route("/receiving/confirm/<int:receiving_id>", methods=["POST"])
+@login_required
+@permission_required("purchase_orders.receive")
 def confirm_receiving(receiving_id):
 
     data = request.get_json() or {}

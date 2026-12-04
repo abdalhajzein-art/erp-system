@@ -292,6 +292,14 @@ def company_builder_step(payload):
     value = payload.get("value")
     state = payload.get("state", {})
 
+    # خطوات معروفة فقط — أي شيء آخر كان يُرجع None ويفجّر 500
+    VALID_STEPS = {"start", "sector", "sub_sector", "business_model", "capabilities"}
+    if step not in VALID_STEPS:
+        return jsonify({
+            "success": False,
+            "message": f"خطوة غير معروفة: {step}"
+        }), 400
+
     # --------------------------------------------------------
     # START — عرض القطاعات
     # --------------------------------------------------------
@@ -435,10 +443,32 @@ def company_builder_step(payload):
 # 2) API — إنهاء وإنشاء الشركة فعليًا بالبيانات الحقيقية
 # ------------------------------------------------------------
 def company_builder_finalize(state):
+    """
+    تأسيس شركة جديدة + حساب مالكها.
+    هذه نقطة عامة (بدون توثيق) — يجب أن تكون صارمة: تحقق كامل من
+    المدخلات، منع التكرار، ورسائل عربية واضحة بدل تسريب أخطاء SQL.
+    """
+    import re
 
-    # استرجاع البيانات الحقيقية للشركة من الـ state أو المدخلات
-    company_name = state.get("display_name") or session.get("temp_owner_name", "").replace(" Owner", "") or "شركة جديدة"
-    
+    company_name = (state.get("display_name") or "").strip()
+    owner_email = (state.get("owner_email") or "").strip().lower()
+    owner_password = state.get("owner_password") or ""
+
+    # ---------- التحقق من المدخلات ----------
+    if not company_name:
+        return jsonify({"success": False, "message": "الاسم التجاري للمنشأة مطلوب"}), 400
+
+    if not owner_email or not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", owner_email):
+        return jsonify({"success": False, "message": "البريد الإلكتروني للمدير غير صالح"}), 400
+
+    if len(owner_password) < 8:
+        return jsonify({"success": False, "message": "كلمة السر يجب أن تكون 8 أحرف على الأقل"}), 400
+
+    # ---------- منع التكرار قبل أي كتابة ----------
+    existing = User.query.filter_by(email=owner_email).first()
+    if existing:
+        return jsonify({"success": False, "message": "هذا البريد مسجل مسبقاً — يرجى تسجيل الدخول أو استخدام بريد آخر"}), 409
+
     tenant = Tenant(
         legal_name=state.get("legal_name") or company_name,
         display_name=company_name,
@@ -466,26 +496,30 @@ def company_builder_finalize(state):
     db.session.add(tenant)
     db.session.commit()
 
-    # 🌟 قراءة الإيميل والاسم الحقيقيين مع تأمين الاستخراج الذكي
-    real_email = state.get("owner_email") or session.get("temp_owner_email") or f"owner_{tenant.id}@example.com"
-    real_name = state.get("owner_name") or session.get("temp_owner_name") or ""
-    
-    # 🌟 تطبيق الاستراتيجية غير التقليدية المميزة: دمج اسم الشركة ديناميكياً ليصبح "مالك (اسم الشركة)"
-    if not real_name or "Owner" in real_name or real_name.strip() == "" or real_name == "مالك الشركة":
-        real_name = f"مالك ({company_name})"
-        
-    real_password = state.get("owner_password") or session.get("temp_owner_password") or "123456"
+    real_email = owner_email
+    real_name = (state.get("owner_name") or "").strip()
 
-    # حفظ اليوزرنيم والاسم التنافسي الجديد معاً لتأمين الهوية غير التقليدية للنظام
+    # 🌟 تطبيق الاستراتيجية غير التقليدية المميزة: دمج اسم الشركة ديناميكياً ليصبح "مالك (اسم الشركة)"
+    if not real_name or "Owner" in real_name:
+        real_name = f"مالك ({company_name})"
+
+    # اسم مستخدم فريد من البريد — ومعالجة التصادم (a@x.com و a@y.com ينتجان نفس الاسم)
+    base_username = owner_email.split("@")[0]
+    username = base_username
+    suffix = 1
+    while User.query.filter_by(username=username).first() is not None:
+        username = f"{base_username}{suffix}"
+        suffix += 1
+
     owner_user = User(
-        username=real_email.split('@')[0],  # وضع يوزرنيم افتراضي مستخرج من البريد لتأمين الـ Model
-        name=real_name,                     # تخزين الاسم بصيغة: مالك (اسم الشركة)
+        username=username,          # يوزرنيم فريد مستخرج من البريد
+        name=real_name,              # تخزين الاسم بصيغة: مالك (اسم الشركة)
         email=real_email,
         tenant_id=tenant.id,
         is_active=True,
         is_owner=True
     )
-    owner_user.set_password(real_password)
+    owner_user.set_password(owner_password)
 
     db.session.add(owner_user)
     db.session.commit()

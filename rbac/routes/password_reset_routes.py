@@ -36,17 +36,24 @@ def forgot_password():
             token = PasswordResetToken.generate_token(user.id)
             reset_link = f"{request.host_url}auth/reset?token={token}"
 
-            msg = Message(
-                subject="استعادة كلمة المرور",
-                sender=current_app.config.get("MAIL_USERNAME"),
-                recipients=[user.email],
-                body=(
-                    "اضغط على الرابط التالي لإعادة تعيين كلمة المرور:\n\n"
-                    f"{reset_link}\n\n"
-                    "الرابط صالح لمدة 15 دقيقة."
+            # 🔧 إرسال البريد قد يفشل (خطة مجانية بلا SMTP مُهيّأ) —
+            # الانهيار (500) على أي بريد موجود كان يكسر الميزة كاملة في الإنتاج.
+            try:
+                msg = Message(
+                    subject="استعادة كلمة المرور",
+                    sender=current_app.config.get("MAIL_USERNAME"),
+                    recipients=[user.email],
+                    body=(
+                        "اضغط على الرابط التالي لإعادة تعيين كلمة المرور:\n\n"
+                        f"{reset_link}\n\n"
+                        "الرابط صالح لمدة 15 دقيقة."
+                    )
                 )
-            )
-            current_app.extensions["mail"].send(msg)
+                current_app.extensions["mail"].send(msg)
+            except Exception as mail_error:
+                current_app.logger.warning(
+                    "تعذر إرسال بريد استعادة كلمة المرور: %s", mail_error
+                )
 
         flash("إذا كانت البيانات صحيحة، تم إرسال رابط الاستعادة.")
         return redirect(url_for("password_reset.forgot_password"))
