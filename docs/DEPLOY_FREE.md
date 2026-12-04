@@ -99,6 +99,26 @@ from wsgi import app as application
 - سجّل دخولك للموقع مرة كل ~90 يوماً كي يبقى التطبيق نشطاً.
 - الإنترنت الخارجي مقيد (قائمة بيضاء) — ميزات البريد لن تعمل (كانت اختيارية أصلاً).
 
+### 🚀 النشر التلقائي من GitHub (مُفعّل ومُختبر)
+
+كل `git push` على الفرع `main` يُنشر على موقعك تلقائياً خلال ثوانٍ — بلا أي خطوة يدوية:
+
+1. GitHub يرسل Webhook موقّعاً (HMAC-SHA256) إلى `POST /webhook/deploy`
+2. الموقع يتحقق من التوقيع، يرد لـ GitHub فوراً، ثم ينفّذ في الخلفية:
+   `git pull` ← تثبيت الحزم **فقط لو تغيّر `requirements.txt`** ← إعادة تحميل التطبيق عبر API
+3. متابعة أي نشر (بدون تسجيل دخول): `https://اسمك.pythonanywhere.com/webhook/status`
+   يعرض إصدار الكود الجاري والكود على القرص وآخر أسطر سجل النشر.
+
+**كيف يعمل بلا كلمات سر في المستودع؟** (المستودع عام!)
+- `~/deploy_secret.txt` — سر الـ Webhook المشترك مع GitHub (أُنشئ آلياً)
+- `~/pa_token.txt` — توكن API + النطاق، لطلب reload من داخل التطبيق
+
+ملاحظات:
+- الدفعات على فروع غير `main` لا تُنشر (تعمل محلياً كما تشاء).
+- حدث `ping` عند إنشاء الـ Webhook لا ينشر شيئاً (يرد `pong` فقط).
+- سجل النشر الكامل في `instance/deploy.log` على الخادم.
+- تعطيل النشر التلقائي: Settings ← Webhooks في GitHub ← Delete (أو أخلِ الملفين أعلاه).
+
 ---
 
 ## 🩹 ماذا لو أردت لاحقاً بيئة أقوى فعلاً؟
@@ -118,4 +138,5 @@ from wsgi import app as application
 | `render.yaml` | نشر Render (Blueprint) بأمر التشغيل المحسَّن |
 | `Dockerfile` + `scripts/start.sh` | أي منصة Docker (بما فيها HF PRO لاحقاً) |
 | `tools/deploy_hf.sh` | نشر تلقائي على HF Spaces — **يتطلب PRO الآن** |
+| `deploy_webhook.py` | النشر التلقائي من GitHub (Webhook موقّع + pull + reload) |
 | `docs/DEPLOY_FREE.md` | هذا الدليل |
