@@ -8,15 +8,8 @@ migrate = Migrate()
 login_manager = LoginManager()
 login_manager.session_protection = None
 
-socketio = None
-
 # ============================================================
-# RBAC (معطّل مؤقتًا)
+#   ملاحظة:
+#   دالة can() الحقيقية تُسجَّل من rbac.middleware.access_control
+#   داخل create_app (انظر app.py). لا تسجّل أي بديل هنا.
 # ============================================================
-def init_context_processors(app):
-    def can(permission_code):
-        return True
-
-    @app.context_processor
-    def inject_permissions():
-        return dict(can=can)

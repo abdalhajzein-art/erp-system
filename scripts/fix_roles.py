@@ -1,3 +1,10 @@
+
+
+import sys as _sys
+import os as _os
+# تمكين التشغيل من داخل مجلد scripts/ أو tools/ (الجذر هو أب المجلد الحالي)
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 from rbac.models.roles import Role
 from rbac.models.rolepermissions import RolePermission
 from rbac.models.permissions import Permission

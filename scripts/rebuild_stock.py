@@ -1,3 +1,10 @@
+
+
+import sys as _sys
+import os as _os
+# تمكين التشغيل من داخل مجلد scripts/ أو tools/ (الجذر هو أب المجلد الحالي)
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 from app import create_app, db
 from modules.inventory.models.stock_movement_model import StockMovement
 
