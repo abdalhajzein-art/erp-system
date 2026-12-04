@@ -9,7 +9,11 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt gunicorn
-    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+    # 🔥 عامل واحد × 16 خيط + preload:
+    #   - عاملان كانا يستهلكان ~300MB من أصل 512MB → عملية واحدة الآن (~120MB)
+    #   - كل تبويب مفتوح يحجز خيطاً دائماً (اتصال SSE) → 4 خيوط كانت تخنق التطبيق
+    #   ملاحظة: إذا أنشأت الخدمة يدوياً من لوحة Render، حدّث Start Command بنفس السطر
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 16 --timeout 120 --preload
     healthCheckPath: /auth/login
     envVars:
       - key: FLASK_ENV

@@ -2,7 +2,8 @@ FROM python:3.12-slim
 
 # منع بايثون من توليد ملفات .pyc وتفعيل الإخراج المباشر للسجلات
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PORT=7860
 
 WORKDIR /app
 
@@ -13,14 +14,18 @@ RUN pip install --no-cache-dir -r requirements.txt gunicorn
 # باقي المشروع
 COPY . .
 
-# مستخدم غير جذري للأمان
-RUN useradd -m appuser && chown -R appuser:appuser /app
+# 🔥 UID=1000 — Hugging Face Spaces يشغّل الحاوية بالمستخدم 1000
+RUN useradd -u 1000 -m appuser \
+    && mkdir -p /app/instance \
+    && chown -R appuser:appuser /app \
+    && chmod 777 /app/instance
+
 USER appuser
 
-# مجلد قاعدة البيانات المحلية (SQLite في بيئة العرض)
-RUN mkdir -p instance
+EXPOSE 7860
 
-EXPOSE 8000
-
-# gunicorn: عمّال بمعالج واحد لكل عامل — SQLite لا تتحمل التزامن الثقيل
-CMD ["gunicorn", "wsgi:app", "--bind", "0.0.0.0:8000", "--workers", "2", "--threads", "4", "--timeout", "120"]
+# 🔥 عامل واحد × 16 خيط:
+#   - كل اتصال SSE (تبويب مفتوح) يحجز خيطاً دائماً → الخيوط الكثيرة ضرورية
+#   - عملية واحدة = ~120MB فقط — مناسب حتى للبيئات محدودة الذاكرة
+#   --preload يسرّع الإقلاع (مهم لفحوص الصحة على المنصات السحابية)
+CMD ["sh", "scripts/start.sh"]
