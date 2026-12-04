@@ -216,7 +216,7 @@ def create_supplier(data):
     if isinstance(dynamic_data, str):
         try:
             dynamic_data = json.loads(dynamic_data)
-        except:
+        except Exception:
             dynamic_data = {}
 
     supplier = Supplier(
@@ -267,7 +267,7 @@ def update_supplier(supplier_id, data):
     if isinstance(dynamic_data, str):
         try:
             dynamic_data = json.loads(dynamic_data)
-        except:
+        except Exception:
             dynamic_data = {}
 
     supplier.name = name
@@ -437,7 +437,7 @@ def delete_file(supplier_id, file_id):
     try:
         if os.path.exists(f.full_path):
             os.remove(f.full_path)
-    except:
+    except Exception:
         pass
 
     db.session.delete(f)
@@ -471,10 +471,10 @@ def get_supplier_report_data(supplier_id):
     else:
         try:
             dynamic_fields = json.loads(raw or "{}")
-        except:
+        except Exception:
             try:
                 dynamic_fields = json.loads((raw or "").replace("'", "\""))
-            except:
+            except Exception:
                 dynamic_fields = {}
 
     # 2) أوامر الشراء

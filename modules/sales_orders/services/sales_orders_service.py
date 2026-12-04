@@ -388,7 +388,7 @@ def update_sales_order(order_id, data):
     if date_val:
         try:
             order.order_date = datetime.strptime(date_val, "%Y-%m-%d")
-        except:
+        except Exception:
             pass
 
     order.updated_at = datetime.utcnow()

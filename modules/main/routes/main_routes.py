@@ -31,7 +31,7 @@ def welcome():
     try:
         res = requests.get("https://api.exchangerate.host/latest?base=USD&symbols=SYP").json()
         usd_rate = round(res["rates"]["SYP"])
-    except:
+    except Exception:
         usd_rate = "—"
 
     last_activity = "لم يتم تسجيل نشاط بعد"

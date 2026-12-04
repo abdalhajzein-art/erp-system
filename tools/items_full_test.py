@@ -63,12 +63,12 @@ def clear_database():
 
     try:
         cur.execute("DELETE FROM items;")
-    except:
+    except Exception:
         print("⚠ جدول items غير موجود")
 
     try:
         cur.execute("DELETE FROM pending_item_deletion;")
-    except:
+    except Exception:
         print("⚠ جدول pending_item_deletion غير موجود — يتم تجاهله")
 
     conn.commit()
@@ -76,7 +76,7 @@ def clear_database():
     try:
         cur.execute("VACUUM;")
         conn.commit()
-    except:
+    except Exception:
         pass
 
     conn.close()

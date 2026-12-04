@@ -95,7 +95,7 @@ def flush_fallback():
         try:
             client.publish(CHANNEL, json.dumps(event))
             sent += 1
-        except:
+        except Exception:
             _fallback_queue.insert(0, event)
             break
 

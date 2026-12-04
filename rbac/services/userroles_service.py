@@ -133,7 +133,7 @@ def assign_roles(user_id, role_ids):
     for rid in role_ids:
         try:
             cleaned_ids.append(int(rid))
-        except:
+        except Exception:
             continue
 
     if not cleaned_ids:

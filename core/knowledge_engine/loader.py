@@ -47,7 +47,7 @@ def _load_customer_kg(sector_code: str):
     try:
         with open(file_path, "r", encoding="utf-8") as f:
             return json.load(f)
-    except:
+    except Exception:
         return {}
 
 
@@ -71,7 +71,7 @@ def _load_supplier_kg(sector_code: str):
     try:
         with open(file_path, "r", encoding="utf-8") as f:
             return json.load(f)
-    except:
+    except Exception:
         return {}
 
 

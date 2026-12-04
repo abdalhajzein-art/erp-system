@@ -333,7 +333,7 @@ def api_delete_file(customer_id, file_id):
     try:
         if os.path.exists(f.full_path):
             os.remove(f.full_path)
-    except:
+    except Exception:
         pass
 
     db.session.delete(f)

@@ -45,7 +45,7 @@ def enforce_session_validity():
     try:
         if current_user.is_authenticated and getattr(current_user, "is_system_owner", False):
             return
-    except:
+    except Exception:
         pass
 
     try:

@@ -15,7 +15,7 @@ def clean_import_cache():
             if f.endswith(".pyc"):
                 try:
                     os.remove(os.path.join(root, f))
-                except:
+                except Exception:
                     pass
 
     # حذف pdf_engine من sys.modules لإجبار Python على إعادة تحميله

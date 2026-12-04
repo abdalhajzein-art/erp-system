@@ -164,7 +164,7 @@ def create_customer(data):
     if isinstance(dynamic_data, str):
         try:
             dynamic_data = json.loads(dynamic_data)
-        except:
+        except Exception:
             dynamic_data = {}
 
     new_customer = Customer(
@@ -207,7 +207,7 @@ def update_customer(customer_id, data):
     if isinstance(dynamic_data, str):
         try:
             dynamic_data = json.loads(dynamic_data)
-        except:
+        except Exception:
             dynamic_data = {}
 
     customer.name = name
@@ -427,7 +427,7 @@ def delete_file(customer_id, file_id):
     try:
         if os.path.exists(f.full_path):
             os.remove(f.full_path)
-    except:
+    except Exception:
         pass
 
     db.session.delete(f)
@@ -455,7 +455,7 @@ def get_customer_report_data(customer_id):
 
     try:
         dynamic_fields = json.loads(customer.dynamic_fields or "{}")
-    except:
+    except Exception:
         dynamic_fields = {}
 
     # ------------------------------------------------------------

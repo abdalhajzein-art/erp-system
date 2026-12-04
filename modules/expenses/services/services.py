@@ -21,7 +21,7 @@ def normalize_supplier_id(value):
         return None
     try:
         return int(value)
-    except:
+    except Exception:
         return None
 
 

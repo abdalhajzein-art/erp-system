@@ -124,7 +124,7 @@ def assign_permissions(role_id, permission_ids):
     for pid in permission_ids:
         try:
             cleaned_ids.append(int(pid))
-        except:
+        except Exception:
             continue
 
     cleaned_ids = list(set(cleaned_ids))  # منع التكرار

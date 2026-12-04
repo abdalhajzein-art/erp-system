@@ -500,7 +500,8 @@ class OperationsCoordinator:
                 cls._validator.validate_correction_policy(
                     current_qty=current_qty,
                     target_qty=target_qty,
-                    reason=payload.get("note"),
+                    # قبول reason (مثل عملية العكس) مع بقاء note للتوافق الخلفي
+                    reason=payload.get("reason") or payload.get("note"),
                 )
             else:
                 cls._validator.validate_cycle_count_policy(

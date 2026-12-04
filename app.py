@@ -398,7 +398,7 @@ def create_app():
                 role = db.session.get(Role, int(impersonated_role_id))
                 if role:
                     role_name = ROLE_ARABIC_MAP.get(role.name, role.name)
-            except:
+            except Exception:
                 db.session.rollback()
 
         return dict(impersonated_role_name=role_name)

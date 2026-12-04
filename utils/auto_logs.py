@@ -8,7 +8,7 @@ from datetime import datetime
 def _get_user_id():
     try:
         return current_user.id if current_user.is_authenticated else None
-    except:
+    except Exception:
         return None
 
 

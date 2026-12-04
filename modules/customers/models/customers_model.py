@@ -102,7 +102,7 @@ class Customer(db.Model):
     def to_dict(self):
         try:
             dynamic = json.loads(self.dynamic_fields or "{}")
-        except:
+        except Exception:
             dynamic = {}
 
         return {
@@ -156,7 +156,7 @@ class CustomerService(db.Model):
     def to_dict(self):
         try:
             dynamic = json.loads(self.dynamic_fields or "{}")
-        except:
+        except Exception:
             dynamic = {}
 
         return {

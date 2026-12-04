@@ -751,13 +751,13 @@ def api_shipments():
         if "item_id" in f:
             try:
                 query = query.filter(StockMovement.item_id == int(f["item_id"]))
-            except:
+            except Exception:
                 pass
 
         if "warehouse_id" in f:
             try:
                 query = query.filter(StockMovement.warehouse_id == int(f["warehouse_id"]))
-            except:
+            except Exception:
                 pass
 
         if "order_id" in f:
@@ -766,21 +766,21 @@ def api_shipments():
                     StockMovement.reference_type == "SO",
                     StockMovement.reference_id == int(f["order_id"])
                 )
-            except:
+            except Exception:
                 pass
 
         if "date_from" in f:
             try:
                 df = datetime.fromisoformat(f["date_from"])
                 query = query.filter(StockMovement.created_at >= df)
-            except:
+            except Exception:
                 pass
 
         if "date_to" in f:
             try:
                 dt = datetime.fromisoformat(f["date_to"])
                 query = query.filter(StockMovement.created_at <= dt)
-            except:
+            except Exception:
                 pass
 
         rows = query.order_by(StockMovement.created_at.desc()).all()
@@ -1099,14 +1099,14 @@ def api_adjustments():
         try:
             dt_from = datetime.strptime(date_from, "%Y-%m-%d")
             q = q.filter(StockMovement.created_at >= dt_from)
-        except:
+        except Exception:
             pass
 
     if date_to:
         try:
             dt_to = datetime.strptime(date_to, "%Y-%m-%d") + timedelta(days=1)
             q = q.filter(StockMovement.created_at < dt_to)
-        except:
+        except Exception:
             pass
 
     # ============================
@@ -1199,14 +1199,14 @@ def api_intelligence_corrections():
         try:
             dt_from = datetime.strptime(date_from, "%Y-%m-%d")
             q = q.filter(StockMovement.created_at >= dt_from)
-        except:
+        except Exception:
             pass
 
     if date_to:
         try:
             dt_to = datetime.strptime(date_to, "%Y-%m-%d") + timedelta(days=1)
             q = q.filter(StockMovement.created_at < dt_to)
-        except:
+        except Exception:
             pass
 
 # ============================
@@ -1357,14 +1357,14 @@ def api_cycle_count():
             try:
                 df = datetime.strptime(f["date_from"], "%Y-%m-%d")
                 q = q.filter(StockMovement.created_at >= df)
-            except:
+            except Exception:
                 pass
 
         if "date_to" in f:
             try:
                 dt = datetime.strptime(f["date_to"], "%Y-%m-%d") + timedelta(days=1)
                 q = q.filter(StockMovement.created_at < dt)
-            except:
+            except Exception:
                 pass
 
         # ============================

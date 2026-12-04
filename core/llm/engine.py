@@ -32,7 +32,7 @@ def generate_text(prompt, max_tokens=512):
 
     try:
         return data["choices"][0]["message"]["content"]
-    except:
+    except Exception:
         return ""
 
 
