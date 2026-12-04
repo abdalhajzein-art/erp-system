@@ -22,6 +22,9 @@ def is_auth_path(path):
         return True
     if path.startswith("/auth/reset/"):
         return True
+    # webhook النشر التلقائي — التحقق من الهوية يتم بتوقيع HMAC لا بجلسة
+    if path.startswith("/webhook/"):
+        return True
     return False
 
 
