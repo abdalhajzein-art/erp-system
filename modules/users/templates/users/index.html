@@ -30,6 +30,18 @@
 
         <div style="display:flex; gap:8px;">
 
+            {% if can("userroles.view") %}
+            <a href="/userroles/" class="uie-btn" style="height:40px; text-decoration:none; display:inline-flex; align-items:center;">
+                🎭 أدوار المستخدمين
+            </a>
+            {% endif %}
+
+            {% if can("roles.view") %}
+            <a href="/roles/" class="uie-btn" style="height:40px; text-decoration:none; display:inline-flex; align-items:center;">
+                🛡️ الأدوار والصلاحيات
+            </a>
+            {% endif %}
+
             {% if can("users.add") %}
             <button class="uie-btn primary" style="height:40px;" onclick="UserModal.open()">
                 ➕ إضافة مستخدم
@@ -113,6 +125,7 @@
     </div>
 </div>
 
+<script>window.CAN_ASSIGN_ROLES = {{ 'true' if can('userroles.add') else 'false' }};</script>
 <script src="{{ url_for('static', filename='users/js/user_modal.js') }}"></script>
 <script src="{{ url_for('static', filename='users/js/user_listing.js') }}"></script>
 <script src="{{ url_for('static', filename='users/js/user_sessions_modal.js') }}"></script>

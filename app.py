@@ -432,9 +432,22 @@ def create_app():
     @app.context_processor
     def inject_impersonation_role():
         if not current_user.is_authenticated:
-            return dict(impersonated_role_name=None)
+            return dict(impersonated_role_name=None, impersonated_tenant_name=None)
 
         role_name = None
+        tenant_name = None
+
+        # أثناء الانتحال: أظهر اسم الشركة التي دخلها مالك النظام
+        if session.get("impersonate_original_user_id"):
+            try:
+                tid = session.get("current_tenant_id")
+                if tid is not None:
+                    t = db.session.get(Tenant, int(tid))
+                    if t:
+                        tenant_name = t.display_name or t.legal_name
+            except Exception:
+                db.session.rollback()
+
         impersonated_role_id = session.get("impersonated_role_id")
 
         if impersonated_role_id:
@@ -445,7 +458,10 @@ def create_app():
             except Exception:
                 db.session.rollback()
 
-        return dict(impersonated_role_name=role_name)
+        return dict(
+            impersonated_role_name=role_name,
+            impersonated_tenant_name=tenant_name,
+        )
 
     # ============================================================
     #   Inject ROLE_ARABIC_MAP globally

@@ -11,16 +11,26 @@
     <!-- Menu -->
     <nav class="sidebar-menu">
 
-        <!-- ★★ System Owner Dashboard ★★ -->
-        {% if current_user.email == "abd.alhajzein@gmail.com" %}
+        <!-- ★★ منطقة مالك النظام (is_owner) — تظهر لمالك النظام الحقيقي فقط ★★ -->
+        {% if current_user.is_owner and not session.get('impersonate_original_user_id') %}
+        <div class="menu-parent so-menu-label" style="background:#151515; color:#00e5ff; font-weight:bold; font-size:12px;">
+            <span class="icon">👑</span>
+            <span>منطقة مالك النظام</span>
+        </div>
+
         <a href="/system-owner/dashboard" class="menu-parent" style="background:#222; color:#0ff;">
             <span class="icon">🛠️</span>
-            <span>System Owner Dashboard</span>
+            <span>لوحة مالك النظام</span>
         </a>
 
         <a href="/system-owner/companies" class="menu-parent" style="background:#111; color:#0ff;">
             <span class="icon">🏢</span>
             <span>إدارة الشركات</span>
+        </a>
+
+        <a href="/system-owner/companies/create" class="menu-parent" style="background:#111; color:#0ff;">
+            <span class="icon">➕</span>
+            <span>إنشاء شركة جديدة</span>
         </a>
         {% endif %}
 
@@ -38,6 +48,45 @@
             <span class="icon">👥</span>
             <span>إدارة المستخدمين</span>
         </a>
+        {% endif %}
+
+        <!-- 2.5) الأدوار والصلاحيات (RBAC) -->
+        {% if can("roles.view") or can("permissions.view") or can("userroles.view") or can("rolepermissions.view") %}
+        <div class="menu-parent has-sub" data-target="submenuRBAC">
+            <span class="icon">🛡️</span>
+            <span>الأدوار والصلاحيات</span>
+            <span class="menu-arrow">▸</span>
+        </div>
+
+        <div class="submenu" id="submenuRBAC">
+            {% if can("roles.view") %}
+            <a href="/roles/" class="submenu-item">
+                <span class="icon">🎭</span>
+                <span>الأدوار</span>
+            </a>
+            {% endif %}
+
+            {% if can("permissions.view") %}
+            <a href="/permissions/" class="submenu-item">
+                <span class="icon">🔑</span>
+                <span>الصلاحيات</span>
+            </a>
+            {% endif %}
+
+            {% if can("userroles.view") %}
+            <a href="/userroles/" class="submenu-item">
+                <span class="icon">🧑‍🎭</span>
+                <span>أدوار المستخدمين</span>
+            </a>
+            {% endif %}
+
+            {% if can("rolepermissions.view") %}
+            <a href="/rolepermissions/" class="submenu-item">
+                <span class="icon">🎭🔑</span>
+                <span>صلاحيات الأدوار</span>
+            </a>
+            {% endif %}
+        </div>
         {% endif %}
 
         {% if can("customers.view") %}

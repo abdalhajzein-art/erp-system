@@ -62,9 +62,10 @@
 
         {% if session.get("impersonate_original_user_id") %}
         <div class="alert alert-warning text-center m-2 p-2" style="font-weight: bold;">
-            ⚠️ أنت الآن داخل الشركة كـ {{ impersonated_role_name }} —
+            👑 أنت الآن داخل شركة «{{ impersonated_tenant_name or 'غير معروفة' }}» بدور
+            {{ impersonated_role_name or 'غير محدد' }} —
             <a href="/system-owner/exit-impersonation" class="btn btn-sm btn-danger">
-                الخروج والعودة كـ SystemOwner
+                الخروج والعودة كـ مالك النظام
             </a>
         </div>
         {% endif %}

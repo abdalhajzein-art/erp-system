@@ -46,21 +46,22 @@
                         <p><strong>الرقم الضريبي:</strong> {{ t.tax_id or "-" }}</p>
                     </div>
 
-                    <!-- 🧬 DNA الجديد -->
+                    <!-- 🧬 DNA الجديد (محصّن ضد الشركات بلا تحليل DNA) -->
+                    {% set dna = (t.settings_json or {}).get('dna') or {} %}
                     <div class="info-box">
                         <p class="info-title">🧬 بيانات الشركة (DNA)</p>
 
-                        <p><strong>القطاع:</strong> {{ t.settings_json.dna.sector }}</p>
-                        <p><strong>النشاط الفرعي:</strong> {{ t.settings_json.dna.subsector }}</p>
-                        <p><strong>نموذج العمل:</strong> {{ t.settings_json.dna.business_model }}</p>
+                        <p><strong>القطاع:</strong> {{ dna.get('sector') or "—" }}</p>
+                        <p><strong>النشاط الفرعي:</strong> {{ dna.get('subsector') or "—" }}</p>
+                        <p><strong>نموذج العمل:</strong> {{ dna.get('business_model') or "—" }}</p>
 
-                        <p><strong>الوصف:</strong> 
-                            {{ t.settings_json.dna.description or "—" }}
+                        <p><strong>الوصف:</strong>
+                            {{ dna.get('description') or "—" }}
                         </p>
 
                         <p><strong>القدرات التشغيلية:</strong></p>
                         <ul class="cap-list" style="padding-left: 18px;">
-                            {% for cap in t.settings_json.dna.capabilities %}
+                            {% for cap in dna.get('capabilities') or [] %}
                                 <li>{{ cap }}</li>
                             {% endfor %}
                         </ul>

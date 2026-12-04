@@ -88,8 +88,9 @@ def _make_tenant_world():
     db.session.add(admin)
     db.session.flush()
 
-    # دور "مدير عام" بكل الصلاحيات — حتى تكون تجربة العرض كاملة
-    admin_role = Role(name="مدير عام", description="كل الصلاحيات (عرض تجريبي)",
+    # دور Owner بكل الصلاحيات — يطابق هيكل الشركات الحقيقية
+    # (حتى يعمل «دخول كـ Owner» من منطقة مالك النظام على بيانات العرض)
+    admin_role = Role(name="Owner", description="مالك الشركة (عرض تجريبي، كل الصلاحيات)",
                       tenant_id=tenant.id)
     db.session.add(admin_role)
     db.session.flush()

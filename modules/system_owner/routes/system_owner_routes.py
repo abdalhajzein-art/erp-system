@@ -25,9 +25,15 @@ system_owner_bp = Blueprint(
 # ============================================================
 
 def is_system_owner(user) -> bool:
+    """
+    هوية مالك النظام تُقرأ من علم is_owner في حساب المستخدم (المصدر الوحيد للحقيقة)
+    — نفس العلم الذي يعتمده توجيه الدخول في auth_routes.py والـ middleware في app.py.
+    لا يجوز اقساء بريد محدد هنا: أي مالك بعلم is_owner=True يدخل منطقته
+    بأي بريد، وأي مستخدم عادي (حتى لو امتلك كل الصلاحيات) يُحجب.
+    """
     if not user.is_authenticated:
         return False
-    return user.email == "abd.alhajzein@gmail.com"
+    return bool(getattr(user, "is_owner", False))
 
 
 def system_owner_required(view_func):
