@@ -1,135 +1,121 @@
-# 🚀 دليل النشر المجاني الكامل — بيئة أفضل من Render
+# 🚀 دليل النشر المجاني الكامل — محدَّث لوضع المنصات في أواخر 2026
 
-## لماذا كان Render ينهار؟
+> ⚠️ **تحديث مهم (ديسمبر 2026)**: Hugging Face حوّلت Docker Spaces (وحتى Gradio على CPU Basic)
+> إلى خطة PRO مدفوعة ($9/شهر) للحسابات المجانية الجديدة، بلا إعلان رسمي حتى —
+> [نقاش المجتمع الرسمي](https://discuss.huggingface.co/t/docker-sdk-now-marked-as-paid-when-creating-a-new-space/177580).
+> لذلك الخطة السابقة (HF Spaces) لم تعد مجانية، والحل أدناه.
 
-| المشكلة | التفصيل |
-|---|---|
-| الذاكرة ضيقة | الخطة المجانية = 512MB فقط، والتطبيق مع عاملَي gunicorn يستهلك ~300MB قبل أن يفتح المستخدم أي صفحة |
-| اختناق الخيوط | كل تبويب مفتوح يحجز **خيطاً دائماً** (اتصال SSE للإشعارات) — كان لدينا 4 خيوط فقط، فتبويبان + تحميل صفحات = اختناق |
-| المعالج ضعيف | CPU مشترك جداً — صفحات القوالب الثقيلة تستغرق ثواني لكل طلب |
+## خياراتك المجانية الحقيقية (بدون بطاقة بنكية)
 
-**تم إصلاح نصف المشكلة داخل الكود** (عامل واحد × 16 خيط + preload → التطبيق الآن يستهلك ~120MB فقط ويتحمل ~15 تبويباً مفتوحاً) — لكن Render تبقى ضعيفة البنية.
+| | 🟢 الخطة 1: إصلاح Render<br>(5 دقائق، بدون حساب جديد) | 🟢 الخطة 2: PythonAnywhere<br>(حساب جديد دقيقتان) |
+|---|---|---|
+| الرام | 512MB — **التطبيق الآن 125MB فقط** ✅ | 512MB — **التطبيق الآن 125MB فقط** ✅ |
+| النوم | بعد 15 دقيقة خمول (استيقاظ ~دقيقة) | **لا ينام أبداً** ✅ |
+| البيانات | تُصفَّر مع كل نشر جديد | **تبقى دائماً** (قرص دائم + SQLite) ✅ |
+| الخيوط | 16 خيطاً — يتحمل ~15 تبويباً | عامل واحد — **فعّل SSE_ENABLED=0** |
+| بطاقة | لا | لا |
 
-**الحل الموصى به: Hugging Face Spaces (2 vCPU + 16GB رام!) + Neon Postgres — كلاهما مجاني 100% بدون بطاقة بنكية.**
+> 💡 **لماذا كان Render ينهار بتبويبين؟** اكتشفنا السببين وأصلحناهما في الكود (commit `2ed7f73`):
+> 1. عاملان × 116MB = ~300MB من 512MB → صار عامل واحد ~125MB.
+> 2. كل تبويب مفتوح يحجز خيطاً دائماً (اتصال SSE) — كانت 4 خيوط فقط → صارت 16.
 
 ---
 
-## ✅ الطريق الموصى به: Hugging Face Spaces + Neon
+## 🟢 الخطة 1: إصلاح نشر Render الحالي (الأسرع)
 
-### الموارد التي ستحصل عليها (مقارنة)
+الإصلاح موجود في المستودع منذ الدفعة الأخيرة. الخطوات تعتمد على طريقة إنشاء خدمتك:
 
-| المورد | Render مجاني | HF Spaces مجاني |
-|---|---|---|
-| الرام | 512 MB | **16 GB** (32 ضعف) |
-| المعالج | CPU مشترك ضعيف | **2 vCPU** حصريان |
-| النوم | بعد 15 دقيقة خمول | بعد 48 ساعة (ويستيقظ تلقائياً عند الزيارة) |
-| بطاقة بنكية | لا | لا |
+**أ) إذا كانت الخدمة عبر Blueprint** (أنشأتها من ملف `render.yaml`):
+- اذهب إلى **Events** — ستجد أن آخر commit نُشر تلقائياً.
+- إذا لم يُنشر: Settings ← **Manual Deploy** ← Deploy latest commit.
 
-### الخطوة 1 — إنشاء Space (دقيقتان)
-
-1. ادخل [huggingface.co](https://huggingface.co) وسجّل حساباً (البريد يكفي، لا بطاقة).
-2. اضغط على صورتك (أعلى اليمين) ← **New Space**.
-3. املأ:
-   - **Space name**: `erp-system`
-   - **License**: اختر ما تحب (مثلاً apache-2.0)
-   - **Select the Space SDK**: **Docker** ← Blank
-   - Space hardware: **CPU basic — 2 vCPU, 16GB — FREE**
-   - دع "Docker template" على Blank
-4. اضغط **Create Space**.
-5. من إعدادات حسابك: **Settings ← Access Tokens ← New token** ←
-   الاسم: `deploy` — النوع: **write** — انسخ التوكن (`hf_...`).
-
-### الخطوة 2 (اختيارية لكن موصى بها) — قاعدة بيانات Neon مجانية للثبات
-
-قرص HF مؤقت: البيانات تُصفَّر عند كل إعادة تشغيل. إذا أردت بياناتك تبقى:
-
-1. ادخل [neon.com](https://neon.com) ← **Sign Up** بحساب Google/GitHub (مجاني، لا بطاقة).
-2. أنشئ مشروعاً باسم `erp`.
-3. من صفحة المشروع اضغط **Connect** ← اختر **General connection string**.
-4. انسخ الرابط (شكله هكذا):
+**ب) إذا أنشأت الخدمة يدوياً** (Web Service من لوحة Render مباشرة):
+1. اذهب إلى خدمتك ← **Settings** ← **Start Command** ← عدّلها إلى:
    ```
-   postgresql://user:password@ep-xxxx-xxxx.region.aws.neon.tech/neondb?sslmode=require
+   gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 16 --timeout 120 --preload
    ```
+2. **Save** ← ثم **Manual Deploy** ← Deploy latest commit (ليسحب آخر كود).
+3. بعد الاستيقاظ جرّب فتح عدة تبويبات — يجب أن يتحملها الآن بسهولة.
 
-> الخطة المجانية في Neon: 512MB تخزين + حسابات فرعية — أكثر من كافٍ لنظام ERP صغير.
+> ملاحظة: بيانات SQLite تُصفَّر مع كل إعادة نشر — طبيعية على الخطط المجانية
+> (Render PostgreSQL المجانية تنتهي بعد 30 يوماً وتتطلب بطاقة عند الإنشاء، لذا لا ننصح بها).
 
-### الخطوة 3 — النشر (أمر واحد)
+---
 
-من جهازك (أو أي بيئة فيها المشروع):
+## 🟢 الخطة 2: PythonAnywhere (الأفضل تجربةً — لا ينام وبياناتك تبقى)
 
+### الخطوة 1 — حساب مجاني
+[pythonanywhere.com](https://www.pythonanywhere.com) ← **Pricing ← Create a Beginner account**
+(بريد وكلمة مرور فقط، لا بطاقة).
+
+### الخطوة 2 — جلب المشروع (من تبويب Consoles ← Bash)
 ```bash
+git clone https://github.com/abdalhajzein-art/erp-system.git
 cd erp-system
-HF_TOKEN=hf_ضع_التوكن HF_USERNAME=اسم_حسابك bash tools/deploy_hf.sh
+python -m venv ~/venv-erp
+source ~/venv-erp/bin/activate
+pip install --no-cache-dir -r requirements.txt
 ```
 
-السكريبت يجهّز الحزمة ويدفعها إلى الـ Space — سيبدأ البناء تلقائياً (~3-5 دقائق).
+### الخطوة 3 — إنشاء التطبيق
+من تبويب **Web** ← **Add a new web app** ← **Manual configuration** ←
+اختر نفس إصدار Python الذي استخدمته في الخطوة 2 (اختر الأحدث المتاح).
 
-### الخطوة 4 — الإعدادات السرية (مهمة)
+### الخطوة 4 — الإعدادات (صفحة Web)
 
-من صفحة الـ Space: **Settings ← Variables and secrets ← New secret**:
+**Virtualenv** ← "Existing virtualenv?" ← اكتب: `/home/اسمك/venv-erp`
 
-| الاسم | القيمة | ملاحظة |
-|---|---|---|
-| `SECRET_KEY` | أي نص عشوائي طويل | **إلزامي** لأمان الجلسات |
-| `DATABASE_URL` | رابط Neon من الخطوة 2 | اختياري — بدونها يعمل SQLite مؤقت |
+**WSGI configuration file** (اضغط رابط الملف الأحمر) ← استبدل محتواه بـ:
+```python
+import os, sys
 
-بعد إضافة أي secret: **Settings ← Factory rebuild** ليقرأها التطبيق.
+path = '/home/اسمك/erp-system'      # ← غيّر اسمك
+if path not in sys.path:
+    sys.path.insert(0, path)
+
+# ⚙️ متغيرات البيئة — قبل استيراد التطبيق
+os.environ['SECRET_KEY'] = 'مفتاح-عشوائي-طويل-خاص-بك'
+os.environ['SSE_ENABLED'] = '0'      # ⛔ إجباري للخطة المجانية (عامل واحد)
+
+from wsgi import app as application
+```
+
+**Static files** ← أضف سطراً:
+- URL: `/static`
+- Directory: `/home/اسمك/erp-system/static`
 
 ### الخطوة 5 — التشغيل
+اضغط الزر الأخضر **Reload** ← افتح:
+`https://اسمك.pythonanywhere.com`
 
-رابط تطبيقك: `https://اسم-حسابك-erp-system.hf.space`
+بيانات الدخول: `admin@demo.local` / `Demo#12345`
+(قاعدة SQLite تُنشأ تلقائياً مع بيانات تجريبية عند أول تشغيل — **وتبقى محفوظة دائماً** ✅)
 
-بيانات الدخول التجريبية: `admin@demo.local` / `Demo#12345`
-
----
-
-## 🔄 الطريقة اليدوية (بديلة عن السكريبت)
-
-إذا فضّلت الدفع اليدوي:
-
-```bash
-git clone https://huggingface.co/spaces/اسم-حسابك/erp-system hf-space
-# انسخ ملفات المشروع داخل hf-space (بدون .git و .venv و instance)
-# أضف ملف README.md ببيانات الـ Space — انظر tools/deploy_hf.sh لأخذ المحتوى الجاهز
-cd hf-space
-git add -A && git commit -m "نشر ERP" && git push
-```
+### حدود الخطة المجانية (للأمانة)
+- عامل واحد: **فعّل `SSE_ENABLED=0`** كما أعلاه — ميزة "الطرد الفوري للجلسة" تتعطل،
+  أما الباقي كله فيعمل طبيعياً (المتصفح يغلق اتصال SSE نهائياً عند قراءة OFF).
+- 512MB قرص — المشروع + البيئة الافتراضية يشغل ~250MB، مساحة كافية لبيانات كثيرة.
+- 100 ثانية CPU يومياً للطرفية/المهام (تثبيت المتطلبات أعلاه يستهلك جزءاً من حصة اليوم).
+- سجّل دخولك للموقع مرة كل ~90 يوماً كي يبقى التطبيق نشطاً.
+- الإنترنت الخارجي مقيد (قائمة بيضاء) — ميزات البريد لن تعمل (كانت اختيارية أصلاً).
 
 ---
 
-## 🟡 الخطة البديلة: PythonAnywhere (الأبسط، لكن أضعف)
+## 🩹 ماذا لو أردت لاحقاً بيئة أقوى فعلاً؟
 
-مناسبة إذا أردت نشراً بضغطات زر بدون Docker:
-
-1. سجّل في [pythonanywhere.com](https://www.pythonanywhere.com) (حساب مجاني).
-2. من تبويب **Consoles ← Bash**: `git clone https://github.com/abdalhajzein-art/erp-system.git`
-3. أنشئ Web app ← Manual configuration ← **Python 3.10** (اختر الأحدث المتاح).
-4. WSGI file: وجّهه إلى `wsgi:app` (استخدم `sys.path.insert` إلى مجلد المشروع).
-5. ملاحظات: الرام 512MB أيضاً لكن القرص **دائم** (SQLite يبقى)، والتطبيق لا ينام أبداً.
-6. عيبه: سقف CPU يومي محدود (~100 ثانية burst) — كافٍ للتجربة، ليس للاستخدام الفعلي.
+| الخيار | الرام/المعالج | البطاقة | ملاحظة |
+|---|---|---|---|
+| **Oracle Cloud Always Free** | **4 أنوية ARM + 24GB رام + 200GB قرص** | بطاقة **للتحقق فقط** (لا يُخصم شيء) | أقوى خطة مجانية دائمة على الإطلاق — VPS كامل تديره بنفسك |
+| HF Spaces PRO | 2 vCPU + 16GB | $9/شهر | إذا قررت الدفع يوماً — `tools/deploy_hf.sh` جاهز |
+| Render paid | أكبر بكثير | من $7/شهر | ترقية مباشرة لخدمتك الحالية |
 
 ---
 
-## 🩹 ماذا فعلنا أيضاً لتحسين Render نفسها؟
+## 📦 ملفات النشر في المستودع
 
-إن أردت البقاء على Render مؤقتاً:
-
-- `render.yaml`: أصبح عامل واحد × 16 خيط + preload (كان 2×4).
-- إذا أنشأت الخدمة يدوياً: من لوحة Render ← Settings ← Start Command حدّثه إلى:
-  ```
-  gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 16 --timeout 120 --preload
-  ```
-- أُضيف درايفر Postgres (`psycopg[binary]`) — يمكنك ربط Render PostgreSQL مجانية لاحقاً عبر `DATABASE_URL` في Environment.
-
-> خطة Postgres المجانية على Render تنتهي بعد 30 يوماً (تحتاج بطاقة للتحقق) — لذلك Neon هي الخيار الأفضل للثبات.
-
----
-
-## 🧭 الخلاصة
-
-| هدفك | اذهب إلى |
+| الملف | الغرض |
 |---|---|
-| أقوى موارد مجانية (16GB رام) + بيانات ثابتة | **HF Spaces + Neon** ← الموصى به |
-| أبسط نشر + بيانات ثابتة + لا ينام | PythonAnywhere |
-| البقاء على Render | محسّن بالفعل، لكن يبقى الأضعف |
-| مستقبلاً: بيئة احترافية دائمة مجانية | Oracle Cloud Always Free (4 أنوية ARM + 24GB رام — يتطلب بطاقة للتحقق فقط، لا يُخصم منها شيء) |
+| `render.yaml` | نشر Render (Blueprint) بأمر التشغيل المحسَّن |
+| `Dockerfile` + `scripts/start.sh` | أي منصة Docker (بما فيها HF PRO لاحقاً) |
+| `tools/deploy_hf.sh` | نشر تلقائي على HF Spaces — **يتطلب PRO الآن** |
+| `docs/DEPLOY_FREE.md` | هذا الدليل |

@@ -1,9 +1,13 @@
 #!/bin/bash
 # ============================================================
-#   deploy_hf.sh — نشر النظام على Hugging Face Spaces (مجاني)
+#   deploy_hf.sh — نشر النظام على Hugging Face Spaces
+#
+#   ⚠️ تحديث ديسمبر 2026: HF حوّلت Docker Spaces إلى خطة PRO المدفوعة
+#   ($9/شهر) للحسابات المجانية — هذا السكريبت يعمل فقط مع اشتراك PRO.
+#   البديل المجاني الموصى به: docs/DEPLOY_FREE.md (Render / PythonAnywhere)
 #
 #   المتطلبات (مرة واحدة):
-#     1. حساب على huggingface.co (التسجيل مجاني بدون بطاقة)
+#     1. حساب على huggingface.co مع اشتراك PRO
 #     2. إنشاء Space:  New Space ← اسم: erp-system ← Docker ← Blank
 #     3. Access Token (صلاحية write):
 #        Settings ← Access Tokens ← New token ← Role: write

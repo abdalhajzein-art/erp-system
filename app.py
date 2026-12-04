@@ -440,11 +440,18 @@ def create_app():
     @app.route("/sse/session")
     def sse_session():
         from extensions import db
-        db.session.remove()    
+        db.session.remove()
 
         user_id = request.args.get("uid")
         if not user_id:
             return "Missing uid", 400
+
+        # ⛔ بيئة بلا SSE (SSE_ENABLED=0 — لمنصات العامل الواحد مثل PythonAnywhere المجانية):
+        # أرسل رسالة OFF واحدة ثم أغلق — المتصفح يقرأها ويوقف إعادة الاتصال نهائياً
+        if os.environ.get("SSE_ENABLED", "1") == "0":
+            def off_stream():
+                yield "data: OFF\n\n"
+            return Response(stream_with_context(off_stream()), mimetype="text/event-stream")
 
         user_id = str(user_id)
 

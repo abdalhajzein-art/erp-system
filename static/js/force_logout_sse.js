@@ -2,6 +2,12 @@ if (window.CURRENT_USER_ID) {
     const evt = new EventSource(`/sse/session?uid=${window.CURRENT_USER_ID}`);
 
     evt.onmessage = function(e) {
+        // ⛔ الخادم معطّل فيه SSE → أغلق الاتصال نهائياً بلا إعادة محاولة
+        if (e.data === "OFF") {
+            evt.close();
+            return;
+        }
+
         if (e.data === "KILL") {
 
             // إظهار المودال فقط عند KILL حقيقي
