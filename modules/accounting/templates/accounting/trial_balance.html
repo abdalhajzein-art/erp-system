@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block page_title %}ميزان المراجعة — المحاسبة{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">ميزان المراجعة</div>
+
+<!-- الفلاتر -->
+<div class="card space-md">
+    <div class="card-content">
+        <form method="get" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+            <div class="form-group">
+                <label>من تاريخ</label>
+                <input type="date" name="start_date" value="{{ start_date or '' }}">
+            </div>
+            <div class="form-group">
+                <label>إلى تاريخ</label>
+                <input type="date" name="end_date" value="{{ end_date or '' }}">
+            </div>
+            <button class="uie-btn light">تطبيق</button>
+            <a href="{{ url_for('accounting.report_trial_balance') }}" class="uie-btn light">كل الفترات</a>
+        </form>
+    </div>
+</div>
+
+<!-- نتيجة التوازن -->
+<div class="flashes">
+    {% if data.balanced %}
+    <div class="flash-msg flash-success">
+        ✔ الميزان متوازن: إجمالي المدين = إجمالي الدائن = {{ "{:,.2f}".format(data.total_debit) }}
+    </div>
+    {% else %}
+    <div class="flash-msg flash-danger">
+        ⚠ الميزان غير متوازن — فرق {{ "{:,.2f}".format(data.total_debit - data.total_credit) }}
+    </div>
+    {% endif %}
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>الرمز</th>
+                <th>اسم الحساب</th>
+                <th>النوع</th>
+                <th>مدين</th>
+                <th>دائن</th>
+                <th>الرصيد</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in data.rows %}
+            <tr>
+                <td data-label="الرمز"><span class="acc-code">{{ r.code }}</span></td>
+                <td data-label="اسم الحساب">{{ r.name }}</td>
+                <td data-label="النوع"><span class="badge badge-info">{{ r.type }}</span></td>
+                <td data-label="مدين">{{ "{:,.2f}".format(r.debit) if r.debit else "—" }}</td>
+                <td data-label="دائن">{{ "{:,.2f}".format(r.credit) if r.credit else "—" }}</td>
+                <td data-label="الرصيد" class="{{ 'amount-pos' if r.balance > 0 else ('amount-neg' if r.balance < 0 else '') }}">
+                    {{ "{:,.2f}".format(r.balance) if r.balance else "—" }}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" style="text-align:center;">لا توجد حركات مرحّلة في هذه الفترة</td></tr>
+            {% endfor %}
+
+            {% if data.rows %}
+            <tr style="font-weight: 800; background: rgba(0,123,255,0.04);">
+                <td colspan="3" style="text-align: left;">الإجمالي</td>
+                <td class="amount-pos">{{ "{:,.2f}".format(data.total_debit) }}</td>
+                <td class="amount-neg">{{ "{:,.2f}".format(data.total_credit) }}</td>
+                <td></td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 16px;">
+    <a href="{{ url_for('accounting.index') }}" class="uie-btn light">عودة للمحاسبة</a>
+</div>
+
+{% endblock %}

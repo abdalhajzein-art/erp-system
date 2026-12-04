@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block page_title %}قائمة الدخل — المحاسبة{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">قائمة الدخل</div>
+
+<!-- الفلاتر -->
+<div class="card space-md">
+    <div class="card-content">
+        <form method="get" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+            <div class="form-group">
+                <label>من تاريخ</label>
+                <input type="date" name="start_date" value="{{ start_date or '' }}">
+            </div>
+            <div class="form-group">
+                <label>إلى تاريخ</label>
+                <input type="date" name="end_date" value="{{ end_date or '' }}">
+            </div>
+            <button class="uie-btn light">تطبيق</button>
+            <a href="{{ url_for('accounting.report_income_statement') }}" class="uie-btn light">من بداية الأعمال</a>
+        </form>
+    </div>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">إجمالي الإيرادات</div>
+        <div class="kpi-value pos">{{ "{:,.2f}".format(data.total_revenue) }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">إجمالي المصاريف</div>
+        <div class="kpi-value neg">{{ "{:,.2f}".format(data.total_expense) }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">{{ "صافي الربح" if data.net_profit >= 0 else "صافي الخسارة" }}</div>
+        <div class="kpi-value {{ 'pos' if data.net_profit >= 0 else 'neg' }}">{{ "{:,.2f}".format(data.net_profit) }}</div>
+    </div>
+</div>
+
+<!-- الإيرادات -->
+<div class="card space-md">
+    <div class="card-title">الإيرادات</div>
+    <div class="card-content">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الرمز</th>
+                        <th>اسم الحساب</th>
+                        <th>المبلغ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in data.revenues %}
+                    <tr>
+                        <td data-label="الرمز"><span class="acc-code">{{ r.code }}</span></td>
+                        <td data-label="اسم الحساب">{{ r.name }}</td>
+                        <td data-label="المبلغ" class="amount-pos">{{ "{:,.2f}".format(r.amount) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3" style="text-align:center;">لا توجد إيرادات في الفترة</td></tr>
+                    {% endfor %}
+                    {% if data.revenues %}
+                    <tr style="font-weight: 800; background: rgba(40,167,69,0.06);">
+                        <td colspan="2" style="text-align: left;">إجمالي الإيرادات</td>
+                        <td class="amount-pos">{{ "{:,.2f}".format(data.total_revenue) }}</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- المصروفات -->
+<div class="card space-md">
+    <div class="card-title">المصروفات</div>
+    <div class="card-content">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الرمز</th>
+                        <th>اسم الحساب</th>
+                        <th>المبلغ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in data.expenses %}
+                    <tr>
+                        <td data-label="الرمز"><span class="acc-code">{{ r.code }}</span></td>
+                        <td data-label="اسم الحساب">{{ r.name }}</td>
+                        <td data-label="المبلغ" class="amount-neg">{{ "{:,.2f}".format(r.amount) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3" style="text-align:center;">لا توجد مصروفات في الفترة</td></tr>
+                    {% endfor %}
+                    {% if data.expenses %}
+                    <tr style="font-weight: 800; background: rgba(220,53,69,0.06);">
+                        <td colspan="2" style="text-align: left;">إجمالي المصروفات</td>
+                        <td class="amount-neg">{{ "{:,.2f}".format(data.total_expense) }}</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- النتيجة -->
+<div class="card space-md">
+    <div class="card-content" style="display:flex; justify-content: space-between; align-items:center; font-size: 17px; font-weight: 800;">
+        <span>{{ "صافي الربح للفترة" if data.net_profit >= 0 else "صافي الخسارة للفترة" }}</span>
+        <span class="{{ 'amount-pos' if data.net_profit >= 0 else 'amount-neg' }}">{{ "{:,.2f}".format(data.net_profit) }}</span>
+    </div>
+</div>
+
+<div style="margin-top: 16px;">
+    <a href="{{ url_for('accounting.index') }}" class="uie-btn light">عودة للمحاسبة</a>
+</div>
+
+{% endblock %}

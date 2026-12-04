@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block page_title %}{{ "تعديل قسم" if department else "قسم جديد" }} — الموارد البشرية{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">{{ "تعديل القسم" if department else "إضافة قسم جديد" }}</div>
+
+<div class="card space-md">
+    <div class="card-content">
+
+        <form method="POST">
+
+            <div class="uie-grid-2">
+
+                <div class="form-group">
+                    <label>اسم القسم *</label>
+                    <input type="text" name="name" required
+                           value="{{ department.name if department else '' }}"
+                           placeholder="مثال: قسم المبيعات">
+                </div>
+
+                <div class="form-group">
+                    <label>الرمز</label>
+                    <input type="text" name="code"
+                           value="{{ department.code if department and department.code else '' }}"
+                           placeholder="مثال: SALES">
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>مدير القسم</label>
+                <select name="manager_id">
+                    <option value="">بدون</option>
+                    {% for m in managers %}
+                    <option value="{{ m.id }}"
+                        {{ "selected" if department and department.manager_id == m.id }}>
+                        {{ m.employee_code }} — {{ m.full_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الوصف</label>
+                <textarea name="description">{{ department.description if department and department.description else '' }}</textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button class="uie-btn primary">حفظ القسم</button>
+                <a href="{{ url_for('hr.departments') }}" class="uie-btn light">إلغاء</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

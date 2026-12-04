@@ -106,6 +106,96 @@
         </a>
         {% endif %}
 
+        <!-- 8.5) المحاسبة -->
+        {% if can("accounting.view") %}
+        <div class="menu-parent has-sub" data-target="submenuAccounting">
+            <span class="icon">🧮</span>
+            <span>المحاسبة</span>
+            <span class="menu-arrow">▸</span>
+        </div>
+
+        <div class="submenu" id="submenuAccounting">
+            <a href="{{ url_for('accounting.index') }}" class="submenu-item">
+                <span class="icon">📊</span>
+                <span>لوحة المحاسبة</span>
+            </a>
+
+            <a href="{{ url_for('accounting.chart') }}" class="submenu-item">
+                <span class="icon">🌲</span>
+                <span>دليل الحسابات</span>
+            </a>
+
+            <a href="{{ url_for('accounting.journal') }}" class="submenu-item">
+                <span class="icon">📒</span>
+                <span>القيود اليومية</span>
+            </a>
+
+            {% if can("accounting.reports") %}
+            <a href="{{ url_for('accounting.report_trial_balance') }}" class="submenu-item">
+                <span class="icon">⚖️</span>
+                <span>ميزان المراجعة</span>
+            </a>
+
+            <a href="{{ url_for('accounting.report_income_statement') }}" class="submenu-item">
+                <span class="icon">📈</span>
+                <span>قائمة الدخل</span>
+            </a>
+
+            <a href="{{ url_for('accounting.report_balance_sheet') }}" class="submenu-item">
+                <span class="icon">🏛️</span>
+                <span>الميزانية العمومية</span>
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- 8.6) الموارد البشرية -->
+        {% if can("hr.view") %}
+        <div class="menu-parent has-sub" data-target="submenuHR">
+            <span class="icon">👥</span>
+            <span>الموارد البشرية</span>
+            <span class="menu-arrow">▸</span>
+        </div>
+
+        <div class="submenu" id="submenuHR">
+            <a href="{{ url_for('hr.index') }}" class="submenu-item">
+                <span class="icon">📊</span>
+                <span>لوحة الموارد البشرية</span>
+            </a>
+
+            <a href="{{ url_for('hr.employees') }}" class="submenu-item">
+                <span class="icon">🧑‍💼</span>
+                <span>الموظفون</span>
+            </a>
+
+            <a href="{{ url_for('hr.departments') }}" class="submenu-item">
+                <span class="icon">🏢</span>
+                <span>الأقسام</span>
+            </a>
+
+            {% if can("hr.attendance.view") %}
+            <a href="{{ url_for('hr.attendance') }}" class="submenu-item">
+                <span class="icon">🕒</span>
+                <span>الحضور والغياب</span>
+            </a>
+            {% endif %}
+
+            {% if can("hr.leaves.view") %}
+            <a href="{{ url_for('hr.leaves') }}" class="submenu-item">
+                <span class="icon">🏖️</span>
+                <span>الإجازات</span>
+            </a>
+            {% endif %}
+
+            {% if can("hr.payroll.view") %}
+            <a href="{{ url_for('hr.payroll') }}" class="submenu-item">
+                <span class="icon">💰</span>
+                <span>الرواتب</span>
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+
         <!-- 9) Settings -->
         {% if can("settings.view") %}
         <div class="menu-parent has-sub" data-target="submenuSettings">

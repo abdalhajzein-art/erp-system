@@ -113,6 +113,14 @@ def create_receiving(purchase_order_id: int, receiving_lines: list[dict]):
     db.session.add(order)
     db.session.commit()
 
+    # 🔗 الربط المحاسبي — قيد تلقائي عند الاستلام (المخزون / الموردون)
+    # محمي بـ try/except حتى لا يتعطل الاستلام مهما حدث في المحاسبة
+    try:
+        from modules.accounting.services.posting_service import post_purchase_receiving_journal
+        post_purchase_receiving_journal(purchase_order_id)
+    except Exception as e:
+        print(f"⚠ تعذر ترحيل قيد استلام أمر الشراء رقم {purchase_order_id}: {e}")
+
     return {
         "receiving": receiving_result,
         "order": order.to_dict(),

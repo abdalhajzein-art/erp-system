@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block page_title %}طلب إجازة — الموارد البشرية{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">طلب إجازة جديد</div>
+
+<div class="card space-md">
+    <div class="card-content">
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>الموظف *</label>
+                <select name="employee_id" required>
+                    <option value="">— اختر الموظف —</option>
+                    {% for e in employees %}
+                    <option value="{{ e.id }}">{{ e.employee_code }} — {{ e.full_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="uie-grid-3">
+
+                <div class="form-group">
+                    <label>نوع الإجازة *</label>
+                    <select name="leave_type" required>
+                        <option value="annual">سنوية (مدفوعة)</option>
+                        <option value="sick">مرضية</option>
+                        <option value="unpaid">بدون راتب</option>
+                        <option value="emergency">طارئة</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>من تاريخ *</label>
+                    <input type="date" name="start_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>إلى تاريخ *</label>
+                    <input type="date" name="end_date" required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>السبب</label>
+                <textarea name="reason" placeholder="سبب الإجازة (اختياري)"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button class="uie-btn primary">إرسال الطلب</button>
+                <a href="{{ url_for('hr.leaves') }}" class="uie-btn light">إلغاء</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

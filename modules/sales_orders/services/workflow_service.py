@@ -195,6 +195,15 @@ def approve_sales_order(order_id: int):
     notify("approve_so", order)
 
     db.session.commit()
+
+    # 🔗 الربط المحاسبي — قيد إيراد تلقائي (العملاء / إيرادات المبيعات)
+    # محمي بـ try/except حتى لا يتعطل اعتماد البيع مهما حدث في المحاسبة
+    try:
+        from modules.accounting.services.posting_service import post_sales_order_journal
+        post_sales_order_journal(order_id)
+    except Exception as e:
+        print(f"⚠ تعذر ترحيل قيد إيراد أمر البيع رقم {order_id}: {e}")
+
     return {"ok": True}
 
 

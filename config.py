@@ -1,6 +1,59 @@
 import os
 from datetime import timedelta
 
+
+# ============================================================
+#   مسارات أساسية (على مستوى الوحدة — لا تعتمد على الصنف)
+# ============================================================
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
+
+
+# درايفر Postgres المتاح (يحدد صيغة الرابط الصحيحة لـ SQLAlchemy)
+def _detect_pg_scheme():
+    try:
+        import psycopg2  # noqa: F401
+        return "postgresql+psycopg2://"
+    except ImportError:
+        pass
+    try:
+        import psycopg  # noqa: F401  (v3)
+        return "postgresql+psycopg://"
+    except ImportError:
+        return None
+
+
+_PG_SCHEME = _detect_pg_scheme()
+_POSTGRES_DRIVER_OK = _PG_SCHEME is not None
+
+
+def _normalize_uri(uri):
+    """توحيد صيغة رابط قاعدة البيانات (Render يرسل postgres:// أحياناً)."""
+    if not uri:
+        return uri
+    # SQLAlchemy 2.x لا يقبل postgres:// القديمة
+    if uri.startswith("postgres://"):
+        uri = (_PG_SCHEME or "postgresql://") + uri[len("postgres://"):]
+    elif uri.startswith("postgresql://"):
+        uri = (_PG_SCHEME or "postgresql://") + uri[len("postgresql://"):]
+    return uri
+
+
+def _sqlite_absolute(uri):
+    """
+    تحويل أي مسار SQLite نسبي إلى مسار مطلق داخل instance/
+    (sqlite:///dev.db ← sqlite:////abs/path/instance/dev.db)
+    🔧 إصلاح Render: المسار النسبي كان يسبب "unable to open database file"
+    """
+    if not uri or not uri.startswith("sqlite:///"):
+        return uri
+    path_part = uri[len("sqlite:///"):]
+    if os.path.isabs(path_part):
+        return uri  # sqlite:////abs/path — مطلق أصلاً
+    os.makedirs(INSTANCE_DIR, exist_ok=True)
+    return "sqlite:///" + os.path.join(INSTANCE_DIR, path_part)
+
+
 class Config:
     # ============================================================
     #   Security
@@ -9,7 +62,7 @@ class Config:
 
     # ============================================================
     #   Database Logic
-    #   الأولوية: متغير البيئة الصريح ← ثم الوضع المحلي ← ثم الافتراضي
+    #   الأولوية: متغير البيئة الصريح ← ثم SQLite محلي بمسار مطلق
     # ============================================================
     _ENV_DB_URI = (
         os.getenv("SQLALCHEMY_DATABASE_URI")
@@ -19,20 +72,21 @@ class Config:
         or os.getenv("POSTGRESQL_URL")
     )
 
-    IS_LOCAL = os.path.exists(".env.local")
-
     if _ENV_DB_URI:
-        # متغير البيئة الصريح يفوز دائماً (يُستخدم في الاختبارات والإنتاج)
-        SQLALCHEMY_DATABASE_URI = _ENV_DB_URI
-    elif IS_LOCAL:
-        BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-        INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
-        os.makedirs(INSTANCE_DIR, exist_ok=True)
+        _ENV_DB_URI = _normalize_uri(_ENV_DB_URI)
 
-        DB_PATH = os.path.join(INSTANCE_DIR, "dev.db")
-        SQLALCHEMY_DATABASE_URI = f"sqlite:///{DB_PATH}"
+        # حماية: رابط Postgres بدون درايفر مثبَّت ← تراجع آمن إلى SQLite
+        if _ENV_DB_URI.startswith("postgresql") and not _POSTGRES_DRIVER_OK:
+            print("⚠ رابط Postgres موجود لكن psycopg2 غير مثبَّت — سيتم استخدام SQLite المحلية")
+            os.makedirs(INSTANCE_DIR, exist_ok=True)
+            SQLALCHEMY_DATABASE_URI = f"sqlite:///{os.path.join(INSTANCE_DIR, 'dev.db')}"
+        else:
+            # مسار SQLite نسبي من البيئة ← يُحوَّل لمسار مطلق
+            SQLALCHEMY_DATABASE_URI = _sqlite_absolute(_ENV_DB_URI)
     else:
-        SQLALCHEMY_DATABASE_URI = "sqlite:///instance/dev.db"
+        # لا متغير بيئة ← SQLite محلي بمسار مطلق (يعمل محلياً وعلى Render)
+        os.makedirs(INSTANCE_DIR, exist_ok=True)
+        SQLALCHEMY_DATABASE_URI = f"sqlite:///{os.path.join(INSTANCE_DIR, 'dev.db')}"
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 

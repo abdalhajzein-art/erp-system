@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block page_title %}القيود اليومية — المحاسبة{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">القيود اليومية</div>
+
+<!-- الفلاتر -->
+<div class="card space-md">
+    <div class="card-content">
+        <form method="get" class="filters-grid" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+            <div class="form-group">
+                <label>الحالة</label>
+                <select name="status">
+                    <option value="">الكل</option>
+                    <option value="draft" {{ "selected" if status == "draft" }}>مسودة</option>
+                    <option value="posted" {{ "selected" if status == "posted" }}>مرحّل</option>
+                    <option value="cancelled" {{ "selected" if status == "cancelled" }}>ملغي</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>من تاريخ</label>
+                <input type="date" name="start_date" value="{{ start_date or '' }}">
+            </div>
+            <div class="form-group">
+                <label>إلى تاريخ</label>
+                <input type="date" name="end_date" value="{{ end_date or '' }}">
+            </div>
+            <button class="uie-btn light">تصفية</button>
+            <a href="{{ url_for('accounting.journal') }}" class="uie-btn light">إعادة تعيين</a>
+        </form>
+    </div>
+</div>
+
+<!-- شريط الأدوات -->
+<div class="card space-md">
+    <div class="card-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="color: var(--text-muted, #6b7280);">
+            {{ entries|length }} قيد
+        </div>
+        {% if can("accounting.add") %}
+        <a href="{{ url_for('accounting.journal_add') }}" class="uie-btn primary">قيد جديد</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="table-wrapper account-tree">
+    <table>
+        <thead>
+            <tr>
+                <th>رقم القيد</th>
+                <th>التاريخ</th>
+                <th>الوصف</th>
+                <th>مدين</th>
+                <th>دائن</th>
+                <th>الحالة</th>
+                <th>المصدر</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in entries %}
+            <tr class="acc-row">
+                <td data-label="رقم القيد"><span class="acc-code">{{ e.entry_no }}</span></td>
+                <td data-label="التاريخ">{{ e.entry_date.strftime("%Y-%m-%d") }}</td>
+                <td data-label="الوصف">
+                    {{ e.description or "—" }}
+                    {% if e.reference_type %}
+                    <span class="badge badge-muted">{{ e.reference_type }} #{{ e.reference_id }}</span>
+                    {% endif %}
+                </td>
+                <td data-label="مدين" class="amount-pos">{{ "{:,.2f}".format(e.total_debit) }}</td>
+                <td data-label="دائن" class="amount-neg">{{ "{:,.2f}".format(e.total_credit) }}</td>
+                <td data-label="الحالة">
+                    {% if e.status == "posted" %}
+                    <span class="badge badge-success">{{ e.status_ar }}</span>
+                    {% elif e.status == "draft" %}
+                    <span class="badge badge-warning">{{ e.status_ar }}</span>
+                    {% else %}
+                    <span class="badge badge-danger">{{ e.status_ar }}</span>
+                    {% endif %}
+                </td>
+                <td data-label="المصدر">
+                    {% if e.source == "manual" %}
+                    <span class="badge badge-info">يدوي</span>
+                    {% else %}
+                    <span class="badge badge-muted">تلقائي</span>
+                    {% endif %}
+                </td>
+                <td data-label="إجراءات">
+                    <a href="{{ url_for('accounting.journal_detail', entry_id=e.id) }}" class="uie-btn small light">عرض</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" style="text-align:center;">لا توجد قيود مطابقة للفلاتر</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

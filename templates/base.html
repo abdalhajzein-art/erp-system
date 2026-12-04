@@ -69,6 +69,19 @@
         </div>
         {% endif %}
 
+        <!-- رسائل النظام الموحدة (flash) — تظهر في كل الصفحات -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flashes space-md">
+                {% for category, message in messages %}
+                <div class="flash-msg flash-{{ category or 'info' }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+
         {% block content %}{% endblock %}
     </main>
 

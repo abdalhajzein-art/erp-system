@@ -137,6 +137,93 @@ def _make_tenant_world():
     print(f"  ✔ شركة تجريبية + {len(item_rows)} أصناف برصيد افتتاحي")
     print(f"  ✔ مدير الشركة: {DEMO_ADMIN_EMAIL}")
 
+    # المحاسبة + الموارد البشرية (بيانات عرض قابلة للاستكشاف)
+    try:
+        _seed_accounting_and_hr(tenant)
+    except Exception as e:
+        db.session.rollback()
+        print(f"  ⚠ تخطي تهيئة المحاسبة والموارد البشرية: {e}")
+
+
+def _seed_accounting_and_hr(tenant):
+    """دليل حسابات + أقسام + موظفون + قيد افتتاحي + مسير رواتب تجريبي"""
+    from modules.accounting.services.accounting_service import (
+        ensure_default_accounts, create_journal_entry,
+    )
+
+    ensure_default_accounts(tenant.id)
+
+    # قيد افتتاحي: مخزون + نقدية في الصندوق مقابل رأس المال
+    from modules.accounting.models.accounting_models import Account
+    cash = Account.query.filter_by(tenant_id=tenant.id, code="1101").first()
+    inventory = Account.query.filter_by(tenant_id=tenant.id, code="1104").first()
+    capital = Account.query.filter_by(tenant_id=tenant.id, code="3101").first()
+
+    # قيمة المخزون الافتتاحي (15×4.5M + 10×1.2M + 60×85K + 12×1.8M)
+    opening_inventory_value = 106_200_000
+    opening_cash = 10_000_000
+
+    create_journal_entry(
+        data={
+            "tenant_id": tenant.id,
+            "entry_date": None,
+            "description": "قيد افتتاحي — تأسيس الشركة (مخزون ونقدية مقابل رأس المال)",
+        },
+        lines=[
+            {"account_id": inventory.id, "debit": opening_inventory_value, "credit": 0,
+             "description": "مخزون افتتاحي"},
+            {"account_id": cash.id, "debit": opening_cash, "credit": 0,
+             "description": "نقدية افتتاحية في الصندوق"},
+            {"account_id": capital.id, "debit": 0,
+             "credit": opening_inventory_value + opening_cash,
+             "description": "رأس المال المدفوع"},
+        ],
+        auto_post=True,
+        source="manual",
+    )
+
+    # ---- الموارد البشرية: أقسام + موظفون ----
+    from modules.hr.models.hr_models import Department, Employee
+    from datetime import date
+
+    departments = [
+        ("الإدارة العامة", "ADM"),
+        ("المبيعات", "SALES"),
+        ("المشتريات والمستودعات", "PROC"),
+        ("المحاسبة والمالية", "FIN"),
+        ("الموارد البشرية", "HR"),
+    ]
+    dept_map = {}
+    for name, code in departments:
+        dept = Department(tenant_id=tenant.id, name=name, code=code)
+        db.session.add(dept)
+        db.session.flush()
+        dept_map[code] = dept
+
+    employees = [
+        ("سامر الحلبي", "ADM", "مدير عام", 4_000_000),
+        ("ليلى العلي", "SALES", "مديرة مبيعات", 2_800_000),
+        ("خالد الشامي", "SALES", "موظف مبيعات", 1_500_000),
+        ("منى الديري", "PROC", "مسؤولة مشتريات", 2_000_000),
+        ("يوسف القصيري", "PROC", "أمين مستودع", 1_200_000),
+        ("رنا الأسدي", "FIN", "محاسبة أولى", 2_200_000),
+        ("عمر الطرابلسي", "HR", "مسؤول موارد بشرية", 1_800_000),
+    ]
+    for idx, (name, dept_code, position, salary) in enumerate(employees, start=1):
+        db.session.add(Employee(
+            tenant_id=tenant.id,
+            employee_code=f"EMP-{idx:04d}",
+            full_name=name,
+            department_id=dept_map[dept_code].id,
+            position=position,
+            base_salary=salary,
+            hire_date=date(2024, 1, 1),
+            status="active",
+        ))
+
+    db.session.commit()
+    print(f"  ✔ دليل حسابات + قيد افتتاحي + {len(departments)} أقسام + {len(employees)} موظفين")
+
 
 def bootstrap_if_empty():
     """تنفيذ التهيئة فقط إذا لم يوجد أي مستخدم (قاعدة جديدة)"""

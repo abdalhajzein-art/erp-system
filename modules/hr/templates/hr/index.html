@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block page_title %}الموارد البشرية — نظام إدارة الموارد{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">الموارد البشرية</div>
+
+<!-- المؤشرات -->
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">إجمالي الموظفين</div>
+        <div class="kpi-value">{{ s.employees_total }}</div>
+        <div class="kpi-sub">{{ s.employees_active }} على رأس العمل · {{ s.employees_leave }} في إجازة</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">الأقسام</div>
+        <div class="kpi-value">{{ s.departments_count }}</div>
+        <div class="kpi-sub">أقسام تنظيمية</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">حضور اليوم</div>
+        <div class="kpi-value">{{ s.today_present + s.today_late }} / {{ s.employees_active }}</div>
+        <div class="kpi-sub">{{ s.today_present }} حاضر · {{ s.today_late }} متأخر · {{ s.today_absent }} غائب</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">طلبات إجازة معلقة</div>
+        <div class="kpi-value {{ 'neg' if s.pending_leaves > 0 else '' }}">{{ s.pending_leaves }}</div>
+        <div class="kpi-sub">بانتظار القرار</div>
+    </div>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">كلفة الرواتب (المسيرات المعتمدة)</div>
+        <div class="kpi-value">{{ "{:,.2f}".format(s.monthly_payroll) }}</div>
+        <div class="kpi-sub">مجموع الرواتب في المسيرات المعتمدة والمدفوعة</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">آخر مسير رواتب</div>
+        {% if s.last_run %}
+        <div class="kpi-value" style="font-size: 18px;">{{ s.last_run.period_label }}</div>
+        <div class="kpi-sub">
+            الحالة: {{ s.last_run.status_ar }} · الصافي: {{ "{:,.2f}".format(s.last_run.total_net) }}
+        </div>
+        {% else %}
+        <div class="kpi-value" style="font-size: 18px;">لا يوجد</div>
+        <div class="kpi-sub">أنشئ أول مسير من صفحة الرواتب</div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- أزرار الوصول -->
+<div class="card space-md">
+    <div class="card-content" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="{{ url_for('hr.employees') }}" class="uie-btn light">الموظفون</a>
+        <a href="{{ url_for('hr.departments') }}" class="uie-btn light">الأقسام</a>
+        <a href="{{ url_for('hr.attendance') }}" class="uie-btn light">الحضور</a>
+        <a href="{{ url_for('hr.leaves') }}" class="uie-btn light">الإجازات</a>
+        <a href="{{ url_for('hr.payroll') }}" class="uie-btn light">الرواتب</a>
+        {% if can("hr.add") %}
+        <a href="{{ url_for('hr.employee_add') }}" class="uie-btn primary">موظف جديد</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- توزيع الموظفين على الأقسام -->
+<div class="card space-md">
+    <div class="card-title">توزيع الموظفين على الأقسام</div>
+    <div class="card-content">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>القسم</th>
+                        <th>عدد الموظفين</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, count in s.dept_distribution %}
+                    <tr>
+                        <td data-label="القسم">{{ name }}</td>
+                        <td data-label="عدد الموظفين">{{ count }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="2" style="text-align:center;">لا توجد أقسام بعد</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

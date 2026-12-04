@@ -49,7 +49,12 @@ def create_expense(data):
         if date_str else datetime.utcnow()
     )
 
+    # 🔧 إصلاح: تعيين tenant_id من الجلسة (كان مفقوداً ويفشل الإنشاء)
+    from modules.tenants.utils import current_tenant_id
+    tenant_id = data.get("tenant_id") or current_tenant_id()
+
     expense = Expense(
+        tenant_id=tenant_id,
         amount=float(data.get("amount") or 0),
         category=data.get("category"),
         supplier_id=normalize_supplier_id(data.get("supplier_id")),
@@ -70,6 +75,14 @@ def create_expense(data):
         reference_id=expense.id,
         note=expense.notes or f"مصروف رقم {expense.id}"
     )
+
+    # 🔗 الربط المحاسبي — قيد تلقائي (مصاريف تشغيلية / الصندوق أو الموردون)
+    # محمي بـ try/except حتى لا يتعطل تسجيل المصروف مهما حدث في المحاسبة
+    try:
+        from modules.accounting.services.posting_service import post_expense_journal
+        post_expense_journal(expense.id)
+    except Exception as e:
+        print(f"⚠ تعذر ترحيل قيد المصروف رقم {expense.id}: {e}")
 
     return expense.id
 

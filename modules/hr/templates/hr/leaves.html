@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block page_title %}الإجازات — الموارد البشرية{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">طلبات الإجازة</div>
+
+<div class="card space-md">
+    <div class="card-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="{{ url_for('hr.leaves') }}" class="uie-btn {{ 'primary' if not status else 'light' }}">الكل</a>
+            <a href="{{ url_for('hr.leaves', status='pending') }}" class="uie-btn {{ 'primary' if status == 'pending' else 'light' }}">قيد المراجعة</a>
+            <a href="{{ url_for('hr.leaves', status='approved') }}" class="uie-btn {{ 'primary' if status == 'approved' else 'light' }}">موافقة</a>
+            <a href="{{ url_for('hr.leaves', status='rejected') }}" class="uie-btn {{ 'primary' if status == 'rejected' else 'light' }}">مرفوضة</a>
+        </div>
+        <a href="{{ url_for('hr.leave_add') }}" class="uie-btn primary">طلب إجازة جديد</a>
+    </div>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>الموظف</th>
+                <th>النوع</th>
+                <th>من</th>
+                <th>إلى</th>
+                <th>الأيام</th>
+                <th>السبب</th>
+                <th>الحالة</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for l in leaves %}
+            <tr>
+                <td data-label="الموظف">{{ l.employee.full_name if l.employee else l.employee_id }}</td>
+                <td data-label="النوع"><span class="badge badge-info">{{ l.type_ar }}</span></td>
+                <td data-label="من">{{ l.start_date.strftime("%Y-%m-%d") }}</td>
+                <td data-label="إلى">{{ l.end_date.strftime("%Y-%m-%d") }}</td>
+                <td data-label="الأيام">{{ l.days }}</td>
+                <td data-label="السبب">{{ l.reason or "—" }}</td>
+                <td data-label="الحالة">
+                    {% if l.status == "approved" %}
+                    <span class="badge badge-success">{{ l.status_ar }}</span>
+                    {% elif l.status == "pending" %}
+                    <span class="badge badge-warning">{{ l.status_ar }}</span>
+                    {% else %}
+                    <span class="badge badge-danger">{{ l.status_ar }}</span>
+                    {% endif %}
+                </td>
+                <td data-label="إجراءات">
+                    {% if l.status == "pending" and can("hr.leaves.approve") %}
+                    <div style="display:flex; gap:6px;">
+                        <form action="{{ url_for('hr.leave_decide', leave_id=l.id) }}" method="POST" style="display:inline;">
+                            <input type="hidden" name="decision" value="approved">
+                            <button class="uie-btn small primary">موافقة</button>
+                        </form>
+                        <form action="{{ url_for('hr.leave_decide', leave_id=l.id) }}" method="POST" style="display:inline;">
+                            <input type="hidden" name="decision" value="rejected">
+                            <button class="uie-btn small danger">رفض</button>
+                        </form>
+                    </div>
+                    {% else %}
+                    —
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" style="text-align:center;">لا توجد طلبات إجازة</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 16px;">
+    <a href="{{ url_for('hr.index') }}" class="uie-btn light">عودة للموارد البشرية</a>
+</div>
+
+{% endblock %}

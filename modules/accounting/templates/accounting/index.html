@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block page_title %}المحاسبة — نظام إدارة الموارد{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">المحاسبة</div>
+
+<!-- المؤشرات الرئيسية -->
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">إيرادات هذا الشهر</div>
+        <div class="kpi-value pos">{{ "{:,.2f}".format(s.month_revenue) }}</div>
+        <div class="kpi-sub">الإيرادات المرحّلة خلال الشهر الحالي</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">مصاريف هذا الشهر</div>
+        <div class="kpi-value neg">{{ "{:,.2f}".format(s.month_expense) }}</div>
+        <div class="kpi-sub">المصاريف المرحّلة خلال الشهر الحالي</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">صافي ربح الشهر</div>
+        <div class="kpi-value {{ 'pos' if s.month_profit >= 0 else 'neg' }}">
+            {{ "{:,.2f}".format(s.month_profit) }}
+        </div>
+        <div class="kpi-sub">إيرادات الشهر − مصاريف الشهر</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">إجمالي الأصول</div>
+        <div class="kpi-value">{{ "{:,.2f}".format(s.total_assets) }}</div>
+        <div class="kpi-sub">حتى تاريخ اليوم</div>
+    </div>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">القيود المحاسبية</div>
+        <div class="kpi-value">{{ s.entries_count }}</div>
+        <div class="kpi-sub">منها {{ s.posted_count }} مرحّلة</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">حسابات دليل الحسابات</div>
+        <div class="kpi-value">{{ s.accounts_count }}</div>
+        <div class="kpi-sub">حسابات تفصيلية وتجميعية</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">صافي الربح التراكمي</div>
+        <div class="kpi-value {{ 'pos' if s.net_profit >= 0 else 'neg' }}">
+            {{ "{:,.2f}".format(s.net_profit) }}
+        </div>
+        <div class="kpi-sub">من بداية الأعمال حتى اليوم</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">إجمالي الخصوم</div>
+        <div class="kpi-value">{{ "{:,.2f}".format(s.total_liabilities) }}</div>
+        <div class="kpi-sub">التزامات الشركة حتى اليوم</div>
+    </div>
+</div>
+
+<!-- أزرار الوصول السريع -->
+<div class="card space-md">
+    <div class="card-content" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-start;">
+        <a href="{{ url_for('accounting.chart') }}" class="uie-btn light">دليل الحسابات</a>
+        <a href="{{ url_for('accounting.journal') }}" class="uie-btn light">القيود اليومية</a>
+        <a href="{{ url_for('accounting.report_trial_balance') }}" class="uie-btn light">ميزان المراجعة</a>
+        <a href="{{ url_for('accounting.report_income_statement') }}" class="uie-btn light">قائمة الدخل</a>
+        <a href="{{ url_for('accounting.report_balance_sheet') }}" class="uie-btn light">الميزانية العمومية</a>
+        {% if can("accounting.add") %}
+        <a href="{{ url_for('accounting.journal_add') }}" class="uie-btn primary">قيد جديد</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- آخر القيود -->
+<div class="card space-md">
+    <div class="card-title">آخر القيود اليومية</div>
+    <div class="card-content">
+
+        <div class="table-wrapper account-tree">
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم القيد</th>
+                        <th>التاريخ</th>
+                        <th>الوصف</th>
+                        <th>مدين</th>
+                        <th>دائن</th>
+                        <th>الحالة</th>
+                        <th>المصدر</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in s.last_entries %}
+                    <tr class="acc-row">
+                        <td data-label="رقم القيد">
+                            <a href="{{ url_for('accounting.journal_detail', entry_id=e.id) }}"><span class="acc-code">{{ e.entry_no }}</span></a>
+                        </td>
+                        <td data-label="التاريخ">{{ e.entry_date.strftime("%Y-%m-%d") }}</td>
+                        <td data-label="الوصف">{{ e.description or "—" }}</td>
+                        <td data-label="مدين">{{ "{:,.2f}".format(e.total_debit) }}</td>
+                        <td data-label="دائن">{{ "{:,.2f}".format(e.total_credit) }}</td>
+                        <td data-label="الحالة">
+                            {% if e.status == "posted" %}
+                            <span class="badge badge-success">{{ e.status_ar }}</span>
+                            {% elif e.status == "draft" %}
+                            <span class="badge badge-warning">{{ e.status_ar }}</span>
+                            {% else %}
+                            <span class="badge badge-danger">{{ e.status_ar }}</span>
+                            {% endif %}
+                        </td>
+                        <td data-label="المصدر">
+                            {% if e.source == "manual" %}يدوي{% else %}تلقائي{% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="7" style="text-align:center;">لا توجد قيود بعد — ابدأ بإضافة قيد يدوي أو اعتمد عملية في أحد الأقسام</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

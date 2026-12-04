@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% block page_title %}{{ "تعديل قيد" if entry else "قيد جديد" }} — المحاسبة{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">{{ "تعديل القيد " + entry.entry_no if entry else "قيد يومية جديد" }}</div>
+
+<div class="card space-md">
+    <div class="card-content">
+
+        <form method="POST" id="journal-form">
+
+            <div class="uie-grid-2">
+
+                <div class="form-group">
+                    <label>تاريخ القيد</label>
+                    <input type="date" name="entry_date" id="entry_date"
+                           value="{{ entry.entry_date.strftime('%Y-%m-%d') if entry else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <input type="text" name="description"
+                           value="{{ entry.description if entry and entry.description else '' }}"
+                           placeholder="وصف العملية المحاسبية">
+                </div>
+
+            </div>
+
+            <h3 style="margin: 18px 0 10px;">سطور القيد</h3>
+
+            <div class="table-wrapper">
+                <table id="lines-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 30%;">الحساب</th>
+                            <th style="width: 15%;">مدين</th>
+                            <th style="width: 15%;">دائن</th>
+                            <th>البيان</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="lines-body">
+                        {% if entry %}
+                            {% for l in entry.lines %}
+                            <tr class="line-row">
+                                <td>
+                                    <select name="line_account[]">
+                                        <option value="">— اختر الحساب —</option>
+                                        {% for a in accounts %}
+                                        <option value="{{ a.id }}" {{ "selected" if a.id == l.account_id }}>
+                                            {{ a.code }} — {{ a.name }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </td>
+                                <td><input type="number" step="0.01" min="0" name="line_debit[]" class="line-debit" value="{{ l.debit if l.debit else '' }}"></td>
+                                <td><input type="number" step="0.01" min="0" name="line_credit[]" class="line-credit" value="{{ l.credit if l.credit else '' }}"></td>
+                                <td><input type="text" name="line_desc[]" value="{{ l.description or '' }}"></td>
+                                <td><button type="button" class="uie-btn small danger" onclick="removeLine(this)">✕</button></td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr class="line-row">
+                                <td>
+                                    <select name="line_account[]">
+                                        <option value="">— اختر الحساب —</option>
+                                        {% for a in accounts %}
+                                        <option value="{{ a.id }}">{{ a.code }} — {{ a.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </td>
+                                <td><input type="number" step="0.01" min="0" name="line_debit[]" class="line-debit"></td>
+                                <td><input type="number" step="0.01" min="0" name="line_credit[]" class="line-credit"></td>
+                                <td><input type="text" name="line_desc[]"></td>
+                                <td><button type="button" class="uie-btn small danger" onclick="removeLine(this)">✕</button></td>
+                            </tr>
+                            <tr class="line-row">
+                                <td>
+                                    <select name="line_account[]">
+                                        <option value="">— اختر الحساب —</option>
+                                        {% for a in accounts %}
+                                        <option value="{{ a.id }}">{{ a.code }} — {{ a.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </td>
+                                <td><input type="number" step="0.01" min="0" name="line_debit[]" class="line-debit"></td>
+                                <td><input type="number" step="0.01" min="0" name="line_credit[]" class="line-credit"></td>
+                                <td><input type="text" name="line_desc[]"></td>
+                                <td><button type="button" class="uie-btn small danger" onclick="removeLine(this)">✕</button></td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 10px;">
+                <button type="button" class="uie-btn small light" onclick="addLine()">+ إضافة سطر</button>
+            </div>
+
+            <!-- شريط التوازن الحي -->
+            <div class="journal-balance-bar unbalanced" id="balance-bar">
+                <span>إجمالي مدين: <span id="total-debit">0.00</span></span>
+                <span id="balance-state">⚠ غير متوازن</span>
+                <span>إجمالي دائن: <span id="total-credit">0.00</span></span>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+                <button class="uie-btn primary" name="action" value="post" onclick="return checkBeforeSubmit(true)">حفظ وترحيل القيد</button>
+                <button class="uie-btn light" name="action" value="draft" onclick="return checkBeforeSubmit(false)">حفظ كمسودة</button>
+                <a href="{{ url_for('accounting.journal') }}" class="uie-btn light">إلغاء</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+const ACCOUNTS_SELECT_HTML = `
+    <select name="line_account[]">
+        <option value="">— اختر الحساب —</option>
+        {% for a in accounts %}
+        <option value="{{ a.id }}">{{ a.code }} — {{ a.name }}</option>
+        {% endfor %}
+    </select>`;
+
+function addLine() {
+    const tbody = document.getElementById("lines-body");
+    const row = document.createElement("tr");
+    row.className = "line-row";
+    row.innerHTML = `
+        <td>${ACCOUNTS_SELECT_HTML}</td>
+        <td><input type="number" step="0.01" min="0" name="line_debit[]" class="line-debit"></td>
+        <td><input type="number" step="0.01" min="0" name="line_credit[]" class="line-credit"></td>
+        <td><input type="text" name="line_desc[]"></td>
+        <td><button type="button" class="uie-btn small danger" onclick="removeLine(this)">✕</button>`;
+    tbody.appendChild(row);
+    recalcTotals();
+}
+
+function removeLine(btn) {
+    const tbody = document.getElementById("lines-body");
+    if (tbody.querySelectorAll(".line-row").length <= 2) {
+        alert("القيد يحتاج سطرين على الأقل");
+        return;
+    }
+    btn.closest(".line-row").remove();
+    recalcTotals();
+}
+
+function parseNum(el) {
+    const v = parseFloat(el.value);
+    return isNaN(v) ? 0 : v;
+}
+
+function recalcTotals() {
+    let totalDebit = 0, totalCredit = 0;
+    document.querySelectorAll(".line-debit").forEach(el => totalDebit += parseNum(el));
+    document.querySelectorAll(".line-credit").forEach(el => totalCredit += parseNum(el));
+
+    document.getElementById("total-debit").textContent = totalDebit.toLocaleString("en-US", {minimumFractionDigits: 2});
+    document.getElementById("total-credit").textContent = totalCredit.toLocaleString("en-US", {minimumFractionDigits: 2});
+
+    const bar = document.getElementById("balance-bar");
+    const state = document.getElementById("balance-state");
+    const diff = Math.abs(totalDebit - totalCredit);
+
+    if (diff < 0.005 && totalDebit > 0) {
+        bar.className = "journal-balance-bar balanced";
+        state.textContent = "✔ متوازن";
+    } else {
+        bar.className = "journal-balance-bar unbalanced";
+        state.textContent = "⚠ غير متوازن";
+    }
+}
+
+function checkBeforeSubmit(willPost) {
+    const rows = document.querySelectorAll(".line-row");
+    let filled = 0;
+    rows.forEach(r => {
+        const acc = r.querySelector("select[name='line_account[]']").value;
+        const d = parseNum(r.querySelector(".line-debit"));
+        const c = parseNum(r.querySelector(".line-credit"));
+        if (acc && (d > 0 || c > 0)) filled++;
+    });
+
+    if (filled < 2) {
+        alert("القيد يحتاج سطرين مكتملين على الأقل (حساب + مبلغ)");
+        return false;
+    }
+
+    let totalDebit = 0, totalCredit = 0;
+    document.querySelectorAll(".line-debit").forEach(el => totalDebit += parseNum(el));
+    document.querySelectorAll(".line-credit").forEach(el => totalCredit += parseNum(el));
+
+    if (Math.abs(totalDebit - totalCredit) >= 0.005) {
+        alert("القيد غير متوازن: المدين " + totalDebit.toFixed(2) + " ≠ الدائن " + totalCredit.toFixed(2));
+        return false;
+    }
+
+    return true;
+}
+
+document.addEventListener("input", function (e) {
+    if (e.target.classList.contains("line-debit") || e.target.classList.contains("line-credit")) {
+        // منع إدخال مدين ودائن معاً في نفس السطر
+        const row = e.target.closest(".line-row");
+        const debit = row.querySelector(".line-debit");
+        const credit = row.querySelector(".line-credit");
+        if (e.target === debit && parseNum(debit) > 0) credit.value = "";
+        if (e.target === credit && parseNum(credit) > 0) debit.value = "";
+        recalcTotals();
+    }
+});
+
+recalcTotals();
+</script>
+{% endblock %}

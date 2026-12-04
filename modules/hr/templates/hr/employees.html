@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block page_title %}الموظفون — الموارد البشرية{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">الموظفون</div>
+
+<!-- الفلاتر -->
+<div class="card space-md">
+    <div class="card-content">
+        <form method="get" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+            <div class="form-group">
+                <label>بحث</label>
+                <input type="text" name="search" value="{{ search or '' }}" placeholder="اسم / رمز / هاتف / مسمى">
+            </div>
+            <div class="form-group">
+                <label>القسم</label>
+                <select name="department_id">
+                    <option value="">الكل</option>
+                    {% for d in departments %}
+                    <option value="{{ d.id }}" {{ "selected" if department_id and department_id|string == d.id|string }}>{{ d.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>الحالة</label>
+                <select name="status">
+                    <option value="">الكل</option>
+                    <option value="active" {{ "selected" if status == "active" }}>على رأس العمل</option>
+                    <option value="on_leave" {{ "selected" if status == "on_leave" }}>في إجازة</option>
+                    <option value="terminated" {{ "selected" if status == "terminated" }}>منتهي الخدمة</option>
+                </select>
+            </div>
+            <button class="uie-btn light">تصفية</button>
+            <a href="{{ url_for('hr.employees') }}" class="uie-btn light">إعادة تعيين</a>
+        </form>
+    </div>
+</div>
+
+<div class="card space-md">
+    <div class="card-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="color: var(--text-muted, #6b7280);">{{ employees|length }} موظف</div>
+        {% if can("hr.add") %}
+        <a href="{{ url_for('hr.employee_add') }}" class="uie-btn primary">موظف جديد</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>الرمز</th>
+                <th>الاسم</th>
+                <th>المسمى الوظيفي</th>
+                <th>القسم</th>
+                <th>الراتب الأساسي</th>
+                <th>الهاتف</th>
+                <th>الحالة</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in employees %}
+            <tr>
+                <td data-label="الرمز"><span class="acc-code">{{ e.employee_code }}</span></td>
+                <td data-label="الاسم"><a href="{{ url_for('hr.employee_detail', employee_id=e.id) }}">{{ e.full_name }}</a></td>
+                <td data-label="المسمى الوظيفي">{{ e.position or "—" }}</td>
+                <td data-label="القسم">{{ e.department.name if e.department else "—" }}</td>
+                <td data-label="الراتب الأساسي">{{ "{:,.2f}".format(e.base_salary) if e.base_salary else "—" }}</td>
+                <td data-label="الهاتف">{{ e.phone or "—" }}</td>
+                <td data-label="الحالة">
+                    {% if e.status == "active" %}
+                    <span class="badge badge-success">{{ e.status_ar }}</span>
+                    {% elif e.status == "on_leave" %}
+                    <span class="badge badge-warning">{{ e.status_ar }}</span>
+                    {% else %}
+                    <span class="badge badge-danger">{{ e.status_ar }}</span>
+                    {% endif %}
+                </td>
+                <td data-label="إجراءات" style="display:flex; gap:6px;">
+                    <a href="{{ url_for('hr.employee_detail', employee_id=e.id) }}" class="uie-btn small light">بطاقة</a>
+                    {% if can("hr.edit") %}
+                    <a href="{{ url_for('hr.employee_edit', employee_id=e.id) }}" class="uie-btn small light">تعديل</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" style="text-align:center;">لا يوجد موظفون مطابقون — أضف أول موظف</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 16px;">
+    <a href="{{ url_for('hr.index') }}" class="uie-btn light">عودة للموارد البشرية</a>
+</div>
+
+{% endblock %}

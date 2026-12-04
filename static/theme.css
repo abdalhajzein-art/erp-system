@@ -1069,3 +1069,137 @@ textarea {
         filter: drop-shadow(0 0 8px rgba(var(--primary-color-rgb, 0, 123, 255), 0.5)); 
     }
 }
+
+/* ============================================================
+   رسائل النظام الموحدة (flash) — تعمل في كل الصفحات
+   ============================================================ */
+.flashes .flash-msg {
+    padding: 12px 18px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    animation: flash-slide-in 0.25s ease-out;
+}
+
+@keyframes flash-slide-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.flashes .flash-success {
+    background: rgba(40, 167, 69, 0.15);
+    color: #2fa353;
+    border-color: rgba(40, 167, 69, 0.35);
+}
+
+.flashes .flash-danger {
+    background: rgba(220, 53, 69, 0.15);
+    color: #e05260;
+    border-color: rgba(220, 53, 69, 0.35);
+}
+
+.flashes .flash-warning {
+    background: rgba(255, 193, 7, 0.15);
+    color: #d9a406;
+    border-color: rgba(255, 193, 7, 0.35);
+}
+
+.flashes .flash-info {
+    background: rgba(0, 123, 255, 0.12);
+    color: #3b8ede;
+    border-color: rgba(0, 123, 255, 0.3);
+}
+
+/* ============================================================
+   عناصر مشتركة للمحاسبة والموارد البشرية (نفس نمط النظام)
+   ============================================================ */
+
+/* بطاقات المؤشرات KPI */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.kpi-card {
+    background: var(--bg-card, #fff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 12px;
+    padding: 16px 18px;
+}
+
+.kpi-card .kpi-label {
+    font-size: 13px;
+    color: var(--text-muted, #6b7280);
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.kpi-card .kpi-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-color, #111827);
+}
+
+.kpi-card .kpi-value.pos { color: #2fa353; }
+.kpi-card .kpi-value.neg { color: #e05260; }
+
+.kpi-card .kpi-sub {
+    font-size: 12px;
+    color: var(--text-muted, #9ca3af);
+    margin-top: 4px;
+}
+
+/* شارات الحالة الموحدة */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge-success { background: rgba(40, 167, 69, 0.15); color: #2fa353; }
+.badge-danger  { background: rgba(220, 53, 69, 0.15);  color: #e05260; }
+.badge-warning { background: rgba(255, 193, 7, 0.18);  color: #b78904; }
+.badge-info    { background: rgba(0, 123, 255, 0.12);  color: #3b8ede; }
+.badge-muted   { background: rgba(107, 114, 128, 0.15); color: #6b7280; }
+
+/* صفوف شجرة دليل الحسابات */
+.account-tree .acc-row td {
+    border-bottom: 1px solid var(--border-color, #eef0f3);
+}
+
+.acc-code {
+    font-family: monospace;
+    font-weight: 700;
+    direction: ltr;
+    display: inline-block;
+}
+
+.amount-pos { color: #2fa353; font-weight: 700; }
+.amount-neg { color: #e05260; font-weight: 700; }
+.amount-zero { color: var(--text-muted, #9ca3af); }
+
+/* شريط التوازن في نموذج القيد */
+.journal-balance-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.journal-balance-bar.balanced {
+    background: rgba(40, 167, 69, 0.12);
+    color: #2fa353;
+}
+
+.journal-balance-bar.unbalanced {
+    background: rgba(220, 53, 69, 0.12);
+    color: #e05260;
+}

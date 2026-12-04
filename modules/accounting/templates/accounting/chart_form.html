@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block page_title %}{{ "تعديل حساب" if account else "حساب جديد" }} — دليل الحسابات{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">{{ "تعديل الحساب" if account else "إضافة حساب جديد" }}</div>
+
+<div class="card space-md">
+    <div class="card-content">
+
+        <form method="POST">
+
+            <div class="uie-grid-2">
+
+                <div class="form-group">
+                    <label>رمز الحساب *</label>
+                    <input type="text" name="code" required
+                           value="{{ account.code if account else '' }}"
+                           placeholder="مثال: 1105">
+                </div>
+
+                <div class="form-group">
+                    <label>اسم الحساب *</label>
+                    <input type="text" name="name" required
+                           value="{{ account.name if account else '' }}"
+                           placeholder="مثال: صندوق المصروفات النثرية">
+                </div>
+
+            </div>
+
+            <div class="uie-grid-2">
+
+                <div class="form-group">
+                    <label>نوع الحساب *</label>
+                    <select name="account_type" required>
+                        {% for value, label in account_types.items() %}
+                        <option value="{{ value }}"
+                            {{ "selected" if account and account.account_type == value }}>
+                            {{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>الحساب الأب</label>
+                    <select name="parent_id">
+                        <option value="">بدون (حساب رئيسي)</option>
+                        {% for a in accounts %}
+                        {% if not account or a.id != account.id %}
+                        <option value="{{ a.id }}"
+                            {{ "selected" if account and account.parent_id == a.id }}>
+                            {{ a.code }} — {{ a.name }}{{ " (تجميعي)" if a.is_group }}
+                        </option>
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="uie-grid-2">
+
+                <div class="form-group">
+                    <label>حساب تجميعي؟</label>
+                    <select name="is_group">
+                        <option value="false" {{ "selected" if not account or not account.is_group }}>لا — حساب تفصيلي قابل للتقييد</option>
+                        <option value="true" {{ "selected" if account and account.is_group }}>نعم — حساب تجميعي (أب)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>الحالة</label>
+                    <select name="is_active">
+                        <option value="true" {{ "selected" if not account or account.is_active }}>مفعّل</option>
+                        <option value="false" {{ "selected" if account and not account.is_active }}>غير مفعّل</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>الوصف</label>
+                <textarea name="description">{{ account.description if account and account.description else '' }}</textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button class="uie-btn primary">حفظ الحساب</button>
+                <a href="{{ url_for('accounting.chart') }}" class="uie-btn light">إلغاء</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

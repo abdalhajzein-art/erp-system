@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block page_title %}مسير رواتب {{ run.period_label }} — الموارد البشرية{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">مسير رواتب <span class="acc-code">{{ run.period_label }}</span></div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">الحالة</div>
+        <div class="kpi-value" style="font-size: 18px;">
+            {% if run.status == "draft" %}
+            <span class="badge badge-warning">{{ run.status_ar }}</span>
+            {% elif run.status == "approved" %}
+            <span class="badge badge-info">{{ run.status_ar }}</span>
+            {% else %}
+            <span class="badge badge-success">{{ run.status_ar }}</span>
+            {% endif %}
+        </div>
+        <div class="kpi-sub">{{ run.items|length }} موظف</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">إجمالي الاستحقاق</div>
+        <div class="kpi-value">{{ "{:,.2f}".format(run.total_gross) }}</div>
+        <div class="kpi-sub">أساسي + بدلات</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">إجمالي الخصومات</div>
+        <div class="kpi-value neg">{{ "{:,.2f}".format(run.total_deductions) }}</div>
+        <div class="kpi-sub">خصم أيام الغياب</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">الصافي المستحق</div>
+        <div class="kpi-value pos">{{ "{:,.2f}".format(run.total_net) }}</div>
+        <div class="kpi-sub">المبلغ الإجمالي للدفع</div>
+    </div>
+</div>
+
+<!-- الربط مع المحاسبة -->
+{% if run.journal_entry %}
+<div class="flashes">
+    <div class="flash-msg flash-success">
+        🔗 مرتبط بقيد محاسبي مرحّل:
+        <a href="{{ url_for('accounting.journal_detail', entry_id=run.journal_entry.id) }}">
+            <span class="acc-code">{{ run.journal_entry.entry_no }}</span>
+        </a>
+        — رواتب وأجور (مدين) / رواتب مستحقة (دائن)
+    </div>
+</div>
+{% elif run.status == "approved" %}
+<div class="flashes">
+    <div class="flash-msg flash-warning">
+        المسير معتمد دون قيد محاسبي — يمكنك إنشاء القيد يدوياً من المحاسبة أو عبر
+        <a href="{{ url_for('accounting.journal_add') }}" class="uie-btn small light">قيد جديد</a>
+    </div>
+</div>
+{% endif %}
+
+<!-- الأدوات -->
+<div class="card space-md">
+    <div class="card-content" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        {% if run.status == "draft" and can("hr.payroll.approve") %}
+        <form action="{{ url_for('hr.payroll_approve', run_id=run.id) }}" method="POST" style="display:inline;">
+            <button class="uie-btn primary"
+                    onclick="return confirm('اعتماد المسير؟ سيولَّد قيد محاسبي تلقائياً (رواتب وأجور / رواتب مستحقة)')">
+                اعتماد المسير + ترحيل القيد
+            </button>
+        </form>
+        {% endif %}
+
+        {% if run.status == "approved" and can("hr.payroll.approve") %}
+        <form action="{{ url_for('hr.payroll_mark_paid', run_id=run.id) }}" method="POST" style="display:inline;">
+            <button class="uie-btn primary" onclick="return confirm('تسجيل المسير كمدفوع؟')">
+                تسجيل كمدفوع
+            </button>
+        </form>
+        {% endif %}
+
+        {% if run.status == "draft" and can("hr.payroll.run") %}
+        <form action="{{ url_for('hr.payroll_delete', run_id=run.id) }}" method="POST" style="display:inline;">
+            <button class="uie-btn danger" onclick="return confirm('حذف مسودة المسير؟')">حذف المسودة</button>
+        </form>
+        {% endif %}
+
+        <a href="{{ url_for('hr.payroll') }}" class="uie-btn light">عودة للمسيرات</a>
+    </div>
+</div>
+
+<!-- تفاصيل الرواتب -->
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>الرمز</th>
+                <th>الموظف</th>
+                <th>القسم</th>
+                <th>الراتب الأساسي</th>
+                <th>البدلات</th>
+                <th>الخصومات</th>
+                <th>الصافي</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in run.items %}
+            <tr>
+                <td data-label="الرمز"><span class="acc-code">{{ i.employee.employee_code if i.employee else "—" }}</span></td>
+                <td data-label="الموظف">{{ i.employee.full_name if i.employee else i.employee_id }}</td>
+                <td data-label="القسم">{{ i.employee.department.name if i.employee and i.employee.department else "—" }}</td>
+                <td data-label="الراتب الأساسي">{{ "{:,.2f}".format(i.base_salary) }}</td>
+                <td data-label="البدلات">{{ "{:,.2f}".format(i.allowances) }}</td>
+                <td data-label="الخصومات" class="amount-neg">{{ "{:,.2f}".format(i.deductions) if i.deductions else "—" }}</td>
+                <td data-label="الصافي" class="amount-pos">{{ "{:,.2f}".format(i.net) }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" style="text-align:center;">لا يوجد موظفون في هذا المسير</td></tr>
+            {% endfor %}
+
+            {% if run.items %}
+            <tr style="font-weight: 800; background: rgba(0,123,255,0.04);">
+                <td colspan="3" style="text-align: left;">الإجمالي</td>
+                <td>{{ "{:,.2f}".format(run.total_gross) }}</td>
+                <td></td>
+                <td class="amount-neg">{{ "{:,.2f}".format(run.total_deductions) }}</td>
+                <td class="amount-pos">{{ "{:,.2f}".format(run.total_net) }}</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

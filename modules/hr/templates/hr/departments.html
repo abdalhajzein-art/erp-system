@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block page_title %}الأقسام — الموارد البشرية{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">أقسام الشركة</div>
+
+<div class="card space-md">
+    <div class="card-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="color: var(--text-muted, #6b7280);">{{ departments|length }} قسم</div>
+        {% if can("hr.add") %}
+        <a href="{{ url_for('hr.department_add') }}" class="uie-btn primary">قسم جديد</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>اسم القسم</th>
+                <th>الرمز</th>
+                <th>المدير</th>
+                <th>عدد الموظفين</th>
+                <th>الوصف</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in departments %}
+            <tr>
+                <td data-label="اسم القسم">{{ d.name }}</td>
+                <td data-label="الرمز"><span class="acc-code">{{ d.code or "—" }}</span></td>
+                <td data-label="المدير">{{ d.manager.full_name if d.manager else "—" }}</td>
+                <td data-label="عدد الموظفين">{{ counts.get(d.id, 0) }}</td>
+                <td data-label="الوصف">{{ d.description or "—" }}</td>
+                <td data-label="إجراءات" style="display:flex; gap:6px;">
+                    {% if can("hr.edit") %}
+                    <a href="{{ url_for('hr.department_edit', department_id=d.id) }}" class="uie-btn small light">تعديل</a>
+                    {% endif %}
+                    {% if can("hr.delete") %}
+                    <form action="{{ url_for('hr.department_delete', department_id=d.id) }}" method="POST" style="display:inline;">
+                        <button class="uie-btn small danger" onclick="return confirm('حذف القسم؟')">حذف</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" style="text-align:center;">لا توجد أقسام — أضف أول قسم تنظيمي</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 16px;">
+    <a href="{{ url_for('hr.index') }}" class="uie-btn light">عودة للموارد البشرية</a>
+</div>
+
+{% endblock %}

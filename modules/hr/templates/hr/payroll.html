@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block page_title %}الرواتب — الموارد البشرية{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">مسيرات الرواتب</div>
+
+<!-- إنشاء مسير جديد -->
+{% if can("hr.payroll.run") %}
+<div class="card space-md">
+    <div class="card-title">توليد مسير جديد</div>
+    <div class="card-content">
+        <form method="POST" action="{{ url_for('hr.payroll_create') }}" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+            <div class="form-group">
+                <label>السنة *</label>
+                <input type="number" name="period_year" min="2020" max="2100" value="{{ 2026 if not runs else runs[0].period_year }}" required>
+            </div>
+            <div class="form-group">
+                <label>الشهر *</label>
+                <input type="number" name="period_month" min="1" max="12" value="{{ 12 if not runs else runs[0].period_month }}" required>
+            </div>
+            <button class="uie-btn primary"
+                    onclick="return confirm('توليد مسير لكل الموظفين النشطين؟ (الخصومات تحتسب من سجلات الغياب)')">
+                توليد المسير
+            </button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>الفترة</th>
+                <th>عدد الموظفين</th>
+                <th>إجمالي الاستحقاق</th>
+                <th>الخصومات</th>
+                <th>الصافي</th>
+                <th>الحالة</th>
+                <th>القيد المحاسبي</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in runs %}
+            <tr>
+                <td data-label="الفترة"><span class="acc-code">{{ r.period_label }}</span></td>
+                <td data-label="عدد الموظفين">{{ r.items|length }}</td>
+                <td data-label="إجمالي الاستحقاق">{{ "{:,.2f}".format(r.total_gross) }}</td>
+                <td data-label="الخصومات">{{ "{:,.2f}".format(r.total_deductions) }}</td>
+                <td data-label="الصافي" class="amount-pos">{{ "{:,.2f}".format(r.total_net) }}</td>
+                <td data-label="الحالة">
+                    {% if r.status == "draft" %}
+                    <span class="badge badge-warning">{{ r.status_ar }}</span>
+                    {% elif r.status == "approved" %}
+                    <span class="badge badge-info">{{ r.status_ar }}</span>
+                    {% else %}
+                    <span class="badge badge-success">{{ r.status_ar }}</span>
+                    {% endif %}
+                </td>
+                <td data-label="القيد المحاسبي">
+                    {% if r.journal_entry %}
+                    <a href="{{ url_for('accounting.journal_detail', entry_id=r.journal_entry_id) }}">
+                        <span class="acc-code">{{ r.journal_entry.entry_no }}</span>
+                    </a>
+                    {% elif r.status != "draft" %}
+                    <span class="badge badge-muted">لم يُنشأ</span>
+                    {% else %}
+                    —
+                    {% endif %}
+                </td>
+                <td data-label="إجراءات">
+                    <a href="{{ url_for('hr.payroll_detail', run_id=r.id) }}" class="uie-btn small light">تفاصيل</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" style="text-align:center;">لا توجد مسيرات رواتب — ولّد أول مسير من الأعلى</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 16px;">
+    <a href="{{ url_for('hr.index') }}" class="uie-btn light">عودة للموارد البشرية</a>
+</div>
+
+{% endblock %}

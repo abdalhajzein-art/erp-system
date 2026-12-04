@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block page_title %}الحضور — الموارد البشرية{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">الحضور والغياب</div>
+
+<!-- اختيار اليوم -->
+<div class="card space-md">
+    <div class="card-content">
+        <form method="get" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+            <div class="form-group">
+                <label>التاريخ</label>
+                <input type="date" name="date" value="{{ target_date }}">
+            </div>
+            <button class="uie-btn light">عرض</button>
+            {% if can("hr.attendance.edit") %}
+            <button type="button" class="uie-btn primary" onclick="markAllPresent()">تسجيل حضور الكل (حاضر)</button>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<!-- ملخص اليوم -->
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">حاضر</div>
+        <div class="kpi-value pos">{{ summary.get("present", 0) }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">متأخر</div>
+        <div class="kpi-value" style="color:#b78904;">{{ summary.get("late", 0) }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">غائب</div>
+        <div class="kpi-value neg">{{ summary.get("absent", 0) }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">إجازة</div>
+        <div class="kpi-value">{{ summary.get("leave", 0) }}</div>
+    </div>
+</div>
+
+<!-- سجلات اليوم -->
+<div class="card space-md">
+    <div class="card-title">سجلات يوم {{ target_date }}</div>
+    <div class="card-content">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الموظف</th>
+                        <th>الحضور</th>
+                        <th>الانصراف</th>
+                        <th>الحالة</th>
+                        <th>ملاحظة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in records %}
+                    <tr>
+                        <td data-label="الموظف">{{ r.employee.full_name if r.employee else r.employee_id }}</td>
+                        <td data-label="الحضور">{{ r.check_in.strftime("%H:%M") if r.check_in else "—" }}</td>
+                        <td data-label="الانصراف">{{ r.check_out.strftime("%H:%M") if r.check_out else "—" }}</td>
+                        <td data-label="الحالة">
+                            {% if r.status == "present" %}
+                            <span class="badge badge-success">{{ r.status_ar }}</span>
+                            {% elif r.status == "late" %}
+                            <span class="badge badge-warning">{{ r.status_ar }}</span>
+                            {% elif r.status == "absent" %}
+                            <span class="badge badge-danger">{{ r.status_ar }}</span>
+                            {% else %}
+                            <span class="badge badge-info">{{ r.status_ar }}</span>
+                            {% endif %}
+                        </td>
+                        <td data-label="ملاحظة">{{ r.notes or "—" }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" style="text-align:center;">لا توجد سجلات لهذا اليوم — سجّل الحضور من النموذج أدناه</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- تسجيل حضور موظف -->
+{% if can("hr.attendance.edit") %}
+<div class="card space-md">
+    <div class="card-title">تسجيل / تعديل حضور موظف</div>
+    <div class="card-content">
+
+        <form method="POST" action="{{ url_for('hr.attendance_save') }}">
+            <input type="hidden" name="date" value="{{ target_date }}">
+
+            <div class="uie-grid-3">
+
+                <div class="form-group">
+                    <label>الموظف *</label>
+                    <select name="employee_id" required>
+                        <option value="">— اختر الموظف —</option>
+                        {% for e in employees %}
+                        <option value="{{ e.id }}">{{ e.employee_code }} — {{ e.full_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>الحالة *</label>
+                    <select name="status" required>
+                        <option value="present">حاضر</option>
+                        <option value="late">متأخر</option>
+                        <option value="absent">غائب</option>
+                        <option value="leave">إجازة</option>
+                        <option value="holiday">عطلة</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ملاحظة</label>
+                    <input type="text" name="notes" placeholder="اختياري">
+                </div>
+
+            </div>
+
+            <div class="uie-grid-2">
+
+                <div class="form-group">
+                    <label>وقت الحضور</label>
+                    <input type="time" name="check_in">
+                </div>
+
+                <div class="form-group">
+                    <label>وقت الانصراف</label>
+                    <input type="time" name="check_out">
+                </div>
+
+            </div>
+
+            <button class="uie-btn primary">حفظ السجل</button>
+        </form>
+
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function markAllPresent() {
+    if (!confirm("تسجيل حضور جميع الموظفين النشطين لهذا اليوم؟")) return;
+
+    const selects = document.querySelectorAll('select[name="employee_id"]');
+    const employees = [];
+    selects.forEach(sel => {
+        Array.from(sel.options).forEach(opt => {
+            if (opt.value) employees.push(opt.value);
+        });
+    });
+    const unique = [...new Set(employees)];
+    if (!unique.length) { alert("لا يوجد موظفون لعرضهم"); return; }
+
+    const url = "{{ url_for('hr.attendance_save') }}";
+    let done = 0;
+
+    for (const empId of unique) {
+        const body = new URLSearchParams();
+        body.append("date", "{{ target_date }}");
+        body.append("employee_id", empId);
+        body.append("status", "present");
+        try {
+            const res = await fetch(url, {
+                method: "POST",
+                headers: {"Content-Type": "application/x-www-form-urlencoded"},
+                body: body.toString(),
+                redirect: "follow",
+            });
+            if (res.ok) done++;
+        } catch (e) { /* تجاهل وإكمال البقية */ }
+    }
+
+    alert("تم تسجيل حضور " + done + " من " + unique.length + " موظف");
+    window.location.reload();
+}
+</script>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block page_title %}قيد {{ entry.entry_no }} — المحاسبة{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">القيد <span class="acc-code">{{ entry.entry_no }}</span></div>
+
+<div class="card space-md">
+    <div class="card-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+
+        <div>
+            <div style="font-size: 15px; font-weight: 700;">{{ entry.description or "بدون وصف" }}</div>
+            <div style="color: var(--text-muted, #6b7280); font-size: 13px; margin-top: 4px;">
+                التاريخ: {{ entry.entry_date.strftime("%Y-%m-%d") }}
+                · المصدر: {% if entry.source == "manual" %}إدخال يدوي{% else %}توليد تلقائي{% endif %}
+                {% if entry.reference_type %} · المرجع: {{ entry.reference_type }} #{{ entry.reference_id }}{% endif %}
+                {% if entry.creator %} · أنشأه: {{ entry.creator.name or entry.creator.username }}{% endif %}
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            {% if entry.status == "posted" %}
+            <span class="badge badge-success">{{ entry.status_ar }}</span>
+            {% elif entry.status == "draft" %}
+            <span class="badge badge-warning">{{ entry.status_ar }}</span>
+            {% else %}
+            <span class="badge badge-danger">{{ entry.status_ar }}</span>
+            {% endif %}
+
+            {% if entry.status == "draft" %}
+                {% if can("accounting.edit") %}
+                <a href="{{ url_for('accounting.journal_edit', entry_id=entry.id) }}" class="uie-btn small light">تعديل</a>
+                {% endif %}
+                {% if can("accounting.post") %}
+                <form action="{{ url_for('accounting.journal_post', entry_id=entry.id) }}" method="POST" style="display:inline;">
+                    <button class="uie-btn small primary" onclick="return confirm('ترحيل القيد؟ سيصبح ضمن التقارير المالية')">ترحيل</button>
+                </form>
+                {% endif %}
+                {% if can("accounting.delete") %}
+                <form action="{{ url_for('accounting.journal_delete', entry_id=entry.id) }}" method="POST" style="display:inline;">
+                    <button class="uie-btn small danger" onclick="return confirm('حذف القيد نهائياً؟')">حذف</button>
+                </form>
+                {% endif %}
+            {% elif entry.status == "posted" %}
+                {% if can("accounting.post") %}
+                <form action="{{ url_for('accounting.journal_cancel', entry_id=entry.id) }}" method="POST" style="display:inline;">
+                    <button class="uie-btn small danger" onclick="return confirm('إلغاء القيد؟ سيخرج من التقارير المالية')">إلغاء القيد</button>
+                </form>
+                {% endif %}
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>الحساب</th>
+                <th>البيان</th>
+                <th>مدين</th>
+                <th>دائن</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for l in entry.lines %}
+            <tr>
+                <td data-label="الحساب">
+                    <span class="acc-code">{{ l.account.code }}</span> — {{ l.account.name }}
+                </td>
+                <td data-label="البيان">{{ l.description or "—" }}</td>
+                <td data-label="مدين" class="amount-pos">{{ "{:,.2f}".format(l.debit) if l.debit else "—" }}</td>
+                <td data-label="دائن" class="amount-neg">{{ "{:,.2f}".format(l.credit) if l.credit else "—" }}</td>
+            </tr>
+            {% endfor %}
+            <tr style="font-weight: 800; background: rgba(0,123,255,0.04);">
+                <td colspan="2" style="text-align: left;">الإجمالي</td>
+                <td class="amount-pos">{{ "{:,.2f}".format(entry.total_debit) }}</td>
+                <td class="amount-neg">{{ "{:,.2f}".format(entry.total_credit) }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+{% if entry.status == "cancelled" %}
+<div class="flashes" style="margin-top: 14px;">
+    <div class="flash-msg flash-warning">
+        هذا القيد ملغي — لا يُحتسب ضمن أي تقرير مالي.
+    </div>
+</div>
+{% endif %}
+
+<div style="margin-top: 16px;">
+    <a href="{{ url_for('accounting.journal') }}" class="uie-btn light">عودة للقيود</a>
+</div>
+
+{% endblock %}

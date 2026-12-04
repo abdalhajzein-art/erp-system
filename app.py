@@ -13,10 +13,14 @@ from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
 # ============================================================
-#   تعديل: إضافة PRAGMA المحسنة للأداء
+#   تعديل: إضافة PRAGMA المحسنة للأداء (SQLite فقط)
 # ============================================================
 @event.listens_for(Engine, "connect")
 def set_sqlite_pragma(dbapi_connection, connection_record):
+    # 🔧 حماية: PRAGMA خاص بـ SQLite فقط — لا يعمل على Postgres
+    import sqlite3
+    if not isinstance(dbapi_connection, sqlite3.Connection):
+        return
     cursor = dbapi_connection.cursor()
     cursor.execute("PRAGMA foreign_keys=ON")
     cursor.execute("PRAGMA journal_mode=WAL")
@@ -184,17 +188,22 @@ def create_app():
         )
 
     # ============================================================
-    #   SQLite PRAGMA (إضافية)
+    #   SQLite PRAGMA (إضافية — SQLite فقط + لا تكسر الإقلاع)
     # ============================================================
 
     from sqlalchemy import text
 
-    with app.app_context():
-        engine = db.get_engine()
-        with engine.connect() as conn:
-            conn.execute(text("PRAGMA journal_mode=WAL"))
-            conn.execute(text("PRAGMA synchronous=NORMAL"))
-            conn.execute(text("PRAGMA busy_timeout=5000"))
+    try:
+        with app.app_context():
+            engine = db.get_engine()
+            if engine.dialect.name == "sqlite":
+                with engine.connect() as conn:
+                    conn.execute(text("PRAGMA journal_mode=WAL"))
+                    conn.execute(text("PRAGMA synchronous=NORMAL"))
+                    conn.execute(text("PRAGMA busy_timeout=5000"))
+    except Exception as e:
+        # فشل ضبط PRAGMA لا يجب أن يمنع تشغيل التطبيق
+        print(f"⚠ تخطي PRAGMA الأولية: {e}")
 
     # ============================================================
     #   Login Manager
@@ -260,7 +269,13 @@ def create_app():
     from modules.customers.api.customers_api import bp as customers_api_bp
     from modules.customers.api.customers_api import full_bp as customers_full_api_bp
     from core.dynamic.dynamic_api import bp as dynamic_api_bp
-    
+
+    # ============================================================
+    #   المحاسبة + الموارد البشرية
+    # ============================================================
+    from modules.accounting.api.accounting_api import bp as accounting_api_bp
+    from modules.hr.api.hr_api import bp as hr_api_bp
+
 
     api_blueprints = [
         user_permissions_api, userroles_api, rolepermissions_api, user_permission_overrides_api,
@@ -274,6 +289,8 @@ def create_app():
         customers_full_api_bp,
         sales_orders_full_bp,
         dynamic_api_bp,
+        accounting_api_bp,
+        hr_api_bp,
     ]
 
     for bp in api_blueprints:
@@ -318,6 +335,9 @@ def create_app():
     from modules.cycle_count.routes.cycle_count_pages import cycle_count_pages
     from modules.system_owner.routes.system_owner_routes import system_owner_bp
 
+    from modules.accounting.routes.accounting_routes import bp as accounting_bp
+    from modules.hr.routes.hr_routes import bp as hr_bp
+
     html_blueprints = [
         session_bp, password_reset_bp, roles_bp,
         permissions_bp, userroles_bp, rolepermissions_bp, account_bp,
@@ -330,6 +350,8 @@ def create_app():
         receiving_pages, reservations_pages_bp,
         expiry_damage_pages, cycle_count_pages,
         system_owner_bp,
+        accounting_bp,
+        hr_bp,
     ]
 
     for bp in html_blueprints:

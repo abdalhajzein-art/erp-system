@@ -35,6 +35,13 @@ with app.app_context():
     except Exception as e:
         print(f"⚠ تعذر إنشاء الجداول: {e}")
 
+    # مزامنة الصلاحيات (idempotent — يضيف صلاحيات الوحدات الجديدة للقواعد القائمة)
+    try:
+        from rbac.utils.permission_map import sync_permissions_to_db
+        sync_permissions_to_db()
+    except Exception as e:
+        print(f"⚠ تخطي مزامنة الصلاحيات: {e}")
+
     # تهيئة بيانات العرض التجريبية إذا لم يوجد أي مستخدم
     try:
         from scripts.bootstrap_demo import bootstrap_if_empty

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block page_title %}{{ employee.full_name }} — بطاقة الموظف{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">بطاقة الموظف — {{ employee.full_name }}</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">الرمز</div>
+        <div class="kpi-value" style="font-size: 18px;"><span class="acc-code">{{ employee.employee_code }}</span></div>
+        <div class="kpi-sub">{{ employee.position or "بدون مسمى" }}</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">القسم</div>
+        <div class="kpi-value" style="font-size: 18px;">{{ employee.department.name if employee.department else "—" }}</div>
+        <div class="kpi-sub">حالة: {{ employee.status_ar }}</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">الراتب الأساسي</div>
+        <div class="kpi-value">{{ "{:,.2f}".format(employee.base_salary) if employee.base_salary else "—" }}</div>
+        <div class="kpi-sub">شهرياً</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">تاريخ التعيين</div>
+        <div class="kpi-value" style="font-size: 18px;">{{ employee.hire_date.strftime("%Y-%m-%d") if employee.hire_date else "—" }}</div>
+        <div class="kpi-sub">{{ employee.phone or "بدون هاتف" }}</div>
+    </div>
+</div>
+
+<div class="card space-md">
+    <div class="card-content" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        {% if can("hr.edit") %}
+        <a href="{{ url_for('hr.employee_edit', employee_id=employee.id) }}" class="uie-btn primary">تعديل البيانات</a>
+        {% endif %}
+        {% if can("hr.delete") %}
+        <form action="{{ url_for('hr.employee_delete', employee_id=employee.id) }}" method="POST" style="display:inline;">
+            <button class="uie-btn danger" onclick="return confirm('حذف الموظف نهائياً؟')">حذف الموظف</button>
+        </form>
+        {% endif %}
+        <a href="{{ url_for('hr.employees') }}" class="uie-btn light">عودة للقائمة</a>
+    </div>
+</div>
+
+{% if employee.address or employee.email or employee.national_id or employee.birth_date or employee.notes %}
+<div class="card space-md">
+    <div class="card-title">بيانات إضافية</div>
+    <div class="card-content">
+        <div class="table-wrapper">
+            <table>
+                <tbody>
+                    <tr><td data-label="الحقل">الرقم الوطني</td><td>{{ employee.national_id or "—" }}</td></tr>
+                    <tr><td data-label="الحقل">البريد الإلكتروني</td><td>{{ employee.email or "—" }}</td></tr>
+                    <tr><td data-label="الحقل">العنوان</td><td>{{ employee.address or "—" }}</td></tr>
+                    <tr><td data-label="الحقل">تاريخ الميلاد</td><td>{{ employee.birth_date.strftime("%Y-%m-%d") if employee.birth_date else "—" }}</td></tr>
+                    <tr><td data-label="الحقل">تاريخ انتهاء الخدمة</td><td>{{ employee.termination_date.strftime("%Y-%m-%d") if employee.termination_date else "—" }}</td></tr>
+                    <tr><td data-label="الحقل">ملاحظات</td><td>{{ employee.notes or "—" }}</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="uie-grid-2">
+
+    <!-- آخر الحضور -->
+    <div class="card space-md">
+        <div class="card-title">آخر سجلات الحضور</div>
+        <div class="card-content">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>الحضور</th>
+                            <th>الانصراف</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in attendance %}
+                        <tr>
+                            <td data-label="التاريخ">{{ r.date.strftime("%Y-%m-%d") }}</td>
+                            <td data-label="الحضور">{{ r.check_in.strftime("%H:%M") if r.check_in else "—" }}</td>
+                            <td data-label="الانصراف">{{ r.check_out.strftime("%H:%M") if r.check_out else "—" }}</td>
+                            <td data-label="الحالة">
+                                {% if r.status == "present" %}
+                                <span class="badge badge-success">{{ r.status_ar }}</span>
+                                {% elif r.status == "late" %}
+                                <span class="badge badge-warning">{{ r.status_ar }}</span>
+                                {% elif r.status == "absent" %}
+                                <span class="badge badge-danger">{{ r.status_ar }}</span>
+                                {% else %}
+                                <span class="badge badge-info">{{ r.status_ar }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4" style="text-align:center;">لا توجد سجلات حضور</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- آخر الإجازات -->
+    <div class="card space-md">
+        <div class="card-title">آخر طلبات الإجازة</div>
+        <div class="card-content">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>النوع</th>
+                            <th>من</th>
+                            <th>إلى</th>
+                            <th>الأيام</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for l in leaves %}
+                        <tr>
+                            <td data-label="النوع">{{ l.type_ar }}</td>
+                            <td data-label="من">{{ l.start_date.strftime("%Y-%m-%d") }}</td>
+                            <td data-label="إلى">{{ l.end_date.strftime("%Y-%m-%d") }}</td>
+                            <td data-label="الأيام">{{ l.days }}</td>
+                            <td data-label="الحالة">
+                                {% if l.status == "approved" %}
+                                <span class="badge badge-success">{{ l.status_ar }}</span>
+                                {% elif l.status == "pending" %}
+                                <span class="badge badge-warning">{{ l.status_ar }}</span>
+                                {% else %}
+                                <span class="badge badge-danger">{{ l.status_ar }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" style="text-align:center;">لا توجد طلبات إجازة</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block page_title %}الميزانية العمومية — المحاسبة{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">الميزانية العمومية</div>
+
+<!-- الفلاتر -->
+<div class="card space-md">
+    <div class="card-content">
+        <form method="get" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+            <div class="form-group">
+                <label>حتى تاريخ</label>
+                <input type="date" name="as_of" value="{{ as_of or '' }}">
+            </div>
+            <button class="uie-btn light">تطبيق</button>
+            <a href="{{ url_for('accounting.report_balance_sheet') }}" class="uie-btn light">حتى اليوم</a>
+        </form>
+    </div>
+</div>
+
+<div class="flashes">
+    {% if data.balanced %}
+    <div class="flash-msg flash-success">
+        ✔ الميزانية متوازنة: الأصول = الخصوم + حقوق الملكية = {{ "{:,.2f}".format(data.total_assets) }}
+    </div>
+    {% else %}
+    <div class="flash-msg flash-danger">
+        ⚠ الميزانية غير متوازنة — فرق {{ "{:,.2f}".format(data.total_assets - (data.total_liabilities + data.total_equity)) }}
+    </div>
+    {% endif %}
+</div>
+
+<div class="uie-grid-2">
+
+    <!-- الأصول -->
+    <div class="card space-md">
+        <div class="card-title">الأصول</div>
+        <div class="card-content">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الحساب</th>
+                            <th>المبلغ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in data.assets %}
+                        <tr>
+                            <td data-label="الحساب"><span class="acc-code">{{ r.code }}</span> — {{ r.name }}</td>
+                            <td data-label="المبلغ" class="amount-pos">{{ "{:,.2f}".format(r.amount) }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="2" style="text-align:center;">لا توجد أصول مسجلة</td></tr>
+                        {% endfor %}
+                        <tr style="font-weight: 800;">
+                            <td style="text-align: left;">إجمالي الأصول</td>
+                            <td class="amount-pos">{{ "{:,.2f}".format(data.total_assets) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- الخصوم وحقوق الملكية -->
+    <div class="space-md">
+        <div class="card">
+            <div class="card-title">الخصوم</div>
+            <div class="card-content">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الحساب</th>
+                                <th>المبلغ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in data.liabilities %}
+                            <tr>
+                                <td data-label="الحساب"><span class="acc-code">{{ r.code }}</span> — {{ r.name }}</td>
+                                <td data-label="المبلغ" class="amount-neg">{{ "{:,.2f}".format(r.amount) }}</td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="2" style="text-align:center;">لا توجد خصوم مسجلة</td></tr>
+                            {% endfor %}
+                            <tr style="font-weight: 800;">
+                                <td style="text-align: left;">إجمالي الخصوم</td>
+                                <td class="amount-neg">{{ "{:,.2f}".format(data.total_liabilities) }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 14px;">
+            <div class="card-title">حقوق الملكية</div>
+            <div class="card-content">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>البند</th>
+                                <th>المبلغ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in data.equity %}
+                            <tr>
+                                <td data-label="البند"><span class="acc-code">{{ r.code }}</span> — {{ r.name }}</td>
+                                <td data-label="المبلغ">{{ "{:,.2f}".format(r.amount) }}</td>
+                            </tr>
+                            {% endfor %}
+                            <tr>
+                                <td data-label="البند">الأرباح المحتجزة (صافي الدخل التراكمي)</td>
+                                <td data-label="المبلغ" class="{{ 'amount-pos' if data.retained_earnings >= 0 else 'amount-neg' }}">
+                                    {{ "{:,.2f}".format(data.retained_earnings) }}
+                                </td>
+                            </tr>
+                            <tr style="font-weight: 800;">
+                                <td style="text-align: left;">إجمالي حقوق الملكية</td>
+                                <td>{{ "{:,.2f}".format(data.total_equity) }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- المعادلة المحاسبية -->
+<div class="card space-md">
+    <div class="card-content" style="text-align: center; font-size: 16px; font-weight: 800;">
+        الأصول {{ "{:,.2f}".format(data.total_assets) }}
+        = الخصوم {{ "{:,.2f}".format(data.total_liabilities) }}
+        + حقوق الملكية {{ "{:,.2f}".format(data.total_equity) }}
+    </div>
+</div>
+
+<div style="margin-top: 16px;">
+    <a href="{{ url_for('accounting.index') }}" class="uie-btn light">عودة للمحاسبة</a>
+</div>
+
+{% endblock %}

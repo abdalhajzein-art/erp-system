@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block page_title %}دليل الحسابات — المحاسبة{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">دليل الحسابات</div>
+
+<div class="card space-md">
+    <div class="card-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="color: var(--text-muted, #6b7280);">الشجرة المحاسبية الكاملة مع أرصدة الحسابات التفصيلية (من القيود المرحّلة)</div>
+        <div style="display: flex; gap: 10px;">
+            {% if can("accounting.add") %}
+            <a href="{{ url_for('accounting.chart_add') }}" class="uie-btn primary">حساب جديد</a>
+            {% endif %}
+            <a href="{{ url_for('accounting.index') }}" class="uie-btn light">عودة للمحاسبة</a>
+        </div>
+    </div>
+</div>
+
+<div class="table-wrapper account-tree">
+    <table>
+        <thead>
+            <tr>
+                <th>الرمز</th>
+                <th>اسم الحساب</th>
+                <th>النوع</th>
+                <th>مدين</th>
+                <th>دائن</th>
+                <th>الرصيد</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% macro render_node(node, depth) %}
+            <tr class="acc-row" {% if node.account.is_group %}style="background: rgba(0,123,255,0.04); font-weight:700;"{% endif %}>
+                <td data-label="الرمز">
+                    <span class="acc-code" style="margin-right: {{ depth * 14 }}px;">{{ node.account.code }}</span>
+                </td>
+                <td data-label="اسم الحساب">
+                    {% if node.account.is_group %}📁{% else %}—{% endif %}
+                    {{ node.account.name }}
+                    {% if not node.account.is_active %}<span class="badge badge-muted">غير مفعّل</span>{% endif %}
+                </td>
+                <td data-label="النوع">
+                    <span class="badge badge-info">{{ account_types.get(node.account.account_type, node.account.account_type) }}</span>
+                </td>
+                <td data-label="مدين" class="{% if node.debit %}amount-pos{% else %}amount-zero{% endif %}">
+                    {{ "{:,.2f}".format(node.debit) if node.debit else "—" }}
+                </td>
+                <td data-label="دائن" class="{% if node.credit %}amount-neg{% else %}amount-zero{% endif %}">
+                    {{ "{:,.2f}".format(node.credit) if node.credit else "—" }}
+                </td>
+                <td data-label="الرصيد" class="{{ 'amount-pos' if node.balance > 0 else ('amount-neg' if node.balance < 0 else 'amount-zero') }}">
+                    {{ "{:,.2f}".format(node.balance) if node.balance else "—" }}
+                </td>
+                <td data-label="إجراءات" style="display:flex; gap:6px;">
+                    {% if can("accounting.edit") %}
+                    <a href="{{ url_for('accounting.chart_edit', account_id=node.account.id) }}" class="uie-btn small light">تعديل</a>
+                    {% endif %}
+                    {% if can("accounting.delete") %}
+                    <form action="{{ url_for('accounting.chart_delete', account_id=node.account.id) }}" method="POST" style="display:inline;">
+                        <button class="uie-btn small danger" onclick="return confirm('حذف الحساب؟')">حذف</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% for child in node.children %}
+                {{ render_node(child, depth + 1) }}
+            {% endfor %}
+            {% endmacro %}
+
+            {% for root in tree %}
+                {{ render_node(root, 0) }}
+            {% else %}
+            <tr><td colspan="7" style="text-align:center;">لا توجد حسابات — أضف أول حساب لبدء الدليل</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
