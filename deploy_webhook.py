@@ -158,6 +158,8 @@ def _request_reload():
     if token and domain:
         try:
             import requests as _requests
+            # سجّل النية أولاً — إعادة التحميل قد تُنهي هذا الخيط قبل كتابة النتيجة
+            _log("🔄 طلب reload من PA API…")
             r = _requests.post(
                 f"{PA_BASE}/api/v0/user/{domain.split('.')[0]}/webapps/{domain}/reload/",
                 headers={"Authorization": f"Token {token}"}, timeout=60)
@@ -218,8 +220,9 @@ def _deploy_worker(new_commit):
 
         head = _git_head()
         _log(f"✔ الكود على القرص الآن: {head[:12] if head else '؟'}")
+        # سجّل الاكتمال قبل طلب reload — إعادة التحميل قد تُنهي الخيط
+        _log("=== اكتمل النشر — إعادة تحميل التطبيق ===")
         _request_reload()
-        _log("=== اكتمل النشر ===")
     finally:
         if lock_fd is not None:
             try:
