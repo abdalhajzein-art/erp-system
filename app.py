@@ -565,6 +565,25 @@ with app.app_context():
     except Exception as e:
         print(f"⚠ تخطي التهيئة التجريبية: {e}")
 
+    # ============================================================
+    # 🔧 ترميم بيانات الملكية (idempotent):
+    # الشركات المُنشأة قديماً أعطت مالكيها علم is_owner (مالك منصة!)
+    # ونتج عنه: مالكو الشركات يرون منطقة /system-owner ويتحكمون بشركات
+    # بعضهم. الترميم: is_owner حصري لمن لا ينتمي لأي شركة (مالك المنصة).
+    # ============================================================
+    try:
+        from sqlalchemy import text
+        result = db.session.execute(text(
+            "UPDATE users SET is_owner = 0 "
+            "WHERE is_owner = 1 AND tenant_id IS NOT NULL"
+        ))
+        db.session.commit()
+        if result.rowcount:
+            print(f"🔧 ترميم الملكية: أُزيل علم مالك المنصة عن {result.rowcount} من مالكي الشركات")
+    except Exception as e:
+        db.session.rollback()
+        print(f"⚠ تخطي ترميم بيانات الملكية: {e}")
+
 if __name__ == "__main__":
     # تم تغيير debug إلى False للإنتاج
     app.run(debug=False, host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))

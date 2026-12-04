@@ -91,9 +91,9 @@
                     </button>
 
                     <!-- Delete -->
-                    <a href="/system-owner/companies/{{ t.id }}/delete" 
+                    <a href="/system-owner/companies/{{ t.id }}/delete"
                        class="btn-so btn-so-danger btn-sm"
-                       onclick="event.stopPropagation()">
+                       onclick="event.stopPropagation(); return confirm('⚠️ سيتم حذف «{{ t.display_name }}» وجميع مستخدميها وبياناتها نهائياً. هل أنت متأكد؟');">
                        حذف
                     </a>
 
@@ -104,6 +104,15 @@
         </div>
         {% endfor %}
 
+    </div>
+
+    <!-- نافذة دخول مستخدمي الشركة (كانت مفقودة فبطل زر «دخول كـ مستخدم») -->
+    <div class="modal-overlay" id="users-modal" style="display:none;" onclick="closeUsersModalOnOverlay(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <h3 class="modal-title">اختر مستخدماً للدخول به</h3>
+            <div id="users-list"></div>
+            <button class="btn-so btn-so-danger modal-close-btn" onclick="closeUsersModal()">إغلاق</button>
+        </div>
     </div>
 
 </div>

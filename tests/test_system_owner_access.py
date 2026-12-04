@@ -190,3 +190,110 @@ class TestOwnerEntersAndControlsCompany:
         r = client.get("/system-owner/companies", follow_redirects=False)
         assert r.status_code == 302
         assert "exit-impersonation" in r.headers["Location"]
+
+
+# ============================================================
+# 4) إصلاحات «حيثيات الأمور»: شركة بلا مالك + زر دخول المستخدمين
+# ============================================================
+
+class TestEnterCompanyWithoutOwner:
+
+    def test_enter_company_without_owner_user_auto_provisions(self, app, db, client):
+        """الخلل المُبلَّغ عنه: شركة بلا أي مستخدم بدور Owner — الدخول كان يفشل
+        برسالة «لا يوجد Owner لهذه الشركة». الآن: يُنشَأ دور Owner ويُسند
+        لأفضل مستخدم قائم (مدير عام أولاً) فينجح الدخول."""
+        from rbac.models.roles import Role
+        from rbac.models.userroles import UserRole
+        from rbac.models.users import User
+
+        make_system_owner(db)
+        t = make_tenant(db, name="شركة بلا مالك")
+        # مستخدم مدير عام فقط — لا دور Owner ولا أي مالك
+        make_user(db, t.id, username="gm_user", role_name="مدير عام",
+                  permissions=("dashboard.view",))
+
+        login(client, "my.owner@any-domain.io", OWNER_PASSWORD)
+        r = client.get(f"/system-owner/companies/{t.id}/enter",
+                       follow_redirects=False)
+        assert r.status_code == 302
+        assert r.headers["Location"].endswith("/dashboard")
+
+        # دور Owner أُنشئ للمستأجر وأُسند للمستخدم القائم
+        owner_role = Role.query.filter_by(name="Owner", tenant_id=t.id).first()
+        assert owner_role is not None
+        assert UserRole.query.filter_by(
+            user_id=User.query.filter_by(username="gm_user").first().id,
+            role_id=owner_role.id).first() is not None
+
+    def test_enter_company_with_zero_users_creates_owner(self, app, db, client):
+        """شركة بلا أي مستخدمين على الإطلاق: يُنشأ مالك جديد ويُدخل إليها."""
+        make_system_owner(db)
+        t = make_tenant(db, name="شركة فارغة تماماً")
+
+        login(client, "my.owner@any-domain.io", OWNER_PASSWORD)
+        r = client.get(f"/system-owner/companies/{t.id}/enter",
+                       follow_redirects=False)
+        assert r.status_code == 302
+        assert r.headers["Location"].endswith("/dashboard")
+
+    def test_companies_page_has_users_modal_markup(self, app, db, client):
+        """الخلل المُبلَّغ عنه: زر «دخول كـ مستخدم» كان ميتاً لأن نافذة
+        users-modal غير موجودة بالقالب (خطأ JS صامت)."""
+        make_system_owner(db)
+        make_tenant(db, name="شركة النافذة")
+
+        login(client, "my.owner@any-domain.io", OWNER_PASSWORD)
+        r = client.get("/system-owner/companies")
+        assert r.status_code == 200
+        html = r.data.decode()
+        assert 'id="users-modal"' in html
+        assert 'id="users-list"' in html
+
+
+class TestCompanyOwnerIsNotSystemOwner:
+
+    def test_builder_finalize_owner_has_no_system_owner_flag(self, app, db, client):
+        """الخلل المعماري: منشئ الشركات كان يعطي مالك الشركة علم is_owner
+        (مالك منصة!) فيصبح كل مالكي الشركات مالكَ منصة. الآن: False حصراً."""
+        from rbac.models.users import User
+        from rbac.models.roles import Role
+        from rbac.models.userroles import UserRole
+
+        make_system_owner(db)
+        login(client, "my.owner@any-domain.io", OWNER_PASSWORD)
+
+        r = client.post("/system-owner/api/company_builder/finalize", json={
+            "display_name": "شركة الباني",
+            "owner_email": "builder-owner@test.local",
+            "owner_password": "Builder#12345",
+            "sector": "retail",
+            "capabilities": ["inventory"],
+        })
+        assert r.status_code == 200
+        tid = r.get_json()["tenant_id"]
+
+        u = User.query.filter_by(email="builder-owner@test.local").first()
+        assert u is not None
+        assert u.is_owner is False            # مالك شركة، لا مالك منصة
+        owner_role = Role.query.filter_by(name="Owner", tenant_id=tid).first()
+        assert owner_role is not None
+        assert UserRole.query.filter_by(user_id=u.id, role_id=owner_role.id).first()
+
+    def test_classic_create_company_form_no_longer_500(self, app, db, client):
+        """المسار POST /companies/create كان يستورد دالة create_company غير
+        الموجودة فينسهار 500 — الآن دالة حقيقية بالخدمة."""
+        from rbac.models.users import User
+
+        make_system_owner(db)
+        login(client, "my.owner@any-domain.io", OWNER_PASSWORD)
+
+        r = client.post("/system-owner/companies/create", data={
+            "legal_name": "شركة النموذج الكلاسيكي",
+            "display_name": "الكلاسيكية",
+            "owner_email": "classic-owner@test.local",
+            "owner_password": "Classic#12345",
+        }, follow_redirects=False)
+        assert r.status_code == 302
+
+        u = User.query.filter_by(email="classic-owner@test.local").first()
+        assert u is not None and u.is_owner is False

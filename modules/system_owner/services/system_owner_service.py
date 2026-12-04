@@ -248,6 +248,73 @@ def create_roles_for_tenant(tenant):
 
 
 # ============================================================
+#   CREATE COMPANY — النسخة الكلاسيكية (نموذج مباشر)
+# ============================================================
+
+def create_company(form):
+    """
+    إنشاء شركة من النموذج الكلاسيكي (POST /companies/create).
+    كان هذا المسار مستورداً لدالة غير موجودة فينسهار — هذه الدالة
+    تُنشئ الشركة ومالكها بالمنطق السليم: مالك الشركة يحمل دور Owner
+    داخل شركته، ولا يحمل علم is_owner (المخصص لمالك المنصة فقط).
+    """
+    import secrets
+
+    tenant = Tenant(
+        legal_name=form.get("legal_name"),
+        display_name=form.get("display_name"),
+        entity_type=form.get("entity_type") or "company",
+        country=form.get("country") or "SY",
+        currency=form.get("currency") or "SYP",
+        tax_id=form.get("tax_id"),
+
+        business_description=form.get("business_description"),
+        business_path=form.get("business_path"),
+        business_model=form.get("business_model") or "غير محدد",
+
+        has_inventory=form.get("has_inventory") in ("on", "true", "True"),
+        has_services=form.get("has_services") in ("on", "true", "True"),
+        needs_pos=form.get("needs_pos") in ("on", "true", "True"),
+        needs_crm=form.get("needs_crm") in ("on", "true", "True"),
+        needs_hr=form.get("needs_hr") in ("on", "true", "True"),
+
+        settings_json=MutableDict.as_mutable({"llm_analysis": "pending"}),
+    )
+
+    db.session.add(tenant)
+    db.session.commit()
+
+    owner_email = (form.get("owner_email") or "").strip().lower()
+    base_username = owner_email.split("@")[0] or f"owner-{tenant.id}"
+    username = base_username
+    suffix = 1
+    while User.query.filter_by(username=username).first() is not None:
+        username = f"{base_username}{suffix}"
+        suffix += 1
+
+    owner_user = User(
+        username=username,
+        name=form.get("owner_name") or f"مالك ({form.get('display_name')})",
+        email=owner_email,
+        tenant_id=tenant.id,
+        is_active=True,
+        is_owner=False,  # مالك شركة، لا مالك منصة
+    )
+    owner_user.set_password(form.get("owner_password") or secrets.token_urlsafe(16))
+
+    db.session.add(owner_user)
+    db.session.commit()
+
+    roles = create_roles_for_tenant(tenant)
+    owner_role = roles["owner"]
+
+    db.session.add(UserRole(user_id=owner_user.id, role_id=owner_role.id))
+    db.session.commit()
+
+    return tenant
+
+
+# ============================================================
 # COMPANY BUILDER — NEW STRATEGY (FIXED + FINAL VERSION)
 # ============================================================
 
@@ -479,7 +546,7 @@ def company_builder_finalize(state):
 
         business_description=state.get("business_description"),
         business_path=state.get("sector"),
-        business_model=state.get("business_model"),
+        business_model=state.get("business_model") or "غير محدد",
 
         has_inventory="inventory" in state.get("capabilities", []),
         has_services=state.get("business_model") == "services",
@@ -513,11 +580,13 @@ def company_builder_finalize(state):
 
     owner_user = User(
         username=username,          # يوزرنيم فريد مستخرج من البريد
-        name=real_name,              # تخزين الاسم بصيغة: مالك (اسم الشركة)
+        name=real_name,             # تخزين الاسم بصيغة: مالك (اسم الشركة)
         email=real_email,
         tenant_id=tenant.id,
         is_active=True,
-        is_owner=True
+        # 🔒 مالك الشركة ليس مالك النظام! علم is_owner حصري لمالك
+        # المنصة (tenant_id=NULL). المالك هنا يُعرَّف بدور Owner داخل شركته.
+        is_owner=False
     )
     owner_user.set_password(owner_password)
 

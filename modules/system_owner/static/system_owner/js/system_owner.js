@@ -25,6 +25,11 @@ function openUsersModal(tenantId) {
     const modal = document.getElementById("users-modal");
     const listBox = document.getElementById("users-list");
 
+    if (!modal || !listBox) {
+        console.error("users-modal/users-list غير موجودين في الصفحة");
+        return;
+    }
+
     listBox.innerHTML = `<p style="opacity:0.7;">جاري التحميل...</p>`;
     modal.style.display = "flex";
 
@@ -61,8 +66,19 @@ function openUsersModal(tenantId) {
 }
 
 function closeUsersModal() {
-    document.getElementById("users-modal").style.display = "none";
+    const modal = document.getElementById("users-modal");
+    if (modal) modal.style.display = "none";
 }
+
+// إغلاق عند النقر خارج الصندوق
+function closeUsersModalOnOverlay(event) {
+    if (event.target.id === "users-modal") closeUsersModal();
+}
+
+// إغلاق بزر Escape
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeUsersModal();
+});
 
 
 

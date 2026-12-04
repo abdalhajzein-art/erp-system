@@ -101,11 +101,78 @@ def get_company_owner_for_tenant(tenant_id: int) -> User | None:
         .join(UserRole, User.id == UserRole.user_id)
         .filter(
             UserRole.role_id == owner_role.id,
-            User.tenant_id == tenant_id
+            User.tenant_id == tenant_id,
+            User.is_active.is_(True)
         )
     )
 
     return q.first()
+
+
+# ============================================================
+#   OWNER AUTO-PROVISION — ضمان وجود مالك لكل شركة
+# ============================================================
+
+def ensure_company_owner_user(tenant) -> User:
+    """
+    الإصلاح الجذري لخلل «لا يوجد Owner لهذه الشركة»:
+    عند دخول مالك النظام إلى شركة بلا مالك، لا نفشل — بل نُنشئ المالك:
+      1) إنشاء دور Owner بكامل الصلاحيات إن لم يكن موجوداً.
+      2) ترقية أنسب مستخدم قائم (مدير عام → أول مستخدم نشط) إلى دور Owner.
+      3) إن لم يكن في الشركة أي مستخدمين: إنشاء مستخدم مالك جديد.
+    """
+    import secrets
+
+    # (1) ضمان وجود دور Owner بكامل الصلاحيات
+    owner_role = ensure_owner_role(tenant.id)
+
+    existing = get_company_owner_for_tenant(tenant.id)
+    if existing:
+        return existing
+
+    # (2) ترقية أنسب مستخدم قائم داخل الشركة
+    tenant_users = [
+        u for u in User.query.filter_by(tenant_id=tenant.id).all()
+        if u.is_active and not u.is_owner
+    ]
+
+    if tenant_users:
+        # الأفضلية لصاحب دور إداري (مدير عام / General Manager)
+        management_names = {"General Manager", "مدير عام", "Manager"}
+        candidate = next(
+            (u for u in tenant_users
+             if any(r and (r.name in management_names) for r in u.roles)),
+            None
+        ) or tenant_users[0]
+
+        existing_assignment = UserRole.query.filter_by(
+            user_id=candidate.id, role_id=owner_role.id
+        ).first()
+        if not existing_assignment:
+            db.session.add(UserRole(user_id=candidate.id, role_id=owner_role.id))
+            db.session.commit()
+
+        return candidate
+
+    # (3) الشركة بلا مستخدمين: إنشاء مالك جديد
+    owner_email = f"owner.{tenant.id}@company.local"
+    owner_user = User(
+        username=f"owner-{tenant.id}",
+        name=f"مالك ({tenant.display_name})",
+        email=owner_email,
+        tenant_id=tenant.id,
+        is_owner=False,
+        is_active=True,
+    )
+    owner_user.set_password(secrets.token_urlsafe(24))
+
+    db.session.add(owner_user)
+    db.session.commit()
+
+    db.session.add(UserRole(user_id=owner_user.id, role_id=owner_role.id))
+    db.session.commit()
+
+    return owner_user
 
 
 # ============================================================
@@ -156,10 +223,13 @@ def enter_company(tenant_id):
     from flask import session
 
     tenant = Tenant.query.get_or_404(tenant_id)
-    owner = get_company_owner_for_tenant(tenant.id)
+
+    # 🔧 الإصلاح الجذري: لم يعد الدخول يفشل لغياب مالك —
+    # يُنشأ دور Owner وتُرتبط به أنسب مستخدم (أو يُنشأ مالك جديد) تلقائياً.
+    owner = ensure_company_owner_user(tenant)
 
     if not owner:
-        flash("لا يوجد Owner لهذه الشركة", "error")
+        flash("تعذر تجهيز مالك لهذه الشركة — الرجاء المحاولة مجدداً أو إعادة بناء الصلاحيات (Reset RBAC).", "error")
         return redirect(url_for("system_owner.companies_list"))
 
     session["impersonate_original_user_id"] = current_user.id
