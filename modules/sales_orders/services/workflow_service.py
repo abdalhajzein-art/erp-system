@@ -411,7 +411,9 @@ def ship_sales_order(order_id: int, shipment_lines: list | None = None):
         return {"ok": False, "error": f"فشل تأكيد الشحن: {str(e)}"}
 
     # 4) تحديث كميات الشحن (بدون لمس remaining_qty)
-    _update_items_shipped_quantities(order, shipment_lines)
+    #    ملاحظة: نمرر lines_payload لأنها تحمل sales_order_item_id
+    #    (الخطوط الخام shipment_lines لا تحمله — إصلاح خلل عدم تحديث shipped_qty)
+    _update_items_shipped_quantities(order, lines_payload)
 
     # 5) تحديث حالة الطلب
     _recalculate_status_after_shipment(order)

@@ -1,0 +1,32 @@
+# ============================================================
+#   Render Blueprint — نشر مجاني بنقرة واحدة
+#   بعد رفع هذا الملف: Render ← New ← Blueprint ← اختر المستودع
+# ============================================================
+
+services:
+  - type: web
+    name: erp-system
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt gunicorn
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+    healthCheckPath: /auth/login
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true          # مفتاح عشوائي قوي يُولَّد تلقائياً
+      - key: TENANT_MODE
+        value: disabled
+      # بيانات العرض التجريبي (غيّرها وقت ما بدك من لوحة Render)
+      - key: DEMO_OWNER_EMAIL
+        value: owner@demo.local
+      - key: DEMO_ADMIN_EMAIL
+        value: admin@demo.local
+      - key: DEMO_PASSWORD
+        value: Demo#12345
+      # البريد (اختياري — لن تعمل ميزات البريد بدونه)
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false

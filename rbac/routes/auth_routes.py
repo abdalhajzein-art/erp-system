@@ -97,7 +97,7 @@ def login():
         # ------------------------------------------------------------
         # منطق التوجيه الذكي (السيستم أونر إلى الشركات، البقية إلى الترحيب)
         # ------------------------------------------------------------
-        is_owner = (user.email == "abd.alhajzein@gmail.com")
+        is_owner = bool(user.is_owner)
         target_url = "/system-owner/companies" if is_owner else "/welcome"
         
         resp = redirect(target_url)

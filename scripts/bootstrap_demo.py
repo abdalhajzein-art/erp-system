@@ -1,0 +1,162 @@
+# -*- coding: utf-8 -*-
+"""
+تهيئة أولية تجريبية (Demo Bootstrap)
+تُنفَّذ تلقائياً عند أول تشغيل إذا كانت قاعدة البيانات فارغة —
+تجهّز النظام كاملاً ببيانات عرض قابلة للاستكشاف:
+
+  - صلاحيات النظام الكاملة (من PERMISSION_MAP)
+  - مالك نظام: owner@demo.local / Demo#12345
+  - شركة تجريبية + مدير: admin@demo.local / Demo#12345
+  - مستودع + أصناف + عميل + مورد + رصيد افتتاحي
+
+البيانات تُنشأ مرة واحدة فقط (idempotent).
+للتخصيص عبر متغيرات البيئة: DEMO_OWNER_EMAIL / DEMO_ADMIN_EMAIL / DEMO_PASSWORD.
+"""
+import os
+import sys
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(BASE_DIR)
+sys.path.insert(0, BASE_DIR)
+
+from app import create_app
+from extensions import db
+
+from rbac.models.permissions import Permission
+from rbac.models.users import User
+from rbac.utils.permission_map import PERMISSION_MAP
+
+DEMO_OWNER_EMAIL = os.getenv("DEMO_OWNER_EMAIL", "owner@demo.local")
+DEMO_ADMIN_EMAIL = os.getenv("DEMO_ADMIN_EMAIL", "admin@demo.local")
+DEMO_PASSWORD = os.getenv("DEMO_PASSWORD", "Demo#12345")
+
+
+def _seed_permissions():
+    """مزامنة الصلاحيات القياسية"""
+    created = 0
+    for code, meta in PERMISSION_MAP.items():
+        if not Permission.query.filter_by(code=code).first():
+            arabic = getattr(meta, "arabic_name", None)
+            db.session.add(Permission(
+                code=code,
+                name=code.replace("_", " ").title(),
+                description=f"Permission: {code}",
+                arabic_name=arabic,
+            ))
+            created += 1
+    db.session.commit()
+    print(f"  ✔ الصلاحيات: {created} جديدة")
+
+
+def _make_owner():
+    if not User.query.filter_by(email=DEMO_OWNER_EMAIL).first():
+        u = User(username="owner", email=DEMO_OWNER_EMAIL,
+                 is_active=True, is_owner=True, tenant_id=None)
+        u.set_password(DEMO_PASSWORD)
+        db.session.add(u)
+        print(f"  ✔ مالك النظام: {DEMO_OWNER_EMAIL}")
+
+
+def _make_tenant_world():
+    from modules.tenants.models.tenant_model import Tenant
+    from modules.warehouses.models.warehouses_model import Warehouse
+    from modules.items.models.items_model import Item
+    from modules.customers.models.customers_model import Customer
+    from modules.suppliers.models.suppliers_model import Supplier
+    from rbac.models.roles import Role
+    from rbac.models.rolepermissions import RolePermission
+    from rbac.models.userroles import UserRole
+
+    tenant = Tenant(
+        legal_name="شركة الأفق للتجارة (تجريبي)",
+        display_name="شركة الأفق",
+        entity_type="company",
+        country="SY",
+        currency="SYP",
+        business_model="تجارة عامة",
+    )
+    db.session.add(tenant)
+    db.session.flush()
+
+    admin = User(username="admin", name="مدير الشركة",
+                 email=DEMO_ADMIN_EMAIL, is_active=True,
+                 tenant_id=tenant.id)
+    admin.set_password(DEMO_PASSWORD)
+    db.session.add(admin)
+    db.session.flush()
+
+    # دور "مدير عام" بكل الصلاحيات — حتى تكون تجربة العرض كاملة
+    admin_role = Role(name="مدير عام", description="كل الصلاحيات (عرض تجريبي)",
+                      tenant_id=tenant.id)
+    db.session.add(admin_role)
+    db.session.flush()
+    for perm in Permission.query.all():
+        db.session.add(RolePermission(role_id=admin_role.id, permission_id=perm.id))
+    db.session.add(UserRole(user_id=admin.id, role_id=admin_role.id))
+
+    wh = Warehouse(name="المستودع الرئيسي", tenant_id=tenant.id)
+    db.session.add(wh)
+    db.session.flush()
+
+    items = [
+        ("لابتوب Dell Latitude 5540", "EL-001", 4_500_000, 5_200_000),
+        ("طابعة HP LaserJet Pro", "EL-002", 1_200_000, 1_550_000),
+        ("ماوس لاسلكي Logitech", "EL-003", 85_000, 120_000),
+        ("شاشة Samsung 24 بوصة", "EL-004", 1_800_000, 2_200_000),
+    ]
+    for name, code, cost, price in items:
+        db.session.add(Item(name=name, normalized_name=name, code=code,
+                            tenant_id=tenant.id, cost_price=cost, base_price=price))
+
+    db.session.add(Customer(name="مؤسسة النور", phone="0991111111",
+                            tenant_id=tenant.id))
+    db.session.add(Customer(name="شركة البركة", phone="0992222222",
+                            tenant_id=tenant.id))
+
+    try:
+        db.session.add(Supplier(name="مورد التقنية الحديثة", phone="0933333333",
+                                tenant_id=tenant.id))
+    except Exception:
+        pass
+
+    db.session.commit()
+
+    # رصيد افتتاحي عبر محرك المخزون (دفتر حركات سليم)
+    from modules.inventory.services.core.operations_coordinator import OperationsCoordinator
+    item_rows = Item.query.filter_by(tenant_id=tenant.id).all()
+    opening = {"EL-001": 15, "EL-002": 10, "EL-003": 60, "EL-004": 12}
+    for it in item_rows:
+        qty = opening.get(it.code)
+        if qty:
+            OperationsCoordinator.execute("receiving", {
+                "item_id": it.id, "warehouse_id": wh.id,
+                "qty": qty, "tenant_id": tenant.id,
+                "note": "رصيد افتتاحي تجريبي",
+            })
+    db.session.commit()
+    print(f"  ✔ شركة تجريبية + {len(item_rows)} أصناف برصيد افتتاحي")
+    print(f"  ✔ مدير الشركة: {DEMO_ADMIN_EMAIL}")
+
+
+def bootstrap_if_empty():
+    """تنفيذ التهيئة فقط إذا لم يوجد أي مستخدم (قاعدة جديدة)"""
+    if User.query.count() > 0:
+        return False
+
+    print("🚀 تهيئة أولية لقاعدة بيانات فارغة (وضع العرض التجريبي)...")
+    _seed_permissions()
+    _make_owner()
+    _make_tenant_world()
+    db.session.commit()
+    print(f"""
+✅ التهيئة اكتملت — بيانات الدخول للعرض:
+   مالك النظام : {DEMO_OWNER_EMAIL} / {DEMO_PASSWORD}
+   مدير الشركة : {DEMO_ADMIN_EMAIL} / {DEMO_PASSWORD}
+""")
+    return True
+
+
+if __name__ == "__main__":
+    app = create_app()
+    with app.app_context():
+        bootstrap_if_empty()
