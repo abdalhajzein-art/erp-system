@@ -240,7 +240,7 @@ const CustomerDetailsModal = {
             btn.onclick = async () => {
                 const fileId = btn.dataset.fileDelete;
 
-                if (!confirm("هل أنت متأكد من حذف هذا الملف؟")) return;
+                if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل أنت متأكد من حذف هذا الملف؟", danger: true }) : window.confirm("هل أنت متأكد من حذف هذا الملف؟"))) return;
 
                 const res = await fetch(`/customers/api/${customerId}/files/${fileId}`, {
                     method: "DELETE"

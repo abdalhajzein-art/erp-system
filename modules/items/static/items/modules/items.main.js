@@ -231,7 +231,7 @@ function initEvents() {
         const id = e.detail;
         if (!id) return;
 
-        if (!confirm("هل أنت متأكد من الحذف النهائي لهذا الصنف؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل أنت متأكد من الحذف النهائي لهذا الصنف؟", danger: true }) : window.confirm("هل أنت متأكد من الحذف النهائي لهذا الصنف؟"))) return;
 
         const res = await ItemsAPI.purge(id);
         if (!res || !res.ok) {
@@ -288,7 +288,7 @@ function initEvents() {
                 return;
             }
 
-            if (!confirm("هل أنت متأكد من أرشفة كل العناصر المطابقة؟")) return;
+            if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل أنت متأكد من أرشفة كل العناصر المطابقة؟", danger: true }) : window.confirm("هل أنت متأكد من أرشفة كل العناصر المطابقة؟"))) return;
 
             archiveAllBtn.disabled = true;
             archiveAllBtn.innerText = "⏳ جارٍ الأرشفة...";

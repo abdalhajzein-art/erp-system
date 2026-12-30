@@ -8,7 +8,7 @@ window.ItemsArchive = {
        ARCHIVE
     ============================================================ */
     async archive(id) {
-        if (!confirm("هل أنت متأكد من أرشفة هذا العنصر؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل أنت متأكد من أرشفة هذا العنصر؟", danger: true }) : window.confirm("هل أنت متأكد من أرشفة هذا العنصر؟"))) return;
 
         const res = await ItemsAPI.archive(id);
 
@@ -26,7 +26,7 @@ window.ItemsArchive = {
        RESTORE (من الأرشيف)
     ============================================================ */
     async restore(id) {
-        if (!confirm("استعادة هذا العنصر؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "استعادة هذا العنصر؟", danger: false }) : window.confirm("استعادة هذا العنصر؟"))) return;
 
         const res = await ItemsAPI.restore(id);
 
@@ -45,7 +45,7 @@ window.ItemsArchive = {
        ⚠ الآن recycle = deleted
     ============================================================ */
     async recycle(id) {
-        if (!confirm("نقل هذا العنصر إلى سلة المحذوفات؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "نقل هذا العنصر إلى سلة المحذوفات؟", danger: true }) : window.confirm("نقل هذا العنصر إلى سلة المحذوفات؟"))) return;
 
         const res = await ItemsAPI.recycle(id); // ← هذا يستدعي move_to_recycle → deleted
 
@@ -63,7 +63,7 @@ window.ItemsArchive = {
        RESTORE FROM RECYCLE (من السلة)
     ============================================================ */
     async recycleRestore(id) {
-        if (!confirm("استعادة هذا العنصر من سلة المحذوفات؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "استعادة هذا العنصر من سلة المحذوفات؟", danger: false }) : window.confirm("استعادة هذا العنصر من سلة المحذوفات؟"))) return;
 
         const res = await ItemsAPI.restore(id); 
         // ⚠ restore يعيد العنصر إلى active مباشرة
@@ -82,7 +82,7 @@ window.ItemsArchive = {
        PURGE (DELETE FOREVER)
     ============================================================ */
     async purge(id) {
-        if (!confirm("حذف نهائي؟ لا يمكن التراجع.")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "حذف نهائي؟ لا يمكن التراجع.", danger: true }) : window.confirm("حذف نهائي؟ لا يمكن التراجع."))) return;
 
         const res = await ItemsAPI.purge(id);
 
@@ -101,7 +101,7 @@ window.ItemsArchive = {
        ⚠ الآن recycle = deleted
     ============================================================ */
     async archiveSendAllToRecycle() {
-        if (!confirm("إرسال جميع العناصر المؤرشفة إلى السلة؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "إرسال جميع العناصر المؤرشفة إلى السلة؟", danger: true }) : window.confirm("إرسال جميع العناصر المؤرشفة إلى السلة؟"))) return;
 
         const res = await ItemsAPI.archiveSendAllToRecycle();
 
@@ -119,7 +119,7 @@ window.ItemsArchive = {
        RECYCLE → PURGE ALL
     ============================================================ */
     async recycleDeleteAllForever() {
-        if (!confirm("حذف جميع العناصر نهائيًا؟ لا يمكن التراجع.")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "حذف جميع العناصر نهائيًا؟ لا يمكن التراجع.", danger: true }) : window.confirm("حذف جميع العناصر نهائيًا؟ لا يمكن التراجع."))) return;
 
         const res = await ItemsAPI.purgeAll();
 

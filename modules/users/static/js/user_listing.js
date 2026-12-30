@@ -23,7 +23,7 @@ const UserListing = {
         /* ============================================================
            DELETE CONFIRMATION
         ============================================================ */
-        document.addEventListener("click", (e) => {
+        document.addEventListener("click", async (e) => {
             const btn = e.target.closest(".delete-user-btn");
             if (!btn) return;
 
@@ -33,7 +33,7 @@ const UserListing = {
             const form = btn.closest("form");
             if (!form) return;
 
-            if (confirm("هل أنت متأكد أنك تريد حذف هذا المستخدم؟ لا يمكن التراجع عن هذا الإجراء.")) {
+            if ((window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل أنت متأكد أنك تريد حذف هذا المستخدم؟ لا يمكن التراجع عن هذا الإجراء.", danger: true }) : window.confirm("هل أنت متأكد أنك تريد حذف هذا المستخدم؟ لا يمكن التراجع عن هذا الإجراء."))) {
                 form.submit();
             }
         });
@@ -41,7 +41,7 @@ const UserListing = {
         /* ============================================================
            TERMINATE SESSIONS CONFIRMATION
         ============================================================ */
-        document.addEventListener("click", (e) => {
+        document.addEventListener("click", async (e) => {
             const btn = e.target.closest(".terminate-sessions-btn");
             if (!btn) return;
 
@@ -51,7 +51,7 @@ const UserListing = {
             const form = btn.closest("form");
             if (!form) return;
 
-            if (confirm("هل أنت متأكد أنك تريد إنهاء جميع جلسات هذا المستخدم؟ سيتم تسجيل خروجه من كل الأجهزة.")) {
+            if ((window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل أنت متأكد أنك تريد إنهاء جميع جلسات هذا المستخدم؟ سيتم تسجيل خروجه من كل الأجهزة.", danger: true }) : window.confirm("هل أنت متأكد أنك تريد إنهاء جميع جلسات هذا المستخدم؟ سيتم تسجيل خروجه من كل الأجهزة."))) {
                 form.submit();
             }
         });

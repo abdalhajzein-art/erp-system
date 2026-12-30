@@ -188,14 +188,14 @@ const UserSessionsModal = {
        TERMINATE
     ============================================================ */
     async terminate(sessionId) {
-        if (!confirm("هل تريد طرد هذه الجلسة؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل تريد طرد هذه الجلسة؟", danger: true }) : window.confirm("هل تريد طرد هذه الجلسة؟"))) return;
 
         await fetch(`/users/sessions/terminate/${sessionId}`, { method: "POST" });
         this.loadSessions();
     },
 
     async terminateAll() {
-        if (!confirm("هل تريد إنهاء جميع الجلسات؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل تريد إنهاء جميع الجلسات؟", danger: true }) : window.confirm("هل تريد إنهاء جميع الجلسات؟"))) return;
 
         await fetch(`/users/sessions/terminate_all/${this.userId}`, { method: "POST" });
         this.loadSessions();

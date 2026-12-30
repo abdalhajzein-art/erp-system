@@ -133,7 +133,7 @@ const customerView = {
     },
 
     async delete() {
-        if (!confirm("هل أنت متأكد من حذف هذا العميل؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل أنت متأكد من حذف هذا المورد؟", danger: true }) : window.confirm("هل أنت متأكد من حذف هذا المورد؟"))) return;
 
         await this.addTimelineEvent("حذف", "تم حذف العميل");
 

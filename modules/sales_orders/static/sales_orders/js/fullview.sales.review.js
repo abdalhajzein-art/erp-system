@@ -472,7 +472,7 @@
         const delBtn = row.querySelector(".fv-delete-item");
         delBtn.addEventListener("click", async () => {
             const order = (FullView.state.data || {}).order || {};
-            if (!confirm("هل تريد حذف هذا الصنف؟")) return;
+            if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل تريد حذف هذا الصنف؟", danger: true }) : window.confirm("هل تريد حذف هذا الصنف؟"))) return;
 
             const payload = {
                 order: order,
@@ -642,7 +642,7 @@
                 const row   = btn.closest("tr");
                 const rowId = row.dataset.rowId;
 
-                if (!confirm("هل تريد حذف هذا الصنف؟")) return;
+                if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل تريد حذف هذا الصنف؟", danger: true }) : window.confirm("هل تريد حذف هذا الصنف؟"))) return;
 
                 const payload = {
                     order: order,
@@ -894,7 +894,7 @@
        OVERRIDE APPROVAL CHAIN — تجاوز سلسلة الاعتماد
     ============================================================ */
     async function overrideApprovalChain_SO(id) {
-        if (!confirm("هل أنت متأكد من تجاوز سلسلة الاعتماد؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل أنت متأكد من تجاوز سلسلة الاعتماد؟", danger: true }) : window.confirm("هل أنت متأكد من تجاوز سلسلة الاعتماد؟"))) return;
 
         try {
             const res = await fetch(`/api/sales-orders/${id}/override-approval`, {

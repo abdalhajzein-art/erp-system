@@ -610,8 +610,8 @@ window.SupplierEditModal = {
         });
     },
 
-    deleteFile(fileId) {
-        if (!confirm("هل تريد حذف هذه الوثيقة؟")) return;
+    async deleteFile(fileId) {
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل تريد حذف هذه الوثيقة؟", danger: true }) : window.confirm("هل تريد حذف هذه الوثيقة؟"))) return;
 
         fetch(`/api/files/${fileId}`, {
             method: "DELETE"

@@ -101,7 +101,7 @@ function mapMovementTypeToClass(type) {
 async function reverseMovement(id, btn) {
     if (!id) return;
 
-    if (!confirm("هل تريد عكس هذه الحركة؟")) return;
+    if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل تريد عكس هذه الحركة؟", danger: true }) : window.confirm("هل تريد عكس هذه الحركة؟"))) return;
 
     btn.disabled = true;
     const originalText = btn.textContent;

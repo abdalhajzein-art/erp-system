@@ -150,7 +150,7 @@ const WarehouseModal = {
        أرشفة مستودع
     ============================= */
     async archive(id) {
-        if (!confirm("هل أنت متأكد من أرشفة هذا المستودع؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل أنت متأكد من أرشفة هذا المستودع؟", danger: true }) : window.confirm("هل أنت متأكد من أرشفة هذا المستودع؟"))) return;
 
         let res;
         try {
@@ -176,7 +176,7 @@ const WarehouseModal = {
        استعادة مستودع
     ============================= */
     async restore(id) {
-        if (!confirm("هل تريد استعادة هذا المستودع؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل تريد استعادة هذا المستودع؟", danger: false }) : window.confirm("هل تريد استعادة هذا المستودع؟"))) return;
 
         let res;
         try {

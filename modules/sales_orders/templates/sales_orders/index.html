@@ -34,6 +34,29 @@
         <a href="/accounting/vouchers/">سند قبض / صرف</a>
     </nav>
 
+    <section class="dna-flow-strip" aria-label="سلسلة المبيعات العالمية">
+        <a href="/customers" class="dna-flow-step">
+            <span class="dna-flow-num">01 • العملاء</span>
+            <span class="dna-flow-title">ملف العميل والائتمان</span>
+            <span class="dna-flow-desc">حد ائتماني وسجل معاملات 360°</span>
+        </a>
+        <a href="{{ url_for('sales_orders.index') }}" class="dna-flow-step is-active">
+            <span class="dna-flow-num">02 • البيع</span>
+            <span class="dna-flow-title">أوامر البيع والفوترة</span>
+            <span class="dna-flow-desc">عروض، اعتماد، وضريبة تلقائية</span>
+        </a>
+        <a href="/pos/" class="dna-flow-step">
+            <span class="dna-flow-num">03 • التجزئة</span>
+            <span class="dna-flow-title">نقطة البيع (POS)</span>
+            <span class="dna-flow-desc">بيع فوري وإيصالات لحظية</span>
+        </a>
+        <a href="/accounting/vouchers/" class="dna-flow-step">
+            <span class="dna-flow-num">04 • التحصيل</span>
+            <span class="dna-flow-title">سندات القبض والذمم</span>
+            <span class="dna-flow-desc">تحديث رصيد العميل تلقائياً</span>
+        </a>
+    </section>
+
     <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
         <input 
             id="so_search"

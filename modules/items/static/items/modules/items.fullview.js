@@ -419,7 +419,7 @@ window.ItemsFullView = {
        DELETE UNIT
     ============================================================ */
     async deleteUnit(unitId) {
-        if (!confirm("هل تريد حذف هذه الوحدة؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل تريد حذف هذه الوحدة؟", danger: true }) : window.confirm("هل تريد حذف هذه الوحدة؟"))) return;
 
         await ItemsAPI.deleteUnit(unitId);
         this.open(this.itemId);
@@ -429,7 +429,7 @@ window.ItemsFullView = {
        DELETE ATTRIBUTE
     ============================================================ */
     async deleteAttribute(attrId) {
-        if (!confirm("هل تريد حذف هذه الخاصية؟")) return;
+        if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل تريد حذف هذه الخاصية؟", danger: true }) : window.confirm("هل تريد حذف هذه الخاصية؟"))) return;
 
         await ItemsAPI.deleteAttribute(attrId);
         this.open(this.itemId);

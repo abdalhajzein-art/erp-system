@@ -110,8 +110,8 @@ function showToast(message) {
 //  RESET RBAC (مع توست)
 // ===============================
 
-function resetRBAC(tenantId) {
-    if (!confirm("هل أنت متأكد من إعادة بناء الصلاحيات؟")) return;
+async function resetRBAC(tenantId) {
+    if (!(window.UIE && window.UIE.confirm ? await window.UIE.confirm({ message: "هل أنت متأكد من إعادة بناء الصلاحيات؟", danger: true }) : window.confirm("هل أنت متأكد من إعادة بناء الصلاحيات؟"))) return;
 
     fetch(`/system-owner/companies/${tenantId}/reset-rbac`, {
         method: "POST"

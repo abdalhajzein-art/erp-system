@@ -235,3 +235,114 @@ textarea:focus {
     color: #ffffff;
     box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
 }
+
+/* ============================================================================
+   DESKTOP SIDEBAR OFFSET & RESPONSIVE OVERFLOW SAFETY (v2.1)
+   Fixes sidebar overlapping .main-content on desktop (>=1024px)
+   and prevents table clipping inside modals & dashboard behavior cards.
+============================================================================ */
+@media (min-width: 1024px) {
+    aside#sidebar,
+    .sidebar {
+        position: fixed !important;
+        inset-block: 0 !important;
+        inset-inline-start: 0 !important;
+        width: 260px !important;
+        transform: none !important;
+        z-index: 900 !important;
+    }
+    main.main-content,
+    .main-content {
+        margin-inline-start: 260px !important;
+        width: calc(100% - 260px) !important;
+        max-width: calc(100% - 260px) !important;
+        box-sizing: border-box !important;
+        padding-inline: 24px !important;
+        padding-top: 20px !important;
+    }
+    .uie-topbar,
+    .sidebar-toggle {
+        display: none !important;
+    }
+    .system-brand-corner {
+        position: relative !important;
+        inset: auto !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+        margin-bottom: 10px !important;
+    }
+}
+
+/* Prevent horizontal clipping inside Sales/Purchase order modals & dashboard cards */
+.so-items-table-wrapper,
+.po-items-table-wrapper,
+.fv-tab-content,
+.behavior-panel,
+.behavior-card,
+.dash-card {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+.so-modal-box table,
+.po-modal-box table,
+.modal-box table,
+.uie-modal-body table {
+    width: 100%;
+    min-width: 520px;
+}
+
+.so-step-content,
+.po-step-content,
+.uie-modal-body {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    box-sizing: border-box !important;
+}
+
+/* =====================================================================
+   Phase 7 — World-Class Department Blueprint Flow Strips (Obsidian Neon)
+   ===================================================================== */
+.dna-flow-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin: 12px 0 18px 0;
+}
+.dna-flow-step {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(21, 29, 48, 0.92), rgba(16, 22, 36, 0.92));
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    text-decoration: none;
+    color: var(--dna-text, #e2e8f0);
+    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.dna-flow-step:hover {
+    border-color: rgba(34, 211, 238, 0.55);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(34, 211, 238, 0.10);
+}
+.dna-flow-step.is-active {
+    border-color: rgba(34, 211, 238, 0.65);
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.12), rgba(16, 22, 36, 0.95));
+}
+.dna-flow-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: #22d3ee;
+    letter-spacing: 0.2px;
+}
+.dna-flow-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+.dna-flow-desc {
+    font-size: 11.5px;
+    color: #94a3b8;
+}

@@ -35,6 +35,29 @@
         <a href="/accounting/vouchers/">سند قبض / صرف</a>
     </nav>
 
+    <section class="dna-flow-strip" aria-label="سلسلة المشتريات العالمية">
+        <a href="/suppliers" class="dna-flow-step">
+            <span class="dna-flow-num">01 • الموردون</span>
+            <span class="dna-flow-title">قاعدة وتقييم الموردين</span>
+            <span class="dna-flow-desc">عقود، شروط دفع، وتاريخ توريد</span>
+        </a>
+        <a href="{{ url_for('purchase_orders.index') }}" class="dna-flow-step is-active">
+            <span class="dna-flow-num">02 • الطلب</span>
+            <span class="dna-flow-title">أوامر الشراء والاعتماد</span>
+            <span class="dna-flow-desc">إنشاء وتتبع سلسلة الموافقات</span>
+        </a>
+        <a href="/shipments/" class="dna-flow-step">
+            <span class="dna-flow-num">03 • الاستلام</span>
+            <span class="dna-flow-title">الشحن واستلام البضاعة</span>
+            <span class="dna-flow-desc">مطابقة كميات وتغذية المخزون</span>
+        </a>
+        <a href="/accounting/vouchers/" class="dna-flow-step">
+            <span class="dna-flow-num">04 • التسوية</span>
+            <span class="dna-flow-title">السداد والقيود المالية</span>
+            <span class="dna-flow-desc">ربط مباشر بسندات الصرف</span>
+        </a>
+    </section>
+
     <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
         <input 
             id="po_search"
