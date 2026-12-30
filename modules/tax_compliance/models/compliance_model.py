@@ -48,23 +48,12 @@ class FiscalPeriodLock(db.Model):
 
 def build_zatca_tlv_qr(seller_name: str, tax_number: str, timestamp_iso: str, total: float, vat_amount: float) -> str:
     """
-    توليد رمز QR متوافق مع هيئة الزكاة والضريبة والجمارك (ZATCA Phase 1 - TLV Base64)
-    بدون أي اعتماديات خارجية.
+    توليد حمولة QR متوافقة مع هيئة الزكاة والضريبة والجمارك (ZATCA Phase 1 - TLV Base64).
+    يُستخدم للرسم كرمز QR حقيقي عبر services.zatca_service.tlv_to_svg.
     """
-    import base64
+    from modules.tax_compliance.services.zatca_service import build_phase1_tlv
 
-    def _tlv(tag: int, value: str) -> bytes:
-        val_bytes = (value or "").encode("utf-8")
-        return bytes([tag, len(val_bytes)]) + val_bytes
-
-    payload = (
-        _tlv(1, seller_name or "DNA ERP")
-        + _tlv(2, tax_number or "000000000000000")
-        + _tlv(3, timestamp_iso)
-        + _tlv(4, f"{float(total or 0):.2f}")
-        + _tlv(5, f"{float(vat_amount or 0):.2f}")
-    )
-    return base64.b64encode(payload).decode("ascii")
+    return build_phase1_tlv(seller_name, tax_number, timestamp_iso, total, vat_amount)
 
 
 def is_date_locked(tenant_id: int, target_date) -> bool:
@@ -79,3 +68,73 @@ def is_date_locked(tenant_id: int, target_date) -> bool:
         FiscalPeriodLock.end_date >= d,
     ).first()
     return lock is not None
+
+
+class ComplianceAuditLog(db.Model):
+    """سجل تدقيق لكل تغيير يطال الإعدادات الضريبية أو قفل الفترات — متطلب أساسي للمدققين."""
+    __tablename__ = "compliance_audit_logs"
+
+    id = db.Column(db.Integer, primary_key=True)
+    tenant_id = db.Column(db.Integer, nullable=False, index=True)
+
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True)
+    action = db.Column(db.String(60), nullable=False)      # tax_settings.update | fiscal_lock.create | fiscal_lock.toggle
+    entity = db.Column(db.String(60), nullable=False)
+    entity_id = db.Column(db.Integer, nullable=True)
+
+    before_json = db.Column(db.JSON, nullable=True)
+    after_json = db.Column(db.JSON, nullable=True)
+    ip_address = db.Column(db.String(45), nullable=True)
+
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+
+
+_SETTING_FIELDS = ("country_code", "vat_enabled", "vat_rate", "tax_number", "seller_name", "zatca_qr_enabled")
+
+
+def _setting_snapshot(setting) -> dict:
+    return {f: getattr(setting, f, None) for f in _SETTING_FIELDS}
+
+
+def _lock_snapshot(lock) -> dict:
+    return {
+        "name": lock.name,
+        "start_date": lock.start_date.isoformat() if lock.start_date else None,
+        "end_date": lock.end_date.isoformat() if lock.end_date else None,
+        "is_locked": bool(lock.is_locked),
+    }
+
+
+def log_compliance_event(action: str, entity: str, entity_id, before: dict, after: dict) -> None:
+    """يسجّل حدث تدقيق — لا يرفع أبداً حتى لو فشل التسجيل (لا يوقف العملية الرئيسية)."""
+    try:
+        from flask import current_app, g, has_request_context, request
+        from flask_login import current_user
+
+        if has_request_context():
+            tenant_id = getattr(g, "current_tenant_id", None) or getattr(current_user, "tenant_id", None)
+            user_id = getattr(current_user, "id", None)
+            ip = (request.remote_addr or "")[:45] or None
+        else:
+            tenant_id, user_id, ip = None, None, None
+
+        if not tenant_id:
+            return
+
+        db.session.add(ComplianceAuditLog(
+            tenant_id=tenant_id,
+            user_id=user_id,
+            action=action[:60],
+            entity=entity[:60],
+            entity_id=entity_id,
+            before_json=before,
+            after_json=after,
+            ip_address=ip,
+        ))
+    except Exception as e:  # التدقيق لا يجب أن يكسر العملية
+        try:
+            from flask import current_app
+            current_app.logger.warning(f"فشل تسجيل حدث تدقيق امتثال: {e}")
+        except Exception:
+            pass
+

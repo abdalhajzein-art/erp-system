@@ -71,7 +71,19 @@
         <div class="row"><span>المدفوع</span><span>{{ "{:,.2f}".format(sale.paid) }}</span></div>
         <div class="row"><span>الباقي</span><span>{{ "{:,.2f}".format(sale.change_due) }}</span></div>
         <hr>
-        {% if zatca_tlv %}<div class="center" style="font-size:9px;word-break:break-all;background:#f9fafb;padding:6px;border:1px solid #e5e7eb;margin-bottom:6px;direction:ltr;"><strong>ZATCA TLV:</strong> {{ zatca_tlv }}</div>{% endif %}
+        {% if zatca_qr_svg %}
+        <div class="center" style="margin-bottom:6px;">
+            {{ zatca_qr_svg | safe }}
+        </div>
+        {% endif %}
+        {% if sale.invoice_uuid %}
+        <div class="center" style="font-size:9px;color:#374151;direction:ltr;margin-top:6px;">
+            UUID: {{ sale.invoice_uuid }}
+        </div>
+        <div class="center" style="font-size:8px;color:#6b7280;direction:ltr;word-break:break-all;margin:3px 0 10px;">
+            {% if chain_ok %}✓ ختم رقمي سليم{% else %}⚠ التحقق من الختم{% endif %} • {{ sale.doc_hash[:16] if sale.doc_hash else '—' }}
+        </div>
+        {% endif %}
         <div class="center" style="font-size:11px;">شكراً لتعاملكم معنا • DNA ERP</div>
     </div>
     <div class="actions">

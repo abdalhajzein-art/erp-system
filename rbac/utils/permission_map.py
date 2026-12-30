@@ -191,6 +191,12 @@ ARABIC_MAP = {
     "settings.edit": "تعديل الإعدادات",
 
     # ============================================================
+    # TAX COMPLIANCE (الامتثال الضريبي وقفل الفترات)
+    # ============================================================
+    "compliance.view": "عرض الإقرار الضريبي وسجل التدقيق",
+    "compliance.manage": "إدارة إعدادات الضريبة وقفل الفترات المحاسبية",
+
+    # ============================================================
     # SUPPLIERS
     # ============================================================
     "suppliers.view": "عرض الموردين",
@@ -356,3 +362,40 @@ def sync_permissions_to_db():
 
     print(f"✔ Created: {created} permissions")
     print(f"✔ Updated: {updated} permissions (Arabic names + metadata synced)")
+
+# ============================================================
+#   backfill_inherited_permissions
+#   صلاحيات جديدة تُسند للأدوار القائمة التي تملك صلاحية الأساس —
+#   حتى لا تُقفل صفحة جديدة عن مالكي الشركات الحاليين. Idempotent.
+# ============================================================
+
+INHERITED_PERMISSIONS = {
+    "compliance.manage": "accounting.post",   # من يرحّل قيداً يقفل فترة ويضبط الضريبة
+    "compliance.view": "accounting.view",     # من يعرض المحاسبة يعرض الإقرار
+}
+
+
+def backfill_inherited_permissions():
+    """يعيد عدد الإسنادات الجديدة (0 إذا كان كل شيء مسنداً)."""
+    from rbac.models.permissions import Permission
+    from rbac.models.rolepermissions import RolePermission
+
+    granted = 0
+    for new_code, base_code in INHERITED_PERMISSIONS.items():
+        new_perm = Permission.query.filter_by(code=new_code).first()
+        base_perm = Permission.query.filter_by(code=base_code).first()
+        if not new_perm or not base_perm:
+            continue
+        holder_role_ids = [
+            rp.role_id for rp in RolePermission.query.filter_by(permission_id=base_perm.id).all()
+        ]
+        already = {
+            rp.role_id for rp in RolePermission.query.filter_by(permission_id=new_perm.id).all()
+        }
+        for rid in holder_role_ids:
+            if rid in already:
+                continue
+            db.session.add(RolePermission(role_id=rid, permission_id=new_perm.id))
+            granted += 1
+    db.session.commit()
+    return granted

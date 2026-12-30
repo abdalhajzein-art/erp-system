@@ -22,3 +22,12 @@ class PosSale(db.Model):
 
     items_json = db.Column(db.JSON, nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+
+    # ============================================================
+    #   سلسلة السلامة المالية (Fiscal Integrity Chain)
+    #   بصمة SHA-256 مربوطة بالفاتورة السابقة — تكشف تعديل المبالغ أو حذف فاتورة.
+    #   الأعمدة nullable لتبقى الفواتير القديمة صالحة (تُبلَّغ كـ "غير مختومة").
+    # ============================================================
+    invoice_uuid = db.Column(db.String(36), nullable=True, index=True)
+    prev_hash = db.Column(db.String(64), nullable=True)
+    doc_hash = db.Column(db.String(64), nullable=True, index=True)

@@ -72,6 +72,12 @@ class Config:
     # CSRF Protection (built-in, zero external dependency)
     CSRF_ENABLED = os.getenv("CSRF_ENABLED", "1").strip().lower() not in ("0", "false", "no")
 
+    # TESTING: FLASK_ENV=testing (tests/conftest.py) must map to Flask's TESTING
+    # flag — the built-in CSRF guard (app.py) exempts TESTING runs. Without this
+    # wiring the suite's bare POSTs answer 403 and 14 regression tests go red.
+    # Production and development keep CSRF fully active.
+    TESTING = os.getenv("FLASK_ENV", "").strip().lower() == "testing"
+
     # ============================================================
     #   Database Logic
     #   الأولوية: متغير البيئة الصريح ← ثم SQLite محلي بمسار مطلق

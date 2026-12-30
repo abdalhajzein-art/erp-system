@@ -4,25 +4,119 @@
 {% block content %}
 <div class="page-title space-md">الضرائب، الفوترة الإلكترونية، وقفل الفترات</div>
 
-<div class="kpi-grid space-md">
-    <div class="kpi-card">
-        <span class="kpi-label">إجمالي المبيعات (شامل الضريبة)</span>
-        <strong class="kpi-value money">{{ "{:,.2f}".format(vat_report.gross_sales) }}</strong>
-    </div>
-    <div class="kpi-card">
-        <span class="kpi-label">الوعاء الضريبي</span>
-        <strong class="kpi-value money" style="color:#60a5fa;">{{ "{:,.2f}".format(vat_report.taxable_base) }}</strong>
-    </div>
-    <div class="kpi-card">
-        <span class="kpi-label">ضريبة المخرجات المستحقة ({{ vat_report.rate }}%)</span>
-        <strong class="kpi-value money" style="color:#fbbf24;">{{ "{:,.2f}".format(vat_report.output_vat) }}</strong>
-    </div>
-    <div class="kpi-card">
-        <span class="kpi-label">عدد فواتير POS</span>
-        <strong class="kpi-value">{{ vat_report.sales_count }}</strong>
+{% if today_locked %}
+<div class="card space-md" style="padding:12px 16px;border-right:4px solid #f59e0b;background:rgba(245,158,11,.08);">
+    ⚠️ <strong>الفترة المحاسبية الحالية مقفلة.</strong> لا يمكن إصدار فواتير نقطة بيع جديدة ولا ترحيل قيود بتاريخ اليوم حتى تُفتح الفترة.
+</div>
+{% endif %}
+
+{# ============================================================ #}
+{#   الإقرار الضريبي للفترة                                        #}
+{# ============================================================ #}
+<div class="card space-md" style="padding:14px;">
+    <form method="get" action="{{ url_for('tax_compliance.index') }}" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+        <strong style="font-size:15px;">فترة الإقرار:</strong>
+        <input type="date" name="from" class="uie-input" value="{{ date_from.isoformat() }}" style="min-height:40px;">
+        <span>إلى</span>
+        <input type="date" name="to" class="uie-input" value="{{ date_to.isoformat() }}" style="min-height:40px;">
+        <button type="submit" class="uie-btn light" style="min-height:40px;">تطبيق</button>
+    </form>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <a class="uie-btn {{ 'primary' if period == 'month' else 'light' }}" style="min-height:40px;" href="{{ url_for('tax_compliance.index', period='month') }}">هذا الشهر</a>
+        <a class="uie-btn {{ 'primary' if period == 'quarter' else 'light' }}" style="min-height:40px;" href="{{ url_for('tax_compliance.index', period='quarter') }}">هذا الربع</a>
+        <a class="uie-btn {{ 'primary' if period == 'year' else 'light' }}" style="min-height:40px;" href="{{ url_for('tax_compliance.index', period='year') }}">هذه السنة</a>
+        <span style="flex:1;"></span>
+        <a class="uie-btn light" style="min-height:40px;white-space:nowrap;" href="{{ url_for('tax_compliance.export_vat_csv', from=date_from.isoformat(), to=date_to.isoformat()) }}">⬇ تصدير CSV</a>
     </div>
 </div>
 
+<div class="kpi-grid space-md">
+    <div class="kpi-card">
+        <span class="kpi-label">ضريبة المخرجات (المبيعات)</span>
+        <strong class="kpi-value money" style="color:#fbbf24;">{{ "{:,.2f}".format(vat_return.output_vat) }}</strong>
+        <span class="kpi-sub">{{ vat_return.output_lines|length }} مستندًا • إجمالي {{ "{:,.2f}".format(vat_return.sales_gross) }}</span>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">ضريبة المدخلات (المشتريات)</span>
+        <strong class="kpi-value money" style="color:#60a5fa;">{{ "{:,.2f}".format(vat_return.input_vat) }}</strong>
+        <span class="kpi-sub">{{ vat_return.input_lines|length }} مستندًا • إجمالي {{ "{:,.2f}".format(vat_return.purchases_gross) }}</span>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">الصافي المستحق للهيئة ({{ vat_return.vat_rate }}%)</span>
+        <strong class="kpi-value money" style="color:{{ '#ef4444' if vat_return.net_vat > 0 else '#22c55e' }};">{{ "{:,.2f}".format(vat_return.net_vat) }}</strong>
+        <span class="kpi-sub">{{ 'مستحق للسداد' if vat_return.net_vat > 0 else ('رصيد لصالح الشركة' if vat_return.net_vat < 0 else 'لا شيء مستحق') }}</span>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">سلسلة السلامة المالية</span>
+        {% if chain and chain.ok %}
+            <strong class="kpi-value" style="color:#22c55e;">سليمة ✅</strong>
+            <span class="kpi-sub">{{ chain.checked }} فاتورة مختومة{% if chain.unsealed %} • {{ chain.unsealed }} قديمة غير مختومة{% endif %}</span>
+        {% elif chain %}
+            <strong class="kpi-value" style="color:#ef4444;">مكسورة ⚠️</strong>
+            <span class="kpi-sub">{{ chain.broken|length }} موضعًا — انظر التفاصيل بالأسفل</span>
+        {% else %}
+            <strong class="kpi-value">—</strong>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card space-md" style="padding:14px;">
+    <h3 style="margin:0 0 12px;font-size:16px;">تفاصيل الإقرار ({{ date_from }} ← {{ date_to }})</h3>
+    {% if rows %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>النوع</th><th>المصدر</th><th>المرجع</th><th>التاريخ</th>
+                    <th>الإجمالي الشامل</th><th>الوعاء الضريبي</th><th>الضريبة</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for line, kind, label in rows %}
+                <tr>
+                    <td><span class="status-pill status-{{ 'posted' if kind == 'in' else 'draft' }}">{{ 'مدخلات' if kind == 'in' else 'مخرجات' }}</span></td>
+                    <td>{{ label }}</td>
+                    <td>{{ line.ref }}</td>
+                    <td>{{ line.date.strftime('%Y-%m-%d') }}</td>
+                    <td class="money">{{ "{:,.2f}".format(line.gross) }}</td>
+                    <td class="money">{{ "{:,.2f}".format(line.taxable_base) }}</td>
+                    <td class="money"><strong>{{ "{:,.2f}".format(line.vat) }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color:#9ca3af;margin:0;">لا توجد مستندات ضمن هذه الفترة.</p>
+    {% endif %}
+    <p style="color:#9ca3af;font-size:12px;margin:12px 0 0;">
+        الأسعار شاملة الضريبة (اصطلاح التجزئة). المرتجعات والإعفاءات غير مشمولة بعد.
+    </p>
+</div>
+
+{% if chain and not chain.ok %}
+<div class="card space-md" style="padding:14px;border-right:4px solid #ef4444;">
+    <h3 style="margin:0 0 10px;font-size:16px;color:#ef4444;">⚠️ مواضع كسر سلسلة السلامة المالية</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>#</th><th>رقم الإيصال</th><th>السبب</th><th>التفصيل</th></tr></thead>
+            <tbody>
+                {% for b in chain.broken %}
+                <tr>
+                    <td>{{ b.id }}</td><td>{{ b.receipt_no }}</td>
+                    <td><span class="status-pill status-cancelled">{{ 'انقطاع سلسلة' if b.reason == 'chain_break' else 'عبث بالمحتوى' }}</span></td>
+                    <td>{{ b.detail }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{# ============================================================ #}
+{#   الإعدادات الضريبية                                          #}
+{# ============================================================ #}
 <div class="card space-md" style="padding:18px;">
     <h3 style="margin:0 0 12px;font-size:16px;">إعدادات ضريبة القيمة المضافة ورمز ZATCA QR</h3>
     <form method="POST" action="{{ url_for('tax_compliance.save_settings') }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
@@ -62,7 +156,7 @@
 
         <label style="display:flex;align-items:center;gap:8px;padding-top:18px;">
             <input type="checkbox" name="zatca_qr_enabled" {{ 'checked' if (not setting or setting.zatca_qr_enabled) }}>
-            <span>إظهار حمولة ZATCA Phase-1 QR (TLV Base64)</span>
+            <span>إظهار رمز ZATCA QR القابل للمسح على الإيصال (Phase 1)</span>
         </label>
 
         <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;">
@@ -71,6 +165,9 @@
     </form>
 </div>
 
+{# ============================================================ #}
+{#   قفل الفترات                                                 #}
+{# ============================================================ #}
 <div class="card space-md" style="padding:18px;">
     <h3 style="margin:0 0 12px;font-size:16px;">قفل الفترات المحاسبية / السنة المالية</h3>
     <form method="POST" action="{{ url_for('tax_compliance.create_lock') }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px;">
@@ -113,6 +210,36 @@
     </div>
     {% else %}
     <p style="color:#9ca3af;margin:0;">لا توجد فترات محاسبية مقفلة بعد.</p>
+    {% endif %}
+</div>
+
+{# ============================================================ #}
+{#   سجل التدقيق                                                 #}
+{# ============================================================ #}
+<div class="card space-md" style="padding:18px;">
+    <h3 style="margin:0 0 12px;font-size:16px;">سجل تدقيق الامتثال</h3>
+    {% if audit_logs %}
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>التاريخ</th><th>المستخدم</th><th>الإجراء</th><th>الكيان</th><th>التغيير</th><th>IP</th></tr></thead>
+            <tbody>
+                {% for log in audit_logs %}
+                <tr>
+                    <td>{{ log.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>#{{ log.user_id }}</td>
+                    <td><code style="font-size:12px;">{{ log.action }}</code></td>
+                    <td>{{ log.entity }}{% if log.entity_id %} #{{ log.entity_id }}{% endif %}</td>
+                    <td style="font-size:12px;color:#9ca3af;">
+                        {% if log.before_json %}<span style="opacity:.6;">{{ log.before_json }}</span> ← {% endif %}<span>{{ log.after_json }}</span>
+                    </td>
+                    <td style="direction:ltr;text-align:left;font-size:12px;">{{ log.ip_address or '—' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color:#9ca3af;margin:0;">لا توجد أحداث تدقيق بعد — كل تغيير ضريبي سيُسجَّل هنا.</p>
     {% endif %}
 </div>
 

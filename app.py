@@ -150,7 +150,7 @@ def create_app():
     from modules.tenants.models.tenant_model import Tenant
     from modules.pos.models.pos_model import PosSale
     from modules.billing.models.billing_model import SubscriptionInvoice
-    from modules.tax_compliance.models.compliance_model import TaxSetting, FiscalPeriodLock
+    from modules.tax_compliance.models.compliance_model import TaxSetting, FiscalPeriodLock, ComplianceAuditLog
     mail.init_app(app)
 
     # ============================================================
@@ -749,28 +749,53 @@ with app.app_context():
     # 🔧 ترقية تلقائية آمنة (idempotent) لأعمدة SaaS في جدول tenants
     # تمنع خطأ 500 عند النشر التلقائي قبل تشغيل migrate_saas_fields.py يدوياً
     # ============================================================
-    try:
+    def _ensure_columns(table: str, cols: list) -> None:
+        """يضيف الأعمدة الناقصة لجدول قائم دون فقدان بيانات (SQLite وPostgreSQL)."""
         from sqlalchemy import inspect, text
+
         eng = db.get_engine()
         insp = inspect(eng)
-        if "tenants" in insp.get_table_names():
-            existing_cols = {c["name"] for c in insp.get_columns("tenants")}
-            json_type = "JSONB" if eng.dialect.name == "postgresql" else "TEXT"
-            saas_cols = [
-                ("plan", "VARCHAR(40) DEFAULT 'starter'"),
-                ("status", "VARCHAR(30) DEFAULT 'active'"),
-                ("complexity_tier", "VARCHAR(30) DEFAULT 'smb'"),
-                ("max_users", "INTEGER DEFAULT 10"),
-                ("active_modules", json_type),
-                ("terminology", json_type),
-            ]
-            with eng.begin() as conn:
-                for col_name, col_ddl in saas_cols:
-                    if col_name not in existing_cols:
-                        conn.execute(text(f"ALTER TABLE tenants ADD COLUMN {col_name} {col_ddl}"))
-                        print(f"✅ تمت إضافة العمود تلقائياً: tenants.{col_name}")
+        if table not in insp.get_table_names():
+            return
+        existing = {c["name"] for c in insp.get_columns(table)}
+        with eng.begin() as conn:
+            for col_name, col_ddl in cols:
+                if col_name not in existing:
+                    conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {col_name} {col_ddl}"))
+                    print(f"✅ تمت إضافة العمود تلقائياً: {table}.{col_name}")
+
+    try:
+        json_type = "JSONB" if db.get_engine().dialect.name == "postgresql" else "TEXT"
+        _ensure_columns("tenants", [
+            ("plan", "VARCHAR(40) DEFAULT 'starter'"),
+            ("status", "VARCHAR(30) DEFAULT 'active'"),
+            ("complexity_tier", "VARCHAR(30) DEFAULT 'smb'"),
+            ("max_users", "INTEGER DEFAULT 10"),
+            ("active_modules", json_type),
+            ("terminology", json_type),
+        ])
+        # أعمدة سلسلة السلامة المالية على فواتير نقطة البيع
+        _ensure_columns("pos_sales", [
+            ("invoice_uuid", "VARCHAR(36)"),
+            ("prev_hash", "VARCHAR(64)"),
+            ("doc_hash", "VARCHAR(64)"),
+        ])
     except Exception as e:
-        print(f"⚠ تخطي الترقية التلقائية لأعمدة SaaS: {e}")
+        print(f"⚠ تخطي الترقية التلقائية للأعمدة: {e}")
+
+    # ============================================================
+    # 🔧 إسناد صلاحيات الامتثال للأدوار القائمة (idempotent)
+    # صلاحيات compliance.* جديدة — من يملك ترحيل القيود يدير الامتثال، ومن يعرض
+    # المحاسبة يعرض التقارير الضريبية، حتى لا تُقفل الصفحة عن مالكي الشركات الحاليين.
+    # ============================================================
+    try:
+        from rbac.utils.permission_map import backfill_inherited_permissions
+        granted = backfill_inherited_permissions()
+        if granted:
+            print(f"🔧 صلاحيات الامتثال: أُسندت لـ {granted} دوراً قائماً")
+    except Exception as e:
+        db.session.rollback()
+        print(f"⚠ تخطي إسناد صلاحيات الامتثال: {e}")
 
 if __name__ == "__main__":
     # تم تغيير debug إلى False للإنتاج

@@ -310,6 +310,12 @@ def create_journal_entry(data, lines, auto_post=True, source="manual"):
         if date_str else datetime.utcnow()
     )
 
+    # الفترة المحاسبية المقفلة ترفض الترحيل (المسودات تُسمح — الترحيل هو نقطة القفل)
+    if auto_post:
+        from modules.tax_compliance.models.compliance_model import is_date_locked
+        if is_date_locked(int(tenant_id), entry_date):
+            raise ValueError("التاريخ يقع داخل فترة محاسبية مقفلة — لا يمكن الترحيل.")
+
     entry = JournalEntry(
         tenant_id=int(tenant_id),
         entry_no=next_entry_no(tenant_id),
@@ -341,6 +347,11 @@ def post_journal_entry(entry_id):
     if not entry.is_balanced:
         raise ValueError("القيد غير متوازن — لا يمكن ترحيله")
 
+    # الفترة المحاسبية المقفلة ترفض الترحيل
+    from modules.tax_compliance.models.compliance_model import is_date_locked
+    if is_date_locked(entry.tenant_id, entry.entry_date):
+        raise ValueError("التاريخ يقع داخل فترة محاسبية مقفلة — لا يمكن الترحيل.")
+
     entry.status = "posted"
     db.session.commit()
     return True
@@ -353,6 +364,11 @@ def cancel_journal_entry(entry_id):
         raise ValueError("القيد غير موجود")
     if entry.status == "cancelled":
         return True
+
+    # إلغاء قيد مرحّل داخل فترة مقفلة يخترق سلامة الفترة المغلقة
+    from modules.tax_compliance.models.compliance_model import is_date_locked
+    if entry.status == "posted" and is_date_locked(entry.tenant_id, entry.entry_date):
+        raise ValueError("القيد مرحّل داخل فترة محاسبية مقفلة — لا يمكن إلغاؤه.")
 
     entry.status = "cancelled"
     db.session.commit()

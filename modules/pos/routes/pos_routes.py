@@ -113,6 +113,11 @@ def checkout():
     if not tenant_id:
         return jsonify({"ok": False, "error": "لا توجد شركة محددة."}), 400
 
+    # 0) الفترة المحاسبية المقفلة تمنع إصدار فواتير جديدة
+    from modules.tax_compliance.models.compliance_model import is_date_locked
+    if is_date_locked(tenant_id, datetime.utcnow()):
+        return jsonify({"ok": False, "error": "الفترة المحاسبية الحالية مقفلة — لا يمكن إصدار فواتير."}), 409
+
     data = request.get_json(silent=True) or {}
     raw_lines = data.get("items") or []
     if not raw_lines:
@@ -178,6 +183,10 @@ def checkout():
     db.session.add(sale)
     db.session.flush()
 
+    # 0.5) ختم الفاتورة في سلسلة السلامة المالية (بصمة مربوطة بالفاتورة السابقة)
+    from modules.tax_compliance.services.fiscal_chain import seal_sale, last_sealed_hash
+    seal_sale(sale, last_sealed_hash(tenant_id))
+
     # 1) خصم المخزون وتوثيق حركة OUT في دفتر المخزون المركزي
     stock_deducted = False
     if warehouse_id:
@@ -240,6 +249,8 @@ def receipt(sale_id):
     sale = PosSale.query.filter_by(id=sale_id, tenant_id=tenant_id).first_or_404()
     tenant = db.session.get(Tenant, int(tenant_id)) if tenant_id else None
     from modules.tax_compliance.models.compliance_model import TaxSetting, build_zatca_tlv_qr
+    from modules.tax_compliance.services.zatca_service import tlv_to_svg
+    from modules.tax_compliance.services.fiscal_chain import verify_sale
     tax_setting = TaxSetting.query.filter_by(tenant_id=tenant_id).first() if tenant_id else None
     vat_rate = float(tax_setting.vat_rate or 0) if (tax_setting and tax_setting.vat_enabled) else 0.0
     vat_amount = round(float(sale.total or 0) - (float(sale.total or 0) / (1 + vat_rate / 100.0)), 2) if vat_rate > 0 else 0.0
@@ -259,4 +270,6 @@ def receipt(sale_id):
         vat_rate=vat_rate,
         vat_amount=vat_amount,
         zatca_tlv=zatca_tlv,
+        zatca_qr_svg=tlv_to_svg(zatca_tlv) if zatca_tlv else None,
+        chain_ok=verify_sale(sale),
     )
