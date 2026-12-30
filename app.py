@@ -240,7 +240,11 @@ def create_app():
 
     login_manager = LoginManager()
     login_manager.login_view = "auth.login"
-    login_manager.session_protection = "strong"
+    # "strong" تربط الجلسة بعنوان IP الطالب (remote_addr) — وخلف وكلاء PythonAnywhere
+    # يتغيّر هذا العنوان بين الاتصالات فيُسجَّل خروج المستخدم بمجرد فتح تبويب جديد.
+    # "basic" تكتفي بوضع علامة "غير حديثة" دون خروج؛ والحماية الفعلية من سرقة الجلسة
+    # هي بصمتنا (المتصفح + رمز الجهاز) في Session.validate_security.
+    login_manager.session_protection = "basic"
     login_manager.init_app(app)
 
     from rbac.models.users import User

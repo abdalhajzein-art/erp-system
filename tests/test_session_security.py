@@ -57,6 +57,29 @@ class TestSessionFingerprint:
         assert session_row.validate_security("10.0.0.1", "Mozilla/5.0 (test)", "dev-1") is True
         assert session_row.session_fingerprint == hashlib.sha256(b"Mozilla/5.0 (test)|dev-1").hexdigest()
 
+    def test_login_survives_client_ip_change(self, db):
+        """المستخدم ينتقل بين الشبكات/الوكلاء: تغيّر remote_addr لا يُسجّل خروجه.
+        يُنشئ تطبيقاً جديداً لأن نسخة الاختبار المشتركة تستخدم LoginManager من extensions
+        (حماية معطّلة)، بينما الإنتاج ينشئ نسخته من app.py — ومع "strong" كان الطلب
+        الثاني يُعيد التوجيه إلى تسجيل الدخول."""
+        from app import create_app
+        from extensions import db as _db
+        fresh = create_app()
+        fresh.testing = True
+        with fresh.app_context():
+            _db.drop_all()
+            _db.create_all()
+            tenant = make_tenant(_db, name="شركة الشبكات")
+            make_user(_db, tenant.id, "roamer", "Viewer", ["permissions.view"])
+        c = fresh.test_client()
+        with fresh.test_request_context():
+            from flask import url_for
+            r = c.post(url_for("auth.login"), data={"identifier": "roamer", "password": "Test#12345"}, follow_redirects=False)
+        assert r.status_code in (302, 303)
+        first = c.get("/permissions/", environ_base={"REMOTE_ADDR": "10.0.0.1"})
+        second = c.get("/permissions/", environ_base={"REMOTE_ADDR": "203.0.113.77"})
+        assert first.status_code == 200 and second.status_code == 200
+
     def test_client_ip_prefers_forwarded_header(self, app):
         with app.test_request_context("/", headers={"X-Forwarded-For": "198.51.100.7, 10.0.0.2"}):
             from flask import request
