@@ -30,17 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    /* ============================================================
-       SUBMENU TOGGLE
-    ============================================================= */
-    document.querySelectorAll(".menu-parent").forEach(parent => {
-        parent.addEventListener("click", () => {
-            const next = parent.nextElementSibling;
-
-            if (next && next.classList.contains("submenu")) {
-                next.classList.toggle("open");
-            }
-        });
-    });
+    // Submenu toggle is handled exclusively by static/uie/shell.js (prevents double-toggle bug).
 
 });

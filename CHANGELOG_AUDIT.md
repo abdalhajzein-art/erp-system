@@ -63,7 +63,7 @@
 > flask db migrate -m "add saas and adaptability fields to tenants"
 > flask db upgrade
 > ```
-> وتأكد من ضبط متغير البيئة `SECRET_KEY` بقيمة عشوائية قوية في PythonAnywhere / Render قبل تفعيل `FLASK_ENV=production`.
+> وتأكد من ضبط متغير البيئة `SECRET_KEY` بقيمة عشوائية قوية في PythonAnywhere قبل تفعيل `FLASK_ENV=production`.
 
 ---
 

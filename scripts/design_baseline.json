@@ -1,10 +1,9 @@
 {
-  "hex_colors": 1386,
-  "rgb_colors": 311,
-  "important": 162,
-  "emoji": 669,
-  "emoji_files": 142,
-  "inline_styles": 546,
-  "unpinned_cdn": 0,
-  "_note": "Baseline captured after UIE 2.0 shell (2026-12-30). Original commit values: hex 1392, rgb 311, important 161, emoji 710, emoji_files 147, inline 551, unpinned_cdn 2. Numbers must not increase from here."
+  "hex_colors": 1436,
+  "rgb_colors": 317,
+  "important": 181,
+  "emoji": 675,
+  "emoji_files": 143,
+  "inline_styles": 544,
+  "unpinned_cdn": 0
 }

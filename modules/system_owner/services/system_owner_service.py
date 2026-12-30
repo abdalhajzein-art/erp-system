@@ -454,9 +454,12 @@ def company_builder_step(payload):
         # 🌟 الخيارات هنا تظهر موديولاتك الحقيقية والمدعومة بنظامك الفعلي
         options = [
             {"label": "إدارة المخازن والمخزون", "value": "inventory", "icon": "📦"},
+            {"label": "نقطة البيع السريعة (POS)", "value": "pos", "icon": "🖥️"},
             {"label": "إدارة المبيعات والطلبات", "value": "sales_orders", "icon": "🧾"},
             {"label": "إدارة العملاء وطلباتهم", "value": "customers", "icon": "👥"},
             {"label": "إدارة الموردين والمشتريات", "value": "suppliers", "icon": "🧑‍💼"},
+            {"label": "الشحن والتسليم", "value": "shipments", "icon": "🚚"},
+            {"label": "الموارد البشرية والرواتب", "value": "hr", "icon": "🧑‍💻"},
         ]
 
         return jsonify({
@@ -509,6 +512,91 @@ def company_builder_step(payload):
 # ------------------------------------------------------------
 # 2) API — إنهاء وإنشاء الشركة فعليًا بالبيانات الحقيقية
 # ------------------------------------------------------------
+
+def _derive_dna_profile(state):
+    """
+    يحوّل اختيارات معالج الـ DNA (القطاع + نموذج العمل + القدرات)
+    إلى قائمة active_modules فعلية وقاموس تسميات terminology خاص بالقطاع.
+    """
+    sector = (state.get("sector") or "").strip().lower()
+    business_model = (state.get("business_model") or "").strip().lower()
+    caps = set(state.get("capabilities") or [])
+
+    # الأساس المالي المشترك لكل شركة
+    modules = {"expenses", "accounting"}
+    terminology = {}
+
+    # قوالب القطاعات (تطابق أكواد sector_index.json)
+    if sector == "restaurant":
+        modules.update({"pos", "items", "inventory", "customers", "suppliers"})
+        terminology = {
+            "nav.items": "الأطباق والوجبات",
+            "nav.pos": "كاشير الطلبات",
+            "nav.customers": "الزبائن",
+            "nav.inventory_hub": "مخزون المطبخ",
+        }
+    elif sector in {"retail", "pharmacy", "beauty", "hospitality"}:
+        modules.update({"pos", "items", "inventory", "customers", "suppliers"})
+        if sector == "pharmacy":
+            terminology = {
+                "nav.items": "الأدوية والمستحضرات",
+                "nav.pos": "كاشير الصيدلية",
+                "nav.customers": "المرضى والعملاء",
+            }
+        elif sector == "hospitality":
+            terminology = {
+                "nav.customers": "النزلاء",
+                "nav.items": "الخدمات والغرف",
+            }
+    elif sector in {"healthcare", "medical"}:
+        modules.update({"customers", "pos", "items", "inventory", "hr"})
+        terminology = {
+            "nav.customers": "المرضى",
+            "nav.items": "الخدمات والمواد الطبية",
+            "nav.pos": "الاستقبال والفوترة",
+        }
+    elif sector in {"services", "professional", "tech", "media", "education", "finance", "insurance", "nonprofit"}:
+        modules.update({"customers", "sales_orders", "hr"})
+        if sector == "education":
+            terminology = {"nav.customers": "الطلاب وأولياء الأمور"}
+    elif sector in {"trade", "wholesale", "electronics", "automotive", "manufacturing", "agriculture", "cold_storage", "water_filters", "construction", "logistics"}:
+        modules.update({"customers", "suppliers", "items", "inventory", "sales_orders", "purchase_orders", "shipments"})
+        if sector in {"trade", "electronics", "automotive"}:
+            modules.add("pos")
+    else:
+        modules.update({"customers", "items", "sales_orders"})
+
+    # احترام نموذج العمل
+    if business_model == "products":
+        modules.update({"items", "inventory"})
+    elif business_model == "services":
+        modules.add("customers")
+        if "inventory" not in caps:
+            modules.discard("inventory")
+        if "pos" not in caps and sector not in {"restaurant", "pharmacy", "beauty", "healthcare", "medical", "hospitality"}:
+            modules.discard("pos")
+    elif business_model == "projects":
+        modules.update({"customers", "suppliers", "purchase_orders", "hr"})
+
+    # دمج القدرات التي اختارها المستخدم صراحةً
+    if "inventory" in caps:
+        modules.update({"items", "inventory"})
+    if "sales_orders" in caps:
+        modules.update({"customers", "sales_orders"})
+    if "customers" in caps:
+        modules.add("customers")
+    if "suppliers" in caps:
+        modules.update({"suppliers", "purchase_orders"})
+    if "pos" in caps:
+        modules.add("pos")
+    if "shipments" in caps:
+        modules.add("shipments")
+    if "hr" in caps:
+        modules.add("hr")
+
+    return sorted(modules), terminology
+
+
 def company_builder_finalize(state):
     """
     تأسيس شركة جديدة + حساب مالكها.
@@ -536,6 +624,9 @@ def company_builder_finalize(state):
     if existing:
         return jsonify({"success": False, "message": "هذا البريد مسجل مسبقاً — يرجى تسجيل الدخول أو استخدام بريد آخر"}), 409
 
+    active_modules, terminology = _derive_dna_profile(state)
+    caps = set(state.get("capabilities") or [])
+
     tenant = Tenant(
         legal_name=state.get("legal_name") or company_name,
         display_name=company_name,
@@ -548,14 +639,19 @@ def company_builder_finalize(state):
         business_path=state.get("sector"),
         business_model=state.get("business_model") or "غير محدد",
 
-        has_inventory="inventory" in state.get("capabilities", []),
-        has_services=state.get("business_model") == "services",
-        needs_pos="sales_orders" in state.get("capabilities", []),
-        needs_crm="customers" in state.get("capabilities", []),
-        needs_hr="suppliers" in state.get("capabilities", []),
+        has_inventory="inventory" in active_modules,
+        has_services=(state.get("business_model") == "services"),
+        needs_pos="pos" in active_modules,
+        needs_crm="customers" in active_modules,
+        needs_hr=("hr" in active_modules or "hr" in caps),
+
+        active_modules=active_modules,
+        terminology=terminology or None,
 
         settings_json={
             "dna": state,
+            "active_modules": active_modules,
+            "terminology": terminology,
             "llm_analysis": "pending"
         }
     )
