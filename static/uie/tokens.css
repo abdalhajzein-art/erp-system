@@ -138,7 +138,7 @@
        11) LAYOUT / Z-INDEX
     ------------------------------------------------------------------ */
     --topbar-h: 56px;
-    --bottomnav-h: 60px;
+    --bottomnav-h: 0px;
     --drawer-w: min(300px, 84vw);
     --content-max: 1440px;
     --safe-bottom: env(safe-area-inset-bottom, 0px);

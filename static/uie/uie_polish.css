@@ -239,3 +239,62 @@ html[dir="ltr"] body { text-align: left; }
 html[dir="ltr"] .sidebar { right: auto; left: 0; }
 html[dir="ltr"] .sidebar-menu .menu-arrow { margin-right: 0; margin-left: auto; }
 html[dir="ltr"] th, html[dir="ltr"] td { text-align: left; }
+
+/* ============================================================
+   RESCUE: Crisp High-Contrast Icons Across Unified Shell
+============================================================ */
+.nav-svg {
+    stroke: currentColor !important;
+    stroke-width: 2 !important;
+    opacity: 1 !important;
+}
+.sidebar-menu .menu-parent .icon,
+.sidebar-menu .submenu-item .icon,
+.sidebar-menu .uie-icon {
+    color: #93c5fd !important;
+    opacity: 1 !important;
+}
+.sidebar-menu .menu-parent:hover .icon,
+.sidebar-menu .menu-parent.is-active .icon,
+.sidebar-menu .submenu-item:hover .icon,
+.sidebar-menu .submenu-item.is-active .icon {
+    color: #60a5fa !important;
+}
+.sidebar-menu .so-zone .icon,
+.sidebar-menu .so-zone-label .icon {
+    color: #38bdf8 !important;
+}
+.sidebar-menu .so-zone,
+.sidebar-menu .menu-parent {
+    color: #f1f5f9 !important;
+}
+
+/* ============================================================
+   RESCUE (from video audit): Centered Unclipped Modals & Checkboxes
+============================================================ */
+.uie-modal,
+.uie-modal-box,
+.modal-box,
+.modal-content {
+    box-sizing: border-box !important;
+    max-width: calc(100vw - 24px) !important;
+    margin-inline: auto !important;
+}
+.uie-modal-backdrop,
+.modal-overlay {
+    padding: 12px !important;
+    box-sizing: border-box !important;
+}
+.uie-modal-body,
+.modal-body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+/* Ensure checkbox rows in items/compliance render inline instead of stacked giant bars */
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}

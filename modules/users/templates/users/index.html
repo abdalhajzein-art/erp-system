@@ -30,18 +30,6 @@
 
         <div style="display:flex; gap:8px;">
 
-            {% if can("userroles.view") %}
-            <a href="/userroles/" class="uie-btn" style="height:40px; text-decoration:none; display:inline-flex; align-items:center;">
-                <span class="uie-icon" data-icon="user-cog"></span> أدوار المستخدمين
-            </a>
-            {% endif %}
-
-            {% if can("roles.view") %}
-            <a href="/roles/" class="uie-btn" style="height:40px; text-decoration:none; display:inline-flex; align-items:center;">
-                <span class="uie-icon" data-icon="shield"></span> الأدوار والصلاحيات
-            </a>
-            {% endif %}
-
             {% if can("users.add") %}
             <button class="uie-btn primary" style="height:40px;" onclick="UserModal.open()">
                 <span class="uie-icon" data-icon="plus"></span> إضافة مستخدم

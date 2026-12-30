@@ -130,6 +130,7 @@ body {
    4) BOTTOM NAV — الجوال والجهاز اللوحي (< 1024px)
 ============================================================================ */
 .uie-bottomnav {
+    display: none !important;
     position: fixed;
     inset-block-end: 0;
     inset-inline: 0;
@@ -321,7 +322,19 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
 .uie-hint { font-size: var(--fs-xs); color: var(--text-muted); }
 .uie-form-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
 /* إزالة الحد الأبيض الداخلي في الحقول على iOS */
-input, select, textarea { -webkit-appearance: none; appearance: none; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]), select, textarea { -webkit-appearance: none; appearance: none; }
+input[type="checkbox"], input[type="radio"] {
+    -webkit-appearance: auto !important;
+    appearance: auto !important;
+    min-height: 0 !important;
+    width: 18px !important;
+    height: 18px !important;
+    padding: 0 !important;
+    accent-color: #3b82f6;
+    cursor: pointer;
+    flex: 0 0 auto;
+    vertical-align: middle;
+}
 select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d9199' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;

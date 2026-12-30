@@ -40,7 +40,7 @@
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
             <span>{{ t('nav.billing', 'الفوترة والاشتراكات') }}</span>
         </a>
-        {% endif %}
+        {% else %}
 
         <!-- 1) Dashboard -->
         {% if can("dashboard.view") %}
@@ -56,45 +56,6 @@
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
             <span>{{ t('nav.users', 'إدارة المستخدمين') }}</span>
         </a>
-        {% endif %}
-
-        <!-- 2.5) الأدوار والصلاحيات (RBAC) -->
-        {% if can("roles.view") or can("permissions.view") or can("userroles.view") or can("rolepermissions.view") %}
-        <div class="menu-parent has-sub" data-target="submenuRBAC">
-            <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-            <span>{{ t('nav.rbac', 'الأدوار والصلاحيات') }}</span>
-            <span class="menu-arrow">▸</span>
-        </div>
-
-        <div class="submenu" id="submenuRBAC">
-            {% if can("roles.view") %}
-            <a href="/roles/" class="submenu-item">
-                <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></span>
-                <span>{{ t('nav.roles', 'الأدوار') }}</span>
-            </a>
-            {% endif %}
-
-            {% if can("permissions.view") %}
-            <a href="/permissions/" class="submenu-item">
-                <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3"/></svg></span>
-                <span>{{ t('nav.permissions', 'الصلاحيات') }}</span>
-            </a>
-            {% endif %}
-
-            {% if can("userroles.view") %}
-            <a href="/userroles/" class="submenu-item">
-                <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg></span>
-                <span>{{ t('nav.userroles', 'أدوار المستخدمين') }}</span>
-            </a>
-            {% endif %}
-
-            {% if can("rolepermissions.view") %}
-            <a href="/rolepermissions/" class="submenu-item">
-                <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
-                <span>{{ t('nav.rolepermissions', 'صلاحيات الأدوار') }}</span>
-            </a>
-            {% endif %}
-        </div>
         {% endif %}
 
         {% if can("customers.view") and tenant_has_module("customers") %}
@@ -305,6 +266,8 @@
                 <span>الملف الشخصي</span>
             </a>
         </div>
+        {% endif %}
+
         {% endif %}
 
     </nav>
