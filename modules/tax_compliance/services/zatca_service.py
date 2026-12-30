@@ -74,9 +74,16 @@ def qr_matrix(data: str):
     return qr.get_matrix()
 
 
-def tlv_to_svg(b64: str, box_size: int = 4) -> str:
-    """يرسم سلسلة TLV كرمز QR حقيقي قابل للمسح بصيغة SVG مضمّن."""
-    matrix = qr_matrix(b64)
+def tlv_to_svg(b64: str, box_size: int = 4):
+    """يرسم سلسلة TLV كرمز QR حقيقي قابل للمسح بصيغة SVG مضمّن.
+
+    يعيد None إذا مكتبة `qrcode` غير مثبتة — حتى لا يتعطل طباعة الإيصال؛
+    القالب يعرض حينها الحمولة نصاً كحل بديل.
+    """
+    try:
+        matrix = qr_matrix(b64)
+    except ImportError:
+        return None
     n = len(matrix)
     parts = []
     for y, row in enumerate(matrix):

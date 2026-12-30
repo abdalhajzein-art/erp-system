@@ -176,6 +176,38 @@ class TestQrScannable:
         decoded, _, _ = cv2.QRCodeDetector().detectAndDecode(cv2.imdecode(arr, cv2.IMREAD_COLOR))
         assert decoded == b64
 
+    def test_missing_qrcode_lib_falls_back_to_none_not_crash(self, monkeypatch):
+        """بدون مكتبة qrcode (خادم لم يثبتها) يجب ألا ينكسر الإيصال."""
+        import builtins
+        real_import = builtins.__import__
+
+        def _blocked(name, *a, **k):
+            if name == "qrcode":
+                raise ImportError("simulated missing qrcode")
+            return real_import(name, *a, **k)
+
+        monkeypatch.setattr(builtins, "__import__", _blocked)
+        assert zatca_service.tlv_to_svg("abc") is None
+
+    def test_receipt_page_survives_missing_lib(self, app, db, client):
+        """الإيصال يعرض الحمولة نصاً كحل بديل بدل 500."""
+        from modules.tax_compliance.services import zatca_service as zs
+        tenant = make_tenant(db)
+        item = make_item(db, tenant.id, "صنف")
+        user = make_user(db, tenant.id, "cashier2")
+        db.session.add(TaxSetting(tenant_id=tenant.id, vat_rate=15.0, vat_enabled=True, zatca_qr_enabled=True))
+        db.session.commit()
+        login_client(client, user, tenant)
+        monkey = pytest.MonkeyPatch()
+        monkey.setattr(zs, "tlv_to_svg", lambda b64, box_size=4: None)
+        try:
+            r = client.post("/pos/checkout", json={"items": [{"id": item.id, "qty": 1, "price": 100.0}], "paid": 100.0})
+            assert r.status_code == 200
+            html = client.get(f"/pos/receipt/{r.get_json()['sale_id']}").get_data(as_text=True)
+            assert "ZATCA TLV:" in html and "<svg" not in html
+        finally:
+            monkey.undo()
+
 
 # ============================================================
 #   3) محرك VAT — الحساب والفترات

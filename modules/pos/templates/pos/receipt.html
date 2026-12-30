@@ -75,6 +75,8 @@
         <div class="center" style="margin-bottom:6px;">
             {{ zatca_qr_svg | safe }}
         </div>
+        {% elif zatca_tlv %}
+        <div class="center" style="font-size:9px;word-break:break-all;background:#f9fafb;padding:6px;border:1px solid #e5e7eb;margin-bottom:6px;direction:ltr;" title="مكتبة qrcode غير مثبتة — يُعرض النص بديلاً عن QR"><strong>ZATCA TLV:</strong> {{ zatca_tlv }}</div>
         {% endif %}
         {% if sale.invoice_uuid %}
         <div class="center" style="font-size:9px;color:#374151;direction:ltr;margin-top:6px;">
