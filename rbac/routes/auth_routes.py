@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for, session, jsonify, current_app
+from rbac.utils.client_ip import client_ip
 from extensions import db
 from rbac.models.users import User
 from rbac.models.sessions import Session
@@ -82,7 +83,7 @@ def login():
         new_session = Session(
             user_id=user.id,
             tenant_id=getattr(user, "tenant_id", None),
-            ip_address=request.remote_addr,
+            ip_address=client_ip(),
             user_agent=request.headers.get("User-Agent"),
             device_token=device_token,
             session_type="web",

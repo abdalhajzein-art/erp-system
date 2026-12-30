@@ -7,7 +7,7 @@
 #   - Printable 80mm thermal receipt
 # ============================================================
 
-from datetime import datetime
+from datetime import datetime, date
 from flask import Blueprint, g, jsonify, render_template, request, url_for
 from flask_login import current_user, login_required
 
@@ -115,7 +115,9 @@ def checkout():
 
     # 0) الفترة المحاسبية المقفلة تمنع إصدار فواتير جديدة
     from modules.tax_compliance.models.compliance_model import is_date_locked
-    if is_date_locked(tenant_id, datetime.utcnow()):
+    # تاريخ العمل المحلي (نفس اصطلاح إنشاء الفترات وفحصها في compliance_routes) —
+    # استخدام utcnow كان يسمح بالبيع داخل فترة مقفلة لعدة ساعات بعد منتصف الليل المحلي
+    if is_date_locked(tenant_id, date.today()):
         return jsonify({"ok": False, "error": "الفترة المحاسبية الحالية مقفلة — لا يمكن إصدار فواتير."}), 409
 
     data = request.get_json(silent=True) or {}

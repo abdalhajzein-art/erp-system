@@ -7,6 +7,13 @@ from rbac.models.rolepermissions import RolePermission
 # ============================================================
 # LIST ROLES (excluding Owner)
 # ============================================================
+def _count(rel):
+    """عدّ عناصر علاقة سواء كانت ديناميكية (query) أو قائمة محمّلة."""
+    if isinstance(rel, (list, tuple, set)):
+        return len(rel)
+    return rel.count()
+
+
 def list_roles():
     """
     إرجاع جميع الأدوار (بدون Owner)
@@ -27,7 +34,9 @@ def list_roles():
             "id": r.id,
             "name": r.name,
             "description": r.description,
-            "permissions_count": len(r.role_permissions),
+            "permissions_count": _count(r.role_permissions),
+            "users_count": _count(r.users),
+            "is_protected": r.name == Role.OWNER_ROLE_NAME,
         }
         for r in roles
     ]

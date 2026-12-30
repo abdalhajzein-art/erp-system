@@ -76,8 +76,8 @@ class Session(db.Model):
     # ------------------------------------------------------------
 
     def compute_fingerprint(self):
-        """إنشاء بصمة للجلسة."""
-        raw = f"{self.ip_address}|{self.user_agent}|{self.device_token}"
+        """إنشاء بصمة للجلسة: المتصفح + رمز الجهاز (بلا IP — انظر validate_security)."""
+        raw = f"{self.user_agent}|{self.device_token}"
         return hashlib.sha256(raw.encode()).hexdigest()
 
     def update_fingerprint(self):
@@ -116,18 +116,36 @@ class Session(db.Model):
         self.rotation_required = False
 
     def validate_security(self, current_ip, current_agent, current_device_token):
-        """تحقق أمني شامل."""
-        # مقارنة البصمة
-        new_fingerprint = hashlib.sha256(
+        """
+        تحقق أمني: بصمة الجلسة = المتصفح + رمز الجهاز.
+
+        عنوان IP **لا** يدخل في البصمة بعد الآن: يتغيّر طبيعياً (شبكة محمولة، VPN،
+        والتنقّل بين وكلاء المنصة خلف موزّع الحمل)، وإدخاله كان يسبب تسجيل خروج
+        كاذب برسالة "Session Hijacking Detected" لأي مستخدم يفتح تبويباً جديداً
+        أو يُعيد الاتصال. يتغيّر IP الآن حدثاً مسجّلاً منخفض الخطورة فقط.
+
+        الجلسات القديمة (بصمة ثلاثية العناصر) تُقبل مرة واحدة للحفاظ على الاستمرارية.
+        """
+        base_fingerprint = hashlib.sha256(
+            f"{current_agent}|{current_device_token}".encode()
+        ).hexdigest()
+        legacy_fingerprint = hashlib.sha256(
             f"{current_ip}|{current_agent}|{current_device_token}".encode()
         ).hexdigest()
 
-        if self.session_fingerprint and new_fingerprint != self.session_fingerprint:
+        if self.session_fingerprint and self.session_fingerprint not in (base_fingerprint, legacy_fingerprint):
             self.hijack_detected = True
             self.force_terminated = True
             self.force_terminated_at = datetime.utcnow()
             self.force_terminated_reason = "Session Hijacking Detected"
             self.is_active = False
+            return False
+
+        # حدّث البصمة إلى الصيغة الجديدة إن كانت قديمة
+        if self.session_fingerprint == legacy_fingerprint and self.session_fingerprint != base_fingerprint:
+            self.session_fingerprint = base_fingerprint
+
+        return True
 
     def mark_logout(self, by: str = "user"):
         if not self.logout_at:

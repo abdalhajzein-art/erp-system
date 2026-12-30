@@ -258,7 +258,7 @@ const suppliersListing = {
         gradient.addColorStop(0, "rgba(255,152,0,0.55)");
         gradient.addColorStop(1, "rgba(255,152,0,0)");
 
-        new Chart(ctx, {
+        (window.UIE && UIE.chart ? UIE.chart : (c,o)=>new Chart(c,o))(ctx, {
             type: "line",
             data: {
                 labels,
@@ -283,7 +283,7 @@ const suppliersListing = {
     /* RADIAL CHART */
     drawRadial(id, value, color) {
         const ctx = document.getElementById(id).getContext("2d");
-        new Chart(ctx, {
+        (window.UIE && UIE.chart ? UIE.chart : (c,o)=>new Chart(c,o))(ctx, {
             type: "doughnut",
             data: {
                 datasets: [{

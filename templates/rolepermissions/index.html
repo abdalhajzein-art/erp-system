@@ -44,20 +44,20 @@
 
                 <!-- عدد الصلاحيات -->
                 <td data-label="عدد الصلاحيات">
-                    {{ r.permissions|length if r.permissions else 0 }}
+                    {{ r.permissions_count }}
                 </td>
 
                 <!-- خيارات -->
                 <td data-label="خيارات">
 
                     <!-- Owner محمي -->
-                    {% if r.id == 1 %}
+                    {% if r.is_protected %}
                         <span class="text-muted">محمي — لا يمكن التعديل</span>
 
                     {% else %}
 
                         <!-- زر إدارة الصلاحيات -->
-                        {% if can('ROLEPERMISSIONS_VIEW') %}
+                        {% if can('rolepermissions.view') %}
                         <a href="{{ url_for('rolepermissions.assign', role_id=r.id) }}"
                            class="uie-btn small primary">
                             إدارة الصلاحيات
@@ -65,7 +65,7 @@
                         {% endif %}
 
                         <!-- زر Reset -->
-                        {% if can('ROLEPERMISSIONS_ASSIGN') %}
+                        {% if can('rolepermissions.assign') %}
                         <a href="{{ url_for('rolepermissions.reset', role_id=r.id) }}"
                            class="uie-btn small danger"
                            onclick="return confirm('هل تريد إعادة تعيين صلاحيات هذا الدور للوضع الافتراضي؟');">

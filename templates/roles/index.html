@@ -18,7 +18,7 @@
 
 <!-- زر إضافة -->
 <div class="space-md">
-    {% if can('ROLES_ADD') %}
+    {% if can('roles.add') %}
     <a href="{{ url_for('roles.create') }}" class="uie-btn primary" style="width:100%;">
         ➕ إضافة دور
     </a>
@@ -50,24 +50,24 @@
 
                 <!-- عدد المستخدمين -->
                 <td data-label="عدد المستخدمين">
-                    {{ r.users.count() }}
+                    {{ r.users_count }}
                 </td>
 
                 <!-- عدد الصلاحيات -->
                 <td data-label="عدد الصلاحيات">
-                    {{ r.permissions|length if r.permissions else 0 }}
+                    {{ r.permissions_count }}
                 </td>
 
                 <!-- خيارات -->
                 <td data-label="خيارات">
 
-                    {% if r.id == 1 %}
+                    {% if r.is_protected %}
                         <span class="text-muted">محمي — لا يمكن التعديل</span>
 
                     {% else %}
 
                         <!-- تعديل الدور -->
-                        {% if can('ROLES_EDIT') %}
+                        {% if can('roles.edit') %}
                         <a href="{{ url_for('roles.edit', role_id=r.id) }}"
                            class="uie-btn small light">
                             تعديل
@@ -75,7 +75,7 @@
                         {% endif %}
 
                         <!-- إدارة الصلاحيات -->
-                        {% if can('ROLEPERMISSIONS_VIEW') %}
+                        {% if can('rolepermissions.view') %}
                         <a href="{{ url_for('rolepermissions.assign', role_id=r.id) }}"
                            class="uie-btn small primary">
                             الصلاحيات
@@ -83,7 +83,7 @@
                         {% endif %}
 
                         <!-- حذف الدور -->
-                        {% if can('ROLES_DELETE') %}
+                        {% if can('roles.delete') %}
                         <a href="{{ url_for('roles.delete', role_id=r.id) }}"
                            class="uie-btn small danger"
                            onclick="return confirm('هل تريد حذف هذا الدور؟');">

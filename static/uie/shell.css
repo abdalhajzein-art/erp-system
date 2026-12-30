@@ -701,3 +701,63 @@ select {
 #sidebar .menu-parent.so-zone-label:hover { background: var(--info-bg); color: var(--info-fg); }
 .so-lang { background: var(--brand-500); border-color: var(--brand-500); color: var(--text-on-brand); }
 .so-lang:hover { background: var(--brand-600); }
+
+/* ============================================================================
+   20) RESPONSIVE TABLES → CARDS (الجوال)
+   أي جدول داخل .table-wrapper خلاياه تحمل data-label يُعرض كبطاقات مقروءة
+   بدل جدول عريض يتمرَّر أفقياً. الجداول بلا data-label تبقى كما هي (تمرير).
+============================================================================ */
+@media (max-width: 767px) {
+    .table-wrapper table:has(td[data-label]) {
+        display: block;
+        width: 100%;
+        min-width: 0;      /* يلغي min-width: 680px المفروض في uie_polish.css */
+        background: transparent;
+    }
+    .table-wrapper table:has(td[data-label]) thead { display: none; }
+    .table-wrapper table:has(td[data-label]) tbody {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-3);
+        padding: var(--sp-1) 0;
+    }
+    .table-wrapper table:has(td[data-label]) tr {
+        display: block;
+        padding: var(--sp-2) var(--sp-4);
+        background: var(--surface-card);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+    }
+    .table-wrapper table:has(td[data-label]) td {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--sp-3);
+        padding: var(--sp-2) 0;
+        border-bottom: 1px solid var(--border-subtle);
+        text-align: start;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .table-wrapper table:has(td[data-label]) td:last-child { border-bottom: 0; }
+    .table-wrapper table:has(td[data-label]) td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 38%;
+        color: var(--text-muted);
+        font-size: var(--fs-xs);
+        font-weight: var(--fw-semibold);
+        padding-top: 2px;
+    }
+    .table-wrapper table:has(td[data-label]) td:not([data-label])::before { content: ""; flex: 0 0 38%; }
+    /* خلايا الأزرار تلتف وتبقى في متناول اللمس */
+    .table-wrapper table:has(td[data-label]) td[data-label="خيارات"],
+    .table-wrapper table:has(td[data-label]) td[data-label="إجراءات"],
+    .table-wrapper table:has(td[data-label]) td:last-child { flex-wrap: wrap; }
+    .table-wrapper table:has(td[data-label]) td .uie-btn,
+    .table-wrapper table:has(td[data-label]) td button { min-height: 40px; white-space: normal; }
+    .table-wrapper table:has(td[data-label]) td input[type="checkbox"],
+    .table-wrapper table:has(td[data-label]) td input[type="radio"] { width: 22px; height: 22px; margin: 0; }
+}

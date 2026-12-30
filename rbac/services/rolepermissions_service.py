@@ -18,7 +18,8 @@ def list_roles():
             "id": r.id,
             "name": r.name,
             "description": r.description,
-            "permissions_count": len(r.role_permissions),
+            "permissions_count": (len(r.role_permissions) if isinstance(r.role_permissions, (list, tuple)) else r.role_permissions.count()),
+            "is_protected": r.name == Role.OWNER_ROLE_NAME,
         }
         for r in roles
     ]

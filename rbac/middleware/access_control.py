@@ -12,6 +12,7 @@ from rbac.models.sessions import Session
 
 from rbac.utils.permission_map import PERMISSION_MAP
 from rbac.utils.event_bus import publish_event
+from rbac.utils.client_ip import client_ip
 
 
 # ============================================================
@@ -99,7 +100,7 @@ def send_behavior_event(user_id, permission_code, is_allowed):
         "is_allowed": is_allowed,
         "endpoint": request.path,
         "method": request.method,
-        "ip": request.remote_addr,
+        "ip": client_ip(),
         "user_agent": request.headers.get("User-Agent"),
         "device_type": request.headers.get("X-Device-Type"),
         "geo_location": request.headers.get("X-Geo"),
@@ -128,7 +129,7 @@ def validate_session_security():
         return redirect(url_for("session.session_terminated"))
 
     s.validate_security(
-        current_ip=request.remote_addr,
+        current_ip=client_ip(),
         current_agent=request.headers.get("User-Agent"),
         current_device_token=session.get("device_token")
     )

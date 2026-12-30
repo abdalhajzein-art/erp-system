@@ -111,6 +111,16 @@
         });
     };
 
+    /** إنشاء رسم Chart.js بأمان: يُتلف أي رسم سابق على نفس اللوحة أولاً */
+    UIE.chart = function (ctx, config) {
+        if (!window.Chart) return null;
+        try {
+            const prev = Chart.getChart && Chart.getChart(ctx);
+            if (prev) prev.destroy();
+        } catch (e) { /* متجاهل */ }
+        return new Chart(ctx, config);
+    };
+
     /* ---------------------------------------------------------------
        Drawer — آلية واحدة للتنقّل
     --------------------------------------------------------------- */

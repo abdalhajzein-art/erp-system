@@ -1,3 +1,4 @@
+import json
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_required
 from rbac.middleware.access_control import permission_required
@@ -31,7 +32,11 @@ bp = Blueprint(
 @permission_required("suppliers.view")
 def index():
     suppliers = list_suppliers()
-    return render_template("suppliers/index.html", suppliers=suppliers)
+    from modules.tenants.models.tenant_model import Tenant
+    tenant = Tenant.get_current()
+    settings = tenant.get_settings() if tenant else {}
+    tenant_profile_json = json.dumps(settings, ensure_ascii=False)
+    return render_template("suppliers/index.html", suppliers=suppliers, tenant_profile_json=tenant_profile_json)
 
 
 @bp.get("/view/<int:supplier_id>")

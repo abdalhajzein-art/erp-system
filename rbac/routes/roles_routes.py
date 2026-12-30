@@ -59,12 +59,22 @@ def create():
 @login_required
 @permission_required("roles.edit")
 def edit(role_id):
-    role = get_role(role_id)
+    from rbac.models.roles import Role
 
-    # حماية Owner
-    if role.id == 1:
+    role_obj = Role.query.get_or_404(role_id)
+
+    # حماية Owner — بالاسم لا بمعرّف رقمي
+    if role_obj.name == Role.OWNER_ROLE_NAME:
         flash("لا يمكن تعديل بيانات مالك النظام", "danger")
         return redirect(url_for("roles.index"))
+
+    role = {
+        "id": role_obj.id,
+        "name": role_obj.name,
+        "description": role_obj.description,
+        "permissions_count": role_obj.role_permissions.count(),
+        "users_count": len(role_obj.users),
+    }
 
     if request.method == "POST":
         name = request.form.get("name", "").strip()

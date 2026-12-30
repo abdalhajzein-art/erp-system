@@ -371,7 +371,7 @@ const listing = {
         gradient.addColorStop(0, "rgba(255,180,0,0.65)");
         gradient.addColorStop(1, "rgba(255,180,0,0)");
 
-        this._lineChart = new Chart(ctx, {
+        this._lineChart = (window.UIE && UIE.chart ? UIE.chart : (c,o)=>new Chart(c,o))(ctx, {
             type: "line",
             data: {
                 labels: labels,
@@ -423,7 +423,7 @@ const listing = {
         }
         const ctx = document.getElementById(id).getContext("2d");
 
-        this._radials[id] = new Chart(ctx, {
+        this._radials[id] = (window.UIE && UIE.chart ? UIE.chart : (c,o)=>new Chart(c,o))(ctx, {
             type: "doughnut",
             data: {
                 datasets: [{
