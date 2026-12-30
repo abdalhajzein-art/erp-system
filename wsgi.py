@@ -48,3 +48,25 @@ with app.app_context():
         bootstrap_if_empty()
     except Exception as e:
         print(f"⚠ تخطي التهيئة التجريبية: {e}")
+
+    # ترقية تلقائية لأعمدة SaaS في جدول tenants (idempotent — تمنع خطأ 500 على النشر التلقائي)
+    try:
+        from sqlalchemy import inspect, text
+        eng = db.get_engine()
+        insp = inspect(eng)
+        if "tenants" in insp.get_table_names():
+            existing_cols = {c["name"] for c in insp.get_columns("tenants")}
+            json_type = "JSONB" if eng.dialect.name == "postgresql" else "TEXT"
+            for col_name, col_ddl in [
+                ("plan", "VARCHAR(40) DEFAULT 'starter'"),
+                ("status", "VARCHAR(30) DEFAULT 'active'"),
+                ("complexity_tier", "VARCHAR(30) DEFAULT 'smb'"),
+                ("max_users", "INTEGER DEFAULT 10"),
+                ("active_modules", json_type),
+                ("terminology", json_type),
+            ]:
+                if col_name not in existing_cols:
+                    with eng.begin() as conn:
+                        conn.execute(text(f"ALTER TABLE tenants ADD COLUMN {col_name} {col_ddl}"))
+    except Exception as e:
+        print(f"⚠ تخطي ترقية أعمدة SaaS: {e}")
