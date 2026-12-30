@@ -58,7 +58,24 @@ class Config:
     # ============================================================
     #   Security
     # ============================================================
-    SECRET_KEY = os.getenv("SECRET_KEY", "change-me")
+    SECRET_KEY = os.getenv("SECRET_KEY", "")
+    _IS_PROD = os.getenv("FLASK_ENV", "").strip().lower() == "production"
+    if not SECRET_KEY or SECRET_KEY == "change-me":
+        if _IS_PROD:
+            raise RuntimeError(
+                "CRITICAL: SECRET_KEY environment variable must be set to a strong random value in production."
+            )
+        SECRET_KEY = "dev-only-insecure-key-do-not-use-in-prod"
+        print("⚠ تحذير أمني: SECRET_KEY غير مضبوط — يُستخدم مفتاح تطوير مؤقت (لا يُستخدم في الإنتاج)")
+
+    # CSRF Protection (built-in, zero external dependency)
+    CSRF_ENABLED = os.getenv("CSRF_ENABLED", "1").strip().lower() not in ("0", "false", "no")
+
+    # TESTING: FLASK_ENV=testing (tests/conftest.py) must map to Flask's TESTING
+    # flag — the built-in CSRF guard (app.py) exempts TESTING runs, and without
+    # this wiring the suite's bare POSTs answered 403 and the regression net
+    # went red. Production and development keep CSRF fully active.
+    TESTING = os.getenv("FLASK_ENV", "").strip().lower() == "testing"
 
     # ============================================================
     #   Database Logic

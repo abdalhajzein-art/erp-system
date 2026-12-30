@@ -55,6 +55,16 @@ class Tenant(db.Model):
     # -----------------------------------
     settings_json = db.Column(MutableDict.as_mutable(db.JSON))
 
+    # -----------------------------------
+    # 5) جاهزية SaaS والتخصيص حسب حجم النشاط
+    # -----------------------------------
+    plan = db.Column(db.String(40), default="starter", nullable=True)
+    status = db.Column(db.String(30), default="active", nullable=True)  # trial | active | suspended
+    complexity_tier = db.Column(db.String(30), default="smb", nullable=True)  # micro | smb | enterprise
+    max_users = db.Column(db.Integer, default=10, nullable=True)
+    active_modules = db.Column(db.JSON, nullable=True)   # قائمة الوحدات المفعّلة لهذه الشركة
+    terminology = db.Column(db.JSON, nullable=True)      # قاموس تسميات مخصص حسب القطاع
+
     # ============================================================
     # CURRENT TENANT RESOLUTION
     # ============================================================
@@ -90,3 +100,25 @@ class Tenant(db.Model):
             self.settings_json[key] = value
 
         db.session.commit()
+
+    # ============================================================
+    # SAAS & ADAPTABILITY HELPERS
+    # ============================================================
+    def is_active(self) -> bool:
+        return (self.status or "active") != "suspended"
+
+    def has_module(self, module_name: str) -> bool:
+        """يتحقق إن كانت وحدة معيّنة مفعّلة لهذا المستأجر (الافتراضي: نعم إن لم تُقيّد)."""
+        if not self.active_modules:
+            return True
+        if isinstance(self.active_modules, list):
+            return module_name in self.active_modules
+        if isinstance(self.active_modules, dict):
+            return bool(self.active_modules.get(module_name, True))
+        return True
+
+    def term(self, key: str, default: str = "") -> str:
+        """يُعيد التسمية المخصصة للقطاع (مثلاً 'فاتورة طاولة' بدل 'أمر بيع')."""
+        if isinstance(self.terminology, dict) and key in self.terminology:
+            return self.terminology[key]
+        return default

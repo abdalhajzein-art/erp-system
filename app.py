@@ -159,16 +159,14 @@ def create_app():
     from sqlalchemy.sql import Select
     from flask import g, request, has_request_context
 
+    from sqlalchemy.orm import with_loader_criteria
+
     @event.listens_for(Session, "do_orm_execute")
     def add_tenant_filter(execute_state):
 
         if not has_request_context():
             return
 
-        if not execute_state.is_select:
-            return
-
-        # 🌟 تعديل ذكي: إذا كان المسار يبدأ بـ system-owner أو كان المستخدم الحالي هو المالك الرئيسي للنظام، نوقف الفلترة تماماً
         if request.path.startswith("/system-owner") or getattr(g, "is_system_owner", False):
             return
 
@@ -176,23 +174,44 @@ def create_app():
         if tenant_id is None:
             return
 
-        statement = execute_state.statement
+        if execute_state.is_select or execute_state.is_update or execute_state.is_delete:
+            # فرض عزل المستأجر عبر with_loader_criteria (يعمل مع JOINs والـ SELECT/UPDATE/DELETE)
+            mapper = getattr(execute_state, "bind_mapper", None)
+            if mapper is not None:
+                model = mapper.class_
+                if hasattr(model, "tenant_id"):
+                    execute_state.statement = execute_state.statement.options(
+                        with_loader_criteria(
+                            model,
+                            lambda cls: cls.tenant_id == tenant_id,
+                            include_aliases=True,
+                        )
+                    )
+            # فرض العزل على جميع النماذج المربوطة في استعلامات SELECT متعددة الجداول
+            if execute_state.is_select:
+                for m in getattr(execute_state, "all_mappers", ()):
+                    cls = getattr(m, "class_", None)
+                    if cls is not None and hasattr(cls, "tenant_id"):
+                        execute_state.statement = execute_state.statement.options(
+                            with_loader_criteria(
+                                cls,
+                                lambda c: c.tenant_id == tenant_id,
+                                include_aliases=True,
+                            )
+                        )
 
-        if not isinstance(statement, Select):
+    @event.listens_for(Session, "before_flush")
+    def enforce_tenant_on_insert(session_obj, flush_context, instances):
+        if not has_request_context():
             return
-
-        mapper = getattr(execute_state, "bind_mapper", None)
-        if mapper is None:
+        if request.path.startswith("/system-owner") or getattr(g, "is_system_owner", False):
             return
-
-        model = mapper.class_
-
-        if not hasattr(model, "tenant_id"):
+        tenant_id = getattr(g, "current_tenant_id", None)
+        if tenant_id is None:
             return
-
-        execute_state.statement = statement.where(
-            model.tenant_id == tenant_id
-        )
+        for obj in session_obj.new:
+            if hasattr(obj, "tenant_id") and getattr(obj, "tenant_id", None) is None:
+                setattr(obj, "tenant_id", tenant_id)
 
     # ============================================================
     #   SQLite PRAGMA (إضافية — SQLite فقط + لا تكسر الإقلاع)
@@ -240,6 +259,44 @@ def create_app():
     @app.context_processor
     def inject_can():
         return dict(can=can)
+
+    # ============================================================
+    #   Built-in Zero-Dependency CSRF Protection
+    # ============================================================
+    import hmac as _hmac
+    import secrets as _secrets
+
+    def get_csrf_token():
+        token = session.get("_csrf_token")
+        if not token:
+            token = _secrets.token_urlsafe(32)
+            session["_csrf_token"] = token
+        return token
+
+    @app.context_processor
+    def inject_csrf_token():
+        return dict(csrf_token=get_csrf_token)
+
+    @app.before_request
+    def protect_csrf():
+        if not app.config.get("CSRF_ENABLED", True) or app.config.get("TESTING", False):
+            return
+        if request.method in ("GET", "HEAD", "OPTIONS", "TRACE"):
+            return
+        # Exempt HMAC-verified webhooks
+        if request.path.startswith("/webhook/"):
+            return
+        expected = session.get("_csrf_token")
+        supplied = (
+            request.headers.get("X-CSRF-Token")
+            or request.headers.get("X-CSRFToken")
+            or request.form.get("csrf_token")
+        )
+        if not expected or not supplied or not _hmac.compare_digest(str(expected), str(supplied)):
+            from flask import jsonify, abort
+            if request.is_json or request.path.startswith("/api/"):
+                return jsonify({"error": "CSRF token missing or invalid"}), 403
+            abort(403)
 
     # ============================================================
     #   API Blueprints
@@ -344,6 +401,7 @@ def create_app():
     from modules.expiry_damage.routes.expiry_damage_pages import expiry_damage_pages
     from modules.cycle_count.routes.cycle_count_pages import cycle_count_pages
     from modules.system_owner.routes.system_owner_routes import system_owner_bp
+    from modules.system_owner.routes.invite_routes import invite_bp
 
     from modules.accounting.routes.accounting_routes import bp as accounting_bp
     from modules.hr.routes.hr_routes import bp as hr_bp
@@ -360,6 +418,7 @@ def create_app():
         receiving_pages, reservations_pages_bp,
         expiry_damage_pages, cycle_count_pages,
         system_owner_bp,
+        invite_bp,
         accounting_bp,
         hr_bp,
     ]
@@ -472,6 +531,63 @@ def create_app():
         return dict(ROLE_ARABIC_MAP=ROLE_ARABIC_MAP)
 
     # ============================================================
+    #   Adaptive Tenant Helpers (active_modules & terminology)
+    # ============================================================
+    @app.context_processor
+    def inject_tenant_helpers():
+        tenant = None
+        if current_user.is_authenticated and not getattr(g, "is_system_owner", False):
+            tid = getattr(g, "current_tenant_id", None) or getattr(current_user, "tenant_id", None)
+            if tid:
+                try:
+                    tenant = db.session.get(Tenant, int(tid))
+                except Exception:
+                    db.session.rollback()
+
+        def tenant_has_module(name):
+            return tenant.has_module(name) if tenant else True
+
+        def tenant_term(key, default=""):
+            return tenant.term(key, default) if tenant else default
+
+        return dict(
+            current_tenant=tenant,
+            tenant_has_module=tenant_has_module,
+            tenant_term=tenant_term,
+        )
+
+    # ============================================================
+    #   Tenant Suspension Guard (SaaS Lifecycle Control)
+    # ============================================================
+    @app.before_request
+    def check_tenant_suspended():
+        if not current_user.is_authenticated:
+            return
+        if getattr(g, "is_system_owner", False) or session.get("impersonate_original_user_id"):
+            return
+        if request.path.startswith(("/auth/", "/static/", "/webhook/", "/setup-account/", "/system-owner/")):
+            return
+        tid = getattr(g, "current_tenant_id", None)
+        if not tid:
+            return
+        try:
+            tenant = db.session.get(Tenant, int(tid))
+            if tenant and not tenant.is_active():
+                from flask import jsonify
+                if request.is_json or request.path.startswith("/api/"):
+                    return jsonify({"error": "تم إيقاف حساب هذه الشركة مؤقتاً."}), 403
+                return (
+                    "<html dir='rtl'><body style='background:#121316;color:#f3f3f4;font-family:sans-serif;"
+                    "display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;'>"
+                    "<div><h2>⏸ تم إيقاف حساب هذه الشركة مؤقتاً</h2>"
+                    "<p>يرجى التواصل مع إدارة المنصة لإعادة التفعيل.</p>"
+                    "<a href='/auth/logout' style='color:#00e5ff;'>تسجيل الخروج</a></div></body></html>",
+                    403,
+                )
+        except Exception:
+            db.session.rollback()
+
+    # ============================================================
     #   SSE Endpoint (معدل للإنتاج)
     # ============================================================
 
@@ -480,9 +596,14 @@ def create_app():
         from extensions import db
         db.session.remove()
 
+        if not current_user.is_authenticated:
+            return "Unauthorized", 401
+
         user_id = request.args.get("uid")
         if not user_id:
             return "Missing uid", 400
+        if str(current_user.id) != str(user_id) and not getattr(current_user, "is_system_owner", False):
+            return "Forbidden", 403
 
         # ⛔ بيئة بلا SSE (SSE_ENABLED=0 — لمنصات العامل الواحد مثل PythonAnywhere المجانية):
         # أرسل رسالة OFF واحدة ثم أغلق — المتصفح يقرأها ويوقف إعادة الاتصال نهائياً
@@ -528,6 +649,9 @@ def create_app():
             "Sec-CH-UA-Model"
         )
         response.headers["Critical-CH"] = "Sec-CH-UA-Model"
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         return response
 
     # ============================================================

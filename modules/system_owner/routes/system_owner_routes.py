@@ -469,7 +469,7 @@ def full_cleanup_for_tenant(tenant_id):
 #   DELETE COMPANY
 # ============================================================
 
-@system_owner_bp.route("/companies/<int:tenant_id>/delete", methods=["POST", "GET"])
+@system_owner_bp.route("/companies/<int:tenant_id>/delete", methods=["POST"])
 @login_required
 @system_owner_required
 def delete_company(tenant_id):
@@ -588,19 +588,38 @@ def reset_rbac_for_company(tenant_id):
 #   COMPANY BUILDER — API (تثبيت وحفظ بيانات المالك خطوة بخطوة)
 # ============================================================
 
+# مخزن خادمي مؤقت (بصلاحية 15 دقيقة) لعدم حفظ كلمة مرور العميل أبداً داخل كوكي الجلسة
+import time as _time
+import secrets as _secrets
+_TEMP_BUILDER_SECRETS = {}
+_TEMP_BUILDER_TTL = 900  # 15 minutes
+
+
+def _prune_builder_secrets():
+    now = _time.time()
+    expired = [k for k, v in _TEMP_BUILDER_SECRETS.items() if now - v.get("_ts", 0) > _TEMP_BUILDER_TTL]
+    for k in expired:
+        _TEMP_BUILDER_SECRETS.pop(k, None)
+
+
 @system_owner_bp.route("/api/company_builder/step", methods=["POST"])
 @login_required
 @system_owner_required
 def api_company_builder_step():
     payload = request.get_json() or {}
-    
-    # 🌟 تعديل ذكي: إذا قام المستخدم بكتابة بيانات المالك في الخطوة الأولى، نقوم بحفظها فوراً في الـ Session لكي لا تضيع
-    if "owner_email" in payload:
-        session["temp_owner_email"] = payload.get("owner_email")
-    if "owner_password" in payload:
-        session["temp_owner_password"] = payload.get("owner_password")
-    if "owner_name" in payload:
-        session["temp_owner_name"] = payload.get("owner_name")
+    _prune_builder_secrets()
+
+    if any(k in payload for k in ("owner_email", "owner_password", "owner_name")):
+        bid = session.get("temp_builder_id") or _secrets.token_urlsafe(24)
+        session["temp_builder_id"] = bid
+        entry = _TEMP_BUILDER_SECRETS.setdefault(bid, {"_ts": _time.time()})
+        entry["_ts"] = _time.time()
+        if "owner_email" in payload:
+            entry["owner_email"] = payload.get("owner_email")
+        if "owner_password" in payload:
+            entry["owner_password"] = payload.get("owner_password")
+        if "owner_name" in payload:
+            entry["owner_name"] = payload.get("owner_name")
 
     from modules.system_owner.services.system_owner_service import company_builder_step
     return company_builder_step(payload)
@@ -611,21 +630,17 @@ def api_company_builder_step():
 @system_owner_required
 def api_company_builder_finalize():
     state = request.get_json() or {}
-    
-    # 🌟 استرجاع البيانات الآمنة المحفوظة من الخطوة الأولى لضمان عدم ضياعها أو تحول الاسم إلى None
-    if "owner_email" not in state or not state["owner_email"]:
-        state["owner_email"] = session.get("temp_owner_email")
-    if "owner_password" not in state or not state["owner_password"]:
-        state["owner_password"] = session.get("temp_owner_password")
-    if "owner_name" not in state or not state["owner_name"]:
-        state["owner_name"] = session.get("temp_owner_name") or "Company Owner"
+    _prune_builder_secrets()
+
+    bid = session.pop("temp_builder_id", None)
+    entry = _TEMP_BUILDER_SECRETS.pop(bid, {}) if bid else {}
+
+    if not state.get("owner_email"):
+        state["owner_email"] = entry.get("owner_email")
+    if not state.get("owner_password"):
+        state["owner_password"] = entry.get("owner_password")
+    if not state.get("owner_name"):
+        state["owner_name"] = entry.get("owner_name") or "Company Owner"
 
     from modules.system_owner.services.system_owner_service import company_builder_finalize
-    response = company_builder_finalize(state)
-    
-    # تنظيف الحقيبة المؤقتة بعد اكتمال البناء بنجاح
-    session.pop("temp_owner_email", None)
-    session.pop("temp_owner_password", None)
-    session.pop("temp_owner_name", None)
-    
-    return response
+    return company_builder_finalize(state)

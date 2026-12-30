@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{% block page_title %}نظام إدارة الموارد{% endblock %}</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
@@ -61,7 +62,7 @@
         {% endif %}
 
         {% if session.get("impersonate_original_user_id") %}
-        <div class="alert alert-warning text-center m-2 p-2" style="font-weight: bold;">
+        <div class="impersonation-banner" style="background:#3a2f0b;color:#ffe082;border:1px solid #6b5614;border-radius:10px;padding:10px 14px;margin:10px;text-align:center;font-weight:600;">
             👑 أنت الآن داخل شركة «{{ impersonated_tenant_name or 'غير معروفة' }}» بدور
             {{ impersonated_role_name or 'غير محدد' }} —
             <a href="/system-owner/exit-impersonation" class="btn btn-sm btn-danger">
@@ -92,6 +93,7 @@
     <script src="{{ url_for('static', filename='uie/uie_core.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_layout.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_modal_core.js') }}"></script>
+    <script src="{{ url_for('static', filename='uie/documents/document_engine.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_tabs.js') }}"></script>
     <script src="{{ url_for('static', filename='libs/exceljs.min.js') }}"></script>
     <script src="{{ url_for('static', filename='export/report_engine.js') }}"></script>
@@ -130,5 +132,52 @@
         {% endif %}
     </script>
     <script src="{{ url_for('static', filename='js/force_logout_sse.js') }}"></script>
+    <script>
+        (function () {
+            const meta = document.querySelector('meta[name="csrf-token"]');
+            const token = meta ? meta.getAttribute('content') : '';
+            if (!token) return;
+
+            // Attach X-CSRF-Token to same-origin mutating fetch requests
+            const origFetch = window.fetch;
+            if (origFetch) {
+                window.fetch = function (input, init) {
+                    const opts = Object.assign({}, init || {});
+                    const method = (opts.method || 'GET').toUpperCase();
+                    if (!['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method)) {
+                        const headers = new Headers(opts.headers || {});
+                        if (!headers.has('X-CSRF-Token')) {
+                            headers.set('X-CSRF-Token', token);
+                        }
+                        opts.headers = headers;
+                    }
+                    return origFetch.call(this, input, opts);
+                };
+            }
+
+            // Inject hidden csrf_token input into POST forms
+            function injectForms(root) {
+                (root || document).querySelectorAll('form').forEach(form => {
+                    const m = (form.getAttribute('method') || 'GET').toUpperCase();
+                    if (m !== 'POST') return;
+                    if (form.querySelector('input[name="csrf_token"]')) return;
+                    const inp = document.createElement('input');
+                    inp.type = 'hidden';
+                    inp.name = 'csrf_token';
+                    inp.value = token;
+                    form.appendChild(inp);
+                });
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => injectForms(document));
+            } else {
+                injectForms(document);
+            }
+            document.addEventListener('submit', e => {
+                const form = e.target;
+                if (form && form.tagName === 'FORM') injectForms(form.parentElement || document);
+            }, true);
+        })();
+    </script>
 </body>
 </html>

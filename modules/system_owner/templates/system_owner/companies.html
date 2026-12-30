@@ -84,18 +84,36 @@
                         دخول كـ مستخدم
                     </button>
 
+                    <!-- دعوة المالك (رابط تفعيل لمرة واحدة) -->
+                    <button class="btn-so btn-so-info btn-sm"
+                            onclick="event.stopPropagation(); generateOwnerInvite({{ t.id }})">
+                        🔗 دعوة المالك
+                    </button>
+
+                    <!-- إعدادات SaaS -->
+                    <button class="btn-so btn-so-warning btn-sm"
+                            onclick="event.stopPropagation(); openSaasSettingsModal({{ t.id }}, '{{ (t.status or 'active')|e }}', '{{ (t.plan or 'starter')|e }}', '{{ (t.complexity_tier or 'smb')|e }}', {{ t.max_users or 10 }})">
+                        ⚙️ SaaS
+                    </button>
+
                     <!-- Reset RBAC -->
                     <button class="btn-so btn-so-warning btn-sm"
                             onclick="event.stopPropagation(); resetRBAC({{ t.id }})">
                         🔄 Reset RBAC
                     </button>
 
-                    <!-- Delete -->
-                    <a href="/system-owner/companies/{{ t.id }}/delete"
-                       class="btn-so btn-so-danger btn-sm"
-                       onclick="event.stopPropagation(); return confirm('⚠️ سيتم حذف «{{ t.display_name }}» وجميع مستخدميها وبياناتها نهائياً. هل أنت متأكد؟');">
-                       حذف
-                    </a>
+                    <!-- Delete (POST + CSRF) -->
+                    <form method="POST"
+                          action="/system-owner/companies/{{ t.id }}/delete"
+                          style="display:inline;"
+                          onsubmit="event.stopPropagation(); return confirm('⚠️ سيتم حذف «{{ t.display_name }}» وجميع مستخدميها وبياناتها نهائياً. هل أنت متأكد؟');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit"
+                                class="btn-so btn-so-danger btn-sm"
+                                onclick="event.stopPropagation();">
+                            حذف
+                        </button>
+                    </form>
 
                 </div>
 

@@ -278,7 +278,7 @@ def create_company(form):
         needs_crm=form.get("needs_crm") in ("on", "true", "True"),
         needs_hr=form.get("needs_hr") in ("on", "true", "True"),
 
-        settings_json=MutableDict.as_mutable({"llm_analysis": "pending"}),
+        settings_json={"llm_analysis": "pending"},
     )
 
     db.session.add(tenant)
@@ -554,10 +554,10 @@ def company_builder_finalize(state):
         needs_crm="customers" in state.get("capabilities", []),
         needs_hr="suppliers" in state.get("capabilities", []),
 
-        settings_json=MutableDict.as_mutable({
+        settings_json={
             "dna": state,
             "llm_analysis": "pending"
-        })
+        }
     )
 
     db.session.add(tenant)

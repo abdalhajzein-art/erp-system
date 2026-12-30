@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block page_title %}تفعيل حساب الشركة — DNA ERP{% endblock %}
+
+{% block content %}
+<div style="min-height:75dvh;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div style="width:min(440px,95vw);background:#1b1c1f;border:1px solid #2a2b2f;border-radius:18px;padding:28px;color:#f3f3f4;box-shadow:0 20px 60px rgba(0,0,0,0.45);">
+        <div style="text-align:center;margin-bottom:20px;">
+            <div style="font-size:34px;margin-bottom:8px;">🧬</div>
+            <h2 style="margin:0;font-size:20px;">تفعيل حساب الشركة</h2>
+            {% if tenant %}
+            <p style="margin:6px 0 0;color:#9aa0a6;font-size:14px;">{{ tenant.display_name or tenant.legal_name }}</p>
+            {% endif %}
+        </div>
+
+        {% if error %}
+        <div style="background:#3a1616;border:1px solid #752b2b;color:#ffb4ab;padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:14px;">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if valid %}
+        <form method="POST" autocomplete="off" style="display:flex;flex-direction:column;gap:14px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div style="font-size:13px;color:#b0b3b8;background:#202124;padding:10px 12px;border-radius:10px;">
+                الحساب: <strong style="color:#fff;">{{ user.email }}</strong>
+            </div>
+
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;">
+                <span>كلمة المرور الجديدة (8 أحرف على الأقل)</span>
+                <input type="password" name="password" minlength="8" required class="uie-input"
+                       style="padding:12px;border-radius:10px;border:1px solid #35373c;background:#121316;color:#fff;">
+            </label>
+
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;">
+                <span>تأكيد كلمة المرور</span>
+                <input type="password" name="password_confirm" minlength="8" required class="uie-input"
+                       style="padding:12px;border-radius:10px;border:1px solid #35373c;background:#121316;color:#fff;">
+            </label>
+
+            <button type="submit" class="uie-btn primary" style="min-height:46px;font-size:15px;font-weight:600;">
+                تفعيل الحساب والانتقال لتسجيل الدخول
+            </button>
+        </form>
+        {% else %}
+        <div style="text-align:center;margin-top:12px;">
+            <a href="/auth/login" class="uie-btn light">العودة لتسجيل الدخول</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

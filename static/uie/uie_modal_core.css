@@ -1,28 +1,29 @@
 /* ============================================================
-   UIE MODAL — DARK MATTE ENTERPRISE VERSION
-   No blur • No translucency • Solid dark surfaces
+   UIE MODAL STACK — DARK MATTE ENTERPRISE VERSION
+   Desktop centered modal • Mobile bottom-sheet drawer • Stacking
 ============================================================ */
 
-/* ============================================================
-   ROOT MODAL CONTAINER
-============================================================ */
-#uie-modal {
+/* Root container for legacy singleton + dynamic stacked layers */
+#uie-modal,
+.uie-modal-layer {
     position: fixed;
     inset: 0;
     width: 100vw;
-    height: 90vh;
+    height: 100dvh;
+    min-height: 100vh;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    z-index: 999999999;
-
+    z-index: 9000;
     opacity: 1;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.22s ease;
+    box-sizing: border-box;
 }
 
-#uie-modal.hidden {
+#uie-modal.hidden,
+.uie-modal-layer.hidden {
     opacity: 0;
     pointer-events: none;
     display: none !important;
@@ -33,10 +34,10 @@
 ============================================================ */
 #uie-modal-overlay,
 .uie-modal-overlay {
-    position: absolute;
+    position: fixed;
     inset: 0;
-
-    background: rgba(0,0,0,0.75); /* داكن صلب */
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 8999;
     opacity: 1;
     transition: opacity 0.22s ease;
 }
@@ -53,29 +54,31 @@
 ============================================================ */
 .uie-modal-window {
     position: relative;
+    z-index: 1;
 
-    background: #1b1c1f; /* داكن صلب */
+    background: #1b1c1f;
     width: auto;
-    max-width: 95%;
-    max-height: 88vh;
+    min-width: min(320px, 92vw);
+    max-width: 94vw;
+    max-height: min(88dvh, 88vh);
 
     display: flex;
     flex-direction: column;
     overflow: hidden;
 
-    border-radius: 20px;
+    border-radius: 18px;
     border: 1px solid #2a2b2f;
 
     box-shadow:
-        0 20px 60px rgba(0,0,0,0.65),
-        0 0 0 1px rgba(255,255,255,0.03) inset;
+        0 20px 60px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset;
 
-    transform: translateY(24px) scale(0.98);
+    transform: translateY(18px) scale(0.98);
     opacity: 0;
 
     transition:
-        transform 0.22s cubic-bezier(.16,.84,.44,1),
-        opacity 0.22s ease;
+        transform 0.2s cubic-bezier(.16, .84, .44, 1),
+        opacity 0.2s ease;
 }
 
 .uie-modal-window.uie-modal-open {
@@ -83,96 +86,134 @@
     opacity: 1;
 }
 
+/* Standard responsive sizes (Desktop) */
+.uie-modal-window.uie-size-sm   { width: min(420px, 94vw); }
+.uie-modal-window.uie-size-md   { width: min(640px, 94vw); }
+.uie-modal-window.uie-size-lg   { width: min(880px, 94vw); }
+.uie-modal-window.uie-size-xl   { width: min(1140px, 96vw); }
+.uie-modal-window.uie-size-auto { width: auto; max-width: 94vw; }
+
 /* ============================================================
-   HEADER
+   HEADER / BODY / FOOTER
 ============================================================ */
 .uie-modal-header {
-    padding: 18px 22px;
-
-    font-size: 18px;
+    padding: 16px 20px;
+    font-size: 17px;
     font-weight: 600;
 
-    background: #202124; /* داكن صلب */
+    background: #202124;
     border-bottom: 1px solid #2c2d31;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
 
     color: #f3f3f4;
+    flex-shrink: 0;
 }
 
 .uie-modal-close {
     background: none;
     border: none;
-    color: #fff;
-    font-size: 22px;
+    color: #e6e6e7;
+    font-size: 20px;
+    line-height: 1;
+    padding: 6px 8px;
+    border-radius: 8px;
     cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition: background 0.15s ease, opacity 0.15s ease;
 }
 
 .uie-modal-close:hover {
-    opacity: 0.8;
-    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.08);
+    opacity: 0.95;
 }
 
-/* ============================================================
-   BODY
-============================================================ */
 .uie-modal-body {
-    padding: 20px;
+    padding: 18px 20px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     flex: 1;
     color: #e6e6e7;
-    background: #1b1c1f; /* صلب */
+    background: #1b1c1f;
 }
 
-/* ============================================================
-   FOOTER
-============================================================ */
 .uie-modal-footer {
-    padding: 16px 20px;
+    padding: 14px 20px;
     background: #202124;
     border-top: 1px solid #2c2d31;
 
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
+    flex-shrink: 0;
 }
 
 /* ============================================================
-   RESPONSIVE — MOBILE
+   ADAPTIVE MOBILE BOTTOM SHEET (<= 768px)
 ============================================================ */
-@media (max-width: 600px) {
-    .uie-modal-window {
-        width: 92%;
-        max-height: 80vh;
-        border-radius: 16px;
+@media (max-width: 768px) {
+    #uie-modal,
+    .uie-modal-layer {
+        align-items: flex-end;
+        padding: 0;
     }
 
-    .uie-modal-body {
-        padding: 16px;
+    .uie-modal-window,
+    .uie-modal-window.uie-size-sm,
+    .uie-modal-window.uie-size-md,
+    .uie-modal-window.uie-size-lg,
+    .uie-modal-window.uie-size-xl,
+    .uie-modal-window.uie-size-auto {
+        width: 100vw;
+        max-width: 100vw;
+        max-height: 92dvh;
+        border-radius: 20px 20px 0 0;
+        border-bottom: none;
+        transform: translateY(100%);
+    }
+
+    .uie-modal-window.uie-modal-open {
+        transform: translateY(0);
     }
 
     .uie-modal-header {
-        padding: 14px 18px;
+        padding: 14px 16px;
+        font-size: 16px;
+    }
+
+    .uie-modal-body {
+        padding: 14px 16px;
     }
 
     .uie-modal-footer {
-        padding: 14px 18px;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+        justify-content: stretch;
+    }
+
+    .uie-modal-footer .uie-btn {
+        flex: 1 1 auto;
+        min-height: 44px;
     }
 }
 
 /* ============================================================
-   FIX TABLES INSIDE UIE MODAL ONLY
-   Prevent mobile table collapse from theme.css
+   KEEP TABLES CLEAN INSIDE MODALS
 ============================================================ */
-
 #uie-modal table,
+.uie-modal-layer table,
 #uie-modal thead,
+.uie-modal-layer thead,
 #uie-modal tbody,
+.uie-modal-layer tbody,
 #uie-modal tr,
+.uie-modal-layer tr,
 #uie-modal th,
-#uie-modal td {
+.uie-modal-layer th,
+#uie-modal td,
+.uie-modal-layer td {
     display: revert !important;
 }
