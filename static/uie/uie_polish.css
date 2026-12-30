@@ -298,3 +298,19 @@ label:has(> input[type="radio"]) {
     gap: 8px;
     cursor: pointer;
 }
+
+/* Guaranteed sidebar accordion visibility */
+.sidebar-menu .submenu {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+    padding-inline-start: 14px;
+}
+.sidebar-menu .submenu.open {
+    display: flex !important;
+}
+.menu-parent.has-sub {
+    cursor: pointer;
+    user-select: none;
+}

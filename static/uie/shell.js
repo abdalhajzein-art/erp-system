@@ -257,7 +257,7 @@
     function boot() {
         try { bindDrawer(); } catch (e) { console.error("[UIE] drawer", e); }
         try { markActive(); } catch (e) { console.error("[UIE] active", e); }
-        try { bindSubmenus(); } catch (e) { console.error("[UIE] submenus", e); }
+        // Submenus toggled inline in sidebar.html (single source of truth)
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
     else boot();

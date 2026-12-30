@@ -18,9 +18,9 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_lens.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_animations.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_toast.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_polish.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_polish.css', v='20261230b') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_type_selector.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='uie/shell.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/shell.css', v='20261230b') }}">
 
     {% block styles %}{% endblock %}
 </head>
@@ -105,7 +105,7 @@
     <script src="{{ url_for('static', filename='uie/icons.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_type_selector.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_core.js') }}"></script>
-    <script src="{{ url_for('static', filename='uie/uie_layout.js') }}"></script>
+    <script src="{{ url_for('static', filename='uie/uie_layout.js', v='20261230b') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_modal_core.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/documents/document_engine.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_tabs.js') }}"></script>
@@ -130,7 +130,7 @@
         {% endif %}
     </script>
     <script src="{{ url_for('static', filename='js/force_logout_sse.js') }}"></script>
-    <script src="{{ url_for('static', filename='uie/shell.js') }}"></script>
+    <script src="{{ url_for('static', filename='uie/shell.js', v='20261230b') }}"></script>
     <script>
         (function () {
             const meta = document.querySelector('meta[name="csrf-token"]');

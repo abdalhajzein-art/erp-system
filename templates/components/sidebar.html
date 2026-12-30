@@ -60,7 +60,7 @@
 
         <!-- 2.5) الأدوار والصلاحيات (RBAC) -->
         {% if can("roles.view") or can("permissions.view") or can("userroles.view") or can("rolepermissions.view") %}
-        <div class="menu-parent has-sub" data-target="submenuRBAC">
+        <div class="menu-parent has-sub" data-target="submenuRBAC" role="button" tabindex="0" aria-expanded="false" onclick="event.preventDefault(); event.stopPropagation(); var _s=document.getElementById('submenuRBAC'); if(_s){var _o=_s.classList.toggle('open'); _s.style.display=_o?'flex':'none'; this.setAttribute('aria-expanded',_o?'true':'false');}">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
             <span>{{ t('nav.rbac', 'الأدوار والصلاحيات') }}</span>
             <span class="menu-arrow">▸</span>
@@ -193,7 +193,7 @@
 
         <!-- 8.5) المحاسبة -->
         {% if can("accounting.view") and tenant_has_module("accounting") %}
-        <div class="menu-parent has-sub" data-target="submenuAccounting">
+        <div class="menu-parent has-sub" data-target="submenuAccounting" role="button" tabindex="0" aria-expanded="false" onclick="event.preventDefault(); event.stopPropagation(); var _s=document.getElementById('submenuAccounting'); if(_s){var _o=_s.classList.toggle('open'); _s.style.display=_o?'flex':'none'; this.setAttribute('aria-expanded',_o?'true':'false');}">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg></span>
             <span>{{ t('nav.accounting', 'المحاسبة') }}</span>
             <span class="menu-arrow">▸</span>
@@ -241,7 +241,7 @@
 
         <!-- 8.6) الموارد البشرية -->
         {% if can("hr.view") %}
-        <div class="menu-parent has-sub" data-target="submenuHR">
+        <div class="menu-parent has-sub" data-target="submenuHR" role="button" tabindex="0" aria-expanded="false" onclick="event.preventDefault(); event.stopPropagation(); var _s=document.getElementById('submenuHR'); if(_s){var _o=_s.classList.toggle('open'); _s.style.display=_o?'flex':'none'; this.setAttribute('aria-expanded',_o?'true':'false');}">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
             <span>الموارد البشرية</span>
             <span class="menu-arrow">▸</span>
@@ -288,7 +288,7 @@
 
         <!-- 9) Settings -->
         {% if can("settings.view") %}
-        <div class="menu-parent has-sub" data-target="submenuSettings">
+        <div class="menu-parent has-sub" data-target="submenuSettings" role="button" tabindex="0" aria-expanded="false" onclick="event.preventDefault(); event.stopPropagation(); var _s=document.getElementById('submenuSettings'); if(_s){var _o=_s.classList.toggle('open'); _s.style.display=_o?'flex':'none'; this.setAttribute('aria-expanded',_o?'true':'false');}">
             <span class="icon uie-icon" data-icon="settings"></span>
             <span>الإعدادات</span>
             <span class="menu-arrow">▸</span>
