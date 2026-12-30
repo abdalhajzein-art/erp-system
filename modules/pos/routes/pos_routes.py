@@ -24,7 +24,7 @@ pos_bp = Blueprint(
     "pos",
     __name__,
     url_prefix="/pos",
-    template_folder="../templates/pos",
+    template_folder="../templates",
 )
 
 
@@ -103,7 +103,7 @@ def index():
         if tenant_id
         else []
     )
-    return render_template("index.html", items=items, warehouses=warehouses, recent_sales=recent_sales)
+    return render_template("pos/index.html", items=items, warehouses=warehouses, recent_sales=recent_sales)
 
 
 @pos_bp.route("/checkout", methods=["POST"])
@@ -239,4 +239,24 @@ def receipt(sale_id):
     tenant_id = _current_tenant_id()
     sale = PosSale.query.filter_by(id=sale_id, tenant_id=tenant_id).first_or_404()
     tenant = db.session.get(Tenant, int(tenant_id)) if tenant_id else None
-    return render_template("receipt.html", sale=sale, tenant=tenant)
+    from modules.tax_compliance.models.compliance_model import TaxSetting, build_zatca_tlv_qr
+    tax_setting = TaxSetting.query.filter_by(tenant_id=tenant_id).first() if tenant_id else None
+    vat_rate = float(tax_setting.vat_rate or 0) if (tax_setting and tax_setting.vat_enabled) else 0.0
+    vat_amount = round(float(sale.total or 0) - (float(sale.total or 0) / (1 + vat_rate / 100.0)), 2) if vat_rate > 0 else 0.0
+    zatca_tlv = None
+    if tax_setting and tax_setting.zatca_qr_enabled:
+        zatca_tlv = build_zatca_tlv_qr(
+            tax_setting.seller_name or (tenant.legal_name if tenant else "DNA ERP"),
+            tax_setting.tax_number or (tenant.tax_id if tenant else ""),
+            sale.created_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            sale.total,
+            vat_amount,
+        )
+    return render_template(
+        "pos/receipt.html",
+        sale=sale,
+        tenant=tenant,
+        vat_rate=vat_rate,
+        vat_amount=vat_amount,
+        zatca_tlv=zatca_tlv,
+    )

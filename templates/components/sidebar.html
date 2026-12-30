@@ -97,14 +97,14 @@
         </div>
         {% endif %}
 
-        {% if can("customers.view") %}
+        {% if can("customers.view") and tenant_has_module("customers") %}
         <a href="/customers" class="menu-parent">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg></span>
             <span>{{ t('nav.customers', 'العملاء') }}</span>
         </a>
         {% endif %}
 
-        {% if can("suppliers.view") %}
+        {% if can("suppliers.view") and tenant_has_module("suppliers") %}
         <a href="/suppliers" class="menu-parent">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M2 20h20V8l-6 4V8l-6 4V4H2z"/></svg></span>
             <span>{{ t('nav.suppliers', 'الموردون') }}</span>
@@ -112,7 +112,7 @@
         {% endif %}
 
         <!-- 3) Items -->
-        {% if can("items.view") %}
+        {% if can("items.view") and tenant_has_module("items") %}
         <a href="/items" class="menu-parent">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg></span>
             <span>{{ t('nav.items', 'المنتجات') }}</span>
@@ -156,7 +156,7 @@
         {% endif %}
 
         <!-- 6) Inventory Hub -->
-        {% if can("inventory.view") or can("stock.view") %}
+        {% if (can("inventory.view") or can("stock.view")) and tenant_has_module("inventory") %}
         <a href="/inventory-hub" class="menu-parent">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg></span>
             <span>{{ t('nav.inventory_hub', 'لوحة المخزون') }}</span>
@@ -171,8 +171,20 @@
         </a>
         {% endif %}
 
+        <!-- Tax Compliance (VAT / ZATCA / Period Lock) -->
+        <a href="/compliance/" class="menu-parent">
+            <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <span>{{ t('nav.compliance', 'الضرائب و ZATCA') }}</span>
+        </a>
+
+        <!-- Excel / CSV Import Center -->
+        <a href="/import/" class="menu-parent">
+            <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+            <span>{{ t('nav.import_center', 'استيراد Excel / CSV') }}</span>
+        </a>
+
         <!-- 8) Expenses -->
-        {% if can("expenses.view") %}
+        {% if can("expenses.view") and tenant_has_module("expenses") %}
         <a href="{{ url_for('expenses.index') }}" class="menu-parent">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
             <span>{{ t('nav.expenses', 'المصاريف') }}</span>
@@ -180,7 +192,7 @@
         {% endif %}
 
         <!-- 8.5) المحاسبة -->
-        {% if can("accounting.view") %}
+        {% if can("accounting.view") and tenant_has_module("accounting") %}
         <div class="menu-parent has-sub" data-target="submenuAccounting">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg></span>
             <span>{{ t('nav.accounting', 'المحاسبة') }}</span>

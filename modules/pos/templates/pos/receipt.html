@@ -65,11 +65,13 @@
         {% if sale.discount %}
         <div class="row"><span>الخصم</span><span>-{{ "{:,.2f}".format(sale.discount) }}</span></div>
         {% endif %}
+        {% if vat_rate %}<div class="row"><span>ضريبة القيمة المضافة ({{ vat_rate }}%)</span><span>{{ "{:,.2f}".format(vat_amount) }}</span></div>{% endif %}
         <div class="row total"><span>الإجمالي</span><span>{{ "{:,.2f}".format(sale.total) }}</span></div>
         <div class="row"><span>طريقة الدفع</span><span>{{ {'cash':'نقدي','card':'بطاقة','transfer':'تحويل'}.get(sale.payment_method, sale.payment_method) }}</span></div>
         <div class="row"><span>المدفوع</span><span>{{ "{:,.2f}".format(sale.paid) }}</span></div>
         <div class="row"><span>الباقي</span><span>{{ "{:,.2f}".format(sale.change_due) }}</span></div>
         <hr>
+        {% if zatca_tlv %}<div class="center" style="font-size:9px;word-break:break-all;background:#f9fafb;padding:6px;border:1px solid #e5e7eb;margin-bottom:6px;direction:ltr;"><strong>ZATCA TLV:</strong> {{ zatca_tlv }}</div>{% endif %}
         <div class="center" style="font-size:11px;">شكراً لتعاملكم معنا • DNA ERP</div>
     </div>
     <div class="actions">

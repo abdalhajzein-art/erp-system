@@ -11,7 +11,7 @@ bp = Blueprint(
     "shipments_pages",
     __name__,
     url_prefix="/shipments",
-    template_folder="../templates/shipments",
+    template_folder="../templates",
 )
 
 
@@ -34,7 +34,7 @@ def index():
     total_lines = sum(len(s.lines or []) for s in shipments)
 
     return render_template(
-        "index.html",
+        "shipments/index.html",
         shipments=shipments,
         status_filter=status_filter,
         kpis={

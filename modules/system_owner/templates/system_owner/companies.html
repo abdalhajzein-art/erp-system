@@ -92,7 +92,7 @@
 
                     <!-- إعدادات SaaS -->
                     <button class="btn-so btn-so-warning btn-sm"
-                            onclick="event.stopPropagation(); openSaasSettingsModal({{ t.id }}, '{{ (t.status or 'active')|e }}', '{{ (t.plan or 'starter')|e }}', '{{ (t.complexity_tier or 'smb')|e }}', {{ t.max_users or 10 }})">
+                            onclick='event.stopPropagation(); openSaasSettingsModal({{ t.id }}, {{ (t.status or "active")|tojson }}, {{ (t.plan or "starter")|tojson }}, {{ (t.complexity_tier or "smb")|tojson }}, {{ t.max_users or 10 }}, {{ (t.active_modules or [])|tojson }})'>
                         ⚙️ SaaS
                     </button>
 

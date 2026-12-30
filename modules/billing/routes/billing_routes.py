@@ -20,7 +20,7 @@ billing_bp = Blueprint(
     "billing",
     __name__,
     url_prefix="/billing",
-    template_folder="../templates/billing",
+    template_folder="../templates",
 )
 
 
@@ -43,7 +43,7 @@ def index():
     pending_sum = sum(i.amount or 0 for i in invoices if i.status in ("pending", "overdue"))
 
     return render_template(
-        "billing_admin.html",
+        "billing/billing_admin.html",
         tenants=tenants,
         tenant_map=tenant_map,
         invoices=invoices,
@@ -132,4 +132,4 @@ def my_plan():
         if tid
         else []
     )
-    return render_template("my_plan.html", tenant=tenant, invoices=invoices, plan_prices=PLAN_PRICES)
+    return render_template("billing/my_plan.html", tenant=tenant, invoices=invoices, plan_prices=PLAN_PRICES)

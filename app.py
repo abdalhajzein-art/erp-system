@@ -150,6 +150,7 @@ def create_app():
     from modules.tenants.models.tenant_model import Tenant
     from modules.pos.models.pos_model import PosSale
     from modules.billing.models.billing_model import SubscriptionInvoice
+    from modules.tax_compliance.models.compliance_model import TaxSetting, FiscalPeriodLock
     mail.init_app(app)
 
     # ============================================================
@@ -410,6 +411,8 @@ def create_app():
     from modules.pos.routes.pos_routes import pos_bp
     from modules.shipments.routes.shipments_pages import bp as shipments_pages_bp
     from modules.billing.routes.billing_routes import billing_bp
+    from modules.tax_compliance.routes.compliance_routes import compliance_bp
+    from modules.import_center.routes.import_routes import import_bp
     from modules.hr.routes.hr_routes import bp as hr_bp
 
     html_blueprints = [
@@ -430,6 +433,8 @@ def create_app():
         pos_bp,
         shipments_pages_bp,
         billing_bp,
+        compliance_bp,
+        import_bp,
         hr_bp,
     ]
 

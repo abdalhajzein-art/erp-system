@@ -15,7 +15,7 @@ voucher_bp = Blueprint(
     "accounting_vouchers",
     __name__,
     url_prefix="/accounting/vouchers",
-    template_folder="../templates/accounting",
+    template_folder="../templates",
 )
 
 
@@ -81,6 +81,11 @@ def index():
         label = "سند قبض" if v_type == "receipt" else "سند صرف"
         full_desc = f"{label}: {desc}" if desc else label
 
+        from modules.tax_compliance.models.compliance_model import is_date_locked
+        if is_date_locked(tenant_id, entry_date):
+            flash('لا يمكن ترحيل السند داخل فترة محاسبية مقفلة.', 'error')
+            return redirect(url_for('accounting_vouchers.index'))
+
         entry = JournalEntry(
             tenant_id=tenant_id,
             entry_no=_next_entry_no(tenant_id, prefix=prefix),
@@ -113,4 +118,4 @@ def index():
         .limit(50)
         .all()
     )
-    return render_template("vouchers.html", accounts=accounts, vouchers=vouchers)
+    return render_template("accounting/vouchers.html", accounts=accounts, vouchers=vouchers)

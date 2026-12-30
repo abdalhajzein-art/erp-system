@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block page_title %}مركز استيراد Excel / CSV — DNA ERP{% endblock %}
+
+{% block content %}
+<div class="page-title space-md">مركز استيراد البيانات (Excel / CSV)</div>
+<p style="color:#9ca3af;margin:-8px 0 16px;font-size:14px;">
+    انقل أصنافك وعملاءك من دفاتر Excel أو أي نظام سابق خلال ثوانٍ.
+</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;">
+    <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;">
+        <h3 style="margin:0;font-size:17px;">استيراد المنتجات / الأصناف</h3>
+        <p style="margin:0;font-size:13px;color:#9ca3af;">الأعمدة المدعومة: <code>code, name, base_price, cost_price</code> (أو بالعربية: الاسم، الكود، السعر، التكلفة).</p>
+        <a href="{{ url_for('import_center.download_template', kind='items') }}" class="uie-btn light" style="align-self:flex-start;">تنزيل قالب CSV</a>
+        <form method="POST" action="{{ url_for('import_center.import_items') }}" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:10px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="file" name="file" accept=".csv,.xlsx" required class="uie-input">
+            <button type="submit" class="uie-btn primary" style="min-height:44px;">بدء استيراد المنتجات</button>
+        </form>
+    </div>
+
+    <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:12px;">
+        <h3 style="margin:0;font-size:17px;">استيراد العملاء</h3>
+        <p style="margin:0;font-size:13px;color:#9ca3af;">الأعمدة المدعومة: <code>name, phone, email, address, notes</code> (أو بالعربية: الاسم، الهاتف، البريد، العنوان).</p>
+        <a href="{{ url_for('import_center.download_template', kind='customers') }}" class="uie-btn light" style="align-self:flex-start;">تنزيل قالب CSV</a>
+        <form method="POST" action="{{ url_for('import_center.import_customers') }}" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:10px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="file" name="file" accept=".csv,.xlsx" required class="uie-input">
+            <button type="submit" class="uie-btn primary" style="min-height:44px;">بدء استيراد العملاء</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -71,6 +71,13 @@ def update_saas_settings(tenant_id):
         except (TypeError, ValueError):
             pass
 
+    if "active_modules" in data:
+        mods = data.get("active_modules")
+        if isinstance(mods, list):
+            tenant.active_modules = [str(m).strip() for m in mods if str(m).strip()]
+        elif mods in (None, "", "all"):
+            tenant.active_modules = None
+
     db.session.commit()
 
     return jsonify({
@@ -80,6 +87,7 @@ def update_saas_settings(tenant_id):
         "plan": tenant.plan,
         "complexity_tier": tenant.complexity_tier,
         "max_users": tenant.max_users,
+        "active_modules": tenant.active_modules,
     })
 
 

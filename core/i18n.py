@@ -16,6 +16,8 @@ TRANSLATIONS = {
         "nav.manage_companies": "Companies",
         "nav.create_company": "New Company",
         "nav.billing": "Billing & Plans",
+        "nav.compliance": "Tax & ZATCA",
+        "nav.import_center": "Excel / CSV Import",
         "nav.dashboard": "Dashboard",
         "nav.users": "Users",
         "nav.rbac": "Roles & Permissions",
