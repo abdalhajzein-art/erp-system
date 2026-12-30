@@ -1,0 +1,241 @@
+/* ============================================================
+   UIE POLISH — ENTERPRISE VISUAL & MOBILE PERFECTION LAYER
+   Fixes mobile clipping, table squeezing, journal line inputs,
+   and styles crisp inline SVG icons (Lucide-style).
+============================================================ */
+
+/* Crisp tabular digits for all monetary figures */
+.money, td[class*="debit"], td[class*="credit"], .uie-doc-total, .pos-total-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Monochrome Lucide-style SVG icons in sidebar & headers */
+.nav-svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.9;
+}
+
+.sidebar-menu .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+/* Smooth touch-scrolling wrapper for wide desktop tables on phones */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper > table {
+    min-width: 680px;
+    width: 100%;
+}
+
+/* Prevent email/code clipping in tables */
+td.email-cell, .users-table td, .user-email {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* Company cards action buttons wrap cleanly on mobile */
+.company-actions,
+.so-actions,
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 768px) {
+    /* Force clean 2-column grid for action buttons inside company cards */
+    .company-actions,
+    .so-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+    .company-actions > *,
+    .so-actions > * {
+        width: 100% !important;
+        min-height: 40px;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .company-actions form,
+    .so-actions form {
+        display: flex !important;
+        width: 100% !important;
+    }
+
+    .company-actions form button,
+    .so-actions form button {
+        width: 100% !important;
+        min-height: 40px;
+    }
+
+    /* Fix Journal Entry form lines (#lines-table) -> spacious 2-row cards */
+    #lines-table {
+        min-width: 0 !important;
+        width: 100% !important;
+        border-collapse: separate;
+    }
+
+    #lines-table thead {
+        display: none !important;
+    }
+
+    #lines-table tbody,
+    #lines-table tr.line-row {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    #lines-table tr.line-row {
+        background: #202124;
+        border: 1px solid #2e3035;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 12px;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        box-sizing: border-box;
+    }
+
+    #lines-table tr.line-row td {
+        display: block !important;
+        padding: 0 !important;
+        border: none !important;
+        width: 100% !important;
+    }
+
+    /* Account select full width across both columns */
+    #lines-table tr.line-row td:nth-child(1) {
+        grid-column: 1 / -1;
+    }
+
+    /* Debit & Credit side by side with full room for big numbers */
+    #lines-table tr.line-row td:nth-child(2)::before {
+        content: "مدين";
+        display: block;
+        font-size: 12px;
+        color: #4ade80;
+        margin-bottom: 4px;
+    }
+    #lines-table tr.line-row td:nth-child(3)::before {
+        content: "دائن";
+        display: block;
+        font-size: 12px;
+        color: #f87171;
+        margin-bottom: 4px;
+    }
+
+    /* Description full width */
+    #lines-table tr.line-row td:nth-child(4) {
+        grid-column: 1 / -1;
+    }
+    #lines-table tr.line-row td:nth-child(4)::before {
+        content: "البيان";
+        display: block;
+        font-size: 12px;
+        color: #9ca3af;
+        margin-bottom: 4px;
+    }
+
+    /* Remove button full width subtle pill */
+    #lines-table tr.line-row td:nth-child(5) {
+        grid-column: 1 / -1;
+        display: flex !important;
+        justify-content: flex-end;
+    }
+
+    #lines-table tr.line-row input,
+    #lines-table tr.line-row select {
+        width: 100% !important;
+        min-height: 44px !important;
+        font-size: 15px !important;
+        box-sizing: border-box;
+    }
+
+    /* Keep modal tabs horizontally scrollable without awkward clipping */
+    .uie-tabs, .modal-tabs, .tabs-header {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        white-space: nowrap;
+    }
+}
+
+/* ============================================================
+   UNIFIED EXECUTIVE KPI STRIP & STATUS PILLS
+   Consistent SaaS tokens across Sales, Purchases, Shipments,
+   Inventory, Expenses, Accounting, and POS.
+============================================================ */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.kpi-card {
+    background: #1b1c1f;
+    border: 1px solid #2c2e33;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.kpi-label {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.kpi-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f3f4f6;
+    font-variant-numeric: tabular-nums;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-draft     { background: rgba(251, 191, 36, 0.14); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
+.status-pending   { background: rgba(96, 165, 250, 0.14); color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.35); }
+.status-confirmed,
+.status-approved,
+.status-posted    { background: rgba(74, 222, 128, 0.14); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35); }
+.status-cancelled,
+.status-rejected  { background: rgba(248, 113, 113, 0.14); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.35); }
+
+/* ============================================================
+   BILINGUAL LTR / RTL SAFETY
+============================================================ */
+html[dir="ltr"] body { text-align: left; }
+html[dir="ltr"] .sidebar { right: auto; left: 0; }
+html[dir="ltr"] .sidebar-menu .menu-arrow { margin-right: 0; margin-left: auto; }
+html[dir="ltr"] th, html[dir="ltr"] td { text-align: left; }

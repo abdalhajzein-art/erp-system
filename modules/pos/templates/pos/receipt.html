@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إيصال {{ sale.receipt_no }}</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background: #f3f4f6;
+            color: #111;
+            margin: 0;
+            padding: 16px;
+        }
+        .receipt {
+            width: 80mm;
+            max-width: 100%;
+            margin: 0 auto;
+            background: #fff;
+            padding: 14px;
+            border: 1px dashed #9ca3af;
+            box-sizing: border-box;
+        }
+        .center { text-align: center; }
+        .row { display: flex; justify-content: space-between; font-size: 12px; margin: 4px 0; }
+        hr { border: none; border-top: 1px dashed #9ca3af; margin: 8px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        th, td { padding: 4px 2px; text-align: right; border-bottom: 1px dotted #e5e7eb; }
+        .total { font-size: 16px; font-weight: 700; }
+        .actions { text-align: center; margin-top: 14px; }
+        button { padding: 8px 18px; cursor: pointer; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .receipt { border: none; width: 80mm; margin: 0; }
+            .actions { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt">
+        <div class="center">
+            <h3 style="margin:0;">{{ tenant.display_name if tenant else 'DNA ERP' }}</h3>
+            {% if tenant and tenant.tax_id %}<div style="font-size:11px;">الرقم الضريبي: {{ tenant.tax_id }}</div>{% endif %}
+            <div style="font-size:11px;margin-top:4px;">إيصال بيع — {{ sale.receipt_no }}</div>
+            <div style="font-size:11px;">{{ sale.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+        </div>
+        <hr>
+        <table>
+            <thead>
+                <tr><th>الصنف</th><th>ك</th><th>سعر</th><th>إجمالي</th></tr>
+            </thead>
+            <tbody>
+                {% for it in sale.items_json %}
+                <tr>
+                    <td>{{ it.name }}</td>
+                    <td>{{ it.qty }}</td>
+                    <td>{{ "{:,.2f}".format(it.price) }}</td>
+                    <td>{{ "{:,.2f}".format(it.total) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <hr>
+        <div class="row"><span>المجموع الفرعي</span><span>{{ "{:,.2f}".format(sale.subtotal) }}</span></div>
+        {% if sale.discount %}
+        <div class="row"><span>الخصم</span><span>-{{ "{:,.2f}".format(sale.discount) }}</span></div>
+        {% endif %}
+        <div class="row total"><span>الإجمالي</span><span>{{ "{:,.2f}".format(sale.total) }}</span></div>
+        <div class="row"><span>طريقة الدفع</span><span>{{ {'cash':'نقدي','card':'بطاقة','transfer':'تحويل'}.get(sale.payment_method, sale.payment_method) }}</span></div>
+        <div class="row"><span>المدفوع</span><span>{{ "{:,.2f}".format(sale.paid) }}</span></div>
+        <div class="row"><span>الباقي</span><span>{{ "{:,.2f}".format(sale.change_due) }}</span></div>
+        <hr>
+        <div class="center" style="font-size:11px;">شكراً لتعاملكم معنا • DNA ERP</div>
+    </div>
+    <div class="actions">
+        <button onclick="window.print()">طباعة الإيصال (80mm)</button>
+        <button onclick="window.close()">إغلاق</button>
+    </div>
+</body>
+</html>

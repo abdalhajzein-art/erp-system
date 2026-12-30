@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block page_title %}باقتي وفواتير الاشتراك — DNA ERP{% endblock %}
+
+{% block content %}
+<div class="page-title space-md">باقتي وفواتير الاشتراك</div>
+
+{% if tenant %}
+<div class="kpi-grid space-md">
+    <div class="kpi-card">
+        <span class="kpi-label">الباقة الحالية</span>
+        <strong class="kpi-value">{{ (tenant.plan or 'starter')|upper }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">الحالة</span>
+        <strong class="kpi-value" style="color:{{ '#4ade80' if tenant.is_active() else '#f87171' }};">
+            {{ 'نشط' if tenant.is_active() else 'موقوف' }}
+        </strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">الحد الأقصى للمستخدمين</span>
+        <strong class="kpi-value money">{{ tenant.max_users or 10 }}</strong>
+    </div>
+</div>
+{% endif %}
+
+<div class="card space-md" style="padding:14px;">
+    <h3 style="margin:0 0 12px;font-size:16px;">فواتير الاشتراك</h3>
+    {% if invoices %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>رقم الفاتورة</th>
+                    <th>الباقة</th>
+                    <th>المبلغ</th>
+                    <th>الحالة</th>
+                    <th>التاريخ</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in invoices %}
+                <tr>
+                    <td><strong>{{ i.invoice_no }}</strong></td>
+                    <td>{{ i.plan|upper }}</td>
+                    <td class="money">{{ "{:,.2f}".format(i.amount) }} {{ i.currency }}</td>
+                    <td>{{ {'paid':'مدفوعة','pending':'بانتظار الدفع','overdue':'متأخرة','cancelled':'ملغية'}.get(i.status, i.status) }}</td>
+                    <td>{{ i.created_at.strftime('%Y-%m-%d') if i.created_at else '' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color:#9ca3af;margin:0;">لا توجد فواتير اشتراك مسجلة لشركتك حالياً.</p>
+    {% endif %}
+</div>
+{% endblock %}

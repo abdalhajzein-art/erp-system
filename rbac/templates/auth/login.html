@@ -6,13 +6,14 @@
 
     <div class="card" style="max-width:420px; width:100%; padding:26px;">
 
+        <div style="text-align:end;margin-bottom:8px;"><a href="/lang/{{ 'en' if (current_lang or 'ar') == 'ar' else 'ar' }}" style="font-size:12px;color:#60a5fa;text-decoration:none;border:1px solid rgba(96,165,250,0.35);padding:4px 10px;border-radius:999px;">{{ 'EN' if (current_lang or 'ar') == 'ar' else 'العربية' }}</a></div>
         <div class="dna-brand" style="text-align:center; margin-bottom: 25px; display: flex; justify-content: center; align-items: center; gap: 10px;">
             <span class="dna-icon" style="font-size: 28px;">🧬</span>
             <span class="brand-text" style="font-weight: bold; font-size: 1.5em; color: #2c3e50;">DNA ERP</span>
         </div>
 
         <h2 class="card-title" style="text-align:center; margin-bottom:20px;">
-            تسجيل الدخول
+            {{ t('auth.login_title', 'تسجيل الدخول') }}
         </h2>
 
         {% if error %}
@@ -24,7 +25,7 @@
         <form method="POST" autocomplete="off">
 
             <div class="form-group">
-                <label>البريد الإلكتروني أو اسم المستخدم</label>
+                <label>{{ t('auth.identifier', 'البريد الإلكتروني أو اسم المستخدم') }}</label>
                 <input type="text"
                        name="identifier"
                        class="uie-input"
@@ -35,7 +36,7 @@
             </div>
 
             <div class="form-group">
-                <label>كلمة المرور</label>
+                <label>{{ t('auth.password', 'كلمة المرور') }}</label>
                 <input type="password"
                        name="password"
                        class="uie-input"
@@ -45,18 +46,18 @@
             </div>
 
             <button type="submit" class="uie-btn primary" style="width:100%; margin-top:10px;">
-                دخول
+                {{ t('auth.submit', 'دخول') }}
             </button>
         </form>
 
         <div style="margin-top:20px; text-align:center; display:flex; flex-direction:column; gap:12px;">
 
             <a href="/auth/forgot" class="uie-btn outline small">
-                نسيت كلمة المرور؟
+                {{ t('auth.forgot', 'نسيت كلمة المرور؟') }}
             </a>
 
             <a href="/register-company" class="uie-btn light small">
-                إنشاء شركة جديدة
+                {{ t('auth.register_company', 'إنشاء شركة جديدة') }}
             </a>
 
         </div>

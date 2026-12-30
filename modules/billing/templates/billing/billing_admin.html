@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block page_title %}الفوترة والاشتراكات — DNA ERP{% endblock %}
+
+{% block content %}
+<div class="page-title space-md">الفوترة والاشتراكات (SaaS Billing)</div>
+
+<div class="kpi-grid space-md">
+    <div class="kpi-card">
+        <span class="kpi-label">الشركات النشطة</span>
+        <strong class="kpi-value">{{ kpis.active_tenants }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">الإيراد الشهري المتكرر (MRR)</span>
+        <strong class="kpi-value money" style="color:#60a5fa;">${{ "{:,.2f}".format(kpis.mrr) }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">فواتير مدفوعة</span>
+        <strong class="kpi-value money" style="color:#4ade80;">${{ "{:,.2f}".format(kpis.paid) }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">مبالغ معلّقة</span>
+        <strong class="kpi-value money" style="color:#fbbf24;">${{ "{:,.2f}".format(kpis.pending) }}</strong>
+    </div>
+</div>
+
+<div class="card space-md" style="padding:14px;">
+    <h3 style="margin:0 0 12px;font-size:16px;">الاشتراكات حسب الشركة</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>الشركة</th>
+                    <th>الباقة</th>
+                    <th>الحالة</th>
+                    <th>الحد الأقصى للمستخدمين</th>
+                    <th>إجراء</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in tenants %}
+                <tr>
+                    <td><strong>{{ t.display_name or t.legal_name }}</strong></td>
+                    <td>{{ (t.plan or 'starter')|upper }}</td>
+                    <td>
+                        <span class="status-pill status-{{ 'posted' if t.is_active() else 'cancelled' }}">
+                            {{ 'نشطة' if t.is_active() else 'موقوفة' }}
+                        </span>
+                    </td>
+                    <td class="money">{{ t.max_users or 10 }}</td>
+                    <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <form method="POST" action="{{ url_for('billing.generate_invoice', tenant_id=t.id) }}" style="display:inline;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="uie-btn primary" style="padding:6px 12px;font-size:12px;">إصدار فاتورة شهرية</button>
+                        </form>
+                        {% if t.is_active() %}
+                        <form method="POST" action="{{ url_for('billing.suspend_tenant', tenant_id=t.id) }}" style="display:inline;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="uie-btn light" style="padding:6px 12px;font-size:12px;">إيقاف</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card space-md" style="padding:14px;">
+    <h3 style="margin:0 0 12px;font-size:16px;">سجل الفواتير</h3>
+    {% if invoices %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>رقم الفاتورة</th>
+                    <th>الشركة</th>
+                    <th>الباقة</th>
+                    <th>المبلغ</th>
+                    <th>الحالة</th>
+                    <th>الفترة</th>
+                    <th>إجراء</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in invoices %}
+                <tr>
+                    <td><strong>{{ i.invoice_no }}</strong></td>
+                    <td>{{ tenant_map[i.tenant_id].display_name if i.tenant_id in tenant_map else ('#' ~ i.tenant_id) }}</td>
+                    <td>{{ i.plan|upper }}</td>
+                    <td class="money"><strong>{{ "{:,.2f}".format(i.amount) }} {{ i.currency }}</strong></td>
+                    <td>
+                        <span class="status-pill status-{{ 'posted' if i.status == 'paid' else ('draft' if i.status == 'pending' else 'cancelled') }}">
+                            {{ {'paid':'مدفوعة','pending':'بانتظار الدفع','overdue':'متأخرة','cancelled':'ملغية'}.get(i.status, i.status) }}
+                        </span>
+                    </td>
+                    <td>{{ i.period_start.strftime('%Y-%m-%d') if i.period_start else '' }}</td>
+                    <td>
+                        {% if i.status != 'paid' %}
+                        <form method="POST" action="{{ url_for('billing.mark_paid', inv_id=i.id) }}" style="display:inline;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="uie-btn primary" style="padding:6px 12px;font-size:12px;">تأكيد الدفع وتفعيل</button>
+                        </form>
+                        {% else %}
+                        <span style="color:#4ade80;font-size:12px;">✓ مدفوعة</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color:#9ca3af;margin:0;">لا توجد فواتير صادرة بعد.</p>
+    {% endif %}
+</div>
+{% endblock %}

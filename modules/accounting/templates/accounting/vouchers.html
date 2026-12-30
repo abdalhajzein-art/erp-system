@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block page_title %}سندات القبض والصرف — DNA ERP{% endblock %}
+
+{% block content %}
+<div class="page-title space-md">سندات القبض والصرف السريعة</div>
+<p style="color:#9ca3af;margin:-8px 0 16px;font-size:14px;">
+    واجهة مبسطة للمبيعات والمصروفات والمدفوعات — يقوم النظام تلقائياً بتوليد قيد يومية مزدوج متوازن في الخلفية.
+</p>
+
+{% if can("accounting.add") %}
+<div class="card space-md" style="padding:18px;">
+    <form method="POST" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label>نوع السند</label>
+            <select name="voucher_type" class="uie-input" required>
+                <option value="receipt">سند قبض (دخل / تحصيل)</option>
+                <option value="payment">سند صرف (دفع / سداد)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>المبلغ</label>
+            <input type="number" step="0.01" min="0.01" name="amount" class="uie-input money" required placeholder="0.00">
+        </div>
+
+        <div class="form-group">
+            <label>الصندوق / البنك</label>
+            <select name="cash_account_id" class="uie-input" required>
+                <option value="">— اختر حساب النقد/البنك —</option>
+                {% for a in accounts %}
+                <option value="{{ a.id }}">{{ a.code }} — {{ a.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>الحساب المقابل (عميل / مورد / مصروف / إيراد)</label>
+            <select name="other_account_id" class="uie-input" required>
+                <option value="">— اختر الحساب المقابل —</option>
+                {% for a in accounts %}
+                <option value="{{ a.id }}">{{ a.code }} — {{ a.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>التاريخ</label>
+            <input type="date" name="entry_date" class="uie-input">
+        </div>
+
+        <div class="form-group">
+            <label>البيان / اسم الجهة</label>
+            <input type="text" name="description" class="uie-input" placeholder="مثال: تحصيل فاتورة عميل / دفعة مورد">
+        </div>
+
+        <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;">
+            <button type="submit" class="uie-btn primary" style="min-height:44px;padding:0 24px;">
+                تسجيل وترحيل السند تلقائياً
+            </button>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+<div class="card space-md" style="padding:14px;">
+    <h3 style="margin:0 0 12px;font-size:16px;">آخر السندات المرحّلة</h3>
+    {% if vouchers %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>الرقم</th>
+                    <th>النوع</th>
+                    <th>التاريخ</th>
+                    <th>البيان</th>
+                    <th>المبلغ</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in vouchers %}
+                <tr>
+                    <td><strong>{{ v.entry_no }}</strong></td>
+                    <td>
+                        {% if v.reference_type == 'receipt' %}
+                            <span style="color:#4ade80;font-weight:600;">قبض</span>
+                        {% else %}
+                            <span style="color:#f87171;font-weight:600;">صرف</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ v.entry_date.strftime('%Y-%m-%d') if v.entry_date else '' }}</td>
+                    <td>{{ v.description or '' }}</td>
+                    <td class="money"><strong>{{ "{:,.2f}".format(v.total_debit) }}</strong></td>
+                    <td>{{ v.status_ar }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color:#9ca3af;margin:0;">لا توجد سندات مسجلة بعد.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -148,6 +148,8 @@ def create_app():
     db.init_app(app)
     migrate.init_app(app, db)
     from modules.tenants.models.tenant_model import Tenant
+    from modules.pos.models.pos_model import PosSale
+    from modules.billing.models.billing_model import SubscriptionInvoice
     mail.init_app(app)
 
     # ============================================================
@@ -404,6 +406,10 @@ def create_app():
     from modules.system_owner.routes.invite_routes import invite_bp
 
     from modules.accounting.routes.accounting_routes import bp as accounting_bp
+    from modules.accounting.routes.voucher_routes import voucher_bp
+    from modules.pos.routes.pos_routes import pos_bp
+    from modules.shipments.routes.shipments_pages import bp as shipments_pages_bp
+    from modules.billing.routes.billing_routes import billing_bp
     from modules.hr.routes.hr_routes import bp as hr_bp
 
     html_blueprints = [
@@ -420,6 +426,10 @@ def create_app():
         system_owner_bp,
         invite_bp,
         accounting_bp,
+        voucher_bp,
+        pos_bp,
+        shipments_pages_bp,
+        billing_bp,
         hr_bp,
     ]
 
@@ -529,6 +539,28 @@ def create_app():
     @app.context_processor
     def inject_role_map():
         return dict(ROLE_ARABIC_MAP=ROLE_ARABIC_MAP)
+
+    # ============================================================
+    #   Bilingual i18n (Arabic RTL / English LTR)
+    # ============================================================
+    from core.i18n import get_lang, get_dir, t as _i18n_t, SUPPORTED_LANGS
+
+    @app.context_processor
+    def inject_i18n():
+        return dict(t=_i18n_t, current_lang=get_lang(), current_dir=get_dir())
+
+    @app.route("/lang/<lang_code>")
+    def switch_language(lang_code):
+        from flask import redirect
+        code = (lang_code or "ar").lower()
+        if code in SUPPORTED_LANGS:
+            session["lang"] = code
+            session.modified = True
+        ref = request.referrer or "/"
+        # Open-redirect guard: only redirect back to same host or relative path
+        if ref.startswith("/") or ref.startswith(request.host_url):
+            return redirect(ref)
+        return redirect("/")
 
     # ============================================================
     #   Adaptive Tenant Helpers (active_modules & terminology)

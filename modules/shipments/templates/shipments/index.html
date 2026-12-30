@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block page_title %}الشحن والتسليم — DNA ERP{% endblock %}
+
+{% block content %}
+<div class="page-title space-md">الشحن والتسليم</div>
+
+<div class="kpi-grid space-md">
+    <div class="kpi-card">
+        <span class="kpi-label">إجمالي الشحنات</span>
+        <strong class="kpi-value">{{ kpis.total }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">مسودات قيد التجهيز</span>
+        <strong class="kpi-value" style="color:#fbbf24;">{{ kpis.draft }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">شحنات مؤكدة</span>
+        <strong class="kpi-value" style="color:#4ade80;">{{ kpis.confirmed }}</strong>
+    </div>
+    <div class="kpi-card">
+        <span class="kpi-label">إجمالي البنود</span>
+        <strong class="kpi-value" style="color:#60a5fa;">{{ kpis.lines }}</strong>
+    </div>
+</div>
+
+<div class="card space-md" style="padding:14px;">
+    <form method="get" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <select name="status" class="uie-input" style="min-height:42px;">
+            <option value="">كل الحالات</option>
+            <option value="draft" {{ 'selected' if status_filter == 'draft' }}>مسودة</option>
+            <option value="confirmed" {{ 'selected' if status_filter == 'confirmed' }}>مؤكدة</option>
+            <option value="cancelled" {{ 'selected' if status_filter == 'cancelled' }}>ملغية</option>
+        </select>
+        <button type="submit" class="uie-btn light" style="min-height:42px;">تصفية</button>
+        <a href="/shipments/" class="uie-btn light" style="min-height:42px;">إعادة تعيين</a>
+    </form>
+</div>
+
+<div class="card space-md" style="padding:14px;">
+    {% if shipments %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>رقم الشحنة</th>
+                    <th>العميل</th>
+                    <th>المستودع</th>
+                    <th>عدد البنود</th>
+                    <th>الحالة</th>
+                    <th>التاريخ</th>
+                    <th>ملاحظات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in shipments %}
+                <tr>
+                    <td><strong>#SHP-{{ s.id }}</strong></td>
+                    <td>{{ s.customer.name if s.customer else '—' }}</td>
+                    <td>{{ s.warehouse.name if s.warehouse else '—' }}</td>
+                    <td class="money">{{ s.lines|length }}</td>
+                    <td>
+                        <span class="status-pill status-{{ s.status }}">
+                            {{ {'draft':'مسودة','confirmed':'مؤكدة','cancelled':'ملغية'}.get(s.status, s.status) }}
+                        </span>
+                    </td>
+                    <td>{{ s.created_at.strftime('%Y-%m-%d %H:%M') if s.created_at else '' }}</td>
+                    <td>{{ s.note or '—' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color:#9ca3af;margin:0;text-align:center;padding:24px;">
+        لا توجد شحنات مسجلة بعد — تُنشأ الشحنات تلقائياً من دورة أوامر البيع أو عبر API الشحن.
+    </p>
+    {% endif %}
+</div>
+{% endblock %}
