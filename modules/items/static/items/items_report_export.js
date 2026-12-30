@@ -20,6 +20,7 @@ async function fetchItemsReport(filters) {
    EXPORT EXCEL (ENTERPRISE)
 ============================================================ */
 async function exportItemsExcel(filters) {
+    await ReportEngine.ready();
     try {
         const report = await fetchItemsReport(filters);
 

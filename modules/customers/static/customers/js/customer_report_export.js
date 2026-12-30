@@ -2,6 +2,7 @@
    BUILD EXCEL WORKBOOK — CUSTOMER REPORT (FINAL CLEAN VERSION)
 ============================================================ */
 async function buildCustomerExcel(customerId) {
+    await ReportEngine.ready();
     const r = await fetchCustomerReport(customerId);
 
     const { workbook, sheet } = ReportEngine.createSheet("Customer Report");

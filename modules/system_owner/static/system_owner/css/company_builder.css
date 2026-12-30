@@ -69,14 +69,27 @@ html, body {
 .progress-steps-badges {
     display: flex;
     justify-content: space-between;
-    gap: 4px;
+    gap: 6px;
+    max-width: 100%;
+    overflow-x: auto;              /* تمرير أفقي داخل الشريط بدل تجاوز حافة الشاشة */
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
 }
+.progress-steps-badges::-webkit-scrollbar { display: none; }
 
 .p-badge {
-    font-size: 11px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    font-size: 12px;
     font-weight: 600;
+    white-space: nowrap;
     color: var(--text-muted);
-    padding: 4px 10px;
+    padding: 4px 12px;
     border-radius: 20px;
     background: var(--bg-card-dark);
     border: 1px solid var(--border-premium);

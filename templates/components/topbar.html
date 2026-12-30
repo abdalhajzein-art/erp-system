@@ -1,0 +1,27 @@
+{# ============================================================================
+   TOP BAR — شريط علوي للجوال والجهاز اللوحي (< 1024px). يختفي على سطح المكتب
+   حيث يبقى الشريط الجانبي الدائم. يعتمد على uie/shell.css + uie/shell.js
+============================================================================ #}
+<header class="uie-topbar" id="uie-topbar">
+    <button type="button" class="uie-icon-btn" data-nav-toggle aria-label="{{ t('nav.menu', 'القائمة') }}" aria-controls="sidebar">
+        <span class="uie-icon" data-icon="menu"></span>
+    </button>
+
+    <a href="/dashboard" class="uie-topbar-brand" aria-label="DNA ERP">
+        <span class="uie-icon" data-icon="dna"></span>
+        <span class="uie-brand-name">DNA ERP</span>
+    </a>
+
+    <div class="uie-topbar-spacer"></div>
+
+    <div class="uie-topbar-actions">
+        {% if can("notifications.view") %}
+        <a href="/notifications" class="uie-icon-btn" aria-label="{{ t('nav.notifications', 'الإشعارات') }}">
+            <span class="uie-icon" data-icon="bell"></span>
+        </a>
+        {% endif %}
+        <a href="/lang/{{ 'en' if (current_lang or 'ar') == 'ar' else 'ar' }}" class="uie-icon-btn" aria-label="{{ 'English' if (current_lang or 'ar') == 'ar' else 'العربية' }}">
+            <span class="uie-icon" data-icon="globe"></span>
+        </a>
+    </div>
+</header>

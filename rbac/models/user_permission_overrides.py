@@ -72,8 +72,8 @@ class UserPermissionOverride(db.Model):
         # منع override عديم الفائدة
         # مثال: allow=True بينما الدور يمتلك الصلاحية بالفعل
         # ------------------------------------------------------------
-        from models.userroles import UserRole
-        from models.rolepermissions import RolePermission
+        from rbac.models.userroles import UserRole
+        from rbac.models.rolepermissions import RolePermission
 
         # هل المستخدم يمتلك الدور؟
         role_ids = [ur.role_id for ur in UserRole.query.filter_by(user_id=user_id).all()]

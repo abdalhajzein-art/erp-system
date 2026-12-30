@@ -9,9 +9,28 @@ window.ReportEngine = {
     mode: "customer",
 
     /* ============================
+       0) Lazy-load ExcelJS (947KB) — only when an export actually runs
+    ============================ */
+    ready() {
+        if (typeof ExcelJS !== "undefined") return Promise.resolve();
+        const src = (window.UIE_LIBS && window.UIE_LIBS.exceljs) || "/static/libs/exceljs.min.js";
+        if (!window.UIE || typeof window.UIE.loadScript !== "function") {
+            return new Promise((resolve, reject) => {
+                const s = document.createElement("script");
+                s.src = src; s.onload = resolve; s.onerror = () => reject(new Error("تعذّر تحميل مكتبة التصدير"));
+                document.head.appendChild(s);
+            });
+        }
+        return window.UIE.loadScript(src);
+    },
+
+    /* ============================
        1) Create Workbook + Sheet
     ============================ */
     createSheet(title = "Report") {
+        if (typeof ExcelJS === "undefined") {
+            throw new Error("ExcelJS غير محمّل — استدعِ await ReportEngine.ready() قبل createSheet()");
+        }
         const workbook = new ExcelJS.Workbook();
         const sheet = workbook.addWorksheet(title, {
             views: [{ rightToLeft: true }]

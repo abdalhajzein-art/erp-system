@@ -63,7 +63,7 @@ class Role(db.Model):
         return self.name == self.OWNER_ROLE_NAME
 
     def add_permission(self, permission):
-        from models.rolepermissions import RolePermission
+        from rbac.models.rolepermissions import RolePermission
 
         if getattr(permission, "sensitive", False) and not self.is_owner_role():
             raise Exception(f"لا يمكن منح الصلاحية الحساسة: {permission.code}")
@@ -82,7 +82,7 @@ class Role(db.Model):
         return rp
 
     def remove_permission(self, permission):
-        from models.rolepermissions import RolePermission
+        from rbac.models.rolepermissions import RolePermission
 
         rp = RolePermission.query.filter_by(
             role_id=self.id,

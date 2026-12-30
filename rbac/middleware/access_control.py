@@ -20,29 +20,18 @@ from rbac.utils.event_bus import publish_event
 
 from flask import session
 
-def load_user_permissions(user_id):
-
-    if getattr(g, "_perm_user_id", None) == user_id:
-        return getattr(g, "_perm_codes", set())
-
-    # 👑 أولاً: إذا في دور منتحَل (impersonated) نستخدمه بدل أدوار المستخدم
-    impersonated_role_id = session.get("impersonated_role_id")
-    if impersonated_role_id:
-        role_ids = [int(impersonated_role_id)]
-    else:
-        # الأدوار الحقيقية من جدول UserRole
-        role_ids = [
-            ur.role_id
-            for ur in UserRole.query.filter_by(user_id=user_id).all()
-        ]
+def user_inherited_permission_codes(user_id, role_ids=None):
+    """
+    الصلاحيات الموروثة من أدوار المستخدم فقط (بلا استثناءات فردية).
+    role_ids: إن مُرّرت تُستخدم بدل أدوار المستخدم (حالة الانتحال).
+    """
+    if role_ids is None:
+        role_ids = [ur.role_id for ur in UserRole.query.filter_by(user_id=user_id).all()]
 
     if not role_ids:
-        perms = set()
-        g._perm_user_id = user_id
-        g._perm_codes = perms
-        return perms
+        return set()
 
-    base_permissions = {
+    return {
         row[0]
         for row in (
             db.session.query(Permission.code)
@@ -53,12 +42,30 @@ def load_user_permissions(user_id):
         )
     }
 
-    overrides = UserPermissionOverride.query.filter_by(user_id=user_id).all()
 
+def compute_user_permissions(user_id, role_ids=None):
+    """
+    صلاحيات مستخدم فعّالة — دالة نقية بلا اعتماد على الجلسة:
+        effective = (صلاحيات الأدوار ∪ استثناءات المنح) − استثناءات المنع
+    """
+    base_permissions = user_inherited_permission_codes(user_id, role_ids)
+
+    overrides = UserPermissionOverride.query.filter_by(user_id=user_id).all()
     added = {o.permission.code for o in overrides if o.allow is True}
     removed = {o.permission.code for o in overrides if o.allow is False}
+    return (base_permissions | added) - removed
 
-    final_permissions = (base_permissions | added) - removed
+
+def load_user_permissions(user_id):
+
+    if getattr(g, "_perm_user_id", None) == user_id:
+        return getattr(g, "_perm_codes", set())
+
+    # أولاً: إذا في دور منتحَل (impersonated) نستخدمه بدل أدوار المستخدم
+    impersonated_role_id = session.get("impersonated_role_id")
+    role_ids = [int(impersonated_role_id)] if impersonated_role_id else None
+
+    final_permissions = compute_user_permissions(user_id, role_ids)
 
     g._perm_user_id = user_id
     g._perm_codes = final_permissions

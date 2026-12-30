@@ -11,6 +11,7 @@ async function fetchSupplierReport(supplierId) {
    BUILD EXCEL WORKBOOK — FIXED VERSION (USES API LABELS)
 ============================================================ */
 async function buildSupplierExcel(supplierId) {
+    await ReportEngine.ready();
 
     // 🔥 ضروري جداً — بدون هذا السطر الموردين رح يضلوا يشتغلوا كعملاء
     ReportEngine.mode = "supplier";

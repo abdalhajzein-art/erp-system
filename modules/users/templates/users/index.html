@@ -14,7 +14,7 @@
 <div class="uie-page uie-page-users">
 
     <div class="uie-header">
-        <h1 class="uie-title">👥 المستخدمون</h1>
+        <h1 class="uie-title"><span class="uie-icon" data-icon="users"></span> المستخدمون</h1>
         <p class="uie-subtitle">إدارة المستخدمين — عرض، تعديل، صلاحيات، وتعطيل الحسابات</p>
     </div>
 
@@ -32,19 +32,19 @@
 
             {% if can("userroles.view") %}
             <a href="/userroles/" class="uie-btn" style="height:40px; text-decoration:none; display:inline-flex; align-items:center;">
-                🎭 أدوار المستخدمين
+                <span class="uie-icon" data-icon="user-cog"></span> أدوار المستخدمين
             </a>
             {% endif %}
 
             {% if can("roles.view") %}
             <a href="/roles/" class="uie-btn" style="height:40px; text-decoration:none; display:inline-flex; align-items:center;">
-                🛡️ الأدوار والصلاحيات
+                <span class="uie-icon" data-icon="shield"></span> الأدوار والصلاحيات
             </a>
             {% endif %}
 
             {% if can("users.add") %}
             <button class="uie-btn primary" style="height:40px;" onclick="UserModal.open()">
-                ➕ إضافة مستخدم
+                <span class="uie-icon" data-icon="plus"></span> إضافة مستخدم
             </button>
             {% endif %}
 
@@ -79,7 +79,7 @@
         >
 
             <div class="col-name">
-                <span class="name-icon">👤</span>
+                <span class="name-icon"><span class="uie-icon" data-icon="user"></span></span>
                 <span>{{ u.name or u.username or "مالك الشركة" }}</span>
             </div>
 
@@ -90,7 +90,7 @@
             </div>
 
             <div class="col-phone">
-                <span class="phone-icon">📧</span>
+                <span class="phone-icon"><span class="uie-icon" data-icon="mail"></span></span>
                 <span>{{ u.email or "-" }}</span>
             </div>
 
@@ -108,8 +108,8 @@
     <div class="uie-modal-content uie-modal-medium">
 
         <div class="uie-modal-header">
-            <h3>📱 جلسات المستخدم</h3>
-            <button class="uie-modal-close" onclick="UserSessionsModal.close()">✖</button>
+            <h3><span class="uie-icon" data-icon="history"></span> جلسات المستخدم</h3>
+            <button class="uie-modal-close" onclick="UserSessionsModal.close()"><span class="uie-icon" data-icon="x"></span></button>
         </div>
 
         <div class="uie-modal-body" id="user-sessions-body">
@@ -117,7 +117,7 @@
 
         <div class="uie-modal-footer">
             <button class="uie-btn danger" onclick="UserSessionsModal.terminateAll()">
-                🔒 إنهاء كل الجلسات
+                <span class="uie-icon" data-icon="lock"></span> إنهاء كل الجلسات
             </button>
             <button class="uie-btn" onclick="UserSessionsModal.close()">إغلاق</button>
         </div>
@@ -126,6 +126,7 @@
 </div>
 
 <script>window.CAN_ASSIGN_ROLES = {{ 'true' if can('userroles.add') else 'false' }};</script>
+<script>window.CAN_EDIT_ROLE_PERMS = {{ 'true' if can('rolepermissions.edit') or can('rolepermissions.view') else 'false' }};</script>
 <script src="{{ url_for('static', filename='users/js/user_modal.js') }}"></script>
 <script src="{{ url_for('static', filename='users/js/user_listing.js') }}"></script>
 <script src="{{ url_for('static', filename='users/js/user_sessions_modal.js') }}"></script>

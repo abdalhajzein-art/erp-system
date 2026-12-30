@@ -14,6 +14,7 @@ async function fetchInventoryReport(filters) {
 window.fetchInventoryReport = fetchInventoryReport;
 
 async function exportInventoryExcel(filters) {
+    await ReportEngine.ready();
     try {
         const { report, total_value } = await fetchInventoryReport(filters);
 

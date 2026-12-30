@@ -31,6 +31,7 @@ function exportExpensesPDF(filters) {
 // ============================================================
 
 async function exportExpensesExcel(filters) {
+    await ReportEngine.ready();
     try {
         const data = await fetchExpensesReport(filters);
         const report = data.report;

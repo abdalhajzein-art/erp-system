@@ -1,0 +1,32 @@
+{# ============================================================================
+   BOTTOM NAVIGATION — تنقّل سفلي للجوال والجهاز اللوحي (< 1024px)
+   أربعة وجهات رئيسية حسب صلاحيات المستخدم + زر "المزيد" الذي يفتح الدرج.
+============================================================================ #}
+{% set ns = namespace(items=[]) %}
+{% for c in [
+    {'href': '/dashboard',      'key': 'nav.dashboard',      'ar': 'الرئيسية',  'icon': 'layout-dashboard', 'perm': 'dashboard.view'},
+    {'href': '/customers',      'key': 'nav.customers',      'ar': 'العملاء',   'icon': 'users',             'perm': 'customers.view'},
+    {'href': '/sales-orders',   'key': 'nav.sales_orders',   'ar': 'المبيعات',  'icon': 'shopping-cart',     'perm': 'sales_orders.view'},
+    {'href': '/items',          'key': 'nav.items',          'ar': 'المنتجات',  'icon': 'box',               'perm': 'items.view'},
+    {'href': '/inventory-hub',  'key': 'nav.inventory_hub',  'ar': 'المخزون',   'icon': 'warehouse',         'perm': 'inventory.view'},
+    {'href': '/suppliers',      'key': 'nav.suppliers',      'ar': 'الموردون',  'icon': 'truck',             'perm': 'suppliers.view'},
+    {'href': '/purchase-orders','key': 'nav.purchase_orders','ar': 'المشتريات', 'icon': 'package',           'perm': 'purchase_orders.view'},
+    {'href': '/users',          'key': 'nav.users',          'ar': 'المستخدمون','icon': 'user-cog',          'perm': 'users.view'},
+] %}
+    {% if ns.items|length < 4 and can(c.perm) %}
+        {% set _ = ns.items.append(c) %}
+    {% endif %}
+{% endfor %}
+
+<nav class="uie-bottomnav" id="uie-bottomnav" aria-label="{{ t('nav.main', 'التنقل الرئيسي') }}">
+    {% for c in ns.items %}
+    <a href="{{ c.href }}" data-nav-href="{{ c.href }}">
+        <span class="uie-icon" data-icon="{{ c.icon }}"></span>
+        <span>{{ t(c.key, c.ar) }}</span>
+    </a>
+    {% endfor %}
+    <button type="button" data-nav-toggle aria-controls="sidebar" aria-label="{{ t('nav.more', 'المزيد') }}">
+        <span class="uie-icon" data-icon="menu"></span>
+        <span>{{ t('nav.more', 'المزيد') }}</span>
+    </button>
+</nav>

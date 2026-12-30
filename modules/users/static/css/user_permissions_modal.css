@@ -1,174 +1,153 @@
 /* ============================================================
-   UIE — USER PERMISSIONS MODAL (DARK MODE)
-   نسخة داكنة بالكامل بدون أي لون أبيض
+   إدارة المستخدم — الأدوار والصلاحيات (UIE 2.0)
+   يعتمد على رموز uie/tokens.css. صديق للجوال: أهداف لمس 44px،
+   أدوات ثابتة أعلى النافذة، صفوف لا تقل عن 56px.
 ============================================================ */
 
-/* ألوان أساسية */
-:root {
-    --bg-dark: #1e1e1e;
-    --bg-dark-2: #252525;
-    --bg-dark-3: #2d2d2d;
-    --border-dark: #3a3a3a;
-    --text-light: #e6e6e6;
-    --text-muted: #9a9a9a;
-    --primary: #4da3ff;
-    --success-bg: #1f3b1f;
-    --danger-bg: #3b1f1f;
+.upm { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+
+/* ---------- رأس: هوية المستخدم ---------- */
+.upm-head { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+.upm-avatar {
+    flex: 0 0 auto; width: 48px; height: 48px; border-radius: var(--radius-lg);
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--brand-500); color: var(--text-on-brand);
+    font-weight: var(--fw-bold); font-size: var(--fs-lg);
 }
+.upm-id { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.upm-name { font-size: var(--fs-lg); font-weight: var(--fw-bold); color: var(--text-primary); overflow-wrap: anywhere; }
+.upm-meta { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.upm-email { font-size: var(--fs-sm); color: var(--text-muted); direction: ltr; text-align: start; }
 
-/* ============================================================
-   TABS (DARK MODE)
-============================================================ */
+/* ---------- الأقسام ---------- */
+.upm-tabs > button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.upm-panel { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.upm-panel[hidden] { display: none; }
+.upm-loading { display: flex; flex-direction: column; gap: var(--sp-3); }
 
-.uie-tabs-header {
-    display: flex;
-    border-bottom: 1px solid var(--border-dark);
-    margin-bottom: 15px;
-    background: var(--bg-dark-2);
-    border-radius: 6px 6px 0 0;
+.upm-section { display: flex; flex-direction: column; gap: var(--sp-3); }
+.upm-section-title {
+    display: flex; align-items: center; gap: var(--sp-2);
+    font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--text-primary);
 }
+.upm-section-title .uie-muted { font-weight: var(--fw-regular); font-size: var(--fs-sm); margin-inline-start: auto; }
+.upm-section-title .uie-badge { margin-inline-start: auto; }
 
-.uie-tab {
-    padding: 10px 18px;
-    cursor: pointer;
-    font-size: 15px;
-    color: var(--text-muted);
-    border-bottom: 2px solid transparent;
-    transition: 0.2s;
+/* ---------- الأدوار (راديو أنيق) ---------- */
+.upm-roles { display: flex; flex-direction: column; gap: var(--sp-2); }
+.upm-role {
+    display: flex; align-items: center; gap: var(--sp-3);
+    min-height: 52px; padding: var(--sp-2) var(--sp-3);
+    background: var(--surface-card); border: 1px solid var(--border-default);
+    border-radius: var(--radius-md); cursor: pointer; color: var(--text-primary);
+    transition: border-color var(--motion-fast) var(--ease-out), background var(--motion-fast) var(--ease-out);
 }
-
-.uie-tab:hover {
-    color: var(--text-light);
+.upm-role:hover { background: var(--surface-hover); }
+.upm-role input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.upm-role-check {
+    flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center;
+    color: transparent; transition: all var(--motion-fast) var(--ease-out);
 }
+.upm-role-check .uie-icon { width: 14px; height: 14px; }
+.upm-role.is-active { border-color: var(--brand-500); background: var(--brand-500); color: var(--text-on-brand); }
+.upm-role.is-active .upm-role-check { border-color: var(--text-on-brand); background: var(--text-on-brand); color: var(--brand-600); }
+.upm-role-name { font-weight: var(--fw-semibold); }
+.upm-role:focus-within { outline: 2px solid var(--border-focus); outline-offset: 2px; }
 
-.uie-tab.active {
-    color: var(--text-light);
-    font-weight: bold;
-    border-bottom: 2px solid var(--primary);
+/* ---------- تنبيه ---------- */
+.upm-alert {
+    display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap;
+    padding: var(--sp-3); border-radius: var(--radius-md);
+    background: var(--warning-bg); border: 1px solid var(--warning-brd); color: var(--text-primary);
+    font-size: var(--fs-sm);
 }
+.upm-alert .uie-icon { color: var(--warning-fg); }
+.upm-alert > div { flex: 1 1 200px; }
+.upm-alert-danger { background: var(--danger-bg); border-color: var(--danger-brd); }
+.upm-alert-danger .uie-icon { color: var(--danger-fg); }
 
-/* محتوى التابات */
-.uie-tab-content {
-    padding: 10px 5px;
-    color: var(--text-light);
-    background: var(--bg-dark-2);
-    border: 1px solid var(--border-dark);
-    border-top: none;
-    border-radius: 0 0 6px 6px;
+/* ---------- المجموعات ---------- */
+.upm-groups { display: flex; flex-direction: column; gap: var(--sp-2); }
+.upm-group {
+    background: var(--surface-card); border: 1px solid var(--border-default);
+    border-radius: var(--radius-md); overflow: hidden;
 }
-
-.uie-tab-content.hidden {
-    display: none;
+.upm-group > summary {
+    list-style: none; display: flex; align-items: center; gap: var(--sp-2);
+    min-height: 48px; padding: var(--sp-2) var(--sp-3);
+    cursor: pointer; font-weight: var(--fw-semibold); color: var(--text-primary);
+    -webkit-user-select: none; user-select: none;
 }
+.upm-group > summary::-webkit-details-marker { display: none; }
+.upm-group > summary .uie-badge { margin-inline-start: auto; }
+.upm-chev { color: var(--text-muted); transition: transform var(--motion-fast) var(--ease-out); }
+.upm-group[open] > summary .upm-chev { transform: rotate(180deg); }
+.upm-group-body { padding: 0 var(--sp-3) var(--sp-3); display: flex; flex-direction: column; gap: 2px; }
 
-/* ============================================================
-   ROLE TAB
-============================================================ */
-
-.role-tab {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+.upm-inherited {
+    display: flex; align-items: center; gap: var(--sp-2); min-height: 36px;
+    padding: var(--sp-1) var(--sp-2); font-size: var(--fs-sm); color: var(--text-secondary);
+    border-radius: var(--radius-sm);
 }
+.upm-inherited .uie-icon { color: var(--success-fg); }
 
-.role-select-section label {
-    font-weight: bold;
-    margin-bottom: 5px;
-    display: block;
-    color: var(--text-light);
+/* ---------- أدوات الصلاحيات (ثابتة أعلى) ---------- */
+.upm-toolbar {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; flex-direction: column; gap: var(--sp-2);
+    padding-block: var(--sp-1) var(--sp-3);
+    margin-block: calc(-1 * var(--sp-1)) 0;
+    background: var(--surface-base);
 }
+.upm-search { position: relative; display: block; }
+.upm-search .uie-icon { position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.upm-search .uie-input { padding-inline-start: 40px; }
+.upm-filter { padding: 3px; }
 
-.role-select-section {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+/* ---------- صف صلاحية ---------- */
+.upm-perm {
+    display: flex; align-items: center; gap: var(--sp-3);
+    min-height: 60px; padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);
+    border-radius: var(--radius-sm); border: 1px solid transparent;
+    transition: background var(--motion-fast) var(--ease-out);
 }
+.upm-perm:hover { background: var(--surface-hover); }
+.upm-perm.is-exception { background: var(--info-bg); border-color: var(--info-brd); }
+.upm-perm.is-exception:has(.uie-badge.danger) { background: var(--danger-bg); border-color: var(--danger-brd); }
+.upm-perm-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.upm-perm-name { font-weight: var(--fw-semibold); color: var(--text-primary); display: flex; align-items: center; gap: 6px; }
+.upm-perm-name .uie-icon { color: var(--text-muted); }
+.upm-perm-code { font-size: var(--fs-xs); color: var(--text-muted); direction: ltr; text-align: start; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.upm-perm-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.upm-perm-badges .uie-badge { padding: 1px 8px; font-size: 11px; }
+.upm-perm-badges .uie-dot { width: 6px; height: 6px; box-shadow: none; }
 
-/* ============================================================
-   ROLE PERMISSIONS LIST
-============================================================ */
-
-.role-permissions-section h4 {
-    margin-bottom: 10px;
-    font-size: 16px;
-    color: var(--text-light);
+/* مفتاح تبديل */
+.upm-switch {
+    flex: 0 0 auto; position: relative; width: 52px; height: 32px; padding: 0;
+    border-radius: var(--radius-pill); border: 1px solid var(--border-strong);
+    background: var(--surface-hover); cursor: pointer;
+    transition: background var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out);
 }
-
-.role-permissions-list {
-    max-height: 250px;
-    overflow-y: auto;
-    border: 1px solid var(--border-dark);
-    padding: 10px;
-    border-radius: 6px;
-    background: var(--bg-dark-2);
+.upm-switch::before { content: ""; position: absolute; inset: -6px; } /* توسيع هدف اللمس إلى 44px */
+.upm-switch-thumb {
+    position: absolute; top: 3px; inset-inline-start: 3px; width: 24px; height: 24px;
+    border-radius: 50%; background: var(--text-secondary);
+    transition: transform var(--motion-base) var(--ease-out), background var(--motion-base) var(--ease-out);
 }
+.upm-switch.is-on { background: var(--brand-500); border-color: var(--brand-500); }
+[dir="rtl"] .upm-switch.is-on .upm-switch-thumb { transform: translateX(-20px); }
+[dir="ltr"] .upm-switch.is-on .upm-switch-thumb { transform: translateX(20px); }
+.upm-switch.is-on .upm-switch-thumb { background: var(--text-on-brand); }
+.upm-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+.upm-switch:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
 
-/* ============================================================
-   PERMISSIONS TAB
-============================================================ */
+.uie-btn-block { width: 100%; }
 
-.permissions-search {
-    margin-bottom: 12px;
-}
-
-.permissions-list {
-    max-height: 350px;
-    overflow-y: auto;
-    border: 1px solid var(--border-dark);
-    padding: 10px;
-    border-radius: 6px;
-    background: var(--bg-dark-2);
-}
-
-.perm-item {
-    padding: 8px;
-    border-bottom: 1px solid var(--border-dark);
-    color: var(--text-light);
-    transition: background 0.3s ease;
-}
-
-.perm-item:last-child {
-    border-bottom: none;
-}
-
-.perm-item label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-}
-
-/* ألوان التعديلات */
-.perm-added {
-    background: var(--success-bg) !important;
-}
-
-.perm-removed {
-    background: var(--danger-bg) !important;
-}
-
-/* ============================================================
-   LOADING
-============================================================ */
-
-.loading {
-    padding: 10px;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 14px;
-}
-
-/* ============================================================
-   SCROLLBAR (DARK)
-============================================================ */
-
-.permissions-list::-webkit-scrollbar,
-.role-permissions-list::-webkit-scrollbar {
-    width: 6px;
-}
-
-.permissions-list::-webkit-scrollbar-thumb,
-.role-permissions-list::-webkit-scrollbar-thumb {
-    background: #555;
-    border-radius: 4px;
+@media (min-width: 768px) {
+    .upm-toolbar { flex-direction: row; align-items: center; }
+    .upm-search { flex: 1 1 260px; }
+    .upm-filter { flex: 0 0 auto; width: auto; }
+    .upm-perm { padding-inline: var(--sp-3); }
 }

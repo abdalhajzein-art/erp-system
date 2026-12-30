@@ -7,6 +7,7 @@
     <title>{% block page_title %}نظام إدارة الموارد{% endblock %}</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/tokens.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_core.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_modal_core.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_components.css') }}">
@@ -18,6 +19,8 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_animations.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_toast.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_polish.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_type_selector.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/shell.css') }}">
 
     {% block styles %}{% endblock %}
 </head>
@@ -39,16 +42,25 @@
 
     {% block item_modal_template %}{% endblock %}
 
+    <div id="uie-overlay" aria-hidden="true"></div>
+
+    {% if current_user.is_authenticated and self.body_class() != 'welcome-page' %}
+        {% include "components/topbar.html" %}
+    {% endif %}
+
     {% if current_user.is_authenticated %}
-        <aside class="sidebar" id="sidebar">
+        <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
             {% include "components/sidebar.html" %}
         </aside>
 
-        <div class="sidebar-toggle" id="sidebarToggle">
+        <div class="sidebar-toggle" id="sidebarToggle" data-nav-toggle role="button" tabindex="0" aria-label="القائمة">
             <div class="bar"></div>
             <div class="bar"></div>
             <div class="bar"></div>
         </div>
+        {% if self.body_class() != 'welcome-page' %}
+            {% include "components/bottom_nav.html" %}
+        {% endif %}
     {% endif %}
 
     <main class="main-content">
@@ -56,7 +68,7 @@
         {% if current_user.is_authenticated and self.body_class() != 'welcome-page' %}
         <div class="system-brand-corner">
             <div class="dna-brand">
-                <span class="dna-icon">🧬</span>
+                <span class="dna-icon uie-icon" data-icon="dna"></span>
                 <span class="brand-text">DNA ERP</span>
             </div>
         </div>
@@ -91,37 +103,24 @@
     {% include "components/uie_lens.html" %}
     {% block modals %}{% endblock %}
 
+    <script>window.UIE_LIBS = { exceljs: "{{ url_for('static', filename='libs/exceljs.min.js') }}" };</script>
+    <script src="{{ url_for('static', filename='uie/icons.js') }}"></script>
+    <script src="{{ url_for('static', filename='uie/uie_type_selector.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_core.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_layout.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_modal_core.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/documents/document_engine.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/uie_tabs.js') }}"></script>
-    <script src="{{ url_for('static', filename='libs/exceljs.min.js') }}"></script>
     <script src="{{ url_for('static', filename='export/report_engine.js') }}"></script>
     <script src="{{ url_for('static', filename='users/js/user_permissions.js') }}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
-    
+    <!-- Chart.js مثبّت محلياً (4.6.4) — بلا اعتماد على CDN وقت التشغيل -->
+    <script src="{{ url_for('static', filename='libs/chart.umd.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='libs/chartjs-plugin-datalabels.min.js') }}"></script>
+
     {% block scripts %}{% endblock %}
     {% block report_scripts %}{% endblock %}
 
     <script type="module" src="{{ url_for('static', filename='items/modules/items.api.js') }}"></script>
-
-    <script>
-        const sidebar = document.getElementById("sidebar");
-        const toggle = document.getElementById("sidebarToggle");
-        if (toggle) {
-            toggle.addEventListener("click", () => {
-                document.body.classList.toggle("sidebar-open");
-            });
-        }
-        document.addEventListener("click", function (e) {
-            if (!document.body.classList.contains("sidebar-open")) return;
-            if (sidebar && sidebar.contains(e.target)) return;
-            if (toggle && toggle.contains(e.target)) return;
-            document.body.classList.remove("sidebar-open");
-        });
-    </script>
 
     {% include "components/force_logout_modal.html" %}
 
@@ -133,6 +132,7 @@
         {% endif %}
     </script>
     <script src="{{ url_for('static', filename='js/force_logout_sse.js') }}"></script>
+    <script src="{{ url_for('static', filename='uie/shell.js') }}"></script>
     <script>
         (function () {
             const meta = document.querySelector('meta[name="csrf-token"]');

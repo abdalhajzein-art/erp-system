@@ -3,7 +3,6 @@
 
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('system_owner.static', filename='css/company_builder.css') }}">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-for-awesome/4.7.0/css/font-awesome.min.css">
 {% endblock %}
 
 {% block content %}
@@ -15,10 +14,10 @@
                 <div id="builder-progress-line" class="progress-line" style="width: 15%;"></div>
             </div>
             <div class="progress-steps-badges">
-                <span class="p-badge active" id="badge-step-0">📝 الأساسيات</span>
-                <span class="p-badge" id="badge-step-1">🌐 القطاع</span>
-                <span class="p-badge" id="badge-step-2">⚙️ النموذج</span>
-                <span class="p-badge" id="badge-step-3">⚡ القدرات</span>
+                <span class="p-badge active" id="badge-step-0"><span class="uie-icon uie-icon-sm" data-icon="clipboard-list"></span> الأساسيات</span>
+                <span class="p-badge" id="badge-step-1"><span class="uie-icon uie-icon-sm" data-icon="globe"></span> القطاع</span>
+                <span class="p-badge" id="badge-step-2"><span class="uie-icon uie-icon-sm" data-icon="settings"></span> النموذج</span>
+                <span class="p-badge" id="badge-step-3"><span class="uie-icon uie-icon-sm" data-icon="zap"></span> القدرات</span>
             </div>
         </div>
 
@@ -29,34 +28,34 @@
 
                     <div class="builder-step active" data-step="0" id="step-zero-container">
                         <div class="step-header-block">
-                            <h3 class="step-title">📌 تأسيس الكيان الهيكلي</h3>
+                            <h3 class="step-title"><span class="uie-icon uie-icon-sm" data-icon="map-pin"></span> تأسيس الكيان الهيكلي</h3>
                             <p class="step-desc">المعلومات القانونية والتجارية لربط صلاحيات المالك الافتراضية.</p>
                         </div>
 
                         <div class="modern-form-group">
-                            <label><i class="fa fa-building"></i> الاسم التجاري للمنشأة</label>
+                            <label><span class="uie-icon uie-icon-sm" data-icon="building"></span> الاسم التجاري للمنشأة</label>
                             <input id="company_display_name" class="so-input-premium" placeholder="مثال: شركة الشرق للتجارة">
                         </div>
 
                         <div class="modern-form-group">
-                            <label><i class="fa fa-balance-scale"></i> الاسم القانوني الرسمي</label>
+                            <label><span class="uie-icon uie-icon-sm" data-icon="scale"></span> الاسم القانوني الرسمي</label>
                             <input id="company_legal_name" class="so-input-premium" placeholder="مثال: شركة الشرق المحدودة المسؤولية">
                         </div>
 
                         <div class="modern-grid-inputs">
                             <div class="modern-form-group">
-                                <label><i class="fa fa-envelope"></i> بريد المالك</label>
+                                <label><span class="uie-icon uie-icon-sm" data-icon="mail"></span> بريد المالك</label>
                                 <input id="owner_email" class="so-input-premium" placeholder="owner@example.com">
                             </div>
                             <div class="modern-form-group">
-                                <label><i class="fa fa-lock"></i> كلمة السر للمالك</label>
+                                <label><span class="uie-icon uie-icon-sm" data-icon="lock"></span> كلمة السر للمالك</label>
                                 <input id="owner_password" type="password" class="so-input-premium" placeholder="••••••••">
                             </div>
                         </div>
 
                         <div class="modern-grid-inputs">
                             <div class="modern-form-group">
-                                <label><i class="fa fa-globe"></i> النطاق الجغرافي (الدولة)</label>
+                                <label><span class="uie-icon uie-icon-sm" data-icon="globe"></span> النطاق الجغرافي (الدولة)</label>
                                 <select id="company_country" class="so-input-premium">
                                     <option value="SY">سوريا</option>
                                     <option value="AE">الإمارات</option>
@@ -65,7 +64,7 @@
                                 </select>
                             </div>
                             <div class="modern-form-group">
-                                <label><i class="fa fa-money"></i> عملة النظام الرئيسية</label>
+                                <label><span class="uie-icon uie-icon-sm" data-icon="banknote"></span> عملة النظام الرئيسية</label>
                                 <select id="company_currency" class="so-input-premium">
                                     <option value="SYP">SYP</option>
                                     <option value="AED">AED</option>
@@ -77,7 +76,7 @@
 
                         <div class="modern-grid-inputs">
                             <div class="modern-form-group">
-                                <label><i class="fa fa-id-card"></i> نوع الكيان</label>
+                                <label><span class="uie-icon uie-icon-sm" data-icon="credit-card"></span> نوع الكيان</label>
                                 <select id="entity_type" class="so-input-premium">
                                     <option value="company">شركة</option>
                                     <option value="establishment">مؤسسة</option>
@@ -85,13 +84,13 @@
                                 </select>
                             </div>
                             <div class="modern-form-group">
-                                <label><i class="fa fa-percent"></i> الرقم الضريبي (إن وجد)</label>
+                                <label><span class="uie-icon uie-icon-sm" data-icon="percent"></span> الرقم الضريبي (إن وجد)</label>
                                 <input id="tax_id" class="so-input-premium" placeholder="اختياري...">
                             </div>
                         </div>
 
                         <button id="basic-next-btn" class="btn-builder-primary">
-                            التالي: بناء ميثاق الـ DNA <i class="fa fa-chevron-left"></i>
+                            التالي: بناء ميثاق الـ DNA <span class="uie-icon uie-icon-sm" data-icon="chevron-left"></span>
                         </button>
                     </div>
 
@@ -102,7 +101,7 @@
                 <div class="drawer-handler" id="drawer-toggle">
                     <span class="handler-line"></span>
                     <div class="drawer-summary-text">
-                        <span class="title">🧬 ميثاق الـ DNA المشكل حياً</span>
+                        <span class="title"><span class="uie-icon uie-icon-sm" data-icon="dna"></span> ميثاق الـ DNA المشكل حياً</span>
                         <span class="status-badge" id="drawer-badge-count">الأساسيات جاهزة</span>
                     </div>
                 </div>

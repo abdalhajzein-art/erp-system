@@ -26,6 +26,7 @@ window.fetchSalesReport = fetchSalesReport;
    Export Excel
 ============================ */
 async function exportSalesExcel(filters = {}) {
+    await ReportEngine.ready();
 
     try {
         const { report, total } = await fetchSalesReport(filters);

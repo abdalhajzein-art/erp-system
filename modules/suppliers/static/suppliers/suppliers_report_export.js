@@ -8,6 +8,7 @@ async function fetchSuppliersReport(filters) {
 }
 
 async function exportSuppliersExcel(filters) {
+    await ReportEngine.ready();
     try {
         const report = await fetchSuppliersReport(filters);
 

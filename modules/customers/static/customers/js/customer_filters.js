@@ -64,8 +64,8 @@ const CustomerFilters = {
         DynamicFilterUI.render(fields);
 
         if (typeKey) {
-            const t = CustomerTypes[typeKey];
-            UIE.toast.info(`تم اختيار النوع: ${t.label}`);
+            const t = (window.CustomerTypes || {})[typeKey];
+            if (t && t.label && window.UIE && UIE.toast) UIE.toast.info(`تم اختيار النوع: ${t.label}`);
         }
 
         this.reloadIfSearchExists();

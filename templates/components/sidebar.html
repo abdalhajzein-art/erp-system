@@ -6,7 +6,7 @@
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
             <span>{{ t('nav.logout', 'تسجيل الخروج') }}</span>
         </a>
-        <a href="/lang/{{ 'en' if (current_lang or 'ar') == 'ar' else 'ar' }}" class="logout-btn" style="background:rgba(59,130,246,0.14);color:#60a5fa;border:1px solid rgba(59,130,246,0.35);margin-top:6px;">
+        <a href="/lang/{{ 'en' if (current_lang or 'ar') == 'ar' else 'ar' }}" class="logout-btn so-lang">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
             <span>{{ 'English (EN)' if (current_lang or 'ar') == 'ar' else 'العربية (AR)' }}</span>
         </a>
@@ -17,26 +17,26 @@
 
         <!-- ★★ منطقة مالك النظام (is_owner) — تظهر لمالك النظام الحقيقي فقط ★★ -->
         {% if current_user.is_owner and not session.get('impersonate_original_user_id') %}
-        <div class="menu-parent so-menu-label" style="background:#151515; color:#00e5ff; font-weight:bold; font-size:12px;">
+        <div class="menu-parent so-menu-label so-zone-label">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M2 17l3-9 5 4 2-6 2 6 5-4 3 9z"/><path d="M4 21h16"/></svg></span>
             <span>{{ t('nav.owner_zone', 'منطقة مالك النظام') }}</span>
         </div>
 
-        <a href="/system-owner/dashboard" class="menu-parent" style="background:#222; color:#0ff;">
+        <a href="/system-owner/dashboard" class="menu-parent so-zone">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
             <span>{{ t('nav.owner_dashboard', 'لوحة مالك النظام') }}</span>
         </a>
 
-        <a href="/system-owner/companies" class="menu-parent" style="background:#111; color:#0ff;">
+        <a href="/system-owner/companies" class="menu-parent so-zone">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M8 10h.01M16 10h.01"/></svg></span>
             <span>{{ t('nav.manage_companies', 'إدارة الشركات') }}</span>
         </a>
 
-        <a href="/system-owner/companies/create" class="menu-parent" style="background:#111; color:#0ff;">
+        <a href="/system-owner/companies/create" class="menu-parent so-zone">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
             <span>{{ t('nav.create_company', 'إنشاء شركة جديدة') }}</span>
         </a>
-        <a href="/billing/" class="menu-parent" style="background:#111; color:#0ff;">
+        <a href="/billing/" class="menu-parent so-zone">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
             <span>{{ t('nav.billing', 'الفوترة والاشتراكات') }}</span>
         </a>
@@ -254,7 +254,7 @@
             </a>
 
             <a href="{{ url_for('hr.employees') }}" class="submenu-item">
-                <span class="icon">🧑‍💼</span>
+                <span class="icon uie-icon" data-icon="briefcase"></span>
                 <span>الموظفون</span>
             </a>
 
@@ -265,21 +265,21 @@
 
             {% if can("hr.attendance.view") %}
             <a href="{{ url_for('hr.attendance') }}" class="submenu-item">
-                <span class="icon">🕒</span>
+                <span class="icon uie-icon" data-icon="clock"></span>
                 <span>الحضور والغياب</span>
             </a>
             {% endif %}
 
             {% if can("hr.leaves.view") %}
             <a href="{{ url_for('hr.leaves') }}" class="submenu-item">
-                <span class="icon">🏖️</span>
+                <span class="icon uie-icon" data-icon="sun"></span>
                 <span>الإجازات</span>
             </a>
             {% endif %}
 
             {% if can("hr.payroll.view") %}
             <a href="{{ url_for('hr.payroll') }}" class="submenu-item">
-                <span class="icon">💰</span>
+                <span class="icon uie-icon" data-icon="banknote"></span>
                 <span>الرواتب</span>
             </a>
             {% endif %}
@@ -289,19 +289,19 @@
         <!-- 9) Settings -->
         {% if can("settings.view") %}
         <div class="menu-parent has-sub" data-target="submenuSettings">
-            <span class="icon">⚙️</span>
+            <span class="icon uie-icon" data-icon="settings"></span>
             <span>الإعدادات</span>
             <span class="menu-arrow">▸</span>
         </div>
 
         <div class="submenu" id="submenuSettings">
             <a href="/settings" class="submenu-item">
-                <span class="icon">⚙️</span>
+                <span class="icon uie-icon" data-icon="settings"></span>
                 <span>إعدادات النظام</span>
             </a>
 
             <a href="{{ url_for('profile.index') }}" class="submenu-item">
-                <span class="icon">👤</span>
+                <span class="icon uie-icon" data-icon="user"></span>
                 <span>الملف الشخصي</span>
             </a>
         </div>

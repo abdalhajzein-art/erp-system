@@ -1,35 +1,48 @@
 <!-- ============================================================
-     ROLE ARABIC MAP — Inject into Frontend
+     إدارة المستخدم — الأدوار والصلاحيات (مودال موحّد)
+     يُغذّى من UserPermissions.modal في users/js/user_permissions.js
 ============================================================ -->
 <script>
     window.ROLE_ARABIC_MAP = {{ ROLE_ARABIC_MAP | tojson }};
 </script>
 
-<div class="uie-tabs">
+<div class="upm" id="upm">
 
-    <!-- ============================
-         التابات
-    ============================= -->
-    <div class="uie-tabs-header">
-        <div class="uie-tab active" data-tab="role">الدور</div>
-        <div class="uie-tab" data-tab="permissions">الصلاحيات</div>
+    <!-- رأس: هوية المستخدم + الدور + عدّاد الاستثناءات -->
+    <div class="upm-head" id="upmHead">
+        <div class="upm-skeleton">
+            <div class="uie-skeleton uie-skeleton-title"></div>
+            <div class="uie-skeleton uie-skeleton-line" style="width:60%"></div>
+        </div>
     </div>
 
-    <div class="uie-tabs-body">
-
-        <!-- ============================
-             تبويب الدور
-        ============================= -->
-        <div class="uie-tab-content" id="tab-role">
-            <div id="roleTabContent">جاري التحميل...</div>
-        </div>
-
-        <!-- ============================
-             تبويب الصلاحيات
-        ============================= -->
-        <div class="uie-tab-content hidden" id="tab-permissions">
-            <div id="permissionsTabContent">جاري التحميل...</div>
-        </div>
-
+    <!-- تبديل الأقسام -->
+    <div class="uie-segmented upm-tabs" role="tablist" aria-label="أقسام إدارة المستخدم">
+        <button type="button" role="tab" aria-selected="true" class="is-active" data-tab="role" id="upm-tab-role" aria-controls="tab-role">
+            <span class="uie-icon uie-icon-sm" data-icon="briefcase"></span>
+            الدور
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="permissions" id="upm-tab-permissions" aria-controls="tab-permissions">
+            <span class="uie-icon uie-icon-sm" data-icon="shield-check"></span>
+            الصلاحيات
+            <span class="uie-count" id="upm-exc-count" hidden>0</span>
+        </button>
     </div>
+
+    <!-- قسم الدور -->
+    <div class="upm-panel" id="tab-role" role="tabpanel" aria-labelledby="upm-tab-role">
+        <div id="roleTabContent" class="upm-loading">
+            <div class="uie-skeleton uie-skeleton-card"></div>
+            <div class="uie-skeleton uie-skeleton-card"></div>
+        </div>
+    </div>
+
+    <!-- قسم الصلاحيات -->
+    <div class="upm-panel" id="tab-permissions" role="tabpanel" aria-labelledby="upm-tab-permissions" hidden>
+        <div id="permissionsTabContent" class="upm-loading">
+            <div class="uie-skeleton uie-skeleton-line"></div>
+            <div class="uie-skeleton uie-skeleton-card"></div>
+        </div>
+    </div>
+
 </div>

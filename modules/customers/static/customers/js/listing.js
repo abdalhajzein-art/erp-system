@@ -358,6 +358,10 @@ const listing = {
        LINE CHART
     ============================================================ */
     drawLineChart(stats) {
+        // لوحة جديدة عند كل رسم: أتلف النسخة السابقة أولاً وإلا رفض Chart.js إعادة استخدام اللوحة
+        if (this._lineChart && typeof this._lineChart.destroy === "function") {
+            try { this._lineChart.destroy(); } catch (e) { /* متجاهل */ }
+        }
         const ctx = document.getElementById("customersLineChart").getContext("2d");
 
         const labels = Object.keys(stats.sparkCounts).sort();
@@ -367,7 +371,7 @@ const listing = {
         gradient.addColorStop(0, "rgba(255,180,0,0.65)");
         gradient.addColorStop(1, "rgba(255,180,0,0)");
 
-        new Chart(ctx, {
+        this._lineChart = new Chart(ctx, {
             type: "line",
             data: {
                 labels: labels,
@@ -413,9 +417,13 @@ const listing = {
        RADIAL CHART
     ============================================================ */
     drawRadial(id, value, color) {
+        this._radials = this._radials || {};
+        if (this._radials[id] && typeof this._radials[id].destroy === "function") {
+            try { this._radials[id].destroy(); } catch (e) { /* متجاهل */ }
+        }
         const ctx = document.getElementById(id).getContext("2d");
 
-        new Chart(ctx, {
+        this._radials[id] = new Chart(ctx, {
             type: "doughnut",
             data: {
                 datasets: [{

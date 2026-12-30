@@ -14,6 +14,7 @@ async function fetchPurchasesReport(filters) {
 window.fetchPurchasesReport = fetchPurchasesReport;
 
 async function exportPurchasesExcel(filters) {
+    await ReportEngine.ready();
     try {
         const { report, total } = await fetchPurchasesReport(filters);
 

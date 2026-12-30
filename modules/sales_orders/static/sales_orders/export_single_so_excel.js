@@ -16,6 +16,7 @@ window.fetchSingleSO = fetchSingleSO;
    EXCEL EXPORT
 ============================================================ */
 async function exportSingleSalesOrderExcel(id) {
+    await ReportEngine.ready();
     try {
         const { order, items } = await fetchSingleSO(id);
 
