@@ -73,7 +73,7 @@ async function exportPurchasesExcel(filters) {
         link.click();
 
     } catch (err) {
-        alert("فشل تصدير Excel: " + err.message);
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("فشل تصدير Excel: " + err.message) : console.info("فشل تصدير Excel: " + err.message));
     }
 }
 

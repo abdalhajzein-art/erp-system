@@ -64,7 +64,7 @@ async function exportSingleSalesOrderExcel(id) {
         link.click();
 
     } catch (err) {
-        alert("فشل تصدير Excel: " + err.message);
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("فشل تصدير Excel: " + err.message) : console.info("فشل تصدير Excel: " + err.message));
     }
 }
 
@@ -76,7 +76,7 @@ window.exportSingleSalesOrderExcel = exportSingleSalesOrderExcel;
 ============================================================ */
 function exportSingleSalesOrderPDF(id) {
     if (!id) {
-        alert("لا يوجد رقم أمر بيع");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("لا يوجد رقم أمر بيع") : console.info("لا يوجد رقم أمر بيع"));
         return;
     }
 

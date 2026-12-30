@@ -52,6 +52,6 @@ async function exportSuppliersExcel(filters) {
         link.click();
 
     } catch (err) {
-        alert("فشل تصدير التقرير: " + err.message);
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("فشل تصدير التقرير: " + err.message) : console.info("فشل تصدير التقرير: " + err.message));
     }
 }

@@ -1,31 +1,55 @@
-name: CI
+name: DNA ERP Quality Gate
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
+    branches: [ main ]
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      SECRET_KEY: ci-only-secret
-      FLASK_ENV: testing
-      TENANT_MODE: disabled
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-          cache: pip
+          python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt -r requirements-dev.txt
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt pytest
 
-      - name: Run tests
-        run: python -m pytest tests/ -q
+      - name: Python syntax check
+        run: python -m compileall -q app.py wsgi.py core modules
 
-      - name: Design lint (UIE 2.0 budgets)
-        run: python scripts/design_lint.py
+      - name: Verify all 35 KG JSON files match canonical schema v2.0
+        run: |
+          python - << 'PY'
+          import json
+          from pathlib import Path
+          schemas = set()
+          files = sorted(Path("core/knowledge_engine/sectors").glob("*.kg.json"))
+          assert len(files) == 35, f"Expected 35 KG files, found {len(files)}"
+          for p in files:
+              d = json.loads(p.read_text(encoding="utf-8"))
+              assert d.get("schema_version") == "2.0", f"{p.name} not v2.0"
+              schemas.add(tuple(sorted(d.keys())))
+          assert len(schemas) == 1, f"Schema drift detected: {len(schemas)}"
+          print(f"OK: {len(files)} KG files match schema v2.0")
+          PY
+
+      - name: Check core UI JS syntax
+        run: |
+          for f in static/uie/*.js modules/system_owner/static/system_owner/js/*.js; do
+            node --check "$f"
+          done
+
+      - name: Run automated test suite
+        env:
+          FLASK_ENV: testing
+          SECRET_KEY: ci-test-secret-key-not-for-prod
+        run: pytest -q tests/

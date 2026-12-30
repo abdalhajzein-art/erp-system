@@ -65,18 +65,18 @@ SOListing.deleteSO = async function(id) {
         const data = await res.json();
 
         if (!data || !data.ok) {
-            alert("تعذر حذف أمر البيع.");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("تعذر حذف أمر البيع.") : console.info("تعذر حذف أمر البيع."));
             return;
         }
 
         // تحديث الواجهة بعد الحذف
         this.refreshAfterDelete("so", id);
 
-        alert("تم حذف أمر البيع بنجاح.");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم حذف أمر البيع بنجاح.") : console.info("تم حذف أمر البيع بنجاح."));
 
     } catch (err) {
         console.error(err);
-        alert("لم يتم الاتصال بالخادم.");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("لم يتم الاتصال بالخادم.") : console.info("لم يتم الاتصال بالخادم."));
     }
 };
 

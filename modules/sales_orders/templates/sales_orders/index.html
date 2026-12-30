@@ -22,10 +22,17 @@
 <div class="uie-page uie-page-sales-orders">
 
     <div class="uie-header">
-        <h1 class="uie-title">🧾 أوامر البيع</h1>
-        <p class="uie-subtitle">إدارة أوامر البيع — بحث + فلاتر ديناميكية</p>
-        <button type="button" class="uie-btn light" style="margin-top:8px;" onclick="UIEDocumentEngine.openOrderModal({ mode: 'sales', onSubmitData: (p, close) => { alert('جاهز للحفظ الموحّد — ' + p.items.length + ' بنود'); close(); } })">⚡ إنشاء سريع (المحرّك الموحّد)</button>
+        <h1 class="uie-title"><span class="uie-icon" data-icon="shopping-cart"></span> أوامر البيع</h1>
+        <p class="uie-subtitle">إدارة أوامر البيع والفوترة — بحث + فلاتر ديناميكية</p>
     </div>
+
+    <nav class="dna-module-nav" aria-label="دورة الإيرادات">
+        <a href="/customers">العملاء</a>
+        <a href="{{ url_for('sales_orders.index') }}" class="is-current">أوامر البيع</a>
+        <a href="/pos/">نقطة البيع (POS)</a>
+        <a href="/shipments/">الشحن والتسليم</a>
+        <a href="/accounting/vouchers/">سند قبض / صرف</a>
+    </nav>
 
     <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
         <input 
@@ -34,7 +41,7 @@
             class="uie-input uie-search"
             placeholder="ابحث باسم العميل، رقم SO، أو الصنف…"
         >
-        <button class="uie-btn accent" id="btn_add_so">➕ عملية بيع</button>
+        <button class="dna-btn-neon" id="btn_add_so"><span class="uie-icon uie-icon-sm" data-icon="plus"></span> عملية بيع</button>
     </div>
 
     <div class="uie-filter-bar">

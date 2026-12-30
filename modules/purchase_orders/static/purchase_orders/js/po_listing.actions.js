@@ -79,18 +79,18 @@ POListing.deletePO = async function(id) {
         const data = await res.json();
 
         if (!data || !data.ok) {
-            alert("تعذر حذف أمر الشراء.");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("تعذر حذف أمر الشراء.") : console.info("تعذر حذف أمر الشراء."));
             return;
         }
 
         // تحديث الواجهة بعد الحذف
         this.refreshAfterDelete("po", id);
 
-        alert("تم حذف أمر الشراء بنجاح.");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم حذف أمر الشراء بنجاح.") : console.info("تم حذف أمر الشراء بنجاح."));
 
     } catch (err) {
         console.error(err);
-        alert("لم يتم الاتصال بالخادم.");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("لم يتم الاتصال بالخادم.") : console.info("لم يتم الاتصال بالخادم."));
     }
 };
 

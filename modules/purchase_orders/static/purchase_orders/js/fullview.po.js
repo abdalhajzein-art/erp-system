@@ -564,7 +564,7 @@ async function confirmReceiving() {
     const orderId = order.id;
 
     if (!orderId) {
-        alert("بيانات أمر الشراء غير متوفرة");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("بيانات أمر الشراء غير متوفرة") : console.info("بيانات أمر الشراء غير متوفرة"));
         return;
     }
 
@@ -595,7 +595,7 @@ async function confirmReceiving() {
     });
 
     if (lines.length === 0) {
-        alert("لم يتم إدخال أي كميات للاستلام");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("لم يتم إدخال أي كميات للاستلام") : console.info("لم يتم إدخال أي كميات للاستلام"));
         return;
     }
 
@@ -609,11 +609,11 @@ async function confirmReceiving() {
         const data = await res.json().catch(() => ({}));
 
         if (!res.ok || !data.ok) {
-            alert(data.error || "تعذر تنفيذ الاستلام");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر تنفيذ الاستلام") : console.info(data.error || "تعذر تنفيذ الاستلام"));
             return;
         }
 
-        alert("تم تنفيذ الاستلام بنجاح");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم تنفيذ الاستلام بنجاح") : console.info("تم تنفيذ الاستلام بنجاح"));
 
         FullView.state.receivingMode = false;
 
@@ -622,7 +622,7 @@ async function confirmReceiving() {
 
     } catch (e) {
         console.error(e);
-        alert("حدث خطأ أثناء تنفيذ الاستلام");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء تنفيذ الاستلام") : console.info("حدث خطأ أثناء تنفيذ الاستلام"));
     }
 }
 
@@ -670,18 +670,18 @@ FullView.submitPO = async function(id) {
         const data = await res.json().catch(() => ({}));
 
         if (!res.ok || !data.ok) {
-            alert(data.error || "تعذر إرسال الطلب للاعتماد");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر إرسال الطلب للاعتماد") : console.info(data.error || "تعذر إرسال الطلب للاعتماد"));
             return;
         }
 
-        alert("تم إرسال الطلب للاعتماد");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم إرسال الطلب للاعتماد") : console.info("تم إرسال الطلب للاعتماد"));
 
         await FullView.invalidate("po", id);
         await FullView.open("po", id);
 
     } catch (e) {
         console.error(e);
-        alert("حدث خطأ أثناء إرسال الطلب");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء إرسال الطلب") : console.info("حدث خطأ أثناء إرسال الطلب"));
     }
 };
 
@@ -701,11 +701,11 @@ FullView.closePO = async function(id, reason) {
         body: JSON.stringify({ reason })
     });
     const data = await res.json();
-    if (!data.ok) return alert(data.error || "تعذر إغلاق الطلب");
+    if (!data.ok) return (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر إغلاق الطلب") : console.info(data.error || "تعذر إغلاق الطلب"));
 
     FullView.state.receivingMode = false;
 
-    alert("تم إغلاق الطلب");
+    (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم إغلاق الطلب") : console.info("تم إغلاق الطلب"));
     await FullView.invalidate("po", id);
     await FullView.open("po", id);
 };
@@ -716,11 +716,11 @@ FullView.closePO = async function(id, reason) {
 FullView.reopenPO = async function(id) {
     const res = await fetch(`/api/purchase-orders/${id}/reopen`, { method: "POST" });
     const data = await res.json();
-    if (!data.ok) return alert(data.error || "تعذر إعادة فتح الطلب");
+    if (!data.ok) return (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر إعادة فتح الطلب") : console.info(data.error || "تعذر إعادة فتح الطلب"));
 
     FullView.state.receivingMode = false;
 
-    alert("تم إعادة فتح الطلب");
+    (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم إعادة فتح الطلب") : console.info("تم إعادة فتح الطلب"));
     await FullView.invalidate("po", id);
     await FullView.open("po", id);
 };

@@ -223,7 +223,7 @@ const CustomerDetailsModal = {
 
             const json = await res.json();
             if (!json.ok) {
-                alert("فشل رفع الملف");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info("فشل رفع الملف") : console.info("فشل رفع الملف"));
                 return;
             }
 
@@ -248,7 +248,7 @@ const CustomerDetailsModal = {
 
                 const json = await res.json();
                 if (!json.ok) {
-                    alert("تعذّر حذف الملف");
+                    (window.UIE && window.UIE.notify ? window.UIE.notify.info("تعذّر حذف الملف") : console.info("تعذّر حذف الملف"));
                     return;
                 }
 

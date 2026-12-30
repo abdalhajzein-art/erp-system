@@ -21,8 +21,15 @@
     <!-- HEADER -->
     <div class="uie-header">
         <h1 class="uie-title"><span class="uie-icon" data-icon="users"></span> العملاء</h1>
-        <p class="uie-subtitle">إدارة بيانات العملاء — بحث + فلاتر ديناميكية ومتقدمة</p>
+        <p class="uie-subtitle">إدارة بيانات العملاء والذمم — بحث + فلاتر ديناميكية ومتقدمة</p>
     </div>
+
+    <nav class="dna-module-nav" aria-label="دورة الإيرادات">
+        <a href="/customers" class="is-current">العملاء</a>
+        <a href="/sales_orders/">أوامر البيع</a>
+        <a href="/pos/">نقطة البيع (POS)</a>
+        <a href="/accounting/vouchers/">سند قبض / صرف</a>
+    </nav>
 
     <!-- SEARCH + ACTIONS -->
    <!-- SEARCH + ACTIONS -->
@@ -38,7 +45,7 @@
     >
 
     <!-- زر إضافة عميل -->
-    <button class="uie-btn primary add-customer-small" onclick="CustomerAddModal.open()">
+    <button class="dna-btn-neon add-customer-small" onclick="CustomerAddModal.open()">
         <span class="uie-icon" data-icon="plus"></span> عميل جديد
     </button>
 

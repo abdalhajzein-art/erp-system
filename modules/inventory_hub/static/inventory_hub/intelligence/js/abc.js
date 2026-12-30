@@ -37,7 +37,7 @@ async function initABCSection() {
     // زر التحليل
     document.querySelector("#abc-load").addEventListener("click", async () => {
         const warehouseId = document.querySelector("#abc-warehouse").value;
-        if (!warehouseId) return alert("اختر مستودعاً أولاً");
+        if (!warehouseId) return (window.UIE && window.UIE.notify ? window.UIE.notify.info("اختر مستودعاً أولاً") : console.info("اختر مستودعاً أولاً"));
 
         await runABCAnalysis(warehouseId);
     });
@@ -53,7 +53,7 @@ async function runABCAnalysis(warehouseId) {
 
     // 1) جلب الأصناف من المستودع
     const raw = await apiGet(`/api/intelligence/warehouse-items?warehouse_id=${warehouseId}`);
-    if (!raw.ok) return alert(raw.error);
+    if (!raw.ok) return (window.UIE && window.UIE.notify ? window.UIE.notify.info(raw.error) : console.info(raw.error));
 
     // 🔥 فلترة الأصناف (مهم جداً)
     const items = raw.items.filter(i => !i.is_archived);
@@ -64,7 +64,7 @@ async function runABCAnalysis(warehouseId) {
         items: items
     });
 
-    if (!abc.ok) return alert(abc.error);
+    if (!abc.ok) return (window.UIE && window.UIE.notify ? window.UIE.notify.info(abc.error) : console.info(abc.error));
 
     const classified = abc.items;
 

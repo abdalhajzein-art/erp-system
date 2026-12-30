@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
         builderState.tax_id = document.querySelector("#tax_id").value.trim();
 
         if (!builderState.display_name || !builderState.owner_email || !builderState.owner_password) {
-            alert("يرجى تعبئة الحقول الأساسية للهيكل القانوني وتعيين المالك.");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("يرجى تعبئة الحقول الأساسية للهيكل القانوني وتعيين المالك.") : console.info("يرجى تعبئة الحقول الأساسية للهيكل القانوني وتعيين المالك."));
             return false;
         }
         return true;

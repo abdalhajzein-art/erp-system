@@ -272,7 +272,7 @@
         const orderId = order.id;
 
         if (!orderId) {
-            alert("بيانات أمر الشراء غير متوفرة");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("بيانات أمر الشراء غير متوفرة") : console.info("بيانات أمر الشراء غير متوفرة"));
             return;
         }
 
@@ -299,7 +299,7 @@
         });
 
         if (lines.length === 0) {
-            alert("لم يتم إدخال أي كميات للمرتجع");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("لم يتم إدخال أي كميات للمرتجع") : console.info("لم يتم إدخال أي كميات للمرتجع"));
             return;
         }
 
@@ -317,13 +317,13 @@
             const dataCreate = await resCreate.json().catch(() => ({}));
 
             if (!resCreate.ok || !dataCreate.ok) {
-                alert(dataCreate.error || "تعذر إنشاء مستند المرتجع");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info(dataCreate.error || "تعذر إنشاء مستند المرتجع") : console.info(dataCreate.error || "تعذر إنشاء مستند المرتجع"));
                 return;
             }
 
             const returnId = dataCreate.return_id;
             if (!returnId) {
-                alert("لم يتم استلام رقم مستند المرتجع");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info("لم يتم استلام رقم مستند المرتجع") : console.info("لم يتم استلام رقم مستند المرتجع"));
                 return;
             }
 
@@ -337,11 +337,11 @@
             const dataConfirm = await resConfirm.json().catch(() => ({}));
 
             if (!resConfirm.ok || !dataConfirm.ok) {
-                alert(dataConfirm.error || "تعذر تنفيذ المرتجع");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info(dataConfirm.error || "تعذر تنفيذ المرتجع") : console.info(dataConfirm.error || "تعذر تنفيذ المرتجع"));
                 return;
             }
 
-            alert("تم تنفيذ المرتجع بنجاح");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم تنفيذ المرتجع بنجاح") : console.info("تم تنفيذ المرتجع بنجاح"));
 
             await FullView.invalidate("po", orderId);
             FullView.state.activeTab = "return";
@@ -349,7 +349,7 @@
 
         } catch (e) {
             console.error(e);
-            alert("حدث خطأ أثناء تنفيذ المرتجع");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء تنفيذ المرتجع") : console.info("حدث خطأ أثناء تنفيذ المرتجع"));
         }
     }
 

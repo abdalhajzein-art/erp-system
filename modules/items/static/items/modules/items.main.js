@@ -168,7 +168,7 @@ function initEvents() {
         if (action === "archive") {
             const res = await ItemsAPI.archive(id);
             if (!res || !res.ok) {
-                alert("حدث خطأ أثناء الأرشفة");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء الأرشفة") : console.info("حدث خطأ أثناء الأرشفة"));
                 return;
             }
 
@@ -191,7 +191,7 @@ function initEvents() {
 
         const res = await ItemsAPI.archive(id);
         if (!res || !res.ok) {
-            alert("حدث خطأ أثناء الأرشفة");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء الأرشفة") : console.info("حدث خطأ أثناء الأرشفة"));
             return;
         }
 
@@ -205,7 +205,7 @@ function initEvents() {
 
         const res = await ItemsAPI.restore(id);
         if (!res || !res.ok) {
-            alert("حدث خطأ أثناء الاستعادة");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء الاستعادة") : console.info("حدث خطأ أثناء الاستعادة"));
             return;
         }
 
@@ -219,7 +219,7 @@ function initEvents() {
 
         const res = await ItemsAPI.recycle(id);
         if (!res || !res.ok) {
-            alert("حدث خطأ أثناء النقل إلى السلة");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء النقل إلى السلة") : console.info("حدث خطأ أثناء النقل إلى السلة"));
             return;
         }
 
@@ -235,7 +235,7 @@ function initEvents() {
 
         const res = await ItemsAPI.purge(id);
         if (!res || !res.ok) {
-            alert("حدث خطأ أثناء الحذف النهائي");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء الحذف النهائي") : console.info("حدث خطأ أثناء الحذف النهائي"));
             return;
         }
 
@@ -284,7 +284,7 @@ function initEvents() {
             const notShowAll = MODE !== "show_all";
 
             if (noQuery && noFilters && notShowAll) {
-                alert("⚠️ الرجاء تحديد العناصر أولًا (بحث – فلاتر – عرض الكل)");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info("⚠️ الرجاء تحديد العناصر أولًا (بحث – فلاتر – عرض الكل)") : console.info("⚠️ الرجاء تحديد العناصر أولًا (بحث – فلاتر – عرض الكل)"));
                 return;
             }
 
@@ -306,7 +306,7 @@ function initEvents() {
             archiveAllBtn.innerText = "🗄️ أرشفة الكل";
 
             if (!res || !res.ok) {
-                alert("حدث خطأ أثناء الأرشفة");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء الأرشفة") : console.info("حدث خطأ أثناء الأرشفة"));
                 return;
             }
 
@@ -318,7 +318,7 @@ function initEvents() {
 
             EventBus.emit("items:changed");
 
-            alert(`✔️ تم أرشفة ${res.count} عنصر بنجاح`);
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info(`✔️ تم أرشفة ${res.count} عنصر بنجاح`) : console.info(`✔️ تم أرشفة ${res.count} عنصر بنجاح`));
         };
     }
 

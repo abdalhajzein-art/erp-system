@@ -117,17 +117,17 @@ async function reverseMovement(id, btn) {
         const data = await res.json();
 
         if (!data.ok) {
-            alert(data.error || "فشل عكس الحركة");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "فشل عكس الحركة") : console.info(data.error || "فشل عكس الحركة"));
             btn.disabled = false;
             btn.textContent = originalText;
             return;
         }
 
-        alert("تم عكس الحركة بنجاح");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم عكس الحركة بنجاح") : console.info("تم عكس الحركة بنجاح"));
         loadMovementsLog();
 
     } catch (err) {
-        alert("حدث خطأ غير متوقع");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ غير متوقع") : console.info("حدث خطأ غير متوقع"));
         btn.disabled = false;
         btn.textContent = originalText;
     }

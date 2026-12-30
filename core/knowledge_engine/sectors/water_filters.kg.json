@@ -1,11 +1,38 @@
 {
+  "schema_version": "2.0",
   "meta": {
     "sector": "water_filters",
     "version": "4.0.0",
     "description": "Scientific KG for water purification systems: RO membranes, filtration stages, pumps, tanks, TDS diagnostics, cartridges, and water treatment.",
     "description_ar": "موسوعة علمية لقطاع معالجة المياه: الممبرين، مراحل الفلترة، المضخات، الخزانات، فحص TDS، الشمعات، وأنظمة معالجة المياه."
   },
-
+  "sub_sectors": [
+    {
+      "value": "filtration",
+      "label": "Filtration Systems",
+      "label_ar": "أنظمة الفلترة"
+    },
+    {
+      "value": "ro_systems",
+      "label": "RO Systems",
+      "label_ar": "أنظمة RO"
+    },
+    {
+      "value": "commercial_ro",
+      "label": "Commercial RO Plants",
+      "label_ar": "محطات RO التجارية"
+    },
+    {
+      "value": "softeners",
+      "label": "Water Softeners",
+      "label_ar": "أنظمة تليين المياه"
+    },
+    {
+      "value": "uv_systems",
+      "label": "UV Sterilization Systems",
+      "label_ar": "أنظمة تعقيم UV"
+    }
+  ],
   "keywords": [
     "فلتر",
     "فلاتر",
@@ -26,44 +53,86 @@
     "UV Sterilizer",
     "Inline Filter"
   ],
-
-  "sub_sectors": [
-    { "value": "filtration", "label": "Filtration Systems", "label_ar": "أنظمة الفلترة" },
-    { "value": "ro_systems", "label": "RO Systems", "label_ar": "أنظمة RO" },
-    { "value": "commercial_ro", "label": "Commercial RO Plants", "label_ar": "محطات RO التجارية" },
-    { "value": "softeners", "label": "Water Softeners", "label_ar": "أنظمة تليين المياه" },
-    { "value": "uv_systems", "label": "UV Sterilization Systems", "label_ar": "أنظمة تعقيم UV" }
-  ],
-
-  "filter_types": [
-    { "value": "filtration_3_stage", "label": "3-Stage Filtration", "label_ar": "فلترة 3 مراحل", "category": "Filtration" },
-    { "value": "filtration_5_stage", "label": "5-Stage Filtration", "label_ar": "فلترة 5 مراحل", "category": "Filtration" },
-    { "value": "filtration_6_stage", "label": "6-Stage Filtration", "label_ar": "فلترة 6 مراحل", "category": "Filtration" },
-
-    { "value": "ro_7_stage", "label": "RO 7 Stage System", "label_ar": "نظام RO سبع مراحل", "category": "RO" },
-    { "value": "ro_8_stage", "label": "RO 8 Stage System", "label_ar": "نظام RO ثمان مراحل", "category": "RO" },
-    { "value": "ro_9_stage", "label": "RO 9 Stage System", "label_ar": "نظام RO تسع مراحل", "category": "RO" },
-
-    { "value": "commercial_ro", "label": "Commercial RO Plant", "label_ar": "محطة RO تجارية", "category": "RO" },
-    { "value": "softener", "label": "Water Softener System", "label_ar": "نظام تليين المياه", "category": "Softener" },
-    { "value": "uv_system", "label": "UV Sterilizer", "label_ar": "نظام تعقيم UV", "category": "UV" }
-  ],
-
+  "synonyms": {},
   "fields": [
-    { "name": "customer_name", "label": "اسم العميل", "label_ar": "اسم العميل", "type": "text", "group": "customer" },
-    { "name": "customer_phone", "label": "هاتف العميل", "label_ar": "هاتف العميل", "type": "text", "group": "customer" },
-    { "name": "customer_address", "label": "عنوان العميل", "label_ar": "عنوان العميل", "type": "text", "group": "customer" },
-
-    { "name": "filter_type", "label": "نوع النظام", "label_ar": "نوع النظام", "type": "select", "options_ref": "filter_types", "group": "system" },
-    { "name": "membrane_type", "label": "نوع الممبرين", "label_ar": "نوع الممبرين", "type": "text", "group": "system" },
-    { "name": "pump_model", "label": "موديل المضخة", "label_ar": "موديل المضخة", "type": "text", "group": "system" },
-    { "name": "tank_capacity", "label": "سعة الخزان", "label_ar": "سعة الخزان", "type": "number", "group": "system" },
-
-    { "name": "tds_before", "label": "TDS قبل", "label_ar": "TDS قبل", "type": "number", "group": "diagnostics" },
-    { "name": "tds_after", "label": "TDS بعد", "label_ar": "TDS بعد", "type": "number", "group": "diagnostics" },
-    { "name": "pressure_reading", "label": "ضغط النظام", "label_ar": "ضغط النظام", "type": "number", "group": "diagnostics" },
-    { "name": "flow_rate", "label": "معدل التدفق", "label_ar": "معدل التدفق", "type": "number", "group": "diagnostics" },
-
+    {
+      "name": "customer_name",
+      "label": "اسم العميل",
+      "label_ar": "اسم العميل",
+      "type": "text",
+      "group": "customer"
+    },
+    {
+      "name": "customer_phone",
+      "label": "هاتف العميل",
+      "label_ar": "هاتف العميل",
+      "type": "text",
+      "group": "customer"
+    },
+    {
+      "name": "customer_address",
+      "label": "عنوان العميل",
+      "label_ar": "عنوان العميل",
+      "type": "text",
+      "group": "customer"
+    },
+    {
+      "name": "filter_type",
+      "label": "نوع النظام",
+      "label_ar": "نوع النظام",
+      "type": "select",
+      "options_ref": "filter_types",
+      "group": "system"
+    },
+    {
+      "name": "membrane_type",
+      "label": "نوع الممبرين",
+      "label_ar": "نوع الممبرين",
+      "type": "text",
+      "group": "system"
+    },
+    {
+      "name": "pump_model",
+      "label": "موديل المضخة",
+      "label_ar": "موديل المضخة",
+      "type": "text",
+      "group": "system"
+    },
+    {
+      "name": "tank_capacity",
+      "label": "سعة الخزان",
+      "label_ar": "سعة الخزان",
+      "type": "number",
+      "group": "system"
+    },
+    {
+      "name": "tds_before",
+      "label": "TDS قبل",
+      "label_ar": "TDS قبل",
+      "type": "number",
+      "group": "diagnostics"
+    },
+    {
+      "name": "tds_after",
+      "label": "TDS بعد",
+      "label_ar": "TDS بعد",
+      "type": "number",
+      "group": "diagnostics"
+    },
+    {
+      "name": "pressure_reading",
+      "label": "ضغط النظام",
+      "label_ar": "ضغط النظام",
+      "type": "number",
+      "group": "diagnostics"
+    },
+    {
+      "name": "flow_rate",
+      "label": "معدل التدفق",
+      "label_ar": "معدل التدفق",
+      "type": "number",
+      "group": "diagnostics"
+    },
     {
       "name": "cartridges",
       "label": "الشمعات",
@@ -71,16 +140,41 @@
       "type": "table",
       "group": "cartridges",
       "columns": [
-        { "name": "stage", "label": "مرحلة", "label_ar": "مرحلة", "type": "number" },
-        { "name": "cartridge_type", "label": "نوع الشمعة", "label_ar": "نوع الشمعة", "type": "text" },
-        { "name": "quantity", "label": "الكمية", "label_ar": "الكمية", "type": "number" },
-        { "name": "price", "label": "السعر", "label_ar": "السعر", "type": "number" }
+        {
+          "name": "stage",
+          "label": "مرحلة",
+          "label_ar": "مرحلة",
+          "type": "number"
+        },
+        {
+          "name": "cartridge_type",
+          "label": "نوع الشمعة",
+          "label_ar": "نوع الشمعة",
+          "type": "text"
+        },
+        {
+          "name": "quantity",
+          "label": "الكمية",
+          "label_ar": "الكمية",
+          "type": "number"
+        },
+        {
+          "name": "price",
+          "label": "السعر",
+          "label_ar": "السعر",
+          "type": "number"
+        }
       ]
     },
-
-    { "name": "notes", "label": "ملاحظات", "label_ar": "ملاحظات", "type": "textarea", "group": "meta" }
+    {
+      "name": "notes",
+      "label": "ملاحظات",
+      "label_ar": "ملاحظات",
+      "type": "textarea",
+      "group": "meta"
+    }
   ],
-
+  "supplier_fields": [],
   "ui": {
     "theme": "water",
     "color": "#2196f3",
@@ -99,11 +193,70 @@
       "meta": "ملاحظات"
     }
   },
-
   "reports": {
     "tds_improvement": true,
     "membrane_performance": true,
     "cartridge_usage": true,
     "system_types_distribution": true
+  },
+  "workflows": {},
+  "rules": {},
+  "sector_extensions": {
+    "filter_types": [
+      {
+        "value": "filtration_3_stage",
+        "label": "3-Stage Filtration",
+        "label_ar": "فلترة 3 مراحل",
+        "category": "Filtration"
+      },
+      {
+        "value": "filtration_5_stage",
+        "label": "5-Stage Filtration",
+        "label_ar": "فلترة 5 مراحل",
+        "category": "Filtration"
+      },
+      {
+        "value": "filtration_6_stage",
+        "label": "6-Stage Filtration",
+        "label_ar": "فلترة 6 مراحل",
+        "category": "Filtration"
+      },
+      {
+        "value": "ro_7_stage",
+        "label": "RO 7 Stage System",
+        "label_ar": "نظام RO سبع مراحل",
+        "category": "RO"
+      },
+      {
+        "value": "ro_8_stage",
+        "label": "RO 8 Stage System",
+        "label_ar": "نظام RO ثمان مراحل",
+        "category": "RO"
+      },
+      {
+        "value": "ro_9_stage",
+        "label": "RO 9 Stage System",
+        "label_ar": "نظام RO تسع مراحل",
+        "category": "RO"
+      },
+      {
+        "value": "commercial_ro",
+        "label": "Commercial RO Plant",
+        "label_ar": "محطة RO تجارية",
+        "category": "RO"
+      },
+      {
+        "value": "softener",
+        "label": "Water Softener System",
+        "label_ar": "نظام تليين المياه",
+        "category": "Softener"
+      },
+      {
+        "value": "uv_system",
+        "label": "UV Sterilizer",
+        "label_ar": "نظام تعقيم UV",
+        "category": "UV"
+      }
+    ]
   }
 }

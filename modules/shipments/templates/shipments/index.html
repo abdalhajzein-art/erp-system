@@ -2,24 +2,33 @@
 {% block page_title %}الشحن والتسليم — DNA ERP{% endblock %}
 
 {% block content %}
-<div class="page-title space-md">الشحن والتسليم</div>
+<div class="uie-header space-md">
+    <h1 class="uie-title"><span class="uie-icon" data-icon="truck"></span> الشحن والتسليم</h1>
+    <p class="uie-subtitle">متابعة تجهيز الشحنات والتسليمات المرتبطة بأوامر البيع والمستودعات</p>
+</div>
+<nav class="dna-module-nav" aria-label="دورة الإمداد والتسليم">
+    <a href="/sales_orders/">أوامر البيع</a>
+    <a href="/purchase_orders/">أوامر الشراء</a>
+    <a href="/inventory-hub">لوحة المخزون</a>
+    <a href="/shipments/" class="is-current">الشحن والتسليم</a>
+</nav>
 
-<div class="kpi-grid space-md">
-    <div class="kpi-card">
-        <span class="kpi-label">إجمالي الشحنات</span>
-        <strong class="kpi-value">{{ kpis.total }}</strong>
+<div class="dna-kpi-grid space-md">
+    <div class="dna-kpi-card">
+        <span class="dna-kpi-label">إجمالي الشحنات</span>
+        <strong class="dna-kpi-value">{{ kpis.total }}</strong>
     </div>
-    <div class="kpi-card">
-        <span class="kpi-label">مسودات قيد التجهيز</span>
-        <strong class="kpi-value" style="color:#fbbf24;">{{ kpis.draft }}</strong>
+    <div class="dna-kpi-card">
+        <span class="dna-kpi-label">مسودات قيد التجهيز</span>
+        <strong class="dna-kpi-value" style="color:#fbbf24;">{{ kpis.draft }}</strong>
     </div>
-    <div class="kpi-card">
-        <span class="kpi-label">شحنات مؤكدة</span>
-        <strong class="kpi-value" style="color:#4ade80;">{{ kpis.confirmed }}</strong>
+    <div class="dna-kpi-card">
+        <span class="dna-kpi-label">شحنات مؤكدة</span>
+        <strong class="dna-kpi-value" style="color:#4ade80;">{{ kpis.confirmed }}</strong>
     </div>
-    <div class="kpi-card">
-        <span class="kpi-label">إجمالي البنود</span>
-        <strong class="kpi-value" style="color:#60a5fa;">{{ kpis.lines }}</strong>
+    <div class="dna-kpi-card">
+        <span class="dna-kpi-label">إجمالي البنود</span>
+        <strong class="dna-kpi-value" style="color:#60a5fa;">{{ kpis.lines }}</strong>
     </div>
 </div>
 

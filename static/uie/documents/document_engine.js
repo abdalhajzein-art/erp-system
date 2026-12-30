@@ -186,7 +186,7 @@
                         }
                     });
                     if (lines.length === 0) {
-                        alert("الرجاء إضافة بند واحد على الأقل.");
+                        (window.UIE && window.UIE.notify ? window.UIE.notify.info("الرجاء إضافة بند واحد على الأقل.") : console.info("الرجاء إضافة بند واحد على الأقل."));
                         return;
                     }
                     const payload = {
@@ -206,7 +206,7 @@
                     });
                     if (!res.ok) {
                         const err = await res.json().catch(() => ({}));
-                        alert(err.error || "تعذّر حفظ المستند.");
+                        (window.UIE && window.UIE.notify ? window.UIE.notify.info(err.error || "تعذّر حفظ المستند.") : console.info(err.error || "تعذّر حفظ المستند."));
                         return;
                     }
                     const data = await res.json().catch(() => ({}));

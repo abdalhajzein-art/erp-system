@@ -534,11 +534,11 @@
         const data = await res.json();
 
         if (!data.ok) {
-            alert(data.error || "تعذر اعتماد المرحلة");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر اعتماد المرحلة") : console.info(data.error || "تعذر اعتماد المرحلة"));
             return;
         }
 
-        alert("تم اعتماد المرحلة");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم اعتماد المرحلة") : console.info("تم اعتماد المرحلة"));
         await FullView.invalidate("po", orderId);
         await FullView.open("po", orderId);
     }
@@ -555,11 +555,11 @@
         const data = await res.json();
 
         if (!data.ok) {
-            alert(data.error || "تعذر رفض المرحلة");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر رفض المرحلة") : console.info(data.error || "تعذر رفض المرحلة"));
             return;
         }
 
-        alert("تم رفض المرحلة");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم رفض المرحلة") : console.info("تم رفض المرحلة"));
         await FullView.invalidate("po", orderId);
         await FullView.open("po", orderId);
     }
@@ -573,11 +573,11 @@
         const data = await res.json();
 
         if (!data.ok) {
-            alert(data.error || "تعذر تجاوز السلسلة");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر تجاوز السلسلة") : console.info(data.error || "تعذر تجاوز السلسلة"));
             return;
         }
 
-        alert("تم تجاوز سلسلة الاعتماد");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم تجاوز سلسلة الاعتماد") : console.info("تم تجاوز سلسلة الاعتماد"));
         await FullView.invalidate("po", orderId);
         await FullView.open("po", orderId);
     }

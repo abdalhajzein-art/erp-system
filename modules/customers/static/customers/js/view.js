@@ -89,7 +89,7 @@ const customerView = {
 
     async call(phone) {
         if (!phone) {
-            alert("لا يوجد رقم هاتف للاتصال.");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("لا يوجد رقم هاتف للاتصال.") : console.info("لا يوجد رقم هاتف للاتصال."));
             return;
         }
 
@@ -99,7 +99,7 @@ const customerView = {
 
     async whatsapp(phone) {
         if (!phone) {
-            alert("لا يوجد رقم هاتف لإرسال رسالة.");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("لا يوجد رقم هاتف لإرسال رسالة.") : console.info("لا يوجد رقم هاتف لإرسال رسالة."));
             return;
         }
 
@@ -112,7 +112,7 @@ const customerView = {
     /* 🔥 دالة البريد الإلكتروني الجديدة */
     async email(email) {
         if (!email) {
-            alert("لا يوجد بريد إلكتروني لهذا العميل.");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("لا يوجد بريد إلكتروني لهذا العميل.") : console.info("لا يوجد بريد إلكتروني لهذا العميل."));
             return;
         }
 
@@ -145,14 +145,14 @@ const customerView = {
             const json = await res.json();
 
             if (json.ok) {
-                alert("تم حذف العميل بنجاح.");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم حذف العميل بنجاح.") : console.info("تم حذف العميل بنجاح."));
                 window.location.href = "/customers";
             } else {
-                alert("حدث خطأ أثناء الحذف.");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء الحذف.") : console.info("حدث خطأ أثناء الحذف."));
             }
         } catch (err) {
             console.error("Delete error:", err);
-            alert("تعذر حذف العميل.");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("تعذر حذف العميل.") : console.info("تعذر حذف العميل."));
         }
     },
 

@@ -199,6 +199,6 @@ async function exportSupplierExcel(supplierId) {
         link.click();
 
     } catch (e) {
-        alert("فشل تصدير Excel: " + e.message);
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("فشل تصدير Excel: " + e.message) : console.info("فشل تصدير Excel: " + e.message));
     }
 }

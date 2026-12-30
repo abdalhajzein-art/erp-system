@@ -17,19 +17,26 @@
 
     <!-- HEADER -->
     <div class="uie-header">
-        <h1 class="uie-title">🏭 الموردين</h1>
-        <p class="uie-subtitle">إدارة بيانات الموردين — بحث + فلاتر</p>
+        <h1 class="uie-title"><span class="uie-icon" data-icon="truck"></span> الموردون</h1>
+        <p class="uie-subtitle">إدارة بيانات الموردين والالتزامات — بحث + فلاتر ديناميكية</p>
     </div>
+
+    <nav class="dna-module-nav" aria-label="دورة المشتريات والإمداد">
+        <a href="/suppliers" class="is-current">الموردون</a>
+        <a href="/purchase_orders/">أوامر الشراء</a>
+        <a href="/inventory-hub">لوحة المخزون</a>
+        <a href="/accounting/vouchers/">سند قبض / صرف</a>
+    </nav>
 
     <!-- SEARCH + ACTIONS -->
     <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
         <input id="supplier_search" type="text" class="uie-input uie-search" placeholder="ابحث عن مورد…" style="flex:1;">
-        <button class="uie-btn primary add-supplier-small" onclick="SupplierAddModal.open()">➕ مورد جديد</button>
+        <button class="dna-btn-neon add-supplier-small" onclick="SupplierAddModal.open()"><span class="uie-icon uie-icon-sm" data-icon="plus"></span> مورد جديد</button>
     </div>
 
     <!-- ACTION ICONS BAR -->
     <div class="suppliers-actions-bar">
-        <button class="uie-btn light mini" onclick="SupplierArchiveModal.open()">🗄️ الأرشيف</button>
+        <button class="uie-btn light mini" onclick="SupplierArchiveModal.open()"><span class="uie-icon uie-icon-sm" data-icon="archive"></span> الأرشيف</button>
     </div>
 
     <!-- FILTER BAR (فارغ — DynamicFilterUI رح يبنيه) -->

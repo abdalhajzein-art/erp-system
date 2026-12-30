@@ -23,10 +23,17 @@
 <div class="uie-page uie-page-purchase-orders">
 
     <div class="uie-header">
-        <h1 class="uie-title">📑 أوامر الشراء</h1>
-        <p class="uie-subtitle">إدارة أوامر الشراء — بحث + فلاتر ديناميكية</p>
-        <button type="button" class="uie-btn light" style="margin-top:8px;" onclick="UIEDocumentEngine.openOrderModal({ mode: 'purchase', onSubmitData: (p, close) => { alert('جاهز للحفظ الموحّد — ' + p.items.length + ' بنود'); close(); } })">⚡ إنشاء سريع (المحرّك الموحّد)</button>
+        <h1 class="uie-title"><span class="uie-icon" data-icon="download"></span> أوامر الشراء</h1>
+        <p class="uie-subtitle">إدارة أوامر الشراء والاستلام — بحث + فلاتر ديناميكية</p>
     </div>
+
+    <nav class="dna-module-nav" aria-label="دورة المشتريات والإمداد">
+        <a href="/suppliers">الموردون</a>
+        <a href="{{ url_for('purchase_orders.index') }}" class="is-current">أوامر الشراء</a>
+        <a href="/inventory-hub">لوحة المخزون</a>
+        <a href="/shipments/">الشحن والتسليم</a>
+        <a href="/accounting/vouchers/">سند قبض / صرف</a>
+    </nav>
 
     <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
         <input 
@@ -36,8 +43,8 @@
             placeholder="ابحث باسم المورد، رقم PO، الصنف، أو الفاتورة…"
         >
 
-        <button class="uie-btn primary" id="btn_add_supplier">➕ إضافة مورد</button>
-        <button class="uie-btn accent" id="btn_add_po">➕ عملية شراء</button>
+        <button class="uie-btn light" id="btn_add_supplier"><span class="uie-icon uie-icon-sm" data-icon="plus"></span> إضافة مورد</button>
+        <button class="dna-btn-neon" id="btn_add_po"><span class="uie-icon uie-icon-sm" data-icon="plus"></span> عملية شراء</button>
     </div>
 
     <div class="uie-filter-bar">

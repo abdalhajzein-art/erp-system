@@ -242,3 +242,38 @@
     .dashboard-page .box-row .box-icon { inset-inline-end: var(--sp-3); top: var(--sp-3); }
     .dashboard-page .box-badge { font-size: var(--fs-3xl); line-height: 1.1; margin-top: var(--sp-6); }
 }
+
+/* ============================================================
+   DNA ERP — Phase 4 Dashboard Obsidian Neon Alignment
+============================================================ */
+.dashboard-grid .dash-card,
+.kpi-card,
+.chart-card {
+    background: var(--dna-surface, #101624) !important;
+    border: 1px solid var(--dna-border, rgba(148,163,184,0.14)) !important;
+    border-radius: var(--dna-r-lg, 16px) !important;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--dna-neon-cyan, #22d3ee), var(--dna-neon-indigo, #6366f1), transparent);
+    opacity: 0.75;
+}
+.kpi-card:hover,
+.chart-card:hover {
+    border-color: rgba(56, 189, 248, 0.35) !important;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.08);
+}
+.kpi-value {
+    font-variant-numeric: tabular-nums;
+    color: var(--dna-text, #f1f5f9) !important;
+}
+.kpi-title, .kpi-label {
+    color: var(--dna-text-muted, #8694ab) !important;
+}

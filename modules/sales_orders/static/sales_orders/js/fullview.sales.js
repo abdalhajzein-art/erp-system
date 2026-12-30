@@ -475,7 +475,7 @@ async function confirmShipping_so() {
     const orderId = order.id;
 
     if (!orderId) {
-        alert("بيانات أمر البيع غير متوفرة");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("بيانات أمر البيع غير متوفرة") : console.info("بيانات أمر البيع غير متوفرة"));
         return;
     }
 
@@ -508,7 +508,7 @@ async function confirmShipping_so() {
     });
 
     if (lines.length === 0) {
-        alert("لم يتم إدخال أي كميات للشحن");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("لم يتم إدخال أي كميات للشحن") : console.info("لم يتم إدخال أي كميات للشحن"));
         return;
     }
 
@@ -525,11 +525,11 @@ async function confirmShipping_so() {
         const data = await res.json().catch(() => ({}));
 
         if (!res.ok || !data.ok) {
-            alert(data.error || "تعذر تنفيذ الشحن");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر تنفيذ الشحن") : console.info(data.error || "تعذر تنفيذ الشحن"));
             return;
         }
 
-        alert("تم تنفيذ الشحن بنجاح");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم تنفيذ الشحن بنجاح") : console.info("تم تنفيذ الشحن بنجاح"));
 
         /* ============================
            إطفاء وضع الشحن
@@ -544,7 +544,7 @@ async function confirmShipping_so() {
 
     } catch (e) {
         console.error(e);
-        alert("حدث خطأ أثناء تنفيذ الشحن");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء تنفيذ الشحن") : console.info("حدث خطأ أثناء تنفيذ الشحن"));
     }
 }
 
@@ -762,17 +762,17 @@ FullView.approveSO = async function (id) {
         }
 
         if (!res.ok || !data.ok) {
-            return alert(data.error || "تعذر اعتماد أمر البيع");
+            return (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر اعتماد أمر البيع") : console.info(data.error || "تعذر اعتماد أمر البيع"));
         }
 
-        alert("تم اعتماد أمر البيع");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم اعتماد أمر البيع") : console.info("تم اعتماد أمر البيع"));
 
         await FullView.invalidate("so", id);
         await FullView.open("so", id);
 
     } catch (e) {
         console.error(e);
-        alert("حدث خطأ أثناء الاعتماد");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء الاعتماد") : console.info("حدث خطأ أثناء الاعتماد"));
     }
 };
 
@@ -788,17 +788,17 @@ FullView.cancelSO = async function (id) {
         const data = await res.json().catch(() => ({}));
 
         if (!res.ok || !data.ok) {
-            return alert(data.error || "تعذر إلغاء أمر البيع");
+            return (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر إلغاء أمر البيع") : console.info(data.error || "تعذر إلغاء أمر البيع"));
         }
 
-        alert("تم إلغاء أمر البيع");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم إلغاء أمر البيع") : console.info("تم إلغاء أمر البيع"));
 
         await FullView.invalidate("so", id);
         await FullView.open("so", id);
 
     } catch (e) {
         console.error(e);
-        alert("حدث خطأ أثناء الإلغاء");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء الإلغاء") : console.info("حدث خطأ أثناء الإلغاء"));
     }
 };
 
@@ -837,17 +837,17 @@ FullView.closeSO = async function (id) {
         const data = await res.json().catch(() => ({}));
 
         if (!res.ok || !data.ok) {
-            return alert(data.error || "تعذر إغلاق أمر البيع");
+            return (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر إغلاق أمر البيع") : console.info(data.error || "تعذر إغلاق أمر البيع"));
         }
 
-        alert("تم إغلاق أمر البيع");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم إغلاق أمر البيع") : console.info("تم إغلاق أمر البيع"));
 
         await FullView.invalidate("so", id);
         await FullView.open("so", id);
 
     } catch (e) {
         console.error(e);
-        alert("حدث خطأ أثناء الإغلاق");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء الإغلاق") : console.info("حدث خطأ أثناء الإغلاق"));
     }
 };
 
@@ -863,17 +863,17 @@ FullView.reopenSO = async function (id) {
         const data = await res.json().catch(() => ({}));
 
         if (!res.ok || !data.ok) {
-            return alert(data.error || "تعذر إعادة فتح أمر البيع");
+            return (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.error || "تعذر إعادة فتح أمر البيع") : console.info(data.error || "تعذر إعادة فتح أمر البيع"));
         }
 
-        alert("تمت إعادة فتح أمر البيع");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("تمت إعادة فتح أمر البيع") : console.info("تمت إعادة فتح أمر البيع"));
 
         await FullView.invalidate("so", id);
         await FullView.open("so", id);
 
     } catch (e) {
         console.error(e);
-        alert("حدث خطأ أثناء إعادة الفتح");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء إعادة الفتح") : console.info("حدث خطأ أثناء إعادة الفتح"));
     }
 };
 

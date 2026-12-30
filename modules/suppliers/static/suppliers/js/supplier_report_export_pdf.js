@@ -34,7 +34,7 @@ async function exportCustomerPDF(customerId) {
 
     } catch (err) {
         console.error(err);
-        alert("فشل تصدير PDF");
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("فشل تصدير PDF") : console.info("فشل تصدير PDF"));
     }
 }
 

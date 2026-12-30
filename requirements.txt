@@ -26,6 +26,6 @@ requests==2.32.3
 # رموز QR لهيئة الزكاة (ZATCA) — بايثون خالص بلا اعتماديات، يرسم SVG بلا PIL
 qrcode==8.3.1
 
-# درايفر PostgreSQL — للنشر على قواعد سحابية مجانية (Neon)
+# درايفر PostgreSQL — للنشر على قواعد سحابية مجانية (Neon / Render Postgres)
 # يعمل على Python 3.9+ (بما فيه 3.12 و3.14) — خيار binary يوفر عجلات جاهزة
 psycopg[binary]>=3.2.10

@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
         builderState.tax_id = document.querySelector("#tax_id").value.trim();
 
         if (!builderState.display_name || !builderState.owner_email || !builderState.owner_password) {
-            alert("يرجى تعبئة الحقول الأساسية للهيكل القانوني وتعيين حساب الإدارة.");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("يرجى تعبئة الحقول الأساسية للهيكل القانوني وتعيين حساب الإدارة.") : console.info("يرجى تعبئة الحقول الأساسية للهيكل القانوني وتعيين حساب الإدارة."));
             return false;
         }
         return true;
@@ -323,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (data.success) {
                 window.location.href = data.redirect_url || "/dashboard";
             } else {
-                alert(data.message || "حدث خطأ أثناء التأسيس النهائي الكيان.");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info(data.message || "حدث خطأ أثناء التأسيس النهائي الكيان.") : console.info(data.message || "حدث خطأ أثناء التأسيس النهائي الكيان."));
             }
         } catch (err) {
             console.error("Finalize error architecture:", err);

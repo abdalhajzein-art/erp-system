@@ -1,0 +1,237 @@
+/* ============================================================================
+   DNA ERP — PHASE 1 UNIFIED DESIGN SYSTEM (Obsidian Neon / Modern Dark)
+   Single source of truth for colors, surfaces, neon accents, typography,
+   elevation, spacing, and core primitives across ALL 35 modules.
+============================================================================ */
+
+:root {
+    /* Core Dark Surfaces */
+    --dna-bg:           #070a10;
+    --dna-bg-elevated:  #0c111b;
+    --dna-surface:      #101624;
+    --dna-surface-alt:  #141c2e;
+    --dna-surface-hover:#192338;
+
+    /* Crisp Hairline Borders */
+    --dna-border:       rgba(148, 163, 184, 0.14);
+    --dna-border-strong:rgba(148, 163, 184, 0.28);
+
+    /* High-Contrast Typography */
+    --dna-text:         #f1f5f9;
+    --dna-text-soft:    #cbd5e1;
+    --dna-text-muted:   #8694ab;
+
+    /* Modern Controlled Neon Accents */
+    --dna-neon-cyan:    #22d3ee;
+    --dna-neon-blue:    #38bdf8;
+    --dna-neon-indigo:  #6366f1;
+    --dna-neon-glow:    0 0 0 1px rgba(56, 189, 248, 0.45), 0 0 18px rgba(34, 211, 238, 0.16);
+    --dna-indigo-glow:  0 0 0 1px rgba(99, 102, 241, 0.5), 0 0 20px rgba(99, 102, 241, 0.2);
+
+    /* Semantic Status Colors */
+    --dna-success:      #10b981;
+    --dna-success-bg:   rgba(16, 185, 129, 0.14);
+    --dna-success-brd:  rgba(16, 185, 129, 0.36);
+
+    --dna-warning:      #f59e0b;
+    --dna-warning-bg:   rgba(245, 158, 11, 0.14);
+    --dna-warning-brd:  rgba(245, 158, 11, 0.36);
+
+    --dna-danger:       #f43f5e;
+    --dna-danger-bg:    rgba(244, 63, 94, 0.14);
+    --dna-danger-brd:   rgba(244, 63, 94, 0.36);
+
+    --dna-info:         #38bdf8;
+    --dna-info-bg:      rgba(56, 189, 248, 0.14);
+    --dna-info-brd:     rgba(56, 189, 248, 0.36);
+
+    /* Radii & Spacing */
+    --dna-r-sm:         8px;
+    --dna-r-md:         12px;
+    --dna-r-lg:         16px;
+    --dna-r-xl:         20px;
+
+    /* Bridge legacy variables to the single Phase 1 palette */
+    --bg:               var(--dna-bg);
+    --bg-soft:          var(--dna-bg-elevated);
+    --bg-card:          var(--dna-surface);
+    --bg-hover:         var(--dna-surface-hover);
+    --border:           var(--dna-border);
+    --text:             var(--dna-text);
+    --text-soft:        var(--dna-text-soft);
+    --accent:           var(--dna-neon-blue);
+    --accent-soft:      rgba(56, 189, 248, 0.14);
+}
+
+/* Base Canvas */
+html, body {
+    background-color: var(--dna-bg) !important;
+    color: var(--dna-text) !important;
+}
+
+/* Unified Subtle Neon Sidebar */
+.sidebar, aside#sidebar {
+    background: linear-gradient(180deg, #0b101a 0%, #070a10 100%) !important;
+    border-inline-start: 1px solid var(--dna-border) !important;
+}
+
+.sidebar-menu .menu-parent,
+.sidebar-menu .submenu-item {
+    border-radius: var(--dna-r-md);
+    border: 1px solid transparent;
+    transition: all 0.18s ease;
+}
+
+.sidebar-menu .menu-parent:hover,
+.sidebar-menu .submenu-item:hover {
+    background: var(--dna-surface-hover) !important;
+    border-color: var(--dna-border) !important;
+    color: #ffffff !important;
+}
+
+.sidebar-menu .menu-parent.is-active,
+.sidebar-menu .submenu-item.is-active {
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.14)) !important;
+    border-color: rgba(56, 189, 248, 0.45) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.14);
+}
+
+/* Unified Standard Components (usable across every module) */
+.dna-card {
+    background: var(--dna-surface);
+    border: 1px solid var(--dna-border);
+    border-radius: var(--dna-r-lg);
+    padding: 18px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dna-card:hover {
+    border-color: var(--dna-border-strong);
+}
+
+.dna-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.dna-kpi-card {
+    background: var(--dna-surface);
+    border: 1px solid var(--dna-border);
+    border-radius: var(--dna-r-lg);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.dna-kpi-card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--dna-neon-cyan), var(--dna-neon-indigo), transparent);
+    opacity: 0.7;
+}
+
+.dna-kpi-label {
+    font-size: 12.5px;
+    color: var(--dna-text-muted);
+    font-weight: 600;
+}
+
+.dna-kpi-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--dna-text);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.dna-btn-neon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: var(--dna-r-md);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
+}
+
+.dna-btn-neon:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: var(--dna-neon-glow);
+}
+
+.dna-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--dna-border);
+    background: var(--dna-surface-alt);
+    color: var(--dna-text-soft);
+}
+.dna-badge.success { background: var(--dna-success-bg); border-color: var(--dna-success-brd); color: #34d399; }
+.dna-badge.warning { background: var(--dna-warning-bg); border-color: var(--dna-warning-brd); color: #fbbf24; }
+.dna-badge.danger  { background: var(--dna-danger-bg);  border-color: var(--dna-danger-brd);  color: #fb7185; }
+.dna-badge.info    { background: var(--dna-info-bg);    border-color: var(--dna-info-brd);    color: #38bdf8; }
+
+/* Focus Glow on Inputs */
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+    border-color: var(--dna-neon-blue) !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18) !important;
+}
+
+/* Reusable Cross-Module Workflow Strip */
+.dna-module-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+    background: var(--dna-bg-elevated);
+    border: 1px solid var(--dna-border);
+    border-radius: var(--dna-r-md);
+    margin-bottom: 14px;
+}
+.dna-module-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dna-text-soft);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+}
+.dna-module-nav a:hover {
+    background: var(--dna-surface-hover);
+    color: #fff;
+}
+.dna-module-nav a.is-current {
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.16));
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+}

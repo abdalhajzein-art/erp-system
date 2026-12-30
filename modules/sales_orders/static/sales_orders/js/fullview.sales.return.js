@@ -303,7 +303,7 @@
         });
 
         if (lines.length === 0) {
-            alert("لم يتم إدخال أي كميات للمرتجع");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("لم يتم إدخال أي كميات للمرتجع") : console.info("لم يتم إدخال أي كميات للمرتجع"));
             return;
         }
 
@@ -326,7 +326,7 @@
 
             const dataCreate = await resCreate.json().catch(() => ({}));
             if (!resCreate.ok || !dataCreate.ok) {
-                alert(dataCreate.error || "تعذر إنشاء مستند مرتجع المبيعات");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info(dataCreate.error || "تعذر إنشاء مستند مرتجع المبيعات") : console.info(dataCreate.error || "تعذر إنشاء مستند مرتجع المبيعات"));
                 return;
             }
 
@@ -346,11 +346,11 @@
 
             const dataConfirm = await resConfirm.json().catch(() => ({}));
             if (!resConfirm.ok || !dataConfirm.ok) {
-                alert(dataConfirm.error || "تعذر تنفيذ مرتجع المبيعات");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info(dataConfirm.error || "تعذر تنفيذ مرتجع المبيعات") : console.info(dataConfirm.error || "تعذر تنفيذ مرتجع المبيعات"));
                 return;
             }
 
-            alert("تم تنفيذ مرتجع المبيعات بنجاح");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم تنفيذ مرتجع المبيعات بنجاح") : console.info("تم تنفيذ مرتجع المبيعات بنجاح"));
 
             /* ============================================================
                🔥 إنشاء Credit Note تلقائيًا
@@ -372,7 +372,7 @@
 
                 const dataCN = await resCN.json().catch(() => ({}));
                 if (!resCN.ok || !dataCN.ok) {
-                    alert(dataCN.error || "تعذر إنشاء Credit Note");
+                    (window.UIE && window.UIE.notify ? window.UIE.notify.info(dataCN.error || "تعذر إنشاء Credit Note") : console.info(dataCN.error || "تعذر إنشاء Credit Note"));
                     return;
                 }
 
@@ -397,11 +397,11 @@
                     credentials: "include"
                 });
 
-                alert("تم إنشاء وتأكيد Credit Note تلقائيًا");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info("تم إنشاء وتأكيد Credit Note تلقائيًا") : console.info("تم إنشاء وتأكيد Credit Note تلقائيًا"));
 
             } catch (e) {
                 console.error(e);
-                alert("حدث خطأ أثناء إنشاء Credit Note");
+                (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء إنشاء Credit Note") : console.info("حدث خطأ أثناء إنشاء Credit Note"));
             }
 
             /* ============================================================
@@ -414,7 +414,7 @@
 
         } catch (e) {
             console.error(e);
-            alert("حدث خطأ أثناء تنفيذ مرتجع المبيعات");
+            (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء تنفيذ مرتجع المبيعات") : console.info("حدث خطأ أثناء تنفيذ مرتجع المبيعات"));
         }
     }
 

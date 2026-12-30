@@ -18,6 +18,12 @@
         <p class="uie-subtitle">إدارة المستخدمين — عرض، تعديل، صلاحيات، وتعطيل الحسابات</p>
     </div>
 
+    <nav class="dna-module-nav" aria-label="إدارة الفريق والإعدادات">
+        <a href="/users" class="is-current">المستخدمون والصلاحيات</a>
+        <a href="/hr/">الموارد البشرية</a>
+        <a href="/settings">إعدادات النظام</a>
+    </nav>
+
     <div class="uie-flex-between" style="gap:10px; margin-bottom:12px; align-items:center;">
 
         <input 
@@ -31,7 +37,7 @@
         <div style="display:flex; gap:8px;">
 
             {% if can("users.add") %}
-            <button class="uie-btn primary" style="height:40px;" onclick="UserModal.open()">
+            <button class="dna-btn-neon" onclick="UserModal.open()">
                 <span class="uie-icon" data-icon="plus"></span> إضافة مستخدم
             </button>
             {% endif %}

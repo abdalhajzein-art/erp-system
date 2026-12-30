@@ -1,7 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
 
-<div class="page-title space-md">المصاريف</div>
+<div class="uie-header space-md"><h1 class="uie-title"><span class="uie-icon" data-icon="banknote"></span> المصاريف</h1><p class="uie-subtitle">متابعة المصاريف التشغيلية وربطها المباشر بالموردين والقيود المحاسبية</p></div>
+<nav class="dna-module-nav" aria-label="الدورة المالية والامتثال">
+    <a href="/accounting/">لوحة المحاسبة</a>
+    <a href="/accounting/vouchers/">سند قبض / صرف</a>
+    <a href="/accounting/journal">القيود اليومية</a>
+    <a href="/expenses/" class="is-current">المصاريف</a>
+    <a href="/compliance/">الضرائب و ZATCA</a>
+</nav>
 
 <div class="card space-md">
     <div class="card-content" style="display: flex; justify-content: space-between; align-items: center;">
@@ -9,7 +16,7 @@
         <div></div>
 
         <div style="display: flex; gap: 10px;">
-            <a href="{{ url_for('expenses.add') }}" class="uie-btn primary">
+            <a href="{{ url_for('expenses.add') }}" class="dna-btn-neon">
                 إضافة مصروف
             </a>
 

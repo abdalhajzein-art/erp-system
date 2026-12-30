@@ -81,6 +81,6 @@ async function exportExpensesExcel(filters) {
         link.click();
 
     } catch (err) {
-        alert("حدث خطأ أثناء تصدير التقرير: " + err.message);
+        (window.UIE && window.UIE.notify ? window.UIE.notify.info("حدث خطأ أثناء تصدير التقرير: " + err.message) : console.info("حدث خطأ أثناء تصدير التقرير: " + err.message));
     }
 }

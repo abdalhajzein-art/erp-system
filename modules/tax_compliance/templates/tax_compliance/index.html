@@ -2,7 +2,14 @@
 {% block page_title %}الضرائب والفوترة الإلكترونية (VAT / ZATCA) — DNA ERP{% endblock %}
 
 {% block content %}
-<div class="page-title space-md">الضرائب، الفوترة الإلكترونية، وقفل الفترات</div>
+<div class="uie-header space-md"><h1 class="uie-title"><span class="uie-icon" data-icon="shield-check"></span> الضرائب و ZATCA</h1><p class="uie-subtitle">إعدادات ضريبة القيمة المضافة، رمز ZATCA QR، وإقفال الفترات المالية</p></div>
+<nav class="dna-module-nav" aria-label="الدورة المالية والامتثال">
+    <a href="/accounting/">لوحة المحاسبة</a>
+    <a href="/accounting/vouchers/">سند قبض / صرف</a>
+    <a href="/accounting/journal">القيود اليومية</a>
+    <a href="/expenses/">المصاريف</a>
+    <a href="/compliance/" class="is-current">الضرائب و ZATCA</a>
+</nav>
 
 {% if today_locked %}
 <div class="card space-md" style="padding:12px 16px;border-right:4px solid #f59e0b;background:rgba(245,158,11,.08);">
@@ -30,32 +37,32 @@
     </div>
 </div>
 
-<div class="kpi-grid space-md">
-    <div class="kpi-card">
-        <span class="kpi-label">ضريبة المخرجات (المبيعات)</span>
+<div class="dna-kpi-grid space-md">
+    <div class="dna-kpi-card">
+        <span class="dna-kpi-label">ضريبة المخرجات (المبيعات)</span>
         <strong class="kpi-value money" style="color:#fbbf24;">{{ "{:,.2f}".format(vat_return.output_vat) }}</strong>
         <span class="kpi-sub">{{ vat_return.output_lines|length }} مستندًا • إجمالي {{ "{:,.2f}".format(vat_return.sales_gross) }}</span>
     </div>
-    <div class="kpi-card">
-        <span class="kpi-label">ضريبة المدخلات (المشتريات)</span>
+    <div class="dna-kpi-card">
+        <span class="dna-kpi-label">ضريبة المدخلات (المشتريات)</span>
         <strong class="kpi-value money" style="color:#60a5fa;">{{ "{:,.2f}".format(vat_return.input_vat) }}</strong>
         <span class="kpi-sub">{{ vat_return.input_lines|length }} مستندًا • إجمالي {{ "{:,.2f}".format(vat_return.purchases_gross) }}</span>
     </div>
-    <div class="kpi-card">
-        <span class="kpi-label">الصافي المستحق للهيئة ({{ vat_return.vat_rate }}%)</span>
+    <div class="dna-kpi-card">
+        <span class="dna-kpi-label">الصافي المستحق للهيئة ({{ vat_return.vat_rate }}%)</span>
         <strong class="kpi-value money" style="color:{{ '#ef4444' if vat_return.net_vat > 0 else '#22c55e' }};">{{ "{:,.2f}".format(vat_return.net_vat) }}</strong>
         <span class="kpi-sub">{{ 'مستحق للسداد' if vat_return.net_vat > 0 else ('رصيد لصالح الشركة' if vat_return.net_vat < 0 else 'لا شيء مستحق') }}</span>
     </div>
-    <div class="kpi-card">
-        <span class="kpi-label">سلسلة السلامة المالية</span>
+    <div class="dna-kpi-card">
+        <span class="dna-kpi-label">سلسلة السلامة المالية</span>
         {% if chain and chain.ok %}
-            <strong class="kpi-value" style="color:#22c55e;">سليمة ✅</strong>
+            <strong class="dna-kpi-value" style="color:#22c55e;">سليمة ✅</strong>
             <span class="kpi-sub">{{ chain.checked }} فاتورة مختومة{% if chain.unsealed %} • {{ chain.unsealed }} قديمة غير مختومة{% endif %}</span>
         {% elif chain %}
-            <strong class="kpi-value" style="color:#ef4444;">مكسورة ⚠️</strong>
+            <strong class="dna-kpi-value" style="color:#ef4444;">مكسورة ⚠️</strong>
             <span class="kpi-sub">{{ chain.broken|length }} موضعًا — انظر التفاصيل بالأسفل</span>
         {% else %}
-            <strong class="kpi-value">—</strong>
+            <strong class="dna-kpi-value">—</strong>
         {% endif %}
     </div>
 </div>

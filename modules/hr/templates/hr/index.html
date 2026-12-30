@@ -3,51 +3,59 @@
 
 {% block content %}
 
-<div class="page-title space-md">الموارد البشرية</div>
+<div class="uie-header space-md"><h1 class="uie-title"><span class="uie-icon" data-icon="users"></span> الموارد البشرية</h1><p class="uie-subtitle">متابعة الموظفين والأقسام والحضور والإجازات والرواتب</p></div>
+    <nav class="dna-module-nav" aria-label="الموارد البشرية والفريق">
+        <a href="/hr/" class="is-current">لوحة الموارد البشرية</a>
+        <a href="/hr/employees">الموظفون</a>
+        <a href="/hr/departments">الأقسام</a>
+        <a href="/hr/attendance">الحضور</a>
+        <a href="/hr/leaves">الإجازات</a>
+        <a href="/hr/payroll">الرواتب</a>
+    </nav>
 
 <!-- المؤشرات -->
-<div class="kpi-grid">
-    <div class="kpi-card">
-        <div class="kpi-label">إجمالي الموظفين</div>
-        <div class="kpi-value">{{ s.employees_total }}</div>
+<div class="dna-kpi-grid">
+    <div class="dna-kpi-card">
+        <div class="dna-kpi-label">إجمالي الموظفين</div>
+        <div class="dna-kpi-value">{{ s.employees_total }}</div>
         <div class="kpi-sub">{{ s.employees_active }} على رأس العمل · {{ s.employees_leave }} في إجازة</div>
     </div>
 
-    <div class="kpi-card">
-        <div class="kpi-label">الأقسام</div>
-        <div class="kpi-value">{{ s.departments_count }}</div>
+    <div class="dna-kpi-card">
+        <div class="dna-kpi-label">الأقسام</div>
+        <div class="dna-kpi-value">{{ s.departments_count }}</div>
         <div class="kpi-sub">أقسام تنظيمية</div>
     </div>
 
-    <div class="kpi-card">
-        <div class="kpi-label">حضور اليوم</div>
-        <div class="kpi-value">{{ s.today_present + s.today_late }} / {{ s.employees_active }}</div>
+    <div class="dna-kpi-card">
+        <div class="dna-kpi-label">حضور اليوم</div>
+        <div class="dna-kpi-value">{{ s.today_present + s.today_late }} / {{ s.employees_active }}</div>
         <div class="kpi-sub">{{ s.today_present }} حاضر · {{ s.today_late }} متأخر · {{ s.today_absent }} غائب</div>
     </div>
 
-    <div class="kpi-card">
-        <div class="kpi-label">طلبات إجازة معلقة</div>
-        <div class="kpi-value {{ 'neg' if s.pending_leaves > 0 else '' }}">{{ s.pending_leaves }}</div>
+    <div class="dna-kpi-card">
+        <div class="dna-kpi-label">طلبات إجازة معلقة</div>
+        <div class="dna-kpi-value {{ 'neg' if s.pending_leaves > 0 else '' }}">{{ s.pending_leaves }}</div>
         <div class="kpi-sub">بانتظار القرار</div>
     </div>
 </div>
 
-<div class="kpi-grid">
-    <div class="kpi-card">
-        <div class="kpi-label">كلفة الرواتب (المسيرات المعتمدة)</div>
-        <div class="kpi-value">{{ "{:,.2f}".format(s.monthly_payroll) }}</div>
+<div class="dna-kpi-grid">
+    <div class="dna-kpi-card">
+        <div class="dna-kpi-label">كلفة الرواتب (المسيرات المعتمدة)</div>
+        <div class="dna-kpi-value">{{ "{:,.2f}".format(s.monthly_payroll) }}</div>
         <div class="kpi-sub">مجموع الرواتب في المسيرات المعتمدة والمدفوعة</div>
     </div>
 
-    <div class="kpi-card">
-        <div class="kpi-label">آخر مسير رواتب</div>
+    <div class="dna-kpi-card">
+        <div class="dna-kpi-label">آخر مسير رواتب</div>
         {% if s.last_run %}
-        <div class="kpi-value" style="font-size: 18px;">{{ s.last_run.period_label }}</div>
+        <div class="dna-kpi-value" style="font-size: 18px;">{{ s.last_run.period_label }}</div>
         <div class="kpi-sub">
             الحالة: {{ s.last_run.status_ar }} · الصافي: {{ "{:,.2f}".format(s.last_run.total_net) }}
         </div>
         {% else %}
-        <div class="kpi-value" style="font-size: 18px;">لا يوجد</div>
+        <div class="dna-kpi-value" style="font-size: 18px;">لا يوجد</div>
         <div class="kpi-sub">أنشئ أول مسير من صفحة الرواتب</div>
         {% endif %}
     </div>
