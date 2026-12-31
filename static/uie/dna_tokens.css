@@ -547,17 +547,27 @@ textarea:focus {
    2. Fix giant vertical stacked tabs inside Item FullView modal (p.26)
    3. Fix native huge select readability inside dark modals
    ============================================================================ */
-/* Phase 15 Mobile Scroll Fix: use overflow-x: clip on body only (never hidden on html+body) */
+/* ============================================================================
+   Phase 19 Scroll Freeze Fix (تصحيح تجميد التمرير الكامل)
+   المشكلة: overflow-y:auto على html يجعل الـ body "حاوية تمرير معزولة"،
+   ومع overscroll-behavior-y:none على body (shell.css) يُمنع تمرير الإيماءة
+   إلى الشاشة نهائياً → تجميد العجلة واللمس في كل الصفحات.
+   الحل: منع التمرير الأفقي على مستوى html (الشاشة) فقط،
+   وإبقاء body غير مقيد (visible) حتى لا يصبح حاوية تمرير أبداً.
+   ============================================================================ */
 html {
+    overflow-x: hidden !important;
     overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch;
+    /* منع pull-to-refresh والارتداد دون المساس بالتمرير نفسه */
+    overscroll-behavior-y: none;
 }
 body {
     max-width: 100% !important;
-    overflow-x: clip !important;
-    overflow-y: auto !important;
-    touch-action: pan-y !important;
-    -webkit-overflow-scrolling: touch;
+    /* ضروري جداً: أي overflow على body (حتى clip/hidden من theme.css)
+       يحوّله لحاوية تمرير معزولة تعيد التجميد مع overscroll-behavior:none */
+    overflow: visible !important;
+    overscroll-behavior-y: auto !important;
+    touch-action: auto !important;
 }
 .fv-tabs {
     display: flex !important;
