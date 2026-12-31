@@ -47,4 +47,23 @@
     </div>
 </div>
 
+
+{% if setup_checks %}
+<section class="dna-panel space-md" id="dna-setup-checklist" style="margin-top:16px;">
+    <div class="dna-panel-head">
+        <h3>قائمة جاهزية النظام (Setup Checklist)</h3>
+        {% set done_cnt = setup_checks | selectattr('done') | list | length %}
+        <span class="dna-chip">{{ done_cnt }} / {{ setup_checks | length }} مكتمل</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;">
+        {% for c in setup_checks %}
+        <a href="{{ c.href }}" class="dna-exec-kpi" style="--kpi-accent:{{ '#10b981' if c.done else '#f59e0b' }};padding:11px 13px;">
+            <div class="dna-exec-kpi-lbl">{{ c.label }}</div>
+            <div class="dna-exec-kpi-val" style="font-size:17px;">{{ '✓ مكتمل' if c.done else '○ ينقص إعداد' }}</div>
+            <div class="dna-exec-kpi-sub">{{ c.count }} سجل مسجّل</div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
 {% endblock %}

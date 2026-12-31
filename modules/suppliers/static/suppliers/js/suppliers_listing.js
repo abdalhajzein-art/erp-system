@@ -298,44 +298,37 @@ const suppliersListing = {
 
     /* OVERVIEW HTML */
     getOverviewHTML(stats) {
+        const list = Array.isArray(this.rawList) ? this.rawList : (Array.isArray(this.suppliers) ? this.suppliers : (Array.isArray(this.data) ? this.data : []));
+        const rows = list.slice(0, 12).map(s => {
+            const name = s.name || ("#" + s.id);
+            const phone = s.phone || "—";
+            const grade = (s.grade || "c").toUpperCase();
+            const st = (s.status || "active");
+            const badgeStyle = st === "active"
+                ? "background:rgba(16,185,129,0.16);color:#6ee7b7;"
+                : "background:rgba(148,163,184,0.16);color:#cbd5e1;";
+            return `<tr>
+                <td><strong>${name}</strong></td>
+                <td>${phone}</td>
+                <td><span class="dna-badge" style="background:rgba(99,102,241,0.16);color:#a5b4fc;">فئة ${grade}</span></td>
+                <td><span class="dna-badge" style="${badgeStyle}">${st === "active" ? "نشط" : st}</span></td>
+                <td><button type="button" class="dna-qa-btn" style="padding:4px 10px;font-size:12px;" onclick="if(window.SuppliersDetailsModal && SuppliersDetailsModal.open) SuppliersDetailsModal.open(${s.id});">عرض</button></td>
+            </tr>`;
+        }).join("");
+
         return `
-        <div class="suppliers-overview">
-
-            <div class="overview-card card-line">
-                <div class="card-header">
-                    <div class="card-title">نمو الموردين</div>
-                    <div class="card-value">${stats.total}</div>
-                </div>
-                <canvas id="suppliersLineChart"></canvas>
+        <div class="dna-panel" style="margin-bottom:14px;">
+            <div class="dna-panel-head">
+                <h3>ملخص تشغيلي سريع للموردين</h3>
+                <span class="dna-chip">نشط ${stats.activeRate}% • جدد ${stats.newRate}%</span>
             </div>
-
-            <div class="overview-card card-radial">
-                <div class="card-header"><div class="card-title">موردون هذا الشهر</div></div>
-                <canvas id="radialNewSup"></canvas>
-                <div class="radial-sub">
-                    <div class="sub-a">${stats.newRate}%</div>
-                    <div class="sub-b">${stats.newThisMonth} / ${stats.total}</div>
-                </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;">
+                <div class="dna-exec-kpi" style="--kpi-accent:#22d3ee;padding:11px 13px;"><div class="dna-exec-kpi-lbl">الإجمالي</div><div class="dna-exec-kpi-val" style="font-size:20px;">${stats.total}</div></div>
+                <div class="dna-exec-kpi" style="--kpi-accent:#10b981;padding:11px 13px;"><div class="dna-exec-kpi-lbl">نشط</div><div class="dna-exec-kpi-val" style="font-size:20px;">${stats.activeCount}</div></div>
+                <div class="dna-exec-kpi" style="--kpi-accent:#f59e0b;padding:11px 13px;"><div class="dna-exec-kpi-lbl">موردون جدد</div><div class="dna-exec-kpi-val" style="font-size:20px;">${stats.newThisMonth}</div></div>
+                <div class="dna-exec-kpi" style="--kpi-accent:#6366f1;padding:11px 13px;"><div class="dna-exec-kpi-lbl">نسبة النشط</div><div class="dna-exec-kpi-val" style="font-size:20px;">${stats.activeRate}%</div></div>
             </div>
-
-            <div class="overview-card card-radial">
-                <div class="card-header"><div class="card-title">نسبة الموردين النشطين</div></div>
-                <canvas id="radialActiveSup"></canvas>
-                <div class="radial-sub">
-                    <div class="sub-a">${stats.activeRate}%</div>
-                    <div class="sub-b">${stats.activeCount} / ${stats.total}</div>
-                </div>
-            </div>
-
-            <div class="overview-card card-radial">
-                <div class="card-header"><div class="card-title">معدل نمو الموردين</div></div>
-                <canvas id="radialGrowthSup"></canvas>
-                <div class="radial-sub">
-                    <div class="sub-a">${stats.newRate}%</div>
-                    <div class="sub-b">${stats.newThisMonth} / ${stats.total}</div>
-                </div>
-            </div>
-
+            ${rows ? `<div class="table-wrapper"><table><thead><tr><th>المورد</th><th>الهاتف</th><th>التصنيف</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div style="text-align:center;color:#94a3b8;padding:14px;font-size:13px;">ابدأ بإضافة مورد جديد أو استخدم البحث أعلاه لعرض القائمة الكاملة.</div>`}
         </div>
         `;
     },
@@ -346,10 +339,10 @@ const suppliersListing = {
         this.overviewBox.innerHTML = this.getOverviewHTML(stats);
 
         requestAnimationFrame(() => {
-            this.drawLineChart(stats);
-            this.drawRadial("radialNewSup", stats.newRate, "#1e88e5");
-            this.drawRadial("radialActiveSup", stats.activeRate, "#26c6da");
-            this.drawRadial("radialGrowthSup", stats.newRate, "#fb8c00");
+            if (document.getElementById("suppliersLineChart")) this.drawLineChart(stats);
+            if (document.getElementById("radialNewSup")) this.drawRadial("radialNewSup", stats.newRate, "#1e88e5");
+            if (document.getElementById("radialActiveSup")) this.drawRadial("radialActiveSup", stats.activeRate, "#26c6da");
+            if (document.getElementById("radialGrowthSup")) this.drawRadial("radialGrowthSup", stats.newRate, "#fb8c00");
         });
     },
 

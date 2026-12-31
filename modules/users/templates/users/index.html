@@ -104,6 +104,9 @@
                 <span class="role-badge {{ role_classes.get(u.role_name, 'role-viewer') }}">
                     {{ ROLE_ARABIC_MAP.get(u.role_name, u.role_name) or "المالك" }}
                 </span>
+                <span class="dna-user-status dna-badge" style="margin-inline-start:6px;{{ 'background:rgba(16,185,129,0.16);color:#6ee7b7;' if (u.is_active is not defined or u.is_active) else 'background:rgba(244,63,94,0.16);color:#fda4af;' }}">
+                    {{ 'نشط' if (u.is_active is not defined or u.is_active) else 'موقوف' }}
+                </span>
             </div>
 
             <div class="col-phone">

@@ -4,6 +4,18 @@
 {% block content %}
 
 <div class="page-title space-md">مسيرات الرواتب</div>
+<nav class="dna-module-nav" aria-label="الموارد البشرية والفريق">
+    <a href="/hr/">لوحة الموارد البشرية</a>
+    <a href="/hr/employees">الموظفون</a>
+    <a href="/hr/departments">الأقسام</a>
+    <a href="/hr/attendance">الحضور</a>
+    <a href="/hr/leaves">الإجازات</a>
+    <a href="/hr/payroll" class="is-current">الرواتب</a>
+</nav>
+<div class="dna-panel" style="margin-bottom:14px;padding:11px 16px;border-color:rgba(34,211,238,0.28);font-size:13px;color:#cbd5e1;">
+    <strong style="color:#22d3ee;">الترابط المحاسبي:</strong> عند اعتماد مسير الرواتب يمكنك مراجعة القيد المزدوج الناتج مباشرة من <a href="/accounting/journal" style="color:#22d3ee;text-decoration:underline;">دفتر اليومية</a>.
+</div>
+
 
 <!-- إنشاء مسير جديد -->
 {% if can("hr.payroll.run") %}
@@ -20,7 +32,7 @@
                 <input type="number" name="period_month" min="1" max="12" value="{{ 12 if not runs else runs[0].period_month }}" required>
             </div>
             <button class="uie-btn primary"
-                    onclick="return confirm('توليد مسير لكل الموظفين النشطين؟ (الخصومات تحتسب من سجلات الغياب)')">
+                    data-payroll-confirm="1">
                 توليد المسير
             </button>
         </form>
@@ -85,4 +97,18 @@
     <a href="{{ url_for('hr.index') }}" class="uie-btn light">عودة للموارد البشرية</a>
 </div>
 
+
+<script>
+// payrollConfirmInit
+document.querySelectorAll('button[data-payroll-confirm]').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+        const form = btn.closest('form');
+        if (!form) return;
+        e.preventDefault();
+        const msg = 'توليد مسير لكل الموظفين النشطين؟ (الخصومات تحتسب من سجلات الغياب)';
+        const ok = (window.UIE && window.UIE.confirm) ? await window.UIE.confirm({ message: msg, danger: false }) : window.confirm(msg);
+        if (ok) form.submit();
+    });
+});
+</script>
 {% endblock %}

@@ -1,5 +1,6 @@
 import json
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, render_template, request, redirect, url_for, flash, g, session
+from flask_login import current_user
 from flask_login import login_required
 from rbac.middleware.access_control import permission_required
 
@@ -36,7 +37,23 @@ def index():
     tenant = Tenant.get_current()
     settings = tenant.get_settings() if tenant else {}
     tenant_profile_json = json.dumps(settings, ensure_ascii=False)
-    return render_template("suppliers/index.html", suppliers=suppliers, tenant_profile_json=tenant_profile_json)
+    supp_kpis = {"total": 0, "active": 0, "archived": 0, "orders": 0}
+    try:
+        from modules.suppliers.models.suppliers_model import Supplier
+        tid = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
+        if tid is not None:
+            all_s = Supplier.query.filter_by(tenant_id=int(tid)).all()
+            supp_kpis["total"] = len(all_s)
+            supp_kpis["archived"] = sum(1 for s in all_s if getattr(s, "is_archived", False))
+            supp_kpis["active"] = supp_kpis["total"] - supp_kpis["archived"]
+            try:
+                from modules.purchase_orders.models.purchase_order_model import PurchaseOrder
+                supp_kpis["orders"] = PurchaseOrder.query.filter_by(tenant_id=int(tid)).count()
+            except Exception:
+                pass
+    except Exception:
+        pass
+    return render_template("suppliers/index.html", suppliers=suppliers, tenant_profile_json=tenant_profile_json, supp_kpis=supp_kpis)
 
 
 @bp.get("/view/<int:supplier_id>")

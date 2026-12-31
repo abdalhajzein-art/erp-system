@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session
+from flask import Blueprint, render_template, g, session, request, redirect, url_for, flash, session
 from flask_login import login_required
 from rbac.middleware.access_control import permission_required
 
@@ -141,4 +141,28 @@ def notifications():
 @login_required
 @permission_required("settings.view")
 def index():
-    return render_template("settings/index.html")
+    setup_checks = []
+    try:
+        from flask_login import current_user
+        tid = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
+        if tid is not None:
+            tid = int(tid)
+            checks_def = [
+                ("المستودعات", "/warehouses/", "modules.warehouses.models.warehouses_model", "Warehouse"),
+                ("الأصناف والمنتجات", "/items/", "modules.items.models.items_model", "Item"),
+                ("العملاء", "/customers/", "modules.customers.models.customers_model", "Customer"),
+                ("الموردون", "/suppliers/", "modules.suppliers.models.suppliers_model", "Supplier"),
+                ("الموظفون", "/hr/employees", "modules.hr.models.hr_model", "Employee"),
+            ]
+            for label, href, mod_name, cls_name in checks_def:
+                cnt = 0
+                try:
+                    mod = __import__(mod_name, fromlist=[cls_name])
+                    cls = getattr(mod, cls_name)
+                    cnt = cls.query.filter_by(tenant_id=tid).count()
+                except Exception:
+                    cnt = 0
+                setup_checks.append({"label": label, "href": href, "count": cnt, "done": cnt > 0})
+    except Exception:
+        pass
+        return render_template("settings/index.html", setup_checks=setup_checks)

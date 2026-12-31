@@ -280,53 +280,40 @@ const listing = {
        OVERVIEW HTML
     ============================================================ */
     getOverviewHTML(stats) {
+        const list = Array.isArray(this.rawList) ? this.rawList : (Array.isArray(this.customers) ? this.customers : (Array.isArray(this.data) ? this.data : []));
+        const total = stats.total || 0;
+        const activePct = total ? Math.round((stats.active / total) * 100) : 0;
+        const compPct = Math.round(stats.completeness || 0);
+        const rows = list.slice(0, 12).map(c => {
+            const name = c.name || ("#" + c.id);
+            const phone = c.phone || "—";
+            const type = c.type || "—";
+            const st = (c.status || "active");
+            const badgeStyle = st === "active"
+                ? "background:rgba(16,185,129,0.16);color:#6ee7b7;"
+                : "background:rgba(148,163,184,0.16);color:#cbd5e1;";
+            return `<tr>
+                <td><strong>${name}</strong></td>
+                <td>${phone}</td>
+                <td>${type}</td>
+                <td><span class="dna-badge" style="${badgeStyle}">${st === "active" ? "نشط" : st}</span></td>
+                <td><button type="button" class="dna-qa-btn" style="padding:4px 10px;font-size:12px;" onclick="if(window.CustomerDetailsModal && CustomerDetailsModal.open) CustomerDetailsModal.open(${c.id}); else if(window.location) window.location.href='/customers/details/${c.id}';">عرض</button></td>
+            </tr>`;
+        }).join("");
+
         return `
-        <div class="customers-overview">
-
-            <div class="overview-card card-line">
-                <div class="card-header">
-                    <div class="card-title">نمو العملاء</div>
-                    <div class="card-value">${stats.total}</div>
-                </div>
-                <canvas id="customersLineChart"></canvas>
+        <div class="dna-panel" style="margin-bottom:14px;">
+            <div class="dna-panel-head">
+                <h3>ملخص تشغيلي سريع للعملاء</h3>
+                <span class="dna-chip">نشط ${activePct}% • اكتمال البيانات ${compPct}%</span>
             </div>
-
-            <div class="overview-card card-radial">
-                <div class="card-header">
-                    <div class="card-title">نسبة العملاء النشطين</div>
-                    <div class="card-value">${Math.round((stats.active / (stats.total||1))*100)}%</div>
-                </div>
-                <canvas id="radialActive"></canvas>
-                <div class="radial-sub">
-                    <div class="sub-a">${stats.active}</div>
-                    <div class="sub-b">${stats.total}</div>
-                </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;">
+                <div class="dna-exec-kpi" style="--kpi-accent:#22d3ee;padding:11px 13px;"><div class="dna-exec-kpi-lbl">الإجمالي</div><div class="dna-exec-kpi-val" style="font-size:20px;">${total}</div></div>
+                <div class="dna-exec-kpi" style="--kpi-accent:#10b981;padding:11px 13px;"><div class="dna-exec-kpi-lbl">نشط</div><div class="dna-exec-kpi-val" style="font-size:20px;">${stats.active}</div></div>
+                <div class="dna-exec-kpi" style="--kpi-accent:#f59e0b;padding:11px 13px;"><div class="dna-exec-kpi-lbl">جدد هذا الشهر</div><div class="dna-exec-kpi-val" style="font-size:20px;">${stats.newThisMonth}</div></div>
+                <div class="dna-exec-kpi" style="--kpi-accent:#6366f1;padding:11px 13px;"><div class="dna-exec-kpi-lbl">اكتمال الملفات</div><div class="dna-exec-kpi-val" style="font-size:20px;">${compPct}%</div></div>
             </div>
-
-            <div class="overview-card card-radial">
-                <div class="card-header">
-                    <div class="card-title">معدل العملاء الجدد</div>
-                    <div class="card-value">${Math.round((stats.newThisMonth / (stats.total||1))*100)}%</div>
-                </div>
-                <canvas id="radialNew"></canvas>
-                <div class="radial-sub">
-                    <div class="sub-a">${stats.newThisMonth}</div>
-                    <div class="sub-b">${stats.total}</div>
-                </div>
-            </div>
-
-            <div class="overview-card card-radial">
-                <div class="card-header">
-                    <div class="card-title">مؤشر إكمال الأهداف</div>
-                    <div class="card-value">${Math.round(stats.completeness)}%</div>
-                </div>
-                <canvas id="radialOther"></canvas>
-                <div class="radial-sub">
-                    <div class="sub-a">${Math.round((stats.completeness / 100) * stats.total)}</div>
-                    <div class="sub-b">${stats.total}</div>
-                </div>
-            </div>
-
+            ${rows ? `<div class="table-wrapper"><table><thead><tr><th>العميل</th><th>الهاتف</th><th>النوع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div style="text-align:center;color:#94a3b8;padding:14px;font-size:13px;">ابدأ بإضافة عميل جديد أو استخدم البحث أعلاه لعرض القائمة الكاملة.</div>`}
         </div>
         `;
     },
@@ -343,7 +330,7 @@ const listing = {
             const canvas = document.getElementById("customersLineChart");
             if (!canvas) return;
 
-            this.drawLineChart(stats);
+            if (document.getElementById("customersLineChart")) this.drawLineChart(stats);
 
             const total = stats.total || 1;
 

@@ -198,7 +198,7 @@ function checkBeforeSubmit(willPost) {
     document.querySelectorAll(".line-credit").forEach(el => totalCredit += parseNum(el));
 
     if (Math.abs(totalDebit - totalCredit) >= 0.005) {
-        alert("القيد غير متوازن: المدين " + totalDebit.toFixed(2) + " ≠ الدائن " + totalCredit.toFixed(2));
+        const msg = "القيد غير متوازن: المدين " + totalDebit.toFixed(2) + " ≠ الدائن " + totalCredit.toFixed(2); if (window.UIE && window.UIE.notify && window.UIE.notify.error) { window.UIE.notify.error(msg); } else { window.alert(msg); }
         return false;
     }
 

@@ -4,6 +4,15 @@
 {% block content %}
 
 <div class="page-title space-md">الحضور والغياب</div>
+<nav class="dna-module-nav" aria-label="الموارد البشرية والفريق">
+    <a href="/hr/">لوحة الموارد البشرية</a>
+    <a href="/hr/employees">الموظفون</a>
+    <a href="/hr/departments">الأقسام</a>
+    <a href="/hr/attendance" class="is-current">الحضور</a>
+    <a href="/hr/leaves">الإجازات</a>
+    <a href="/hr/payroll">الرواتب</a>
+</nav>
+
 
 <!-- اختيار اليوم -->
 <div class="card space-md">
@@ -23,6 +32,12 @@
 
 <!-- ملخص اليوم -->
 <div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">نسبة الالتزام بالحضور</div>
+        {% set _p = summary.get("present", 0) %}
+        {% set _t = _p + summary.get("late", 0) + summary.get("absent", 0) + summary.get("leave", 0) %}
+        <div class="kpi-value">{{ "{:.0f}%".format((_p / _t) * 100) if _t > 0 else "—" }}</div>
+    </div>
     <div class="kpi-card">
         <div class="kpi-label">حاضر</div>
         <div class="kpi-value pos">{{ summary.get("present", 0) }}</div>
