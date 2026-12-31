@@ -5,6 +5,7 @@ from rbac.middleware.access_control import permission_required
 from modules.suppliers.models.suppliers_model import Supplier
 from modules.warehouses.models.warehouses_model import Warehouse
 from modules.items.models.items_model import Item
+from modules.purchase_orders.models.purchase_order_model import PurchaseOrder
 
 # خدمات أوامر الشراء الأساسية
 from modules.purchase_orders.services.purchase_orders_service import (
@@ -48,13 +49,16 @@ bp = Blueprint(
 @login_required
 @permission_required("purchase_orders.view")
 def index():
-    tenant_id = getattr(g, "current_tenant_id", None)
-    orders = list_purchase_orders() or []
+    from flask import session
+    from flask_login import current_user
+    tenant_id = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
 
     if tenant_id is not None:
-        suppliers = Supplier.query.filter_by(tenant_id=tenant_id).all()
-        warehouses = Warehouse.query.filter_by(tenant_id=tenant_id).all()
+        orders = PurchaseOrder.query.filter_by(tenant_id=int(tenant_id)).order_by(PurchaseOrder.id.desc()).all()
+        suppliers = Supplier.query.filter_by(tenant_id=int(tenant_id)).all()
+        warehouses = Warehouse.query.filter_by(tenant_id=int(tenant_id)).all()
     else:
+        orders = []
         suppliers = []
         warehouses = []
 

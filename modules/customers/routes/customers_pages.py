@@ -1,4 +1,5 @@
-from flask import Blueprint, render_template, jsonify
+from flask import Blueprint, render_template, jsonify, g, session
+from flask_login import current_user
 from flask_login import login_required
 from rbac.middleware.access_control import permission_required
 import json
@@ -26,9 +27,29 @@ def index():
 
     tenant_profile_json = json.dumps(settings, ensure_ascii=False)
 
+    cust_kpis = {"total": 0, "active": 0, "archived": 0, "orders": 0}
+    try:
+        from modules.customers.models.customers_model import Customer
+        tid = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
+        if tid is not None:
+            q = Customer.query.filter_by(tenant_id=int(tid))
+            all_c = q.all()
+            cust_kpis["total"] = len(all_c)
+            cust_kpis["archived"] = sum(1 for c in all_c if getattr(c, "is_archived", False))
+            cust_kpis["active"] = cust_kpis["total"] - cust_kpis["archived"]
+        try:
+            from modules.sales_orders.models.sales_orders_model import SalesOrder
+            if tid is not None:
+                cust_kpis["orders"] = SalesOrder.query.filter_by(tenant_id=int(tid)).count()
+        except Exception:
+            pass
+    except Exception:
+        pass
+
     return render_template(
         "customers/index.html",
-        tenant_profile_json=tenant_profile_json
+        tenant_profile_json=tenant_profile_json,
+        cust_kpis=cust_kpis,
     )
 
 # ============================================================

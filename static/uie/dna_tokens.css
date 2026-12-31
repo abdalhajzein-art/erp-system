@@ -540,3 +540,125 @@ textarea:focus {
     background: rgba(34, 211, 238, 0.12); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.28);
 }
 .dna-chart-box { position: relative; height: 220px; width: 100%; }
+
+/* ============================================================================
+   Phase 13 P0 Fixes (from 32-page live audit PDF)
+   1. Prevent html/body horizontal scroll from shifting fixed sidebar (p.7, p.9)
+   2. Fix giant vertical stacked tabs inside Item FullView modal (p.26)
+   3. Fix native huge select readability inside dark modals
+   ============================================================================ */
+html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+}
+.fv-tabs {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    padding: 8px 12px !important;
+    height: auto !important;
+    max-height: 56px !important;
+    -webkit-overflow-scrolling: touch;
+}
+.fv-tabs > *,
+.fv-tab {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 34px !important;
+    padding: 6px 14px !important;
+    white-space: nowrap !important;
+    border-radius: 999px !important;
+    font-size: 12.5px !important;
+}
+.dna-panel .table-wrapper,
+.card .table-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+}
+
+/* ============================================================================
+   Phase 14 Polish (Item 3 of SaaS Audit)
+   1. Compact, balanced donut KPI charts on /customers & /suppliers (no giant 400px rings)
+   2. Dark color-scheme native <select> & <option> polish (Android Chrome Add User modal)
+   3. Guided empty-state card for Sales & Purchase Orders
+   ============================================================================ */
+.dna-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 36px 20px;
+    margin-top: 16px;
+    background: linear-gradient(180deg, rgba(16, 22, 36, 0.96), rgba(10, 15, 26, 0.96));
+    border: 1px dashed rgba(34, 211, 238, 0.35);
+    border-radius: 16px;
+}
+.dna-empty-state h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #f1f5f9;
+}
+.dna-empty-state p {
+    margin: 0;
+    max-width: 440px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+/* Dark native select polish */
+select,
+select.uie-input,
+select.form-control {
+    color-scheme: dark;
+    background-color: #0b1120 !important;
+    color: #f1f5f9 !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+}
+select option {
+    background-color: #0f172a;
+    color: #f1f5f9;
+    padding: 8px;
+}
+
+/* Compact oversized 100% donut ring cards in /customers & /suppliers */
+.kpi-rings-grid,
+.stats-rings-grid,
+.cust-stats-grid,
+.supp-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+@media (max-width: 768px) {
+    .kpi-rings-grid,
+    .stats-rings-grid,
+    .cust-stats-grid,
+    .supp-stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+.uie-page-customers canvas,
+.uie-page-suppliers canvas {
+    max-height: 150px !important;
+}
+.uie-page-customers .uie-chart-card,
+.uie-page-suppliers .uie-chart-card,
+.uie-page-customers .ring-card,
+.uie-page-suppliers .ring-card {
+    padding: 12px 14px !important;
+    max-height: 220px !important;
+}
+/* Hide old redundant "ابدأ بالبحث" placeholder when guided empty state is shown */
+.dna-has-empty-state #so_list .uie-empty,
+.dna-has-empty-state #po_list .uie-empty,
+.dna-has-empty-state #so_list .empty-state,
+.dna-has-empty-state #po_list .empty-state {
+    display: none !important;
+}

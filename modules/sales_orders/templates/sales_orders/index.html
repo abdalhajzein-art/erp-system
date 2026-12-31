@@ -19,7 +19,7 @@
 {% endblock %}
 
 {% block content %}
-<div class="uie-page uie-page-sales-orders">
+<div class="uie-page uie-page-sales-orders{% if not orders %} dna-has-empty-state{% endif %}">
 
     <div class="uie-header">
         <h1 class="uie-title"><span class="uie-icon" data-icon="shopping-cart"></span> أوامر البيع</h1>
@@ -147,6 +147,12 @@
                 </tbody>
             </table>
         </div>
+    </section>
+        {% else %}
+    <section class="dna-empty-state" id="dna-empty-so">
+        <h3>لا توجد أوامر بيع مسجّلة حتى الآن</h3>
+        <p>ابدأ بإنشاء أول أمر بيع لربطه بالعميل والمستودع، وسيظهر هنا فوراً جدول الأوامر وحالات الاعتماد والفوترة.</p>
+        <button type="button" class="dna-btn-neon" onclick="if(window.SOAddModal) SOAddModal.open();">+ إنشاء أول أمر بيع</button>
     </section>
     {% endif %}
 

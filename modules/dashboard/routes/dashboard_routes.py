@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, Response, stream_with_context, g
+from flask import Blueprint, render_template, Response, stream_with_context, g, session
 from flask_login import current_user
 from extensions import db
 
@@ -20,6 +20,11 @@ bp = Blueprint(
     url_prefix="/dashboard",
     template_folder="../templates/dashboard"
 )
+
+
+def _resolve_tid():
+    tid = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
+    return int(tid) if tid is not None else None
 
 
 def _safe_order_stats(tenant_id):
@@ -64,7 +69,7 @@ def _calc_inventory_value(tenant_id):
 @bp.route("/")
 @permission_required("dashboard.view")
 def index():
-    tenant_id = g.current_tenant_id
+    tenant_id = _resolve_tid()
 
     customers_count = Customer.query.filter_by(tenant_id=tenant_id).count()
     suppliers_count = Supplier.query.filter_by(tenant_id=tenant_id).count()
@@ -99,7 +104,7 @@ def index():
 @bp.route("/api/kpis")
 @permission_required("dashboard.view")
 def api_kpis():
-    tenant_id = g.current_tenant_id
+    tenant_id = _resolve_tid()
     order_stats = _safe_order_stats(tenant_id)
     return {
         "customers": Customer.query.filter_by(tenant_id=tenant_id).count(),
@@ -115,7 +120,7 @@ def api_kpis():
 @bp.route("/stream/kpis")
 @permission_required("dashboard.view")
 def stream_kpis():
-    tenant_id = g.current_tenant_id
+    tenant_id = _resolve_tid()
 
     def event_stream():
         last_payload = None

@@ -51,6 +51,13 @@
         </a>
     </section>
 
+    <section id="supp-kpi-row" class="dna-exec-kpis" style="grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); margin-bottom:14px;">
+        <div class="dna-exec-kpi" style="--kpi-accent:#22d3ee;"><div class="dna-exec-kpi-lbl">إجمالي الموردين</div><div class="dna-exec-kpi-val">{{ supp_kpis.total if supp_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi" style="--kpi-accent:#10b981;"><div class="dna-exec-kpi-lbl">الموردون النشطون</div><div class="dna-exec-kpi-val">{{ supp_kpis.active if supp_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi" style="--kpi-accent:#f59e0b;"><div class="dna-exec-kpi-lbl">المؤرشفون</div><div class="dna-exec-kpi-val">{{ supp_kpis.archived if supp_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi" style="--kpi-accent:#6366f1;"><div class="dna-exec-kpi-lbl">أوامر الشراء المرتبطة</div><div class="dna-exec-kpi-val">{{ supp_kpis.orders if supp_kpis else 0 }}</div></div>
+    </section>
+
     <!-- SEARCH + ACTIONS -->
     <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
         <input id="supplier_search" type="text" class="uie-input uie-search" placeholder="ابحث عن مورد…" style="flex:1;">

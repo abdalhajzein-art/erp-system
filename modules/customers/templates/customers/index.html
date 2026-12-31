@@ -54,6 +54,13 @@
         </a>
     </section>
 
+    <section id="cust-kpi-row" class="dna-exec-kpis" style="grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); margin-bottom:14px;">
+        <div class="dna-exec-kpi" style="--kpi-accent:#22d3ee;"><div class="dna-exec-kpi-lbl">إجمالي العملاء</div><div class="dna-exec-kpi-val">{{ cust_kpis.total if cust_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi" style="--kpi-accent:#10b981;"><div class="dna-exec-kpi-lbl">العملاء النشطون</div><div class="dna-exec-kpi-val">{{ cust_kpis.active if cust_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi" style="--kpi-accent:#f59e0b;"><div class="dna-exec-kpi-lbl">المؤرشفون</div><div class="dna-exec-kpi-val">{{ cust_kpis.archived if cust_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi" style="--kpi-accent:#6366f1;"><div class="dna-exec-kpi-lbl">أوامر البيع المرتبطة</div><div class="dna-exec-kpi-val">{{ cust_kpis.orders if cust_kpis else 0 }}</div></div>
+    </section>
+
     <!-- SEARCH + ACTIONS -->
    <!-- SEARCH + ACTIONS -->
 <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">

@@ -5,6 +5,7 @@ from rbac.middleware.access_control import permission_required
 from modules.customers.models.customers_model import Customer
 from modules.warehouses.models.warehouses_model import Warehouse
 from modules.items.models.items_model import Item
+from modules.sales_orders.models.sales_orders_model import SalesOrder
 
 # خدمات أوامر البيع الأساسية
 from modules.sales_orders.services.sales_orders_service import (
@@ -48,13 +49,16 @@ bp = Blueprint(
 @login_required
 @permission_required("sales_orders.view")
 def index():
-    tenant_id = getattr(g, "current_tenant_id", None)
-    orders = list_sales_orders() or []
+    from flask import session
+    from flask_login import current_user
+    tenant_id = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
 
     if tenant_id is not None:
-        customers = Customer.query.filter_by(tenant_id=tenant_id).all()
-        warehouses = Warehouse.query.filter_by(tenant_id=tenant_id).all()
+        orders = SalesOrder.query.filter_by(tenant_id=int(tenant_id)).order_by(SalesOrder.id.desc()).all()
+        customers = Customer.query.filter_by(tenant_id=int(tenant_id)).all()
+        warehouses = Warehouse.query.filter_by(tenant_id=int(tenant_id)).all()
     else:
+        orders = []
         customers = []
         warehouses = []
 

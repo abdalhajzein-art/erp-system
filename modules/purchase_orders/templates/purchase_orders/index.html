@@ -20,7 +20,7 @@
 {% endblock %}
 
 {% block content %}
-<div class="uie-page uie-page-purchase-orders">
+<div class="uie-page uie-page-purchase-orders{% if not orders %} dna-has-empty-state{% endif %}">
 
     <div class="uie-header">
         <h1 class="uie-title"><span class="uie-icon" data-icon="download"></span> أوامر الشراء</h1>
@@ -151,6 +151,12 @@
                 </tbody>
             </table>
         </div>
+    </section>
+        {% else %}
+    <section class="dna-empty-state" id="dna-empty-po">
+        <h3>لا توجد أوامر شراء مسجّلة حتى الآن</h3>
+        <p>ابدأ بإنشاء أول أمر شراء لربطه بالمورد والمستودع، وستظهر هنا تلقائياً حالة الاعتماد والاستلام والمبالغ.</p>
+        <button type="button" class="dna-btn-neon" onclick="if(window.POAddModal) POAddModal.open();">+ إنشاء أول أمر شراء</button>
     </section>
     {% endif %}
 

@@ -1,4 +1,5 @@
-from flask import Blueprint, render_template, request, redirect, url_for, Response, g
+from flask import Blueprint, render_template, request, redirect, url_for, Response, g, session
+from flask_login import current_user
 from flask_login import login_required
 from rbac.middleware.access_control import permission_required
 
@@ -52,7 +53,7 @@ def smart_column_widths(headers, rows, max_width=190, min_width=20):
 @login_required
 @permission_required("items.view")
 def index():
-    tenant_id = getattr(g, "current_tenant_id", None)
+    tenant_id = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
     q = Item.query.filter_by(status="active")
     if tenant_id is not None:
         q = q.filter_by(tenant_id=tenant_id)
@@ -84,7 +85,7 @@ def index():
 @login_required
 @permission_required("items.view")
 def archive_page():
-    tenant_id = getattr(g, "current_tenant_id", None)
+    tenant_id = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
     q = Item.query.filter_by(status="archived")
     if tenant_id is not None:
         q = q.filter_by(tenant_id=tenant_id)
@@ -96,7 +97,7 @@ def archive_page():
 @login_required
 @permission_required("items.view")
 def recycle_page():
-    tenant_id = getattr(g, "current_tenant_id", None)
+    tenant_id = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
     q = Item.query.filter_by(status="deleted")
     if tenant_id is not None:
         q = q.filter_by(tenant_id=tenant_id)
