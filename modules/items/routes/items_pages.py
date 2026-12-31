@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, Response
+from flask import Blueprint, render_template, request, redirect, url_for, Response, g
 from flask_login import login_required
 from rbac.middleware.access_control import permission_required
 
@@ -52,14 +52,43 @@ def smart_column_widths(headers, rows, max_width=190, min_width=20):
 @login_required
 @permission_required("items.view")
 def index():
-    return render_template("items/index.html")
+    tenant_id = getattr(g, "current_tenant_id", None)
+    q = Item.query.filter_by(status="active")
+    if tenant_id is not None:
+        q = q.filter_by(tenant_id=tenant_id)
+    items = q.all()
+
+    total_items = len(items)
+    distinct_types = len({(x.type or "").strip() for x in items if (x.type or "").strip()})
+    distinct_behaviors = len({(x.behavior or "").strip() for x in items if (x.behavior or "").strip()})
+    units_count = 0
+    try:
+        from modules.items.models.item_units_model import ItemUnit
+        uq = ItemUnit.query
+        if tenant_id is not None and hasattr(ItemUnit, "tenant_id"):
+            uq = uq.filter_by(tenant_id=tenant_id)
+        units_count = uq.count()
+    except Exception:
+        units_count = len({getattr(x, "base_unit", "") for x in items if getattr(x, "base_unit", "")})
+
+    item_kpis = {
+        "total": total_items,
+        "types": distinct_types,
+        "units": units_count,
+        "behaviors": distinct_behaviors,
+    }
+    return render_template("items/index.html", item_kpis=item_kpis)
 
 
 @bp.route("/archive")
 @login_required
 @permission_required("items.view")
 def archive_page():
-    items = Item.query.filter_by(status="archived").all()
+    tenant_id = getattr(g, "current_tenant_id", None)
+    q = Item.query.filter_by(status="archived")
+    if tenant_id is not None:
+        q = q.filter_by(tenant_id=tenant_id)
+    items = q.all()
     return render_template("items/archive.html", items=items)
 
 
@@ -67,7 +96,11 @@ def archive_page():
 @login_required
 @permission_required("items.view")
 def recycle_page():
-    items = Item.query.filter_by(status="deleted").all()
+    tenant_id = getattr(g, "current_tenant_id", None)
+    q = Item.query.filter_by(status="deleted")
+    if tenant_id is not None:
+        q = q.filter_by(tenant_id=tenant_id)
+    items = q.all()
     return render_template("items/recycle.html", items=items)
 
 

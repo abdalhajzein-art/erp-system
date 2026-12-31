@@ -5,6 +5,39 @@
 
 <div class="page-title space-md">دليل الحسابات</div>
 
+<nav class="dna-module-nav" aria-label="الدورة المالية والامتثال">
+    <a href="/accounting/">لوحة المحاسبة</a>
+    <a href="/accounting/chart" class="is-current">دليل الحسابات</a>
+    <a href="/accounting/journal">القيود اليومية</a>
+    <a href="/accounting/vouchers/">سند قبض / صرف</a>
+    <a href="/expenses/">المصاريف</a>
+    <a href="/compliance/">الضرائب و ZATCA</a>
+</nav>
+
+<section class="dna-flow-strip" aria-label="سلسلة المحاسبة العالمية">
+    <a href="/accounting/chart" class="dna-flow-step is-active">
+        <span class="dna-flow-num">01 • الهيكل</span>
+        <span class="dna-flow-title">شجرة الحسابات (COA)</span>
+        <span class="dna-flow-desc">أصول، خصوم، ملكية، إيرادات، مصروفات</span>
+    </a>
+    <a href="/accounting/journal" class="dna-flow-step">
+        <span class="dna-flow-num">02 • اليومية</span>
+        <span class="dna-flow-title">القيود المزدوجة</span>
+        <span class="dna-flow-desc">ترحيل متوازن: المدين = الدائن</span>
+    </a>
+    <a href="/accounting/vouchers/" class="dna-flow-step">
+        <span class="dna-flow-num">03 • السندات</span>
+        <span class="dna-flow-title">سندات القبض والصرف</span>
+        <span class="dna-flow-desc">ربط مباشر بالفواتير والخزينة</span>
+    </a>
+    <a href="/compliance/" class="dna-flow-step">
+        <span class="dna-flow-num">04 • الامتثال</span>
+        <span class="dna-flow-title">الضرائب و ZATCA</span>
+        <span class="dna-flow-desc">ملخص ضريبة القيمة المضافة VAT</span>
+    </a>
+</section>
+
+
 <div class="card space-md">
     <div class="card-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
         <div style="color: var(--text-muted, #6b7280);">الشجرة المحاسبية الكاملة مع أرصدة الحسابات التفصيلية (من القيود المرحّلة)</div>
@@ -17,6 +50,18 @@
     </div>
 </div>
 
+
+<div class="dna-filter-bar">
+    <div class="dna-filter-pills" id="coaTypePills">
+        <button type="button" class="dna-pill-btn is-active" data-type="all">الكل</button>
+        <button type="button" class="dna-pill-btn" data-type="asset">أصول</button>
+        <button type="button" class="dna-pill-btn" data-type="liability">خصوم</button>
+        <button type="button" class="dna-pill-btn" data-type="equity">حقوق ملكية</button>
+        <button type="button" class="dna-pill-btn" data-type="revenue">إيرادات</button>
+        <button type="button" class="dna-pill-btn" data-type="expense">مصروفات</button>
+    </div>
+    <input type="text" id="coaSearch" class="dna-search-compact" placeholder="بحث برمز أو اسم الحساب..." />
+</div>
 <div class="table-wrapper account-tree">
     <table>
         <thead>
@@ -32,7 +77,7 @@
         </thead>
         <tbody>
             {% macro render_node(node, depth) %}
-            <tr class="acc-row" {% if node.account.is_group %}style="background: rgba(0,123,255,0.04); font-weight:700;"{% endif %}>
+            <tr class="acc-row" data-acc-type="{{ node.account.account_type }}" {% if node.account.is_group %}style="background: rgba(0,123,255,0.04); font-weight:700;"{% endif %}>
                 <td data-label="الرمز">
                     <span class="acc-code" style="margin-right: {{ depth * 14 }}px;">{{ node.account.code }}</span>
                 </td>
@@ -59,7 +104,7 @@
                     {% endif %}
                     {% if can("accounting.delete") %}
                     <form action="{{ url_for('accounting.chart_delete', account_id=node.account.id) }}" method="POST" style="display:inline;">
-                        <button class="uie-btn small danger" onclick="return confirm('حذف الحساب؟')">حذف</button>
+                        <button class="uie-btn small danger" data-coa-delete="1">حذف</button>
                     </form>
                     {% endif %}
                 </td>
@@ -78,4 +123,40 @@
     </table>
 </div>
 
+
+<script>
+(function () {
+    const pills = document.querySelectorAll('#coaTypePills .dna-pill-btn');
+    const search = document.getElementById('coaSearch');
+    let activeType = 'all';
+    function applyFilter() {
+        const q = (search && search.value || '').trim().toLowerCase();
+        document.querySelectorAll('.account-tree tbody tr.acc-row').forEach(tr => {
+            const t = (tr.getAttribute('data-acc-type') || '').toLowerCase();
+            const txt = (tr.textContent || '').toLowerCase();
+            const okType = (activeType === 'all') || t === activeType || t.includes(activeType);
+            const okQuery = !q || txt.includes(q);
+            tr.style.display = (okType && okQuery) ? '' : 'none';
+        });
+    }
+    pills.forEach(btn => btn.addEventListener('click', () => {
+        pills.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        activeType = btn.getAttribute('data-type') || 'all';
+        applyFilter();
+    }));
+    if (search) search.addEventListener('input', applyFilter);
+    document.querySelectorAll('button[data-coa-delete]').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            const form = btn.closest('form');
+            if (!form) return;
+            e.preventDefault();
+            const ok = window.UIE && window.UIE.confirm
+                ? await window.UIE.confirm({ message: 'هل أنت متأكد من حذف هذا الحساب؟', danger: true })
+                : window.confirm('حذف الحساب؟');
+            if (ok) form.submit();
+        });
+    });
+})();
+</script>
 {% endblock %}

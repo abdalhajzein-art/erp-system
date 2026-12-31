@@ -309,9 +309,15 @@ textarea:focus {
    ===================================================================== */
 .dna-flow-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
     margin: 12px 0 18px 0;
+}
+@media (max-width: 1120px) {
+    .dna-flow-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .dna-flow-strip { grid-template-columns: 1fr; }
 }
 .dna-flow-step {
     display: flex;
@@ -362,3 +368,175 @@ textarea:focus {
         margin-left: 260px !important;
     }
 }
+
+/* ============================================================================
+   Phase 8 — Table Overflow Safety, Dashboard Grid Polish & Chart Filter Bar
+   Fixes clipped delete/action columns (accounting/chart.html) & stacked KPIs
+   ============================================================================ */
+.table-wrapper,
+.account-tree,
+.uie-table-wrap,
+.table-responsive {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-sizing: border-box !important;
+    border-radius: 12px;
+}
+
+.account-tree table {
+    width: 100% !important;
+    min-width: 680px !important;
+    border-collapse: collapse;
+}
+.account-tree th,
+.account-tree td {
+    padding: 10px 10px !important;
+    white-space: nowrap;
+}
+.account-tree td[data-label="اسم الحساب"] {
+    white-space: normal;
+    min-width: 150px;
+}
+
+/* Dashboard responsive KPI grid (no narrow single-column stack on desktop) */
+@media (min-width: 900px) {
+    .dashboard-page .box-list {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
+        gap: 12px !important;
+    }
+    .dashboard-page .box-row {
+        min-width: 0 !important;
+    }
+    .dashboard-page .behavior-panel .behavior-grid,
+    .dashboard-page .behavior-grid {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+        gap: 14px !important;
+    }
+}
+.dashboard-page .behavior-card,
+.dashboard-page .behavior-panel {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+}
+
+/* Interactive filter toolbar (Chart of Accounts) */
+.dna-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background: rgba(16, 22, 36, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 12px;
+}
+.dna-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.dna-pill-btn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.8);
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: 0.15s ease;
+}
+.dna-pill-btn:hover {
+    border-color: rgba(34, 211, 238, 0.5);
+    color: #fff;
+}
+.dna-pill-btn.is-active {
+    background: rgba(34, 211, 238, 0.16);
+    border-color: #22d3ee;
+    color: #22d3ee;
+}
+.dna-search-compact {
+    min-width: 200px;
+    max-width: 300px;
+    flex: 1 1 200px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: #070a10;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 13px;
+}
+.dna-search-compact:focus {
+    outline: none;
+    border-color: #22d3ee;
+}
+
+/* ============================================================================
+   Phase 9 Executive Dashboard & Command Center (Obsidian Neon)
+   ============================================================================ */
+.dna-exec-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px; padding: 18px 20px; margin-bottom: 16px;
+    background: linear-gradient(135deg, rgba(16, 22, 36, 0.96), rgba(15, 23, 42, 0.9));
+    border: 1px solid rgba(34, 211, 238, 0.22); border-radius: 14px;
+}
+.dna-exec-head h1 { font-size: 20px; font-weight: 800; color: #f8fafc; margin: 0 0 3px 0; }
+.dna-exec-head p { font-size: 12.5px; color: #94a3b8; margin: 0; }
+.dna-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.dna-qa-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
+    border-radius: 10px; font-size: 12.5px; font-weight: 700; text-decoration: none;
+    background: rgba(30, 41, 59, 0.85); color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.2); transition: 0.16s ease;
+}
+.dna-qa-btn:hover { border-color: #22d3ee; color: #22d3ee; transform: translateY(-1px); }
+.dna-qa-btn.primary {
+    background: linear-gradient(135deg, #22d3ee, #6366f1); color: #050b14; border: none;
+}
+.dna-exec-kpis {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px; margin-bottom: 16px;
+}
+@media (max-width: 1080px) { .dna-exec-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .dna-exec-kpis { grid-template-columns: 1fr; } }
+.dna-exec-kpi {
+    background: #101624; border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 14px; padding: 15px 17px; position: relative; overflow: hidden;
+    text-decoration: none; color: inherit; display: block; transition: 0.16s ease;
+}
+.dna-exec-kpi:hover { border-color: rgba(34, 211, 238, 0.45); transform: translateY(-1px); }
+.dna-exec-kpi::before {
+    content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--kpi-accent, #22d3ee);
+}
+.dna-exec-kpi-lbl { font-size: 12px; color: #94a3b8; margin-bottom: 6px; }
+.dna-exec-kpi-val { font-size: 24px; font-weight: 800; color: #f8fafc; line-height: 1.2; }
+.dna-exec-kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 5px; }
+.dna-exec-charts {
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-bottom: 16px;
+}
+@media (max-width: 960px) { .dna-exec-charts { grid-template-columns: 1fr; } }
+.dna-panel {
+    background: #101624; border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 14px; padding: 16px 18px; min-width: 0;
+}
+.dna-panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 12px; flex-wrap: wrap;
+}
+.dna-panel-head h3 { font-size: 14.5px; font-weight: 700; color: #f1f5f9; margin: 0; }
+.dna-chip {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: rgba(34, 211, 238, 0.12); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.28);
+}
+.dna-chart-box { position: relative; height: 220px; width: 100%; }

@@ -44,6 +44,29 @@
         <a href="/import/">استيراد Excel / CSV</a>
     </nav>
 
+    <section class="dna-flow-strip" aria-label="سلسلة الأصناف والمخزون">
+        <a href="/items" class="dna-flow-step is-active">
+            <span class="dna-flow-num">01 • الأصناف</span>
+            <span class="dna-flow-title">دليل الأصناف والوحدات</span>
+            <span class="dna-flow-desc">SKU، باركود، وسلوك الصنف</span>
+        </a>
+        <a href="/inventory-hub" class="dna-flow-step">
+            <span class="dna-flow-num">02 • الرقابة</span>
+            <span class="dna-flow-title">لوحة المخزون والتحليلات</span>
+            <span class="dna-flow-desc">تحويل، جرد، ABC، والدفعات</span>
+        </a>
+        <a href="/shipments/" class="dna-flow-step">
+            <span class="dna-flow-num">03 • الحركة</span>
+            <span class="dna-flow-title">الشحن والاستلام</span>
+            <span class="dna-flow-desc">تتبع الوارد والصادر بين الفروع</span>
+        </a>
+        <a href="/import/" class="dna-flow-step">
+            <span class="dna-flow-num">04 • البيانات</span>
+            <span class="dna-flow-title">استيراد Excel / CSV</span>
+            <span class="dna-flow-desc">تحميل أرصدة وأصناف جماعياً</span>
+        </a>
+    </section>
+
     <!-- SEARCH -->
     <div class="uie-search-bar">
         <input
@@ -119,22 +142,22 @@
     <div class="items-kpi-grid">
         <div class="kpi-card">
             <div class="kpi-label">إجمالي العناصر</div>
-            <div class="kpi-value" id="kpi-total-items">0</div>
+            <div class="kpi-value" id="kpi-total-items">{{ item_kpis.total if item_kpis else 0 }}</div>
         </div>
 
         <div class="kpi-card">
             <div class="kpi-label">أنواع مختلفة</div>
-            <div class="kpi-value" id="kpi-types">0</div>
+            <div class="kpi-value" id="kpi-types">{{ item_kpis.types if item_kpis else 0 }}</div>
         </div>
 
         <div class="kpi-card">
             <div class="kpi-label">وحدات وتحويلات</div>
-            <div class="kpi-value" id="kpi-units">0</div>
+            <div class="kpi-value" id="kpi-units">{{ item_kpis.units if item_kpis else 0 }}</div>
         </div>
 
         <div class="kpi-card">
             <div class="kpi-label">سلوكيات مفعّلة</div>
-            <div class="kpi-value" id="kpi-behaviors">0</div>
+            <div class="kpi-value" id="kpi-behaviors">{{ item_kpis.behaviors if item_kpis else 0 }}</div>
         </div>
     </div>
 

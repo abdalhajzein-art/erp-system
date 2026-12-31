@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, Response, send_file
+from flask import Blueprint, render_template, request, redirect, url_for, flash, Response, send_file, g
 from flask_login import login_required
 from rbac.middleware.access_control import permission_required
 
@@ -48,17 +48,32 @@ bp = Blueprint(
 @login_required
 @permission_required("sales_orders.view")
 def index():
-    orders = list_sales_orders()
+    tenant_id = getattr(g, "current_tenant_id", None)
+    orders = list_sales_orders() or []
 
-    # 🔥 هدول كانوا ناقصين
-    customers = Customer.query.all()
-    warehouses = Warehouse.query.all()
+    if tenant_id is not None:
+        customers = Customer.query.filter_by(tenant_id=tenant_id).all()
+        warehouses = Warehouse.query.filter_by(tenant_id=tenant_id).all()
+    else:
+        customers = []
+        warehouses = []
+
+    customer_map = {c.id: getattr(c, "name", f"#{c.id}") for c in customers}
+    so_stats = {
+        "total": len(orders),
+        "draft": sum(1 for o in orders if (getattr(o, "status", "") or "").lower() in ("draft", "pending", "pending_approval", "submitted")),
+        "approved": sum(1 for o in orders if (getattr(o, "status", "") or "").lower() == "approved"),
+        "shipped": sum(1 for o in orders if (getattr(o, "status", "") or "").lower() in ("shipped", "completed", "done")),
+        "value": sum(float(getattr(o, "total_amount", 0) or 0) for o in orders),
+    }
 
     return render_template(
         "sales_orders/index.html",
         orders=orders,
         customers=customers,
-        warehouses=warehouses
+        warehouses=warehouses,
+        customer_map=customer_map,
+        so_stats=so_stats,
     )
 
 # ============================================================

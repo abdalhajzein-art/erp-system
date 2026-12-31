@@ -58,6 +58,30 @@
         </a>
     </section>
 
+
+    <section id="po-kpi-row" class="dna-exec-kpis" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom:14px;">
+        <div class="dna-exec-kpi" style="--kpi-accent:#22d3ee;">
+            <div class="dna-exec-kpi-lbl">إجمالي أوامر الشراء</div>
+            <div class="dna-exec-kpi-val">{{ po_stats.total if po_stats else 0 }}</div>
+            <div class="dna-exec-kpi-sub">جميع السجلات النشطة</div>
+        </div>
+        <div class="dna-exec-kpi" style="--kpi-accent:#f59e0b;">
+            <div class="dna-exec-kpi-lbl">مسودة / قيد الاعتماد</div>
+            <div class="dna-exec-kpi-val">{{ po_stats.draft if po_stats else 0 }}</div>
+            <div class="dna-exec-kpi-sub">تحتاج مراجعة أو موافقة</div>
+        </div>
+        <div class="dna-exec-kpi" style="--kpi-accent:#10b981;">
+            <div class="dna-exec-kpi-lbl">معتمدة / مستلمة</div>
+            <div class="dna-exec-kpi-val">{{ (po_stats.approved + po_stats.received) if po_stats else 0 }}</div>
+            <div class="dna-exec-kpi-sub">معتمد: {{ po_stats.approved if po_stats else 0 }} • مستلم: {{ po_stats.received if po_stats else 0 }}</div>
+        </div>
+        <div class="dna-exec-kpi" style="--kpi-accent:#6366f1;">
+            <div class="dna-exec-kpi-lbl">إجمالي قيمة المشتريات</div>
+            <div class="dna-exec-kpi-val">{{ "{:,.0f}".format(po_stats.value if po_stats else 0) }}</div>
+            <div class="dna-exec-kpi-sub">مجموع قيم الأوامر الحالية</div>
+        </div>
+    </section>
+
     <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
         <input 
             id="po_search"
@@ -83,7 +107,52 @@
         {% include "purchase_orders/filter_panels.html" %}
     </div>
 
+
     <div id="po_list" class="uie-list"></div>
+
+    {% if orders %}
+    <section class="dna-panel" style="margin-top:16px;" id="po-live-overview">
+        <div class="dna-panel-head">
+            <h3>أحدث أوامر الشراء ({{ orders|length }})</h3>
+            <span class="dna-chip">مباشر من قاعدة البيانات</span>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم الأمر</th>
+                        <th>المورد</th>
+                        <th>الحالة</th>
+                        <th>الإجمالي</th>
+                        <th>التاريخ</th>
+                        <th>إجراء</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for o in orders[:15] %}
+                    <tr>
+                        <td><strong>#PO-{{ o.id }}</strong></td>
+                        <td>{{ supplier_map.get(o.supplier_id, '—') if supplier_map else '—' }}</td>
+                        <td>
+                            {% set st = (o.status or 'draft')|lower %}
+                            {% if st == 'approved' or st == 'received' %}
+                                <span class="dna-badge" style="background:rgba(16,185,129,0.16);color:#6ee7b7;">{{ st }}</span>
+                            {% elif st == 'cancelled' %}
+                                <span class="dna-badge" style="background:rgba(244,63,94,0.16);color:#fda4af;">{{ st }}</span>
+                            {% else %}
+                                <span class="dna-badge" style="background:rgba(245,158,11,0.16);color:#fcd34d;">{{ st }}</span>
+                            {% endif %}
+                        </td>
+                        <td><strong>{{ "{:,.2f}".format(o.total_amount or 0) }}</strong></td>
+                        <td>{{ o.order_date.strftime('%Y-%m-%d') if o.order_date else '—' }}</td>
+                        <td><button type="button" class="dna-qa-btn" style="padding:5px 10px;font-size:12px;" onclick="if(window.FullView) FullView.open('po', {{ o.id }});">عرض / اعتماد</button></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {% endif %}
 
 </div>
 

@@ -1,165 +1,243 @@
 {% extends "base.html" %}
-{% block page_title %}لوحة التحكم{% endblock %}
+{% block page_title %}لوحة التحكم التنفيذية — DNA ERP{% endblock %}
 
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='dashboard/dashboard.css') }}">
 {% endblock %}
 
 {% block content %}
-
 <div class="dashboard-page">
 
-    <!-- ============================
-         عنوان الصفحة
-    ============================= -->
-    <header class="dashboard-header">
-        <h2 class="page-title">لوحة التحكم</h2>
-        <p class="page-subtitle">نظرة سريعة على حالة النظام والأعمال.</p>
+    <header class="dna-exec-head">
+        <div>
+            <h1>مركز القيادة التنفيذي</h1>
+            <p>مؤشرات حية مباشرة من قاعدة البيانات، حالة الاعتمادات، وأحدث الحركات المالية.</p>
+        </div>
+        <div class="dna-quick-actions">
+            <a href="/sales-orders/" class="dna-qa-btn primary">+ أمر بيع</a>
+            <a href="/purchase-orders/" class="dna-qa-btn">+ أمر شراء</a>
+            <a href="/pos/" class="dna-qa-btn">نقطة البيع</a>
+            <a href="/inventory-hub" class="dna-qa-btn">المخزون</a>
+            <a href="/accounting/vouchers/" class="dna-qa-btn">سند مالي</a>
+        </div>
     </header>
 
-    <!-- ============================
-         مؤشرات الأعمال (كرت واحد فقط)
-    ============================= -->
-    <div class="card dashboard-box">
-        <div class="box-title">مؤشرات الأعمال والمخزون</div>
-        <div class="box-subtitle">أهم الأرقام التشغيلية في لمحة واحدة.</div>
+    <section class="dna-flow-strip" aria-label="سلاسل العمل الأساسية">
+        <a href="/sales-orders/" class="dna-flow-step is-active">
+            <span class="dna-flow-num">01 • الإيرادات</span>
+            <span class="dna-flow-title">العملاء وأوامر البيع</span>
+            <span class="dna-flow-desc">{{ order_stats.sales_orders }} أمر • {{ order_stats.sales_pending }} قيد الإجراء</span>
+        </a>
+        <a href="/purchase-orders/" class="dna-flow-step">
+            <span class="dna-flow-num">02 • الإمداد</span>
+            <span class="dna-flow-title">الموردون وأوامر الشراء</span>
+            <span class="dna-flow-desc">{{ order_stats.purchase_orders }} أمر • {{ order_stats.purchase_pending }} قيد الإجراء</span>
+        </a>
+        <a href="/inventory-hub" class="dna-flow-step">
+            <span class="dna-flow-num">03 • المخزون</span>
+            <span class="dna-flow-title">الأصناف والمستودعات</span>
+            <span class="dna-flow-desc">{{ items_count }} صنف نشط • {{ inventory_items }} سجل رصيد</span>
+        </a>
+        <a href="/accounting/" class="dna-flow-step">
+            <span class="dna-flow-num">04 • المالية</span>
+            <span class="dna-flow-title">المحاسبة والسندات</span>
+            <span class="dna-flow-desc">قيود متوازنة، مصاريف وضرائب</span>
+        </a>
+    </section>
 
-        <div class="box-list">
+    <section class="dna-exec-kpis">
+        <a href="/customers" class="dna-exec-kpi" style="--kpi-accent:#22d3ee;">
+            <div class="dna-exec-kpi-lbl">إجمالي العملاء</div>
+            <div class="dna-exec-kpi-val" id="kpi-customers">{{ customers_count }}</div>
+            <div class="dna-exec-kpi-sub">اضغط لإدارة ملفات العملاء</div>
+        </a>
+        <a href="/suppliers" class="dna-exec-kpi" style="--kpi-accent:#6366f1;">
+            <div class="dna-exec-kpi-lbl">إجمالي الموردين</div>
+            <div class="dna-exec-kpi-val" id="kpi-suppliers">{{ suppliers_count }}</div>
+            <div class="dna-exec-kpi-sub">اضغط لمتابعة الموردين والعقود</div>
+        </a>
+        <a href="/items" class="dna-exec-kpi" style="--kpi-accent:#38bdf8;">
+            <div class="dna-exec-kpi-lbl">المنتجات النشطة</div>
+            <div class="dna-exec-kpi-val" id="kpi-items">{{ items_count }}</div>
+            <div class="dna-exec-kpi-sub">ضمن دليل الأصناف الفعّال</div>
+        </a>
+        <a href="/inventory-hub" class="dna-exec-kpi" style="--kpi-accent:#f59e0b;">
+            <div class="dna-exec-kpi-lbl">عناصر المخزون المسجّلة</div>
+            <div class="dna-exec-kpi-val" id="kpi-inventory">{{ inventory_items }}</div>
+            <div class="dna-exec-kpi-sub">أرصدة موزّعة على المستودعات</div>
+        </a>
+        <a href="/inventory-hub" class="dna-exec-kpi" style="--kpi-accent:#10b981;">
+            <div class="dna-exec-kpi-lbl">القيمة التقديرية للمخزون</div>
+            <div class="dna-exec-kpi-val" id="kpi-value">{{ "{:,.0f}".format(inventory_value or 0) }}</div>
+            <div class="dna-exec-kpi-sub">الكمية المتاحة × السعر الأساسي</div>
+        </a>
+        <a href="/sales-orders/" class="dna-exec-kpi" style="--kpi-accent:#f43f5e;">
+            <div class="dna-exec-kpi-lbl">الطلبات المفتوحة / قيد الاعتماد</div>
+            <div class="dna-exec-kpi-val">{{ order_stats.sales_pending + order_stats.purchase_pending }}</div>
+            <div class="dna-exec-kpi-sub">بيع: {{ order_stats.sales_pending }} • شراء: {{ order_stats.purchase_pending }}</div>
+        </a>
+    </section>
 
-            <div class="box-row">
-                <span class="box-icon"><span class="uie-icon" data-icon="users"></span></span>
-                <span class="box-label">العملاء</span>
-                <span class="box-badge" id="kpi-customers">—</span>
+    <section class="dna-exec-charts">
+        <div class="dna-panel">
+            <div class="dna-panel-head">
+                <h3>ملخص الأصول التشغيلية للشركة</h3>
+                <span class="dna-chip">بيانات حية</span>
             </div>
-
-            <div class="box-row">
-                <span class="box-icon"><span class="uie-icon" data-icon="factory"></span></span>
-                <span class="box-label">الموردون</span>
-                <span class="box-badge" id="kpi-suppliers">—</span>
-            </div>
-
-            <div class="box-row">
-                <span class="box-icon"><span class="uie-icon" data-icon="box"></span></span>
-                <span class="box-label">المنتجات</span>
-                <span class="box-badge" id="kpi-items">—</span>
-            </div>
-
-            <div class="box-row">
-                <span class="box-icon"><span class="uie-icon" data-icon="bar-chart"></span></span>
-                <span class="box-label">عناصر المخزون</span>
-                <span class="box-badge" id="kpi-inventory">—</span>
-            </div>
-
-            <div class="box-row">
-                <span class="box-icon"><span class="uie-icon" data-icon="banknote"></span></span>
-                <span class="box-label">قيمة المخزون</span>
-                <span class="box-badge" id="kpi-value">—</span>
-            </div>
-
+            <div class="dna-chart-box"><canvas id="dnaOpsChart"></canvas></div>
         </div>
-    </div>
+        <div class="dna-panel">
+            <div class="dna-panel-head">
+                <h3>توزيع أوامر البيع والشراء</h3>
+                <span class="dna-chip">{{ order_stats.sales_orders + order_stats.purchase_orders }} إجمالي</span>
+            </div>
+            <div class="dna-chart-box"><canvas id="dnaOrdersChart"></canvas></div>
+        </div>
+    </section>
 
-    <!-- ============================
-         سلوك المستخدمين
-    ============================= -->
+    <section class="dna-panel" style="margin-bottom:16px;">
+        <div class="dna-panel-head">
+            <h3>أحدث الحركات المالية</h3>
+            <a href="/accounting/journal" class="dna-qa-btn" style="padding:5px 11px;font-size:12px;">عرض دفتر اليومية</a>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>النوع</th>
+                        <th>الوصف / المرجع</th>
+                        <th>المبلغ</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if recent_transactions %}
+                        {% for tx in recent_transactions %}
+                        <tr>
+                            <td><strong>{{ tx.id }}</strong></td>
+                            <td>{{ tx.tx_type if tx.tx_type is defined else (tx.transaction_type if tx.transaction_type is defined else '—') }}</td>
+                            <td>{{ tx.description if tx.description is defined else (tx.notes if tx.notes is defined else '—') }}</td>
+                            <td><strong>{{ "{:,.2f}".format(tx.amount) if tx.amount is defined and tx.amount is not none else '—' }}</strong></td>
+                            <td>{{ tx.created_at.strftime('%Y-%m-%d %H:%M') if tx.created_at is defined and tx.created_at else '—' }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:18px;">لا توجد حركات مالية مسجّلة حتى الآن — ستظهر هنا فور إصدار أول فاتورة أو سند.</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <section class="dashboard-section space-lg">
         <div class="smart-collapse">
             <div class="smart-collapse-header"
                  onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open')">
                 <span class="smart-collapse-title">
                     <span class="collapse-icon"><span class="uie-icon" data-icon="compass"></span></span>
-                    سلوك المستخدمين
+                    الرقابة وسلوك المستخدمين (الأمان)
                 </span>
                 <span class="smart-collapse-toggle">+</span>
             </div>
-
             <div class="smart-collapse-body">
-
                 <div class="card-grid" id="behavior-section">
-
-                    <!-- أعلى المستخدمين خطورة -->
                     <div class="card">
                         <div class="card-title">أعلى المستخدمين خطورة</div>
                         <div class="table-wrapper">
                             <table>
-                                <thead>
-                                    <tr>
-                                        <th>المستخدم</th>
-                                        <th>درجة الخطورة</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="bhv-risky-users">
-                                    <tr><td colspan="2">جاري التحميل…</td></tr>
-                                </tbody>
+                                <thead><tr><th>المستخدم</th><th>درجة الخطورة</th></tr></thead>
+                                <tbody id="bhv-risky-users"><tr><td colspan="2">جاري التحميل…</td></tr></tbody>
                             </table>
                         </div>
                     </div>
-
-                    <!-- أكثر الصلاحيات الحساسة استخدامًا -->
                     <div class="card">
                         <div class="card-title">أكثر الصلاحيات الحساسة استخدامًا</div>
                         <div class="table-wrapper">
                             <table>
-                                <thead>
-                                    <tr>
-                                        <th>الصلاحية</th>
-                                        <th>عدد الاستخدامات</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="bhv-sensitive-usage">
-                                    <tr><td colspan="2">جاري التحميل…</td></tr>
-                                </tbody>
+                                <thead><tr><th>الصلاحية</th><th>عدد الاستخدامات</th></tr></thead>
+                                <tbody id="bhv-sensitive-usage"><tr><td colspan="2">جاري التحميل…</td></tr></tbody>
                             </table>
                         </div>
                     </div>
-
-                    <!-- محاولات الوصول المرفوضة -->
                     <div class="card">
                         <div class="card-title">محاولات الوصول المرفوضة</div>
                         <div class="table-wrapper">
                             <table>
-                                <thead>
-                                    <tr>
-                                        <th>المستخدم</th>
-                                        <th>الصلاحية</th>
-                                        <th>الوقت</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="bhv-denied-attempts">
-                                    <tr><td colspan="3">جاري التحميل…</td></tr>
-                                </tbody>
+                                <thead><tr><th>المستخدم</th><th>الصلاحية</th><th>الوقت</th></tr></thead>
+                                <tbody id="bhv-denied-attempts"><tr><td colspan="3">جاري التحميل…</td></tr></tbody>
                             </table>
                         </div>
                     </div>
-
-                    <!-- تحليل حسب القناة -->
                     <div class="card">
                         <div class="card-title">تحليل حسب القناة</div>
                         <div class="table-wrapper">
                             <table>
-                                <thead>
-                                    <tr>
-                                        <th>القناة</th>
-                                        <th>عدد العمليات</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="bhv-channel-stats">
-                                    <tr><td colspan="2">جاري التحميل…</td></tr>
-                                </tbody>
+                                <thead><tr><th>القناة</th><th>عدد العمليات</th></tr></thead>
+                                <tbody id="bhv-channel-stats"><tr><td colspan="2">جاري التحميل…</td></tr></tbody>
                             </table>
                         </div>
                     </div>
-
                 </div>
-
             </div>
         </div>
     </section>
 
 </div>
-
 {% endblock %}
 
 {% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof Chart === 'undefined') return;
+    const opsCtx = document.getElementById('dnaOpsChart');
+    if (opsCtx) {
+        new Chart(opsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['العملاء', 'الموردون', 'المنتجات النشطة', 'أرصدة المخزون'],
+                datasets: [{
+                    label: 'العدد الفعلي',
+                    data: [{{ customers_count }}, {{ suppliers_count }}, {{ items_count }}, {{ inventory_items }}],
+                    backgroundColor: ['#22d3ee', '#6366f1', '#38bdf8', '#f59e0b'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { color: '#cbd5e1', font: { family: 'Cairo' } }, grid: { color: 'rgba(148,163,184,0.08)' } },
+                    y: { beginAtZero: true, ticks: { color: '#94a3b8', precision: 0 }, grid: { color: 'rgba(148,163,184,0.08)' } }
+                }
+            }
+        });
+    }
+    const ordCtx = document.getElementById('dnaOrdersChart');
+    if (ordCtx) {
+        const so = {{ order_stats.sales_orders }};
+        const po = {{ order_stats.purchase_orders }};
+        const hasAny = (so + po) > 0;
+        new Chart(ordCtx, {
+            type: 'doughnut',
+            data: {
+                labels: hasAny ? ['أوامر البيع', 'أوامر الشراء'] : ['لا توجد أوامر بعد'],
+                datasets: [{
+                    data: hasAny ? [so, po] : [1],
+                    backgroundColor: hasAny ? ['#22d3ee', '#6366f1'] : ['#1e293b'],
+                    borderColor: '#101624',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Cairo' } } } }
+            }
+        });
+    }
+});
+</script>
 <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 {% endblock %}
