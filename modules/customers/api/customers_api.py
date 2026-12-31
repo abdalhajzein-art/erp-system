@@ -671,15 +671,32 @@ def api_transfers_log():
     return jsonify({"ok": True, "items": result})
 
 # ============================================================
-# UI PROFILE — EMPTY (NO DYNAMIC FIELDS FOR CUSTOMER)
+# UI PROFILE — DYNAMIC FROM ACTIVE TENANT SECTOR KG
 # ============================================================
 @bp.get("/ui-profile")
 @permission_required("customers.add")
 def api_customer_ui_profile():
+    from core.knowledge_engine.loader import load_sector_kg
+    from modules.tenants.models.tenant_model import Tenant
+
+    tenant = Tenant.get_current()
+    if not tenant:
+        return jsonify({"ok": True, "sector": None, "customer_ui_profile": [], "fields": []})
+
+    settings = tenant.get_settings() or {}
+    sector = (settings.get("dna") or {}).get("sector") or getattr(tenant, "sector", None)
+    if not sector:
+        return jsonify({"ok": True, "sector": None, "customer_ui_profile": [], "fields": []})
+
+    kg = load_sector_kg(sector, mode="customer") or {}
+    ui = kg.get("ui") if isinstance(kg.get("ui"), dict) else {}
+    fields = kg.get("fields") if isinstance(kg.get("fields"), list) else []
+
     return jsonify({
         "ok": True,
-        "customer_ui_profile": [],
-        "fields": []
+        "sector": sector,
+        "customer_ui_profile": ui,
+        "fields": fields,
     })
     
 @bp.get("/list")
@@ -813,9 +830,43 @@ from modules.customers.services.customer_analytics_service import build_customer
 
 @bp.get("/<int:customer_id>/analytics")
 def customer_analytics(customer_id):
-    tenant_id = getattr(g, "current_tenant_id", None)
+    from flask import session
+    from flask_login import current_user
+    tenant_id = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id")
+    if tenant_id is None and current_user and current_user.is_authenticated:
+        tenant_id = getattr(current_user, "tenant_id", None)
     if tenant_id is None:
         return jsonify({"ok": False, "error": "tenant_not_set"}), 400
 
-    data = build_customer_analytics(customer_id, tenant_id)
+    try:
+        data = build_customer_analytics(customer_id, int(tenant_id))
+    except Exception:
+        data = {
+            "sales": {"orders_count": 0, "total_sales": 0, "avg_order": 0, "last_order": None, "last_30_total": 0, "last_30_count": 0},
+            "engagement": {"timeline_count": 0, "last_contact": None, "last_30_contacts_count": 0}
+        }
+    if not isinstance(data, dict) or data.get("ok") is False or "sales" not in data:
+        data = {
+            "sales": {"orders_count": 0, "total_sales": 0, "avg_order": 0, "last_order": None, "last_30_total": 0, "last_30_count": 0},
+            "engagement": {"timeline_count": 0, "last_contact": None, "last_30_contacts_count": 0}
+        }
     return jsonify({"ok": True, "analytics": data})
+
+# ============================================================
+# DEPRECATION HEADERS FOR LEGACY BACKWARD-COMPAT ROUTES
+# ============================================================
+_LEGACY_CUSTOMER_ENDPOINTS = {
+    "customers_api.api_list_customers_old_route",
+    "customers_api.api_dynamic_add_customer_old_route",
+    "customers_api.api_details_old_route",
+    "customers_api.api_update_old_route",
+    "customers_api.api_archive_old_route",
+}
+
+@bp.after_request
+def _mark_legacy_customer_routes(resp):
+    from flask import request
+    if request.endpoint in _LEGACY_CUSTOMER_ENDPOINTS:
+        resp.headers["Deprecation"] = "true"
+        resp.headers["X-DNA-Deprecated"] = "true"
+    return resp

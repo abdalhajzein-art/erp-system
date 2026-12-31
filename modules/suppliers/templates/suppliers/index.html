@@ -62,6 +62,7 @@
     <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
         <input id="supplier_search" type="text" class="uie-input uie-search" placeholder="ابحث عن مورد…" style="flex:1;">
         <button class="dna-btn-neon add-supplier-small" onclick="SupplierAddModal.open()"><span class="uie-icon uie-icon-sm" data-icon="plus"></span> مورد جديد</button>
+        <button type="button" class="dna-qa-btn" onclick="if(window.DNACustomizer) DNACustomizer.open('suppliers');">⚙️ تخصيص الحقول</button>
     </div>
 
     <!-- ACTION ICONS BAR -->
@@ -98,12 +99,13 @@
     <script src="{{ url_for('static', filename='suppliers/js/dynamic_filter_ui.js') }}"></script>
 
     <script src="{{ url_for('static', filename='suppliers/js/suppliers_archive_modal.js') }}"></script>
-    <script src="{{ url_for('static', filename='suppliers/js/suppliers_listing.js', v='phase17') }}"></script>
+    <script src="{{ url_for('static', filename='uie/dna_customizer.js', v='phase26') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/suppliers_listing.js', v='phase20') }}"></script>
     <script src="{{ url_for('static', filename='suppliers/js/suppliers_details_modal.js') }}"></script>
     <script src="{{ url_for('static', filename='suppliers/js/supplier_report_export.js') }}"></script>
     <script src="{{ url_for('static', filename='suppliers/js/supplier_report_export_pdf.js') }}"></script>
-    <script src="{{ url_for('static', filename='suppliers/js/suppliers_add_modal.js') }}"></script>
-    <script src="{{ url_for('static', filename='suppliers/js/suppliers_edit_modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/suppliers_add_modal.js', v='phase20') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/suppliers_edit_modal.js', v='phase20') }}"></script>
     <script src="{{ url_for('static', filename='suppliers/js/suppliers_delete_modal.js') }}"></script>
 
     <script>

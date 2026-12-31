@@ -68,7 +68,7 @@ const customerView = {
     },
 
     async addNote() {
-        const text = prompt("أدخل الملاحظة:");
+        const text = await (window.UIE && window.UIE.prompt ? window.UIE.prompt({ message: "أدخل الملاحظة:" }) : window.prompt("أدخل الملاحظة:"));
         if (!text || !text.trim()) return;
 
         await this.addTimelineEvent("ملاحظة", text.trim());

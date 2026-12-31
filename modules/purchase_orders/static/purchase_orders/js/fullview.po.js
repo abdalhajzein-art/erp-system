@@ -688,8 +688,8 @@ FullView.submitPO = async function(id) {
 /* ============================
    ACTIONS — CLOSE
 ============================ */
-FullView.closePOModal = function(id) {
-    const reason = prompt("سبب الإغلاق:");
+FullView.closePOModal = async function(id) {
+    const reason = await (window.UIE && window.UIE.prompt ? window.UIE.prompt({ message: "سبب الإغلاق:" }) : window.prompt("سبب الإغلاق:"));
     if (!reason) return;
     FullView.closePO(id, reason);
 };

@@ -88,6 +88,15 @@ def index():
 
     session_info = get_session_info(current_user.id)
 
+    sector_ctx = None
+    try:
+        from modules.tenants.models.tenant_model import Tenant
+        from core.dna.sector_profile import get_tenant_sector_context
+        t_obj = db.session.get(Tenant, tenant_id) if tenant_id is not None else Tenant.get_current()
+        sector_ctx = get_tenant_sector_context(t_obj)
+    except Exception:
+        sector_ctx = None
+
     return render_template(
         "dashboard/dashboard.html",
         customers_count=customers_count,
@@ -98,6 +107,7 @@ def index():
         order_stats=order_stats,
         recent_transactions=recent_transactions,
         session_info=session_info,
+        sector_ctx=sector_ctx,
     )
 
 

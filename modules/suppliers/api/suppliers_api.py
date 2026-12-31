@@ -77,12 +77,24 @@ def api_supplier_ui_profile():
     from modules.tenants.models.tenant_model import Tenant
 
     tenant = Tenant.get_current()
-    settings = tenant.get_settings()
+    if not tenant:
+        return jsonify({
+            "ok": True,
+            "sector": None,
+            "supplier_ui_profile": {"order": [], "groups": {}},
+            "fields": []
+        })
 
-    sector = settings.get("dna", {}).get("sector")
+    settings = tenant.get_settings() or {}
+    sector = (settings.get("dna") or {}).get("sector") or getattr(tenant, "sector", None)
 
     if not sector:
-        return jsonify({"ok": False, "error": "No sector"})
+        return jsonify({
+            "ok": True,
+            "sector": None,
+            "supplier_ui_profile": {"order": [], "groups": {}},
+            "fields": []
+        })
 
     # 1) حمّل KG الموردين مباشرة
     kg = load_sector_kg(sector, mode="supplier") or {}

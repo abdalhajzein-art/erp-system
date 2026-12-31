@@ -298,7 +298,7 @@ const suppliersListing = {
 
     /* OVERVIEW HTML */
     getOverviewHTML(stats) {
-        const list = Array.isArray(this.rawList) ? this.rawList : (Array.isArray(this.suppliers) ? this.suppliers : (Array.isArray(this.data) ? this.data : []));
+        const list = Array.isArray(this.items) ? this.items : [];
         const rows = list.slice(0, 12).map(s => {
             const name = s.name || ("#" + s.id);
             const phone = s.phone || "—";

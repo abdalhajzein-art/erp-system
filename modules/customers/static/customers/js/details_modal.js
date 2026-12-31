@@ -42,22 +42,31 @@ const CustomerDetailsModal = {
     ============================================================ */
     async loadAll(id) {
         try {
-            const [detailsRes, timelineRes, filesRes, analyticsRes] = await Promise.all([
-                fetch(`/customers/api/details/${id}`),
-                fetch(`/customers/api/${id}/timeline`),
-                fetch(`/customers/api/${id}/files`),
-                fetch(`/customers/api/${id}/analytics`)
+            const safeJson = async (url, fallback) => {
+                try {
+                    const r = await fetch(url);
+                    if (!r.ok) return fallback;
+                    return await r.json();
+                } catch (_) {
+                    return fallback;
+                }
+            };
+
+            const [details, timelineJson, filesJson, analyticsJson] = await Promise.all([
+                safeJson(`/customers/api/details/${id}`, null),
+                safeJson(`/customers/api/${id}/timeline`, { items: [] }),
+                safeJson(`/customers/api/${id}/files`, { items: [] }),
+                safeJson(`/customers/api/${id}/analytics`, { analytics: { sales: { orders_count: 0, total_sales: 0, avg_order: 0, last_order: null, last_30_total: 0, last_30_count: 0 }, engagement: { timeline_count: 0, last_contact: null, last_30_contacts_count: 0 } } })
             ]);
 
-            const details = await detailsRes.json();
-            const timelineJson = await timelineRes.json();
-            const filesJson = await filesRes.json();
-            const analyticsJson = await analyticsRes.json();
+            if (!details || details.ok === false) {
+                throw new Error("customer_details_unavailable");
+            }
 
             const customer = details.customer || details;
-            const timeline = timelineJson.items || [];
-            const files = filesJson.items || [];
-            const analytics = analyticsJson.analytics || analyticsJson;
+            const timeline = Array.isArray(timelineJson.items) ? timelineJson.items : [];
+            const files = Array.isArray(filesJson.items) ? filesJson.items : [];
+            const analytics = analyticsJson.analytics || analyticsJson || { sales: {}, engagement: {} };
 
             this.render(customer, timeline, files, analytics);
 

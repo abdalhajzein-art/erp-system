@@ -48,14 +48,19 @@ window.SupplierEditModal = {
         fetch("/suppliers/api/ui-profile")
             .then(r => r.json())
             .then(res => {
-
-                if (!res.ok) {
-                    UIE.toast.error("تعذّر تحميل الحقول الديناميكية");
+                if (!res || !res.ok) {
+                    if (window.UIE && UIE.toast) UIE.toast.error("تعذّر تحميل الحقول الديناميكية — تم فتح التعديل الأساسي");
+                    this.uiProfile = [];
+                    this.fieldsMap = {};
+                    this.documentFieldNames = [];
+                    this.activeGroupTab = null;
+                    this.loadSupplierData();
                     return;
                 }
 
                 const ui = res.supplier_ui_profile || {};
-                const fields = res.fields || [];
+                const uiGroups = ui.groups || {};
+                const fields = Array.isArray(res.fields) ? res.fields : [];
 
                 fields.forEach(f => {
                     if (!f.group) f.group = "general";
@@ -72,16 +77,24 @@ window.SupplierEditModal = {
                     .map(f => f.name);
 
                 // في التعديل: نُبقي documents، ونبني الـ profile كامل
-                this.uiProfile = (ui.order || [])
+                this.uiProfile = (Array.isArray(ui.order) ? ui.order : [])
                     .map(groupKey => ({
                         group: groupKey,
-                        group_label: ui.groups[groupKey],
-                        group_label_ar: ui.groups[groupKey],
+                        group_label: uiGroups[groupKey] || groupKey,
+                        group_label_ar: uiGroups[groupKey] || groupKey,
                         fields: fields.filter(f => f.group === groupKey)
                     }));
 
                 this.activeGroupTab = this.uiProfile.length ? this.uiProfile[0].group : null;
 
+                this.loadSupplierData();
+            })
+            .catch(() => {
+                if (window.UIE && UIE.toast) UIE.toast.error("تعذّر تحميل الحقول الديناميكية — تم فتح التعديل الأساسي");
+                this.uiProfile = [];
+                this.fieldsMap = {};
+                this.documentFieldNames = [];
+                this.activeGroupTab = null;
                 this.loadSupplierData();
             });
     },

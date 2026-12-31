@@ -544,7 +544,7 @@
     }
 
     async function rejectCurrentStep(orderId) {
-        const reason = prompt("سبب الرفض:");
+        const reason = await (window.UIE && window.UIE.prompt ? window.UIE.prompt({ message: "سبب الرفض:" }) : window.prompt("سبب الرفض:"));
         if (!reason) return;
 
         const res  = await fetch(`/api/purchase-orders/${orderId}/reject-step`, {

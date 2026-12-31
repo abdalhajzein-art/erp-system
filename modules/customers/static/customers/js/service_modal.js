@@ -84,57 +84,55 @@ window.ServiceModal = {
        TAB 1 — تسجيل خدمة جديدة (ديناميكي بالكامل)
     ------------------------------------------------------------ */
     async loadNewService(container) {
-        const data = this.profile;
+        try {
+            const data = this.profile || {};
+            const kgFields = (data.kg && Array.isArray(data.kg.fields)) ? data.kg.fields : [];
 
-        let fields = [];
-
-        if (data.service_profile?.fields?.length) {
-            fields = data.service_profile.fields;
-        } else {
-            fields = data.kg.fields.filter(f =>
-                !["sales", "inventory", "logistics", "shipping"].includes(f.group)
-            );
-        }
-
-        fields = fields.filter(f => f.group !== "customer");
-
-        let ui = null;
-
-        if (data.service_ui_profile?.length) {
-            const groups = {};
-            const order = [];
-            const labels = {};
-
-            for (const g of data.service_ui_profile) {
-                groups[g.group] = g.fields.map(f => f.name);
-                order.push(g.group);
-                labels[g.group] = g.group_label;
+            let fields = [];
+            if (data.service_profile?.fields?.length) {
+                fields = data.service_profile.fields;
+            } else {
+                fields = kgFields.filter(f =>
+                    !["sales", "inventory", "logistics", "shipping"].includes(f.group)
+                );
             }
 
-            ui = { groups, order, group_labels: labels };
-        } else {
-            const groups = {};
-            const order = [];
-            const labels = {};
+            fields = fields.filter(f => f.group !== "customer");
 
-            const uniqueGroups = [...new Set(fields.map(f => f.group))];
-
-            for (const g of uniqueGroups) {
-                groups[g] = fields.filter(f => f.group === g).map(f => f.name);
-                order.push(g);
-                labels[g] = data.kg.ui?.groups?.[g] || g;
+            if (!fields.length) {
+                container.innerHTML = `<div class="cdm-empty">لا توجد حقول خدمة ديناميكية معرّفة لهذا القطاع حالياً.</div>`;
+                return;
             }
 
-            ui = { groups, order, group_labels: labels };
+            let ui = null;
+            if (data.service_ui_profile?.length) {
+                const groups = {};
+                const order = [];
+                const labels = {};
+                for (const g of data.service_ui_profile) {
+                    groups[g.group] = (g.fields || []).map(f => f.name);
+                    order.push(g.group);
+                    labels[g.group] = g.group_label || g.group;
+                }
+                ui = { groups, order, group_labels: labels };
+            } else {
+                const groups = {};
+                const order = [];
+                const labels = {};
+                const uniqueGroups = [...new Set(fields.map(f => f.group || "general"))];
+                for (const g of uniqueGroups) {
+                    groups[g] = fields.filter(f => (f.group || "general") === g).map(f => f.name);
+                    order.push(g);
+                    labels[g] = (data.kg && data.kg.ui?.groups?.[g]) || g;
+                }
+                ui = { groups, order, group_labels: labels };
+            }
+
+            const html = await this.renderDynamic(ui, fields);
+            container.innerHTML = `<form id="service-form" class="sm-pane active">${html}</form>`;
+        } catch (err) {
+            container.innerHTML = `<div class="cdm-empty">تعذر تحميل نموذج الخدمة حالياً. يرجى المحاولة مجدداً.</div>`;
         }
-
-        const html = await this.renderDynamic(ui, fields);
-
-        container.innerHTML = `
-            <form id="service-form" class="sm-pane active">
-                ${html}
-            </form>
-        `;
     },
 
     /* ------------------------------------------------------------
@@ -227,10 +225,10 @@ window.ServiceModal = {
             body: JSON.stringify({
                 ui_profile: ui,
                 fields,
-                kg: this.profile.kg
+                kg: (this.profile && this.profile.kg) ? this.profile.kg : {}
             })
         });
-
+        if (!res.ok) throw new Error("render_dynamic_failed_" + res.status);
         return await res.text();
     },
 
