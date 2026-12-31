@@ -1,4 +1,4 @@
-from flask import render_template_string
+from markupsafe import escape as _html_escape
 
 
 class DynamicRenderer:
@@ -237,10 +237,11 @@ class DynamicRenderer:
     def render_dynamic_modal(self, title: str, ui_profile: dict, fields: list) -> str:
         ui_html = self.render_ui(ui_profile, fields)
 
-        template = f"""
+        safe_title = _html_escape(str(title or ""))
+        return f"""
         <div class="uie-modal">
             <div class="uie-modal-header">
-                <h3>{title}</h3>
+                <h3>{safe_title}</h3>
             </div>
 
             <div class="uie-modal-body">
@@ -252,5 +253,3 @@ class DynamicRenderer:
             </div>
         </div>
         """
-
-        return render_template_string(template)

@@ -32,7 +32,10 @@ window.SnapshotTab = {
        BUILD SNAPSHOT HTML
     ============================================================ */
     buildHTML(c, a, timeline, files) {
-        const lastContact = timeline[0] || null;
+        a = a || {};
+        a.sales = a.sales || { orders_count: 0, total_sales: 0, avg_order: 0, last_order: null, last_30_total: 0, last_30_count: 0 };
+        a.engagement = a.engagement || { timeline_count: 0, last_contact: null, last_30_contacts_count: 0 };
+        const lastContact = (Array.isArray(timeline) && timeline[0]) ? timeline[0] : null;
         const lastOrder = a.sales.last_order || null;
 
         return `

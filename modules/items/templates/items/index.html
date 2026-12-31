@@ -33,9 +33,20 @@
 
     <!-- HEADER -->
     <div class="uie-header">
-        <h1 class="uie-title">📦 العناصر / المنتجات</h1>
-        <p class="uie-subtitle">إدارة المنتجات والعناصر — بحث + فلاتر + عرض كامل.</p>
+        <h1 class="uie-title">📦 {{ sector_ctx.labels.items_title if sector_ctx else 'العناصر / المنتجات' }}</h1>
+        <p class="uie-subtitle">{{ sector_ctx.labels.items_subtitle if sector_ctx else 'إدارة المنتجات والعناصر — بحث + فلاتر + عرض كامل.' }}</p>
     </div>
+
+    {% if sector_ctx and sector_ctx.is_specialized %}
+    <div class="dna-panel" style="margin-bottom:12px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-right:3px solid {{ sector_ctx.color }};">
+        <span class="dna-chip" style="border-color:{{ sector_ctx.color }};color:#f8fafc;">🧬 متكيّف مع قطاع {{ sector_ctx.name_ar }}{% if sector_ctx.sub_sector_ar %} • {{ sector_ctx.sub_sector_ar }}{% endif %}</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            {% for ss in sector_ctx.sub_sectors[:5] %}
+            <span class="dna-badge" style="background:rgba(99,102,241,0.14);color:#cbd5e1;font-size:11px;">{{ ss.label }}</span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
 
     <nav class="dna-module-nav" aria-label="دورة الأصناف والمخزون">
         <a href="/items" class="is-current">الأصناف والمنتجات</a>
@@ -84,6 +95,7 @@
         <!-- PRIMARY ACTIONS -->
         <div class="items-primary-actions">
             <button class="uie-btn primary" id="btn-add-item">➕ عنصر جديد</button>
+            <button class="uie-btn light" type="button" onclick="if(window.ItemsCustomizer) ItemsCustomizer.open();">⚙️ تخصيص الحقول والمسميات</button>
             <button class="uie-btn light" id="btn-report">📊 تقرير المنتجات</button>
             <button class="uie-btn light" id="btn-show-all">👁️ عرض الكل</button>
         </div>
@@ -184,7 +196,8 @@
 
 <!-- Modals + Fullview -->
 <script src="{{ url_for('static', filename='items/modules/items.modal.js') }}"></script>
-<script src="{{ url_for('static', filename='items/modules/items.fullview.js') }}"></script>
+<script src="{{ url_for('static', filename='items/modules/items.customizer.js', v='phase22') }}"></script>
+<script src="{{ url_for('static', filename='items/modules/items.fullview.js', v='phase23') }}"></script>
 
 <!-- Archive / Recycle Actions -->
 <script src="{{ url_for('static', filename='items/modules/items.archive.js') }}"></script>

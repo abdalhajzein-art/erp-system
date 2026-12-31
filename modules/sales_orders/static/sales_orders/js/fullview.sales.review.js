@@ -862,7 +862,7 @@
        REJECT CURRENT STEP — رفض المرحلة الحالية
     ============================================================ */
     async function rejectCurrentStep_SO(id) {
-        const reason = prompt("أدخل سبب الرفض:");
+        const reason = await (window.UIE && window.UIE.prompt ? window.UIE.prompt({ message: "أدخل سبب الرفض:" }) : window.prompt("أدخل سبب الرفض:"));
         if (reason === null) return;
 
         try {

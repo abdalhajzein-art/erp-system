@@ -166,3 +166,177 @@ def index():
     except Exception:
         pass
         return render_template("settings/index.html", setup_checks=setup_checks)
+
+
+# ------------------------------------------------------------
+# 💾 نسخ احتياطي وتصدير بيانات الشركة (JSON — معزول لكل مستأجر)
+# ------------------------------------------------------------
+@bp.route("/api/export-company-data", methods=["GET"])
+@login_required
+@permission_required("settings.view")
+def export_company_data():
+    import json
+    from datetime import datetime
+    from flask import Response
+    from flask_login import current_user
+
+    tid = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
+    tenant = db.session.get(Tenant, int(tid)) if tid is not None else Tenant.get_current()
+    if not tenant:
+        return {"ok": False, "error": "tenant_not_set"}, 400
+
+    def _safe_serialize(obj):
+        if hasattr(obj, "to_dict"):
+            return obj.to_dict()
+        d = {}
+        for col in obj.__table__.columns:
+            val = getattr(obj, col.name, None)
+            d[col.name] = val.isoformat() if hasattr(val, "isoformat") else val
+        return d
+
+    def _collect(import_path, model_name):
+        try:
+            mod = __import__(import_path, fromlist=[model_name])
+            model = getattr(mod, model_name)
+            q = model.query
+            if hasattr(model, "tenant_id"):
+                q = q.filter_by(tenant_id=tenant.id)
+            return [_safe_serialize(row) for row in q.all()]
+        except Exception:
+            return []
+
+    payload = {
+        "exported_at": datetime.utcnow().isoformat() + "Z",
+        "tenant": {
+            "id": tenant.id,
+            "legal_name": getattr(tenant, "legal_name", None),
+            "display_name": getattr(tenant, "display_name", None),
+            "sector": getattr(tenant, "sector", None),
+            "sub_sector": getattr(tenant, "sub_sector", None),
+            "settings": tenant.get_settings() or {},
+        },
+        "customers": _collect("modules.customers.models.customers_model", "Customer"),
+        "suppliers": _collect("modules.suppliers.models.suppliers_model", "Supplier"),
+        "items": _collect("modules.items.models.items_model", "Item"),
+        "sales_orders": _collect("modules.sales_orders.models.sales_orders_model", "SalesOrder"),
+        "purchase_orders": _collect("modules.purchase_orders.models.purchase_order_model", "PurchaseOrder"),
+    }
+
+    body = json.dumps(payload, ensure_ascii=False, indent=2, default=str)
+    fname = f"dna-erp-backup-tenant-{tenant.id}-{datetime.utcnow().strftime('%Y%m%d')}.json"
+    return Response(
+        body,
+        mimetype="application/json; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
+
+
+# ------------------------------------------------------------
+# 📋 سجل التدقيق الموحد (Audit Log — معزول لكل مستأجر)
+# ------------------------------------------------------------
+@bp.route("/audit-log", methods=["GET"])
+@login_required
+@permission_required("settings.view")
+def audit_log():
+    from flask_login import current_user
+    tid = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
+    q_str = (request.args.get("q") or "").strip()
+    event_type = (request.args.get("event_type") or "").strip()
+    logs = []
+    try:
+        from modules.logs.models.logs_model import Log
+        qry = Log.query
+        if tid is not None:
+            qry = qry.filter_by(tenant_id=int(tid))
+        if event_type:
+            qry = qry.filter_by(event_type=event_type)
+        if q_str:
+            like = f"%{q_str}%"
+            qry = qry.filter(db.or_(Log.action.ilike(like), Log.message.ilike(like)))
+        logs = qry.order_by(Log.created_at.desc()).limit(100).all()
+    except Exception:
+        logs = []
+    return render_template("settings/audit_log.html", logs=logs, q=q_str, event_type=event_type)
+
+
+# ------------------------------------------------------------
+# ⚙️ واجهة تخصيص الحقول الموحدة لجميع الأقسام
+# ------------------------------------------------------------
+_CUSTOM_FIELD_MODULES = {"items", "customers", "suppliers", "sales_orders"}
+
+
+def _active_tenant_for_settings():
+    from flask_login import current_user
+    tid = getattr(g, "current_tenant_id", None) or session.get("current_tenant_id") or getattr(current_user, "tenant_id", None)
+    if tid is not None:
+        t = db.session.get(Tenant, int(tid))
+        if t:
+            return t
+    return Tenant.get_current()
+
+
+@bp.route("/api/custom-fields/<string:module_name>", methods=["GET", "POST"])
+@login_required
+@permission_required("settings.view")
+def api_module_custom_fields(module_name):
+    import hashlib, re
+    from flask import jsonify
+    mod = (module_name or "").strip().lower()
+    if mod not in _CUSTOM_FIELD_MODULES:
+        return jsonify({"ok": False, "error": "unsupported_module"}), 400
+
+    tenant = _active_tenant_for_settings()
+    if not tenant:
+        return jsonify({"ok": False, "error": "tenant_not_set"}), 400
+
+    settings = dict(tenant.get_settings() or {})
+    cf = dict(settings.get("custom_fields") or {})
+    mod_fields = list(cf.get(mod) or [])
+
+    if request.method == "GET":
+        return jsonify({"ok": True, "module": mod, "fields": mod_fields})
+
+    data = request.get_json() or {}
+    label_ar = str(data.get("label_ar") or "").strip()
+    if not label_ar:
+        return jsonify({"ok": False, "error": "اسم الحقل مطلوب"}), 400
+    ftype = str(data.get("type") or "text").strip().lower()
+    if ftype not in ("text", "number", "date", "select"):
+        ftype = "text"
+    raw_key = re.sub(r"[^a-zA-Z0-9_]+", "_", str(data.get("key") or "").strip().lower()).strip("_")[:48]
+    if not raw_key:
+        raw_key = "cf_" + hashlib.md5(label_ar.encode("utf-8")).hexdigest()[:6]
+    opts = [str(x).strip() for x in (data.get("options") or []) if str(x).strip()][:30]
+    entry = {"key": raw_key, "label_ar": label_ar, "type": ftype, "options": opts}
+
+    replaced = False
+    for idx, ex in enumerate(mod_fields):
+        if isinstance(ex, dict) and ex.get("key") == raw_key:
+            mod_fields[idx] = entry
+            replaced = True
+            break
+    if not replaced:
+        mod_fields.append(entry)
+
+    cf[mod] = mod_fields
+    tenant.update_settings(custom_fields=cf)
+    return jsonify({"ok": True, "module": mod, "field": entry, "fields": mod_fields})
+
+
+@bp.route("/api/custom-fields/<string:module_name>/<string:field_key>", methods=["DELETE"])
+@login_required
+@permission_required("settings.view")
+def api_delete_module_custom_field(module_name, field_key):
+    from flask import jsonify
+    mod = (module_name or "").strip().lower()
+    if mod not in _CUSTOM_FIELD_MODULES:
+        return jsonify({"ok": False, "error": "unsupported_module"}), 400
+    tenant = _active_tenant_for_settings()
+    if not tenant:
+        return jsonify({"ok": False, "error": "tenant_not_set"}), 400
+
+    settings = dict(tenant.get_settings() or {})
+    cf = dict(settings.get("custom_fields") or {})
+    cf[mod] = [f for f in (cf.get(mod) or []) if isinstance(f, dict) and f.get("key") != field_key]
+    tenant.update_settings(custom_fields=cf)
+    return jsonify({"ok": True, "module": mod, "fields": cf[mod]})

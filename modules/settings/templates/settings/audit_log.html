@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block page_title %}سجل التدقيق الموحد — DNA ERP{% endblock %}
+
+{% block content %}
+<div class="dna-panel" style="margin-bottom:16px;">
+    <div class="dna-panel-head">
+        <div>
+            <h1 style="margin:0;font-size:20px;">📋 سجل التدقيق والعمليات (Audit Log)</h1>
+            <p style="margin:4px 0 0;color:#94a3b8;font-size:13px;">تتبع آخر التعديلات والأحداث المسجّلة داخل الشركة بشكل معزول وآمن.</p>
+        </div>
+        <a href="{{ url_for('settings.index') }}" class="dna-qa-btn">← العودة للإعدادات</a>
+    </div>
+
+    <form method="get" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <input type="text" name="q" value="{{ q }}" class="uie-input" placeholder="بحث في الإجراء أو الرسالة..." style="flex:1;min-width:180px;">
+        <select name="event_type" class="uie-input" style="min-width:140px;">
+            <option value="">كل الأنواع</option>
+            <option value="business" {% if event_type == 'business' %}selected{% endif %}>عمليات</option>
+            <option value="crud" {% if event_type == 'crud' %}selected{% endif %}>CRUD</option>
+            <option value="security" {% if event_type == 'security' %}selected{% endif %}>أمني</option>
+            <option value="system" {% if event_type == 'system' %}selected{% endif %}>نظام</option>
+        </select>
+        <button type="submit" class="uie-btn primary">تصفية</button>
+    </form>
+</div>
+
+<div class="dna-panel">
+    {% if logs %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>الوقت</th>
+                    <th>النوع</th>
+                    <th>المستخدم</th>
+                    <th>الإجراء</th>
+                    <th>الكيان</th>
+                    <th>التفاصيل</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in logs %}
+                <tr>
+                    <td style="white-space:nowrap;font-size:12px;color:#94a3b8;">{{ row.created_at.strftime('%Y-%m-%d %H:%M') if row.created_at else '—' }}</td>
+                    <td><span class="dna-badge" style="background:rgba(34,211,238,0.14);color:#cbd5e1;">{{ row.EVENT_LABELS.get(row.event_type, row.event_type) }}</span></td>
+                    <td>{{ row.user.name if row.user else 'النظام' }}</td>
+                    <td><strong>{{ row.action }}</strong></td>
+                    <td>{{ row.ENTITY_LABELS.get(row.entity, row.entity) if row.entity else '—' }}{% if row.entity_id %} #{{ row.entity_id }}{% endif %}</td>
+                    <td style="font-size:12px;color:#cbd5e1;">{{ row.message or '—' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:24px;color:#94a3b8;">لا توجد أحداث مطابقة مسجّلة في سجل التدقيق حتى الآن.</div>
+    {% endif %}
+</div>
+{% endblock %}
