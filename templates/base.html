@@ -24,6 +24,8 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/dna_tokens.css', v='phase19') }}">
 
     {% block styles %}{% endblock %}
+    <!-- Phase 20: طبقة التوحيد — تُحمَّل أخيراً لتفرض لغة بصرية واحدة فوق كل أنماط الوحدات -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/dna_unify.css', v='phase20') }}">
 </head>
 
 <body class="{% block body_class %}{% endblock %}">
@@ -115,7 +117,7 @@
     <!-- Chart.js مثبّت محلياً (4.6.4) — بلا اعتماد على CDN وقت التشغيل -->
     <script src="{{ url_for('static', filename='libs/chart.umd.min.js') }}"></script>
     <script src="{{ url_for('static', filename='libs/chartjs-plugin-datalabels.min.js') }}"></script>
-    <script src="{{ url_for('static', filename='uie/dna_charts.js', v='phase18') }}"></script>
+    <script src="{{ url_for('static', filename='uie/dna_charts.js', v='phase19') }}"></script>
 
     {% block scripts %}{% endblock %}
     {% block report_scripts %}{% endblock %}
@@ -130,9 +132,10 @@
         {% else %}
             window.CURRENT_USER_ID = null;
         {% endif %}
+        window.SSE_ENABLED = {{ 'true' if config.get('SSE_ENABLED', true) else 'false' }};
     </script>
-    <script src="{{ url_for('static', filename='js/force_logout_sse.js') }}"></script>
-    <script src="{{ url_for('static', filename='uie/shell.js', v='20261230b') }}"></script>
+    <script src="{{ url_for('static', filename='js/force_logout_sse.js', v='p20') }}"></script>
+    <script src="{{ url_for('static', filename='uie/shell.js', v='p20') }}"></script>
     <script>
         (function () {
             const meta = document.querySelector('meta[name="csrf-token"]');

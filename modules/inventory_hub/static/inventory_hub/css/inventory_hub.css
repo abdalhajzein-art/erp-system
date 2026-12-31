@@ -515,8 +515,11 @@
    MODAL OVERLAY FIX (GLOBAL)
 ============================================================ */
 
-#uie-modal-overlay,
-.uie-modal-overlay {
+/* ملاحظة: المحرك الديناميكي (uie_modal_core.js) ينشئ طبقة خلفية بالصنف .uie-modal-overlay
+   ويضبط تراتبها inline (9000) لتكون تحت نافذة المودال (9001). رفع التراتب هنا إلى 999999999
+   كان يضع الخلفية الضبابية فوق كل مودال يفتحه المحرك في هذه الصفحة (يبدو ضبابياً ومعتماً).
+   لذلك يقترن القيد بالعنصر الثابت #uie-modal-overlay فقط. */
+#uie-modal-overlay {
     position: fixed !important;
     inset: 0 !important;
     width: 100vw !important;

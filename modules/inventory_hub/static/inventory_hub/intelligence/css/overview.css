@@ -24,7 +24,7 @@
     background: #1f1f1f;
     padding: 14px;
     border-radius: 12px;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .kpi-title {
@@ -54,7 +54,7 @@
     background: #1f1f1f;
     padding: 16px;
     border-radius: 12px;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .snap-title {
@@ -78,7 +78,7 @@
     background: #1f1f1f;
     padding: 18px;
     border-radius: 12px;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .insight-title {
@@ -108,7 +108,7 @@
     background: #1f1f1f;
     padding: 16px;
     border-radius: 12px;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .top-title {
@@ -119,7 +119,7 @@
 
 .ov-mini-table td {
     padding: 6px 0;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     font-size: 13px;
     color: #b5b5b5;
 }
@@ -132,7 +132,7 @@
     background: #1f1f1f;
     padding: 20px;
     border-radius: 12px;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .trend-title {
@@ -169,5 +169,5 @@
     border-radius: 6px;
     border: 1px solid #ccc;
     font-size: 14px;
-    background: #fff;
+    background: rgba(56, 189, 248, 0.08);
 }

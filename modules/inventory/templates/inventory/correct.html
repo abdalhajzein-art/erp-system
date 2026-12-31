@@ -1,44 +1,47 @@
 {% extends "base.html" %}
-{% block page_title %}تصحيح كمية{% endblock %}
+{% block page_title %}تصحيح المخزون{% endblock %}
 
 {% block content %}
-
-<div class="page-title space-md">تصحيح كمية المخزون</div>
-
-<div class="card space-md">
-    <div class="card-content">
-
-        <div class="alert alert-error space-md">
-            ⚠️ هذه العملية حساسة لأنها تقوم بتغيير الكمية مباشرة بدون تسجيل حركة.
-        </div>
-
-        <form action="{{ url_for('inventory.correct', id=item.id) }}" method="POST">
-
-            <div class="form-group">
-                <label>المنتج</label>
-                <input type="text" value="{{ item.product.name }}" disabled>
-            </div>
-
-            <div class="form-group">
-                <label>المستودع</label>
-                <input type="text" value="{{ item.warehouse.name }}" disabled>
-            </div>
-
-            <div class="form-group">
-                <label>الكمية الحالية</label>
-                <input type="number" value="{{ item.quantity }}" disabled>
-            </div>
-
-            <div class="form-group">
-                <label>الكمية المصححة</label>
-                <input type="number" name="quantity" min="0" required>
-            </div>
-
-            <button class="uie-btn danger">تنفيذ التصحيح</button>
-
-        </form>
-
-    </div>
+<div class="uie-header">
+    <h1 class="uie-title"><span class="uie-icon" data-icon="wrench"></span> تصحيح المخزون</h1>
+    <p class="uie-subtitle">تغيير مباشر للرصيد دون تسجيل حركة مخزون — يُستخدم فقط لمعالجة أخطاء الأرصدة الاستثنائية.</p>
 </div>
 
+<div class="alert alert-error">⚠️ عملية حساسة: التصحيح يغيّر الكمية مباشرة بدون حركة مخزون. فضّل «جرد المخزون» ما أمكن.</div>
+
+<div class="card">
+    <div class="card-content" style="padding:0">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>المنتج</th>
+                        <th>المستودع</th>
+                        <th>الكمية الحالية</th>
+                        <th style="min-width:160px">الكمية المصححة</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inv in inventory_items %}
+                    <tr>
+                        <td style="font-weight:600">{{ inv.product.name if inv.product else 'صنف #' ~ inv.item_id }}</td>
+                        <td>{{ inv.warehouse.name if inv.warehouse else 'مستودع #' ~ inv.warehouse_id }}</td>
+                        <td>{{ inv.on_hand }}</td>
+                        <form method="POST" action="{{ url_for('inventory.correct_apply') }}" onsubmit="return confirm('هل أنت متأكد من التصحيح المباشر لهذا الرصيد؟')">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="item_id" value="{{ inv.item_id }}">
+                            <input type="hidden" name="warehouse_id" value="{{ inv.warehouse_id }}">
+                            <td><input type="number" name="new_qty" min="0" step="any" value="{{ inv.on_hand }}" style="min-width:120px"></td>
+                            <td><button type="submit" class="uie-btn small danger">تنفيذ التصحيح</button></td>
+                        </form>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--dna-text-muted)">لا توجد أرصدة مخزون بعد.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 {% endblock %}

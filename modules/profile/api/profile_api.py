@@ -10,7 +10,7 @@ bp = Blueprint("profile_api", __name__, url_prefix="/api/profile")
 #   GET: بيانات المستخدم الحالي
 # ============================================================
 @bp.get("")
-@permission_required("PROFILE_VIEW")
+@permission_required("profile.view")
 def api_get_profile():
     user = request.user   # ← بديل current_user
 

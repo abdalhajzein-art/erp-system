@@ -20,7 +20,7 @@ bp = Blueprint("permissions_api", __name__, url_prefix="/api/permissions")
 
 SYSTEM_PERMISSIONS = {
     "roles.view", "roles.add", "roles.edit", "roles.delete",
-    "PERMISSIONS_VIEW", "permissions.assign",
+    "permissions.view", "permissions.assign",
     "USERROLES_ASSIGN", "ROLEpermissions.assign"
 }
 
@@ -34,7 +34,7 @@ def clean_code(code):
 #   GET: قائمة الصلاحيات
 # ============================================================
 @bp.get("")
-@permission_required("PERMISSIONS_VIEW")
+@permission_required("permissions.view")
 def api_list_permissions():
     permissions = list_permissions()
     return jsonify({
@@ -56,7 +56,7 @@ def api_list_permissions():
 #   GET: صلاحية واحدة
 # ============================================================
 @bp.get("/<int:id>")
-@permission_required("PERMISSIONS_VIEW")
+@permission_required("permissions.view")
 def api_get_permission(id):
     perm = get_permission(id)
     if not perm:

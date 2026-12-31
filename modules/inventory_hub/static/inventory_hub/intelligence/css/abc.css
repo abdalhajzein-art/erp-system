@@ -8,7 +8,7 @@
 #abc-load {
     width: 100%;
     padding: 10px 0;
-    background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+    background: linear-gradient(135deg, #22d3ee, #38bdf8);
     border: 1px solid #444;
     border-radius: 12px;
     color: #eaeaea;
@@ -19,9 +19,9 @@
 }
 
 #abc-load:hover {
-    background: linear-gradient(135deg, #4a4a4a, #333);
+    background: linear-gradient(135deg, #3de0f5, #5cc9fb);
     border-color: #666;
-    color: #fff;
+    color: #04121f;
 }
 
 #abc-load:active {
@@ -41,7 +41,7 @@
     background: #1f1f1f;
     border-radius: 14px;
     padding: 10px 12px;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -92,9 +92,9 @@
 }
 
 .insight-card {
-    background: #1b1b1b;
+    background: #101624;
     border-radius: 14px;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
     padding: 10px 12px;
 }
 
@@ -121,7 +121,7 @@
     flex: 1;
     padding: 8px 0;
     background: #1f1f1f;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 999px;
     color: #b5b5b5;
     font-size: 13px;
@@ -136,7 +136,7 @@
 /* CARDS */
 .card {
     background: #1f1f1f;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 14px;
     padding: 14px;
     margin-bottom: 12px;
@@ -161,7 +161,7 @@
 .abc-mini-table th,
 .abc-mini-table td {
     padding: 6px 8px;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     white-space: nowrap;
     text-align: center;
 }
@@ -170,7 +170,7 @@
 .full-table-wrapper {
     max-height: 260px;
     overflow-y: auto;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 10px;
 }
 
@@ -186,7 +186,7 @@
     background: #222;
     color: #fff;
     padding: 12px 10px;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     white-space: nowrap;
     position: sticky;
     top: 0;
@@ -195,7 +195,7 @@
 /* Table Cells */
 #abc-table td {
     padding: 10px;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     white-space: nowrap;
     color: #b5b5b5;
     text-align: center;

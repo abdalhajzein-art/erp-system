@@ -21,12 +21,13 @@ bp = Blueprint(
 # ============================================================
 
 @bp.route("/")
-@permission_required("LOGS_VIEW")
+@permission_required("logs.view")
 def index():
     """
     صفحة عرض السجلات (Audit Logs Dashboard)
     """
-    return render_template("logs/index.html")
+    # الصفحة تحمّل السجلات عبر /logs/api؛ لا ترقيم صفحات خادمي
+    return render_template("logs/index.html", pagination=None)
 
 
 # ============================================================
@@ -34,7 +35,7 @@ def index():
 # ============================================================
 
 @bp.route("/api")
-@permission_required("LOGS_VIEW")
+@permission_required("logs.view")
 def api_list():
     """
     API لعرض السجلات مع الفلترة:
@@ -66,7 +67,7 @@ def api_list():
 # ============================================================
 
 @bp.route("/api/<int:log_id>")
-@permission_required("LOGS_VIEW")
+@permission_required("logs.view")
 def api_single(log_id):
     log = get_log_by_id(log_id)
     if not log:
@@ -80,7 +81,7 @@ def api_single(log_id):
 # ============================================================
 
 @bp.route("/api/<int:log_id>/delete", methods=["POST"])
-@permission_required("LOGS_MANAGE")
+@permission_required("logs.view")
 def api_delete(log_id):
     ok = delete_log(log_id)
     if not ok:

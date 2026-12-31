@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, g
+from flask import Blueprint, render_template, g, redirect, request
 from flask_login import login_required
 from rbac.middleware.access_control import permission_required
 
@@ -29,6 +29,10 @@ def hub():
 # ---------------------------------------------------------
 
 def intelligence_page(page):
+    # هذه الأقسام أجزاء تُحقن داخل مودال «ذكاء المخزون» عبر fetch.
+    # الفتح المباشر كصفحة (تنقّل في المتصفح) يعيد المستخدم إلى المركز بدل صفحة بيضاء خام.
+    if request.headers.get("Sec-Fetch-Mode") == "navigate":
+        return redirect(f"/inventory-hub/?section={page}")
     return render_template(f"inventory_hub/intelligence/sections/{page}.html")
 
 
@@ -161,14 +165,8 @@ def op_movement_add():
 
     tenant_id = g.current_tenant_id
 
-    products = Item.query.filter_by(tenant_id=tenant_id).all()
-    warehouses = Warehouse.query.filter_by(tenant_id=tenant_id).all()
-
-    return render_template(
-        "inventory_hub/operation/movement_add.html",
-        products=products,
-        warehouses=warehouses
-    )
+    # القالب inventory_hub/operation/movement_add.html غير موجود؛ إضافة الحركة تتم عبر مودال الحركات في المركز
+    return redirect("/inventory-hub/")
     
 # ---------------------------------------------------------
 # Snapshot API

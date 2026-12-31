@@ -165,4 +165,5 @@ def index():
                 setup_checks.append({"label": label, "href": href, "count": cnt, "done": cnt > 0})
     except Exception:
         pass
-        return render_template("settings/index.html", setup_checks=setup_checks)
+    # يجب أن يكون return خارج try/except — كان داخل except فيعید None (خطأ 500) عند سلامة التنفيذ
+    return render_template("settings/index.html", setup_checks=setup_checks)

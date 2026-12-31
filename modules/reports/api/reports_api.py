@@ -41,7 +41,7 @@ def report_inventory():
 #  تقرير مبيعات خلال فترة
 # ============================================================
 @reports_api.get("/sales")
-@permission_required("SALES_VIEW")
+@permission_required("sales.view")
 def report_sales():
     try:
         start = request.args.get("start")

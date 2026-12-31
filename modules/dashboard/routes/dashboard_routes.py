@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, Response, stream_with_context, g, session
+from flask import Blueprint, render_template, Response, stream_with_context, g, session, current_app
 from flask_login import current_user
 from extensions import db
 
@@ -120,6 +120,9 @@ def api_kpis():
 @bp.route("/stream/kpis")
 @permission_required("dashboard.view")
 def stream_kpis():
+    # بث SSE غير مستخدم من الواجهة (تعتمد الاستقصاء عبر /api/kpis)؛ يُغلق عندما تكون القنوات الدائمة معطّلة
+    if not current_app.config.get("SSE_ENABLED", True):
+        return Response(status=204)
     tenant_id = _resolve_tid()
 
     def event_stream():

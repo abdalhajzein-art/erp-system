@@ -1,97 +1,146 @@
 {% extends "base.html" %}
-
-{% block title %}Expiry & Damage{% endblock %}
+{% block page_title %}الانتهاء والتلف{% endblock %}
 
 {% block content %}
-<div class="container-fluid expiry-damage-page">
+<div class="uie-header">
+    <h1 class="uie-title"><span class="uie-icon" data-icon="alert"></span> الانتهاء والتلف</h1>
+    <p class="uie-subtitle">تسجيل واستعراض الكميات التالفة أو منتهية الصلاحية لكل صنف ومستودع.</p>
+</div>
 
-    <h3 class="mb-3">Expiry & Damage</h3>
-
-    <!-- Filters -->
-    <div class="card mb-3">
-        <div class="card-body">
-            <form id="expiry-damage-filters" class="row g-2">
-                <div class="col-md-3">
-                    <label class="form-label">Item ID</label>
-                    <input type="number" class="form-control" name="item_id">
-                </div>
-                <div class="col-md-3">
-                    <label class="form-label">Warehouse ID</label>
-                    <input type="number" class="form-control" name="warehouse_id">
-                </div>
-                <div class="col-md-2">
-                    <label class="form-label">Reason</label>
-                    <select class="form-select" name="reason">
-                        <option value="">All</option>
-                        <option value="EXPIRY">Expiry</option>
-                        <option value="DAMAGE">Damage</option>
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <label class="form-label">Status</label>
-                    <select class="form-select" name="status">
-                        <option value="">All</option>
-                        <option value="DRAFT">Draft</option>
-                        <option value="APPROVED">Approved</option>
-                        <option value="POSTED">Posted</option>
-                        <option value="CANCELLED">Cancelled</option>
-                    </select>
-                </div>
-                <div class="col-md-2 d-flex align-items-end">
-                    <button type="button" class="btn btn-primary w-100" id="btn-expiry-damage-search">
-                        Search
-                    </button>
-                </div>
-            </form>
-        </div>
+<!-- الفلاتر -->
+<div class="card">
+    <div class="card-content">
+        <form id="expiry-damage-filters" class="dna-filter-bar" autocomplete="off">
+            <div class="form-group" style="margin:0;flex:1 1 160px">
+                <label for="ed-item">رقم الصنف</label>
+                <input type="number" id="ed-item" name="item_id" class="uie-input" placeholder="الكل">
+            </div>
+            <div class="form-group" style="margin:0;flex:1 1 160px">
+                <label for="ed-wh">رقم المستودع</label>
+                <input type="number" id="ed-wh" name="warehouse_id" class="uie-input" placeholder="الكل">
+            </div>
+            <div class="form-group" style="margin:0;flex:1 1 150px">
+                <label for="ed-reason">السبب</label>
+                <select id="ed-reason" name="reason" class="uie-input">
+                    <option value="">الكل</option>
+                    <option value="EXPIRY">انتهاء صلاحية</option>
+                    <option value="DAMAGE">تلف</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin:0;flex:1 1 150px">
+                <label for="ed-status">الحالة</label>
+                <select id="ed-status" name="status" class="uie-input">
+                    <option value="">الكل</option>
+                    <option value="DRAFT">مسودة</option>
+                    <option value="APPROVED">معتمد</option>
+                    <option value="POSTED">مرحّل</option>
+                    <option value="CANCELLED">ملغى</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin:0;flex:0 0 auto;align-self:end">
+                <button type="submit" class="uie-btn primary" id="btn-expiry-damage-search">عرض النتائج</button>
+            </div>
+        </form>
     </div>
+</div>
 
-    <!-- Actions -->
-    <div class="d-flex justify-content-between mb-2">
-        <button class="btn btn-success" id="btn-expiry-damage-add">
-            + New Expiry/Damage
-        </button>
-    </div>
+<!-- الإجراءات -->
+<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px">
+    <div class="dna-chip" id="ed-count" style="visibility:hidden">0 سجل</div>
+    <button class="uie-btn primary" id="btn-expiry-damage-add" type="button">
+        <span style="font-weight:800">+</span> تسجيل انتهاء / تلف
+    </button>
+</div>
 
-    <!-- Table -->
-    <div class="card">
-        <div class="card-body">
-            <table class="table table-sm table-hover" id="expiry-damage-table">
+<!-- الجدول -->
+<div class="card">
+    <div class="card-content" style="padding:0">
+        <div class="table-wrapper">
+            <table id="expiry-damage-table">
                 <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>Item</th>
-                        <th>Warehouse</th>
-                        <th>Qty</th>
-                        <th>Reason</th>
-                        <th>Status</th>
-                        <th>Note</th>
-                        <th>Created</th>
-                        <th>Actions</th>
+                        <th>#</th><th>الصنف</th><th>المستودع</th><th>الكمية</th><th>السبب</th><th>الحالة</th><th>ملاحظة</th><th>التاريخ</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <!-- JS will render rows here -->
+                <tbody id="ed-tbody">
+                    <tr><td colspan="8" style="text-align:center;padding:32px;color:var(--dna-text-muted)">جارٍ التحميل…</td></tr>
                 </tbody>
             </table>
         </div>
     </div>
-
-    <!-- Modal (placeholder) -->
-    <div class="modal fade" id="expiryDamageModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <!-- JS will inject form here -->
-                <div class="modal-header">
-                    <h5 class="modal-title">Expiry / Damage</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <!-- form fields via JS -->
-                </div>
-            </div>
-        </div>
-    </div>
-
 </div>
+
+<script>
+(function () {
+    const REASON = { EXPIRY: ['انتهاء صلاحية', 'warning'], DAMAGE: ['تلف', 'danger'] };
+    const STATUS = { DRAFT: ['مسودة', 'muted'], APPROVED: ['معتمد', 'info'], POSTED: ['مرحّل', 'success'], CANCELLED: ['ملغى', 'muted'] };
+    const csrf = (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
+    const badge = (map, key) => { const [label, tone] = map[key] || [key || '—', 'muted']; return `<span class="badge badge-${tone}">${label}</span>`; };
+
+    async function load() {
+        const params = new URLSearchParams(new FormData(document.getElementById('expiry-damage-filters')));
+        const tbody = document.getElementById('ed-tbody');
+        try {
+            const res = await fetch('/api/expiry-damage/?' + params.toString(), { credentials: 'same-origin' });
+            const json = await res.json();
+            const rows = (json && json.data) || [];
+            document.getElementById('ed-count').textContent = rows.length + ' سجل';
+            document.getElementById('ed-count').style.visibility = 'visible';
+            if (!rows.length) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--dna-text-muted)">لا توجد سجلات انتهاء أو تلف مطابقة.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = rows.map(r => `<tr>
+                <td>${r.id}</td>
+                <td style="font-weight:600">${r.item_name || ('صنف #' + r.item_id)}</td>
+                <td>${r.warehouse_name || ('مستودع #' + r.warehouse_id)}</td>
+                <td>${Number(r.qty || 0).toLocaleString('ar-EG')}</td>
+                <td>${badge(REASON, r.reason)}</td>
+                <td>${badge(STATUS, r.status)}</td>
+                <td>${r.note || '—'}</td>
+                <td>${r.created_at ? new Date(r.created_at).toLocaleDateString('ar-EG') : '—'}</td>
+            </tr>`).join('');
+        } catch (e) {
+            tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--dna-danger)">تعذّر تحميل البيانات.</td></tr>';
+        }
+    }
+
+    document.getElementById('expiry-damage-filters').addEventListener('submit', e => { e.preventDefault(); load(); });
+
+    document.getElementById('btn-expiry-damage-add').addEventListener('click', () => {
+        UIEModal.open({
+            title: 'تسجيل انتهاء / تلف',
+            size: 'md',
+            body: `
+                <div class="form-group"><label>رقم الصنف *</label><input type="number" id="edf-item" class="uie-input" placeholder="مثال: 12"></div>
+                <div class="form-group"><label>رقم المستودع *</label><input type="number" id="edf-wh" class="uie-input" placeholder="مثال: 1"></div>
+                <div class="form-group"><label>الكمية *</label><input type="number" id="edf-qty" class="uie-input" min="0" step="any" placeholder="0"></div>
+                <div class="form-group"><label>السبب *</label>
+                    <select id="edf-reason" class="uie-input"><option value="EXPIRY">انتهاء صلاحية</option><option value="DAMAGE">تلف</option></select></div>
+                <div class="form-group" style="margin:0"><label>ملاحظة</label><textarea id="edf-note" class="uie-input" rows="2" placeholder="اختياري"></textarea></div>`,
+            footer: [
+                { label: 'إلغاء', type: 'light', action: 'close' },
+                { label: 'حفظ السجل', type: 'primary', onClick: async (close) => {
+                    const payload = {
+                        item_id: Number(document.getElementById('edf-item').value),
+                        warehouse_id: Number(document.getElementById('edf-wh').value),
+                        qty: Number(document.getElementById('edf-qty').value),
+                        reason: document.getElementById('edf-reason').value,
+                        note: document.getElementById('edf-note').value
+                    };
+                    if (!payload.item_id || !payload.warehouse_id || !(payload.qty > 0)) { UIE.toast.warning('أكمل الصنف والمستودع والكمية'); return; }
+                    const res = await fetch('/api/expiry-damage/', {
+                        method: 'POST', credentials: 'same-origin',
+                        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) { close(); load(); } else { UIE.toast.error('تعذّر الحفظ — تحقق من البيانات'); }
+                } }
+            ]
+        });
+    });
+
+    load();
+})();
+</script>
 {% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block page_title %}إعدادات الإشعارات{% endblock %}
+
+{% block content %}
+
+<div class="page-title space-md">إعدادات الإشعارات</div>
+
+<div class="general-settings-wrapper">
+    <div class="card space-lg">
+        <div class="card-content">
+
+            <div class="card-title">قنوات تنبيه المنظومة</div>
+
+            <div class="settings-info-box">
+                <strong>🔔 كيف يصلك الجديد؟</strong>
+                <ul>
+                    <li>فعّل البريد لتصلك تنبيهات أوامر البيع والشراء المتأخرة والقيود المحاسبية المهمة.</li>
+                    <li>صوت التنبيه يُشغَّل داخل المتصفح عند وصول إشعار جديد أثناء العمل.</li>
+                </ul>
+            </div>
+
+            <form method="POST" id="notificationsForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-group">
+                    <label class="dna-switch-row">
+                        <input type="checkbox" id="notify_enabled" name="notify_enabled" value="on"
+                               {% if settings.notify_enabled in ('on', '1', True) %}checked{% endif %}>
+                        <span class="dna-switch"></span>
+                        <span>تفعيل الإشعارات داخل النظام</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="notify_email">بريد استقبال التنبيهات الإدارية</label>
+                    <input type="email" id="notify_email" name="notify_email" value="{{ settings.notify_email or '' }}" placeholder="owner@company.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="notify_sound">صوت التنبيه</label>
+                    <select id="notify_sound" name="notify_sound">
+                        {% set snd = settings.notify_sound or 'default' %}
+                        <option value="default"  {% if snd == 'default' %}selected{% endif %}>النقره الافتراضية</option>
+                        <option value="soft"     {% if snd == 'soft' %}selected{% endif %}>نغمة هادئة</option>
+                        <option value="bell"     {% if snd == 'bell' %}selected{% endif %}>جرس كلاسيكي</option>
+                        <option value="none"     {% if snd == 'none' %}selected{% endif %}>بلا صوت</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="settings-save-btn">حفظ تفضيلات الإشعارات</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

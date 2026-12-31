@@ -1,15 +1,18 @@
-<div class="page-container">
+{% extends "base.html" %}
+{% block page_title %}الحجوزات{% endblock %}
 
-    <header class="page-header">
-        <h2 class="page-title">الحجوزات</h2>
-        <p class="page-subtitle">عرض وإدارة حجوزات أوامر البيع.</p>
-    </header>
+{% block content %}
 
-    <div class="card mt-3">
-        <div class="card-body p-0">
+<div class="uie-header">
+    <h1 class="uie-title"><span class="uie-icon" data-icon="bookmark"></span> الحجوزات</h1>
+    <p class="uie-subtitle">عرض وإدارة حجوزات الأصناف المخصّصة لأوامر البيع حتى التسليم أو الإفراج.</p>
+</div>
 
-            <table class="table table-striped table-hover mb-0">
-                <thead class="table-light">
+<div class="card">
+    <div class="card-content" style="padding:0;">
+        <div class="table-wrapper">
+            <table>
+                <thead>
                     <tr>
                         <th>#</th>
                         <th>سطر الطلب</th>
@@ -20,15 +23,13 @@
                         <th>تاريخ الإنشاء</th>
                     </tr>
                 </thead>
-
                 <tbody id="reservationsTable">
+                    <tr><td colspan="7" class="uie-empty" style="text-align:center;padding:32px;color:var(--dna-text-muted)">لا توجد حجوزات بعد — تظهر هنا الأصناف المحجوزة لأوامر البيع.</td></tr>
                 </tbody>
-
             </table>
-
         </div>
     </div>
-
 </div>
 
-<script src="/static/reservations/js/reservations.js"></script>
+<script src="/static/reservations/js/reservations.js?v=p20"></script>
+{% endblock %}

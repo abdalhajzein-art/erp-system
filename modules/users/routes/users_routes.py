@@ -334,7 +334,7 @@ def delete(id):
 # ============================
 @bp.route("/terminate_sessions/<int:id>", methods=["POST"])
 @login_required
-@permission_required("USERS_TERMINATE_SESSIONS")
+@permission_required("users.terminate_sessions")
 def terminate_sessions(id):
     user = get_user(id)
 
@@ -415,7 +415,7 @@ def list_sessions(id):
 # ============================
 @bp.route("/sessions/terminate/<int:session_id>", methods=["POST"])
 @login_required
-@permission_required("USERS_TERMINATE_SESSIONS")
+@permission_required("users.terminate_sessions")
 def terminate_single_session(session_id):
     from rbac.services.session_service import terminate_session
 
@@ -431,7 +431,7 @@ def terminate_single_session(session_id):
 # ============================
 @bp.route("/sessions/terminate_all/<int:id>", methods=["POST"])
 @login_required
-@permission_required("USERS_TERMINATE_SESSIONS")
+@permission_required("users.terminate_sessions")
 def terminate_all_sessions_api(id):
     user = get_user(id)
 

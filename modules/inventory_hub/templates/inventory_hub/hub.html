@@ -62,7 +62,7 @@
          عنوان الصفحة
     ============================= -->
     <header class="dashboard-header">
-        <h2 class="page-title">لوحة المخزون (Inventory Hub)</h2>
+        <h2 class="page-title">مركز المخزون</h2>
         <p class="page-subtitle">نظرة شاملة على عمليات المخزون وإدارته.</p>
     </header>
     
@@ -187,13 +187,13 @@
 </div>
 
 <!-- ============================
-     Snapshot المخزون — COLLAPSIBLE
+     لقطة المخزون — COLLAPSIBLE
 ============================= -->
 <div class="smart-collapse">
     <div class="smart-collapse-header">
         <span class="smart-collapse-title">
             <span class="collapse-icon">📊</span>
-            Snapshot المخزون
+            لقطة المخزون
         </span>
         <span class="smart-collapse-toggle">+</span>
     </div>
@@ -201,7 +201,7 @@
     <div class="smart-collapse-body">
         <div class="dashboard-box" style="padding-inline: 16px;">
 
-            <div class="box-title">Snapshot المخزون</div>
+            <div class="box-title">لقطة المخزون</div>
             <div class="box-subtitle">
                 عرض الحالة الفعلية للمخزون: الفعلي، المحجوز، المخصص، المتاح للحجز، المتاح للشحن.
             </div>
@@ -384,7 +384,7 @@
 
 <script src="{{ url_for('static', filename='inventory_hub/intelligence/js/collapse.js') }}"></script>
 <script src="/static/inventory_hub/js/operations/operation_modal.js"></script>
-<script src="/static/inventory_hub/intelligence/js/intelligence_core.js"></script>
+<script src="/static/inventory_hub/intelligence/js/intelligence_core.js?v=p20"></script>
 <script src="/static/warehouses/js/warehouse_modal.js"></script>
 <script src="/static/inventory_hub/intelligence/js/warehouses_list.js"></script>
 <script src="{{ url_for('static', filename='inventory_hub/intelligence/js/movements_log.js') }}"></script>

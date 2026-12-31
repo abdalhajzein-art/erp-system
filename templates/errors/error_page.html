@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ code }} — {{ title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        body {
+            font-family: "Cairo", "Segoe UI", system-ui, sans-serif;
+            background: radial-gradient(1200px 600px at 80% -10%, rgba(56,189,248,0.12), transparent 60%),
+                        radial-gradient(900px 500px at 10% 110%, rgba(99,102,241,0.12), transparent 60%),
+                        #070a10;
+            color: #f1f5f9; display: flex; align-items: center; justify-content: center; padding: 24px;
+        }
+        .card {
+            width: 100%; max-width: 560px; text-align: center;
+            background: linear-gradient(180deg, #101624 0%, #0c111b 100%);
+            border: 1px solid rgba(148,163,184,0.18); border-radius: 20px;
+            padding: 48px 32px 40px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(56,189,248,0.06), 0 0 60px rgba(56,189,248,0.06);
+        }
+        .code {
+            font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -2px;
+            background: linear-gradient(135deg, #22d3ee, #38bdf8 55%, #6366f1);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        h1 { font-size: 22px; font-weight: 700; margin: 18px 0 8px; }
+        p  { font-size: 15px; color: #8694ab; line-height: 1.7; }
+        .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            min-height: 42px; padding: 0 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+            text-decoration: none; cursor: pointer; border: 1px solid transparent; font-family: inherit;
+            transition: transform .12s ease, box-shadow .18s ease;
+        }
+        .btn.primary { background: linear-gradient(135deg, #22d3ee, #38bdf8); color: #04121f; box-shadow: 0 0 0 1px rgba(34,211,238,.35), 0 6px 18px rgba(34,211,238,.18); }
+        .btn.primary:hover { transform: translateY(-1px); }
+        .btn.ghost { background: rgba(20,28,46,.9); color: #cbd5e1; border-color: rgba(148,163,184,.22); }
+        .btn.ghost:hover { color: #fff; border-color: rgba(148,163,184,.4); }
+        .brand { margin-top: 26px; font-size: 12px; color: #475569; letter-spacing: 1px; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="code">{{ code }}</div>
+        <h1>{{ title }}</h1>
+        <p>{{ message }}</p>
+        <div class="actions">
+            <a class="btn primary" href="{{ back_url or '/' }}">العودة إلى لوحة التحكم</a>
+            {% if code == 403 %}
+            <a class="btn ghost" href="javascript:history.back()">الرجوع للصفحة السابقة</a>
+            {% elif code == 404 %}
+            <a class="btn ghost" href="javascript:history.back()">الرجوع للصفحة السابقة</a>
+            {% else %}
+            <a class="btn ghost" href="javascript:location.reload()">إعادة المحاولة</a>
+            {% endif %}
+        </div>
+        <div class="brand">DNA ERP</div>
+    </div>
+</body>
+</html>

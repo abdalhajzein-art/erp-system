@@ -3,7 +3,7 @@ import sys
 import time
 
 from dotenv import load_dotenv
-from flask import Flask, Response, request, stream_with_context, send_from_directory, g, session
+from flask import Flask, Response, request, render_template, stream_with_context, send_from_directory, g, session, jsonify
 from flask_mail import Mail
 from flask_login import LoginManager, current_user
 
@@ -49,8 +49,28 @@ mail = Mail()
 sse_connections = {}   # user_id → queue list
 
 
+def _resolve_sse_enabled() -> bool:
+    """قناة SSE الدائمة تحجز عاملاً (worker) لكل تبويب مفتوح.
+    على بيئات العمال المحدودة (PythonAnywhere) يكفي تبويبان لتعطيل الموقع كاملاً
+    ("يتعذر الخادم"). لذلك:
+      - SSE_ENABLED=0 يُعطّلها صراحةً في أي بيئة.
+      - تُعطَّل تلقائياً عند اكتشاف PythonAnywhere ما لم يُضبط SSE_ENABLED=1 صراحةً.
+    عند التعطيل يعتمد الطرد الآمن على الاستقصاء الخفيف (/session/ping) عبر force_logout_sse.js.
+    """
+    explicit = os.environ.get("SSE_ENABLED")
+    if explicit is not None:
+        return explicit.strip() != "0"
+    if os.environ.get("PYTHONANYWHERE_DOMAIN") or os.environ.get("PYTHONANYWHERE_SITE"):
+        return False
+    return True
+
+
+SSE_ENABLED = _resolve_sse_enabled()
+
+
 def create_app():
     app = Flask(__name__)
+    app.config["SSE_ENABLED"] = SSE_ENABLED  # يُقرأ في base.html لاختيار SSE أو الاستقصاء
 
     # ============================================================
     #   dated_url_for لكسر الكاش أثناء التطوير
@@ -632,6 +652,44 @@ def create_app():
     #   SSE Endpoint (معدل للإنتاج)
     # ============================================================
 
+    # ============================================================
+    #   صفحات الخطأ الموحّدة (عربية بهوية النظام) — 403 / 404 / 500
+    # ============================================================
+    def _wants_json():
+        return request.path.startswith("/api/") or request.accept_mimetypes.best == "application/json"
+
+    @app.errorhandler(404)
+    def _uie_404(e):
+        if _wants_json():
+            return jsonify({"ok": False, "error": "not_found"}), 404
+        return render_template("errors/404.html"), 404
+
+    @app.errorhandler(403)
+    def _uie_403(e):
+        if _wants_json():
+            return jsonify({"ok": False, "error": "forbidden"}), 403
+        return render_template("errors/403.html"), 403
+
+    @app.errorhandler(500)
+    def _uie_500(e):
+        from extensions import db as _db
+        try:
+            _db.session.rollback()
+        except Exception:
+            pass
+        if _wants_json():
+            return jsonify({"ok": False, "error": "server_error"}), 500
+        return render_template("errors/500.html"), 500
+
+    @app.route("/session/ping")
+    def session_ping():
+        """نقطة استقصاء خفيفة لاستبدال SSE الدائم: تعيد {ok:true} للجلسة السليمة.
+        الوسيط الأمني (auth_middleware) يعيد التوجيه إلى /session/terminated تلقائياً
+        عند الطرد أو انتهاء الجلسة، فيتلقى العميل HTML بدل JSON ويوجَّه للخروج."""
+        resp = jsonify({"ok": True})
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+
     @app.route("/sse/session")
     def sse_session():
         from extensions import db
@@ -646,9 +704,9 @@ def create_app():
         if str(current_user.id) != str(user_id) and not getattr(current_user, "is_system_owner", False):
             return "Forbidden", 403
 
-        # ⛔ بيئة بلا SSE (SSE_ENABLED=0 — لمنصات العامل الواحد مثل PythonAnywhere المجانية):
+        # ⛔ بيئة بلا SSE (معطّلة يدوياً أو تلقائياً على PythonAnywhere):
         # أرسل رسالة OFF واحدة ثم أغلق — المتصفح يقرأها ويوقف إعادة الاتصال نهائياً
-        if os.environ.get("SSE_ENABLED", "1") == "0":
+        if not app.config.get("SSE_ENABLED", SSE_ENABLED):
             def off_stream():
                 yield "data: OFF\n\n"
             return Response(stream_with_context(off_stream()), mimetype="text/event-stream")

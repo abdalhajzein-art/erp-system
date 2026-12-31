@@ -30,7 +30,7 @@ bp = Blueprint(
 
 @bp.route("/")
 @login_required
-@permission_required("LOGS_VIEW")
+@permission_required("logs.view")
 def dashboard():
     """
     Behavior Dashboard:
@@ -66,7 +66,7 @@ def dashboard():
 
 @bp.route("/events")
 @login_required
-@permission_required("LOGS_VIEW")
+@permission_required("logs.view")
 def get_events():
     """
     API لعرض الأحداث مع الفلترة:
@@ -111,7 +111,7 @@ def get_events():
 
 @bp.route("/event/<int:event_id>")
 @login_required
-@permission_required("LOGS_VIEW")
+@permission_required("logs.view")
 def get_event(event_id):
     event = UserBehavior.query.get(event_id)
     if not event:
@@ -126,7 +126,7 @@ def get_event(event_id):
 
 @bp.route("/event/<int:event_id>/delete", methods=["POST"])
 @login_required
-@permission_required("LOGS_MANAGE")
+@permission_required("logs.view")
 def delete_event(event_id):
     event = UserBehavior.query.get(event_id)
     if not event:

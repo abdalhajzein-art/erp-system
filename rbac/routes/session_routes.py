@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, jsonify, request
+from flask import Blueprint, render_template, jsonify, request, redirect
 from flask_login import login_required, current_user
 
 from rbac.middleware.access_control import permission_required
@@ -32,8 +32,8 @@ bp = Blueprint(
 @bp.route("/")
 @login_required
 def session_home():
-    session_info = get_session_info(current_user.id)
-    return render_template("session/session.html", session=session_info)
+    # قالب session/session.html غير موجود — صفحة الجلسات الفعلية هي /account/sessions
+    return redirect("/account/sessions")
 
 
 # ============================================================

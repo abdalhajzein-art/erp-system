@@ -10,7 +10,7 @@ bp = Blueprint("logs_api", __name__, url_prefix="/api/logs")
 #   API: قائمة السجلات
 # ============================================================
 @bp.get("")
-@permission_required("LOGS_VIEW")
+@permission_required("logs.view")
 def api_list_logs():
     logs = list_logs()
     return jsonify({

@@ -26,9 +26,30 @@ window.openIntelligenceModal = async function (section = "overview") {
 
     const html = await fetch(routes[section]).then(r => r.text());
 
-    const tabs = Object.keys(routes).map(key => `
-        <button class="int-tab-btn ${key === section ? "active" : ""}" data-sec="${key}">
-            ${key.replace("_", " ").toUpperCase()}
+    // تسميات عربية مرتبة حسب دورة عمل المخزن بدل المفاتيح الإنجليزية
+    const TAB_LABELS = {
+        overview:        "نظرة عامة",
+        movements:       "حركات المخزون",
+        forecast:        "التنبؤ بالطلب",
+        reorder_point:   "نقطة إعادة الطلب",
+        safety_stock:    "مخزون الأمان",
+        demand_planning: "تخطيط الطلب",
+        aging:           "أعمار المخزون",
+        abc:             "تحليل ABC",
+        reservations:    "الحجوزات",
+        shipments:       "الشحنات",
+        receiving:       "الاستلام",
+        transfers:       "التحويلات",
+        adjustments:     "التسويات",
+        corrections:     "التصحيحات",
+        cycle_count:     "الجرد الدوري",
+        reversals:       "عكس الحركات",
+        audit:           "سجل التدقيق"
+    };
+    const ORDER = ["overview","movements","receiving","shipments","transfers","reservations","adjustments","corrections","reversals","cycle_count","audit","abc","aging","forecast","reorder_point","safety_stock","demand_planning"];
+    const tabs = ORDER.filter(k => routes[k]).map(key => `
+        <button type="button" class="int-tab-btn ${key === section ? "active" : ""}" data-sec="${key}">
+            ${TAB_LABELS[key] || key}
         </button>
     `).join("");
 
@@ -279,3 +300,14 @@ window.openInventoryOperationModal = function (opKey) {
         console.error("❌ OperationModal غير محمّل أو غير معرّف بعد");
     }
 };
+
+// ============================================================
+// فتح قسم مباشرة من الرابط: /inventory-hub/?section=abc
+// (يُستخدم عند إعادة التوجيه من الروابط المباشرة لأقسام الذكاء)
+// ============================================================
+document.addEventListener("DOMContentLoaded", () => {
+    const sec = new URLSearchParams(location.search).get("section");
+    if (sec && typeof window.openIntelligenceModal === "function") {
+        try { window.openIntelligenceModal(sec); } catch (e) { /* متجاهل */ }
+    }
+});

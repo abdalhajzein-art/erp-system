@@ -68,7 +68,7 @@ def api_get_section(section):
 #   3) تحديث إعدادات قسم معيّن (محصن هندسياً بفلترة صارمة للبيانات)
 # ============================================================
 @bp.put("/<section>")
-@permission_required("SETTINGS_EDIT")
+@permission_required("settings.edit")
 def api_update_section(section):
     raw_data = request.get_json() or {}
 

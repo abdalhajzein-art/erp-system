@@ -62,7 +62,7 @@
     max-height: 220px;
     overflow-y: auto;
     background: #1f1f1f;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 10px;
     padding: 6px 0;
     z-index: 99999;
@@ -72,7 +72,7 @@
 .smart-item {
     padding: 8px 12px;
     cursor: pointer;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .smart-item:hover,
@@ -93,7 +93,7 @@
 #movements-pro select {
     background: #1f1f1f !important;
     color: #f2f2f2 !important;
-    border: 1px solid #333 !important;
+    border: 1px solid rgba(148, 163, 184, 0.14) !important;
     border-radius: 10px !important;
     padding: 8px 10px !important;
     height: 40px !important;
@@ -102,9 +102,9 @@
 }
 
 #movements-pro button {
-    background: linear-gradient(135deg, #3a3a3a, #2a2a2a) !important;
+    background: linear-gradient(135deg, #22d3ee, #38bdf8) !important;
     color: #f2f2f2 !important;
-    border: 1px solid #333 !important;
+    border: 1px solid rgba(148, 163, 184, 0.14) !important;
     border-radius: 10px !important;
     padding: 8px 10px !important;
     height: 40px !important;
@@ -139,7 +139,7 @@
 
 .table-wrapper {
     overflow-x: auto;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 10px;
     margin-top: 10px;
 }
@@ -155,13 +155,13 @@
     background: #222;
     color: #fff;
     padding: 10px;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     white-space: nowrap;
 }
 
 #mov-table td {
     padding: 10px;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     white-space: nowrap;
     color: #b5b5b5;
     text-align: center;

@@ -235,9 +235,11 @@ def intelligence_page(page):
 @login_required
 @permission_required("inventory.edit")
 def adjust_page():
+    from modules.inventory.models.inventory_model import InventoryItem
     items = Item.query.all()
     warehouses = Warehouse.query.all()
-    return render_template("inventory/adjust.html", products=items, warehouses=warehouses)
+    inventory_items = InventoryItem.query.join(Item, Item.id == InventoryItem.item_id).order_by(Item.name).all()
+    return render_template("inventory/adjust.html", products=items, warehouses=warehouses, inventory_items=inventory_items)
 
 # ============================================================
 #   تنفيذ الجرد (Adjust Apply)
@@ -295,7 +297,9 @@ def adjust_apply():
 def correct_page():
     items = Item.query.all()
     warehouses = Warehouse.query.all()
-    return render_template("inventory/correct.html", products=items, warehouses=warehouses)
+    from modules.inventory.models.inventory_model import InventoryItem
+    inventory_items = InventoryItem.query.join(Item, Item.id == InventoryItem.item_id).order_by(Item.name).all()
+    return render_template("inventory/correct.html", products=items, warehouses=warehouses, inventory_items=inventory_items)
 
 # ============================================================
 #   تنفيذ التصحيح (Correct Apply)

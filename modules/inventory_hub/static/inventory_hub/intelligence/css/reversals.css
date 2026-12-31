@@ -24,14 +24,14 @@
     background: #222;
     color: #fff;
     padding: 10px;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     white-space: nowrap;
     text-align: center;
 }
 
 #rev-table td {
     padding: 10px;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     white-space: nowrap;
     color: #b5b5b5;
     text-align: center;
@@ -70,7 +70,7 @@
 
 #rev-apply-panel {
     background: #1f1f1f;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 12px;
     padding: 16px;
 }
@@ -79,7 +79,7 @@
     background: #222;
     padding: 8px 12px;
     border-radius: 8px;
-    border: 1px solid #333;
+    border: 1px solid rgba(148, 163, 184, 0.14);
     color: #ddd;
 }
 

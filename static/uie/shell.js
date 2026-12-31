@@ -254,9 +254,33 @@
     /* ---------------------------------------------------------------
        Boot
     --------------------------------------------------------------- */
+    /* ---------------------------------------------------------------
+       Page header shim — صفحة واحدة = رأس واحد
+       الصفحات التي بلا أي عنوان (تقارير، إعدادات فرعية، نماذج مستقلة)
+       ترث رأساً موحّداً من اسم الرابط النشط في القائمة الجانبية.
+    --------------------------------------------------------------- */
+    function ensurePageHeader() {
+        const main = document.querySelector("main.main-content");
+        if (!main) return;
+        if (document.body.classList.contains("welcome-page")) return;
+        if (main.querySelector(".page-title, .uie-title, .dna-exec-head, h1, .card-title, .modal-title, .section-title")) return;
+        const active = document.querySelector("#sidebar a.is-active, .uie-bottomnav a.is-active");
+        if (!active) return;
+        const text = (active.textContent || "").trim();
+        if (!text) return;
+        const head = document.createElement("div");
+        head.className = "uie-header";
+        head.setAttribute("data-uie-shim", "header");
+        head.innerHTML = `<h1 class="uie-title">${text}</h1>`;
+        const brand = main.querySelector(".system-brand-corner");
+        const anchor = brand ? brand.nextSibling : main.firstChild;
+        main.insertBefore(head, anchor && anchor.parentNode === main ? anchor : main.firstChild);
+    }
+
     function boot() {
         try { bindDrawer(); } catch (e) { console.error("[UIE] drawer", e); }
         try { markActive(); } catch (e) { console.error("[UIE] active", e); }
+        try { ensurePageHeader(); } catch (e) { console.error("[UIE] header", e); }
         // Submenus toggled inline in sidebar.html (single source of truth)
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

@@ -42,6 +42,30 @@ with app.app_context():
     except Exception as e:
         print(f"⚠ تخطي مزامنة الصلاحيات: {e}")
 
+    # دور admin يملك دائماً كل الصلاحيات (idempotent)
+    # بدون هذه الخطوة تظهر صلاحيات الوحدات الجديدة لاحقاً بلا ربط، فيرى مدير المنشأة 403 على صفحات جديدة
+    try:
+        from rbac.models.roles import Role
+        from rbac.models.permissions import Permission
+        from rbac.models.rolepermissions import RolePermission
+        all_perms = Permission.query.all()
+        # أدوار الإدارة العليا (admin / Owner بأي صيغة) تملك كل الصلاحيات دائماً
+        super_roles = [r for r in Role.query.all() if (r.name or "").strip().lower() in ("admin", "owner", "administrator", "مدير النظام")]
+        for role in super_roles:
+            granted = {rp.permission_id for rp in RolePermission.query.filter_by(role_id=role.id).all()}
+            missing = [p for p in all_perms if p.id not in granted]
+            for perm in missing:
+                db.session.add(RolePermission(role_id=role.id, permission_id=perm.id))
+            if missing:
+                db.session.commit()
+                print(f"✔ Role '{role.name}': granted {len(missing)} new permission(s)")
+    except Exception as e:
+        try:
+            db.session.rollback()
+        except Exception:
+            pass
+        print(f"⚠ تخطي منح صلاحيات admin: {e}")
+
     # تهيئة بيانات العرض التجريبية إذا لم يوجد أي مستخدم
     try:
         from scripts.bootstrap_demo import bootstrap_if_empty

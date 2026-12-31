@@ -102,11 +102,8 @@ def add():
         flash("تم إنشاء أمر الشراء", "success")
         return redirect(url_for("purchase_orders.edit", id=order_id))
 
-    return render_template(
-        "purchase_orders/add.html",
-        suppliers=suppliers,
-        warehouses=warehouses,
-    )
+    # القالب جزء لمودال المعالج (يفتح من صفحة الفهرس) وليس صفحة مستقلة — أعد التوجيه بدل صفحة بيضاء
+    return redirect(url_for("purchase_orders.index"))
 
 
 @bp.post("/api/create")

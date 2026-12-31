@@ -100,9 +100,10 @@ def add():
             return redirect(url_for("suppliers.index"))
         except Exception:
             flash("اسم المورد مطلوب", "error")
-            return redirect(url_for("suppliers.add"))
+            return redirect(url_for("suppliers.index"))
 
-    return render_template("suppliers/add.html")
+    # صفحة الإضافة أصبحت مودالاً ديناميكياً داخل الفهرس — أعِد التوجيه بدل قالب محذوف (خطأ 500)
+    return redirect(url_for("suppliers.index"))
 
 
 # ============================================================
@@ -113,8 +114,8 @@ def add():
 @login_required
 @permission_required("suppliers.edit")
 def edit(supplier_id):
-    supplier = get_supplier(supplier_id)
-    return render_template("suppliers/edit.html", supplier=supplier)
+    # التحرير يتم عبر مودال التعديل في صفحة الفهرس
+    return redirect(url_for("suppliers.index"))
 
 
 @bp.post("/update/<int:supplier_id>")

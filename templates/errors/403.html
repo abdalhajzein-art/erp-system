@@ -1,10 +1,5 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Access Denied</title>
-</head>
-<body>
-    <h1>403 - Access Denied</h1>
-    <p>You do not have permission to access this resource.</p>
-</body>
-</html>
+{% extends "errors/error_page.html" %}
+{% set code = 403 %}
+{% set title = "لا تملك صلاحية الوصول" %}
+{% set message = "هذا القسم يتطلب صلاحية غير ممنوحة لحسابك. تواصل مع مدير النظام لمنحك الوصول، أو عد إلى حيث كنت." %}
+{% set back_url = "/" %}
