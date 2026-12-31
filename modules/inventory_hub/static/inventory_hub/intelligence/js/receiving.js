@@ -68,7 +68,7 @@ async function loadSuppliers() {
     if (!el) return;
 
     try {
-        const res = await apiGet("/api/suppliers");
+        const res = await apiGet("/suppliers/api/list");
         if (!res.ok) return;
 
         el.innerHTML = `<option value="">الكل</option>`;

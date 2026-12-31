@@ -70,12 +70,12 @@
 
             <div class="form-group">
                 <label>من تاريخ</label>
-                <input type="date" name="date_from" value="{{ date_from }}">
+                <input type="date" name="date_from" value="{{ date_from or '' }}">
             </div>
 
             <div class="form-group">
                 <label>إلى تاريخ</label>
-                <input type="date" name="date_to" value="{{ date_to }}">
+                <input type="date" name="date_to" value="{{ date_to or '' }}">
             </div>
 
             <div class="form-group" style="grid-column: 1 / -1;">
@@ -136,6 +136,6 @@
 </div>
 
 <!-- سكربت التصدير الجديد -->
-<script src="{{ url_for('static', filename='js/sales_report_export.js') }}"></script>
+<script src="{{ url_for('static', filename='sales_orders/js/sales_report_export.js') }}"></script>
 
 {% endblock %}
