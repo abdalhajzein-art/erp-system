@@ -280,7 +280,7 @@ const listing = {
        OVERVIEW HTML
     ============================================================ */
     getOverviewHTML(stats) {
-        const list = Array.isArray(this.rawList) ? this.rawList : (Array.isArray(this.customers) ? this.customers : (Array.isArray(this.data) ? this.data : []));
+        const list = Array.isArray(this.items) ? this.items : [];
         const total = stats.total || 0;
         const activePct = total ? Math.round((stats.active / total) * 100) : 0;
         const compPct = Math.round(stats.completeness || 0);

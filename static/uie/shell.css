@@ -21,7 +21,6 @@ body {
     font-family: var(--font-sans);
     line-height: var(--lh-normal);
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior-y: none;
 }
 
 /* حلقات تركيز واضحة للوحة المفاتيح فقط (لا تظهر باللمس) */

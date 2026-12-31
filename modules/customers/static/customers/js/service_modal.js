@@ -84,57 +84,102 @@ window.ServiceModal = {
        TAB 1 — تسجيل خدمة جديدة (ديناميكي بالكامل)
     ------------------------------------------------------------ */
     async loadNewService(container) {
-        const data = this.profile;
+        try {
+            const data = this.profile || {};
+            const kgFields = (data.kg && Array.isArray(data.kg.fields)) ? data.kg.fields : [];
 
-        let fields = [];
-
-        if (data.service_profile?.fields?.length) {
-            fields = data.service_profile.fields;
-        } else {
-            fields = data.kg.fields.filter(f =>
-                !["sales", "inventory", "logistics", "shipping"].includes(f.group)
-            );
-        }
-
-        fields = fields.filter(f => f.group !== "customer");
-
-        let ui = null;
-
-        if (data.service_ui_profile?.length) {
-            const groups = {};
-            const order = [];
-            const labels = {};
-
-            for (const g of data.service_ui_profile) {
-                groups[g.group] = g.fields.map(f => f.name);
-                order.push(g.group);
-                labels[g.group] = g.group_label;
+            let fields = [];
+            if (data.service_profile?.fields?.length) {
+                fields = data.service_profile.fields;
+            } else {
+                fields = kgFields.filter(f =>
+                    !["sales", "inventory", "logistics", "shipping"].includes(f.group)
+                );
             }
 
-            ui = { groups, order, group_labels: labels };
-        } else {
-            const groups = {};
-            const order = [];
-            const labels = {};
+            fields = fields.filter(f => f.group !== "customer");
 
-            const uniqueGroups = [...new Set(fields.map(f => f.group))];
-
-            for (const g of uniqueGroups) {
-                groups[g] = fields.filter(f => f.group === g).map(f => f.name);
-                order.push(g);
-                labels[g] = data.kg.ui?.groups?.[g] || g;
+            if (!fields.length) {
+                container.innerHTML = `
+                    <form id="service-form" class="sm-pane active" style="display:grid;gap:12px;padding:6px 2px;">
+                        <div style="font-size:12px;color:#94a3b8;padding:8px 10px;border:1px solid rgba(34,211,238,0.22);border-radius:10px;background:rgba(34,211,238,0.06);">
+                            نموذج تسجيل خدمة عام — جاهز للاستخدام مباشرةً لأي قطاع.
+                        </div>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+                            <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                                <span>نوع الخدمة</span>
+                                <select name="service_type" class="uie-input">
+                                    <option value="support">دعم فني</option>
+                                    <option value="maintenance">صيانة</option>
+                                    <option value="consultation">استشارة</option>
+                                    <option value="installation">تركيب / تسليم</option>
+                                    <option value="followup">متابعة عميل</option>
+                                    <option value="other">خدمة أخرى</option>
+                                </select>
+                            </label>
+                            <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                                <span>الحالة</span>
+                                <select name="status" class="uie-input">
+                                    <option value="open">مفتوحة</option>
+                                    <option value="in_progress">قيد التنفيذ</option>
+                                    <option value="completed">مكتملة</option>
+                                </select>
+                            </label>
+                            <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                                <span>الأولوية</span>
+                                <select name="priority" class="uie-input">
+                                    <option value="normal">عادية</option>
+                                    <option value="high">مرتفعة</option>
+                                    <option value="urgent">عاجلة</option>
+                                </select>
+                            </label>
+                            <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                                <span>تاريخ الخدمة</span>
+                                <input name="service_date" type="date" class="uie-input">
+                            </label>
+                        </div>
+                        <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                            <span>عنوان / ملخص الخدمة</span>
+                            <input name="title" type="text" class="uie-input" placeholder="مثال: متابعة طلب أو صيانة دورية" required>
+                        </label>
+                        <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                            <span>التفاصيل والملاحظات</span>
+                            <textarea name="notes" rows="3" class="uie-input" placeholder="اكتب تفاصيل الخدمة المنفّذة أو المطلوبة..."></textarea>
+                        </label>
+                    </form>
+                `;
+                return;
             }
 
-            ui = { groups, order, group_labels: labels };
+            let ui = null;
+            if (data.service_ui_profile?.length) {
+                const groups = {};
+                const order = [];
+                const labels = {};
+                for (const g of data.service_ui_profile) {
+                    groups[g.group] = (g.fields || []).map(f => f.name);
+                    order.push(g.group);
+                    labels[g.group] = g.group_label || g.group;
+                }
+                ui = { groups, order, group_labels: labels };
+            } else {
+                const groups = {};
+                const order = [];
+                const labels = {};
+                const uniqueGroups = [...new Set(fields.map(f => f.group || "general"))];
+                for (const g of uniqueGroups) {
+                    groups[g] = fields.filter(f => (f.group || "general") === g).map(f => f.name);
+                    order.push(g);
+                    labels[g] = (data.kg && data.kg.ui?.groups?.[g]) || g;
+                }
+                ui = { groups, order, group_labels: labels };
+            }
+
+            const html = await this.renderDynamic(ui, fields);
+            container.innerHTML = `<form id="service-form" class="sm-pane active">${html}</form>`;
+        } catch (err) {
+            container.innerHTML = `<div class="cdm-empty">تعذر تحميل نموذج الخدمة حالياً. يرجى المحاولة مجدداً.</div>`;
         }
-
-        const html = await this.renderDynamic(ui, fields);
-
-        container.innerHTML = `
-            <form id="service-form" class="sm-pane active">
-                ${html}
-            </form>
-        `;
     },
 
     /* ------------------------------------------------------------
@@ -227,10 +272,10 @@ window.ServiceModal = {
             body: JSON.stringify({
                 ui_profile: ui,
                 fields,
-                kg: this.profile.kg
+                kg: (this.profile && this.profile.kg) ? this.profile.kg : {}
             })
         });
-
+        if (!res.ok) throw new Error("render_dynamic_failed_" + res.status);
         return await res.text();
     },
 
@@ -244,6 +289,10 @@ window.ServiceModal = {
         }
 
         const form = document.getElementById("service-form");
+        if (!form) {
+            UIE.toast.error("نموذج الخدمة غير جاهز بعد");
+            return;
+        }
         const payload = Object.fromEntries(new FormData(form).entries());
 
         const res = await fetch(`/customers/api/${this.customerId}/services`, {

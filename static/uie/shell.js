@@ -81,6 +81,58 @@
     /* ---------------------------------------------------------------
        UIE.confirm — نافذة تأكيد موحّدة تُرجع Promise<boolean>
     --------------------------------------------------------------- */
+    UIE.prompt = function (opts) {
+        opts = typeof opts === "string" ? { message: opts } : (opts || {});
+        return new Promise((resolve) => {
+            const M = window.UIEModal;
+            if (!M || typeof M.open !== "function") {
+                resolve(window.prompt(opts.message || ""));
+                return;
+            }
+            let settled = false;
+            const done = (val) => {
+                if (settled) return;
+                settled = true;
+                resolve(val);
+            };
+            const inputId = "uie-prompt-input-" + Date.now();
+            const safeMsg = String(opts.message || "أدخل القيمة:")
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const safeVal = String(opts.defaultValue || "")
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+            const submit = () => {
+                const el = document.getElementById(inputId);
+                const val = el ? el.value : "";
+                if (typeof M.close === "function") M.close();
+                done(val);
+            };
+            M.open({
+                title: opts.title || "إدخال بيانات",
+                size: "sm",
+                closeOnBg: false,
+                body: `<div style="display:grid;gap:10px;padding:4px 0;">
+                    <label for="${inputId}" style="font-size:13px;color:#cbd5e1;">${safeMsg}</label>
+                    <input id="${inputId}" class="uie-input" type="text" value="${safeVal}" placeholder="${opts.placeholder || ""}" autofocus>
+                </div>`,
+                footer: [
+                    { label: opts.cancelLabel || "إلغاء", type: "light", onClick: () => { if (typeof M.close === "function") M.close(); done(null); } },
+                    { label: opts.okLabel || "تأكيد", type: "primary", onClick: submit }
+                ],
+                onClose: () => done(null)
+            });
+            setTimeout(() => {
+                const el = document.getElementById(inputId);
+                if (el) {
+                    el.focus();
+                    el.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter") { e.preventDefault(); submit(); }
+                        if (e.key === "Escape") { if (typeof M.close === "function") M.close(); done(null); }
+                    });
+                }
+            }, 30);
+        });
+    };
+
     UIE.confirm = function (opts) {
         opts = typeof opts === "string" ? { message: opts } : (opts || {});
         return new Promise((resolve) => {

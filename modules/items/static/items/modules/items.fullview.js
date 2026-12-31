@@ -56,6 +56,7 @@ window.ItemsFullView = {
                     <button class="tab" data-tab="behavior">السلوكيات</button>
                     <button class="tab" data-tab="units">الوحدات</button>
                     <button class="tab" data-tab="attributes">الخصائص</button>
+                    <button class="tab" data-tab="customfields">حقول مخصّصة</button>
                     <button class="tab" data-tab="weight">الوزن والحجم</button>
                     <button class="tab" data-tab="relations">العلاقات</button>
                     <button class="tab" data-tab="stats">الإحصائيات</button>
@@ -252,6 +253,11 @@ window.ItemsFullView = {
                         `)}
                     </div>
 
+                    <!-- CUSTOM FIELDS (TENANT DYNAMIC) -->
+                    <div id="customfields" class="tab-content">
+                        <div id="fv-customfields-root" style="padding:12px;color:#94a3b8;font-size:13px;">اضغط على التبويب لتحميل الحقول المخصّصة…</div>
+                    </div>
+
                     <!-- TIMELINE -->
                     <div class="tab-content" id="timeline">
                         ${this.card("السجل الزمني", `
@@ -317,6 +323,7 @@ window.ItemsFullView = {
 
                 btn.classList.add("active");
                 root.querySelector(`#${btn.dataset.tab}`).classList.add("active");
+                if (btn.dataset.tab === "customfields") this.loadCustomFields();
             };
         });
 
@@ -433,5 +440,94 @@ window.ItemsFullView = {
 
         await ItemsAPI.deleteAttribute(attrId);
         this.open(this.itemId);
+    },
+
+    /* ============================================================
+       TENANT CUSTOM FIELDS — LOAD & SAVE
+    ============================================================ */
+    async loadCustomFields() {
+        const root = document.getElementById("fv-customfields-root");
+        if (!root) return;
+        root.innerHTML = `<div style="padding:12px;color:#94a3b8;">جاري تحميل الحقول المخصّصة…</div>`;
+
+        const esc = s => String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+        try {
+            const [fRes, vRes] = await Promise.all([
+                fetch("/items/api/custom-fields"),
+                fetch(`/items/api/${this.itemId}/custom-values`)
+            ]);
+            if (!fRes.ok) throw new Error("fields_http_" + fRes.status);
+            const fData = await fRes.json();
+            const vData = vRes.ok ? await vRes.json() : { values: {} };
+            const fields = Array.isArray(fData.fields) ? fData.fields : [];
+            const values = (vData && vData.values) || {};
+
+            if (!fields.length) {
+                root.innerHTML = `
+                    <div style="padding:18px;border:1px dashed rgba(148,163,184,0.28);border-radius:12px;text-align:center;">
+                        <div style="margin-bottom:10px;color:#cbd5e1;">لم تضف أي حقول مخصّصة لشركتك بعد.</div>
+                        <button type="button" class="uie-btn primary" onclick="if(window.ItemsCustomizer) ItemsCustomizer.open();">⚙️ تخصيص الحقول الآن</button>
+                    </div>`;
+                return;
+            }
+
+            const inputs = fields.map(f => {
+                const key = f.key;
+                const val = values[key] != null ? values[key] : "";
+                const label = esc(f.label_ar || key);
+                if (f.type === "select" && Array.isArray(f.options) && f.options.length) {
+                    const opts = [`<option value="">— اختر —</option>`].concat(
+                        f.options.map(o => `<option value="${esc(o)}" ${String(val) === String(o) ? "selected" : ""}>${esc(o)}</option>`)
+                    ).join("");
+                    return `<label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;"><span>${label}</span><select class="uie-input" data-cf-key="${esc(key)}">${opts}</select></label>`;
+                }
+                const itype = f.type === "number" ? "number" : (f.type === "date" ? "date" : "text");
+                return `<label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;"><span>${label}</span><input class="uie-input" type="${itype}" data-cf-key="${esc(key)}" value="${esc(val)}"></label>`;
+            }).join("");
+
+            root.innerHTML = `
+                <form onsubmit="ItemsFullView.saveCustomFields(event)" style="display:grid;gap:12px;">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+                        ${inputs}
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="submit" class="uie-btn primary" style="padding:8px 16px;">💾 حفظ القيم المخصّصة</button>
+                        <button type="button" class="uie-btn light" style="padding:8px 14px;" onclick="if(window.ItemsCustomizer) ItemsCustomizer.open();">⚙️ إدارة الحقول</button>
+                    </div>
+                </form>`;
+        } catch (err) {
+            root.innerHTML = `<div style="padding:14px;color:#fca5a5;">تعذّر تحميل الحقول المخصّصة حالياً.</div>`;
+        }
+    },
+
+    async saveCustomFields(ev) {
+        ev.preventDefault();
+        const root = document.getElementById("fv-customfields-root");
+        if (!root) return;
+        const values = {};
+        root.querySelectorAll("[data-cf-key]").forEach(el => {
+            values[el.dataset.cfKey] = el.value;
+        });
+        try {
+            const res = await fetch(`/items/api/${this.itemId}/custom-values`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ values })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) throw new Error("save_failed");
+            if (window.UIE && UIE.notify && UIE.notify.success) {
+                UIE.notify.success("تم حفظ قيم الحقول المخصّصة بنجاح");
+            } else if (window.UIE && UIE.toast && UIE.toast.success) {
+                UIE.toast.success("تم حفظ قيم الحقول المخصّصة بنجاح");
+            }
+        } catch (err) {
+            if (window.UIE && UIE.notify && UIE.notify.error) {
+                UIE.notify.error("تعذّر حفظ قيم الحقول المخصّصة");
+            }
+        }
     }
 };

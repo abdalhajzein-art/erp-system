@@ -17,7 +17,7 @@ const customerView = {
 
     async loadCustomer() {
         try {
-            const res = await fetch(`/customers/api/details/${this.id}`);
+            const res = await fetch(`/suppliers/api/details/${this.id}`);
             this.data = await res.json();
         } catch (err) {
             console.error("Customer load error:", err);
@@ -29,7 +29,7 @@ const customerView = {
         if (!container) return;
 
         try {
-            const res = await fetch(`/customers/api/${this.id}/timeline`);
+            const res = await fetch(`/suppliers/api/${this.id}/timeline`);
             const json = await res.json();
 
             this.timeline = json.items || [];
@@ -68,7 +68,7 @@ const customerView = {
     },
 
     async addNote() {
-        const text = prompt("أدخل الملاحظة:");
+        const text = await (window.UIE && window.UIE.prompt ? window.UIE.prompt({ message: "أدخل الملاحظة:" }) : window.prompt("أدخل الملاحظة:"));
         if (!text || !text.trim()) return;
 
         await this.addTimelineEvent("ملاحظة", text.trim());
@@ -77,7 +77,7 @@ const customerView = {
 
     async addTimelineEvent(title, text) {
         try {
-            await fetch(`/customers/api/${this.id}/timeline`, {
+            await fetch(`/suppliers/api/${this.id}/timeline`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ title, text })
@@ -138,7 +138,7 @@ const customerView = {
         await this.addTimelineEvent("حذف", "تم حذف العميل");
 
         try {
-            const res = await fetch(`/customers/api/delete/${this.id}`, {
+            const res = await fetch(`/suppliers/api/delete/${this.id}`, {
                 method: "DELETE"
             });
 

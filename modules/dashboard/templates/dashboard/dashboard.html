@@ -22,10 +22,26 @@
         </div>
     </header>
 
+    {% if sector_ctx and sector_ctx.is_specialized %}
+    <div class="dna-panel" style="margin-bottom:14px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-right:3px solid {{ sector_ctx.color }};">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <span class="dna-chip" style="border-color:{{ sector_ctx.color }};color:#f8fafc;">🧬 قطاع {{ sector_ctx.name_ar }}{% if sector_ctx.sub_sector_ar %} • {{ sector_ctx.sub_sector_ar }}{% endif %}</span>
+            <span style="font-size:12px;color:#94a3b8;">{{ sector_ctx.fields_count }} حقل تشغيلي • {{ sector_ctx.supplier_fields_count }} حقل موردين مفعّل من محرك المعرفة</span>
+        </div>
+        {% if sector_ctx.groups %}
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            {% for g in sector_ctx.groups[:5] %}
+            <span class="dna-badge" style="background:rgba(34,211,238,0.12);color:#cbd5e1;font-size:11px;">{{ g.label }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
     <section class="dna-flow-strip" aria-label="سلاسل العمل الأساسية">
         <a href="/sales-orders/" class="dna-flow-step is-active">
             <span class="dna-flow-num">01 • الإيرادات</span>
-            <span class="dna-flow-title">العملاء وأوامر البيع</span>
+            <span class="dna-flow-title">{{ sector_ctx.labels.orders_label if sector_ctx else 'العملاء وأوامر البيع' }}</span>
             <span class="dna-flow-desc">{{ order_stats.sales_orders }} أمر • {{ order_stats.sales_pending }} قيد الإجراء</span>
         </a>
         <a href="/purchase-orders/" class="dna-flow-step">
@@ -47,7 +63,7 @@
 
     <section class="dna-exec-kpis">
         <a href="/customers" class="dna-exec-kpi" style="--kpi-accent:#22d3ee;">
-            <div class="dna-exec-kpi-lbl">إجمالي العملاء</div>
+            <div class="dna-exec-kpi-lbl">{{ sector_ctx.labels.customers_label if sector_ctx else 'إجمالي العملاء' }}</div>
             <div class="dna-exec-kpi-val" id="kpi-customers">{{ customers_count }}</div>
             <div class="dna-exec-kpi-sub">اضغط لإدارة ملفات العملاء</div>
         </a>

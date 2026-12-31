@@ -78,6 +78,7 @@
     <button class="dna-btn-neon add-customer-small" onclick="CustomerAddModal.open()">
         <span class="uie-icon" data-icon="plus"></span> عميل جديد
     </button>
+    <button type="button" class="dna-qa-btn" onclick="if(window.DNACustomizer) DNACustomizer.open('customers');">⚙️ تخصيص الحقول</button>
 
 </div>
 
@@ -278,12 +279,13 @@
     <script src="{{ url_for('static', filename='customers/js/archive_modal.js') }}"></script>
 
     <!-- اللستينغ -->
-    <script src="{{ url_for('static', filename='customers/js/listing.js', v='phase17') }}"></script>
+    <script src="{{ url_for('static', filename='uie/dna_customizer.js', v='phase26') }}"></script>
+    <script src="{{ url_for('static', filename='customers/js/listing.js', v='phase20') }}"></script>
 
     <!-- تفاصيل العميل -->
-    <script src="{{ url_for('static', filename='customers/js/details_modal.js') }}"></script>
-    <script src="{{ url_for('static', filename='customers/js/snapshot_tab.js') }}"></script>
-    <script src="{{ url_for('static', filename='customers/js/service_modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='customers/js/details_modal.js', v='phase20') }}"></script>
+    <script src="{{ url_for('static', filename='customers/js/snapshot_tab.js', v='phase20') }}"></script>
+    <script src="{{ url_for('static', filename='customers/js/service_modal.js', v='phase27') }}"></script>
 
     <!-- التصدير -->
     <script src="/static/customers/js/customer_report_export.js"></script>

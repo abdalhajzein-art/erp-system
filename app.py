@@ -456,7 +456,9 @@ def create_app():
     def load_tenant_context():
         if current_user.is_authenticated and getattr(current_user, "is_system_owner", False):
             g.is_system_owner = True
-            g.current_tenant_id = None
+            # إذا كان مالك النظام ينتحل شركة حالياً نحتفظ بسياق المستأجر النشط
+            imp_tid = session.get("current_tenant_id") if session.get("impersonate_original_user_id") else None
+            g.current_tenant_id = int(imp_tid) if imp_tid is not None else None
             return
 
         if request.path.startswith("/system-owner"):
