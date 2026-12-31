@@ -34,7 +34,9 @@
     <!-- HEADER -->
     <div class="uie-header">
         <h1 class="uie-title">📦 {{ sector_ctx.labels.items_title if sector_ctx else 'العناصر / المنتجات' }}</h1>
+        <h1 class="uie-title">📦 {{ sector_ctx.labels.items_title if sector_ctx else 'العناصر / المنتجات' }}</h1>
         <p class="uie-subtitle">{{ sector_ctx.labels.items_subtitle if sector_ctx else 'كتالوج الأصناف والخدمات بأسعارها وباركودها وتصنيفاتها.' }}</p>
+
     </div>
 
     {% if sector_ctx and sector_ctx.is_specialized %}

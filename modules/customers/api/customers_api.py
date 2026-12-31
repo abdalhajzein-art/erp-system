@@ -408,8 +408,10 @@ def api_customer_operations_profile(customer_id):
     # 1) جلب القطاع + sub_sector
     # ------------------------------------------------------------
     tenant = Tenant.get_current()
-    sector = tenant.sector
-    sub_sector = tenant.sub_sector
+    t_settings = (tenant.get_settings() if tenant else {}) or {}
+    dna_cfg = t_settings.get("dna") if isinstance(t_settings.get("dna"), dict) else {}
+    sector = (tenant.sector if tenant else None) or dna_cfg.get("sector") or ""
+    sub_sector = (tenant.sub_sector if tenant else None) or dna_cfg.get("sub_sector") or ""
     sub_sectors = [sub_sector] if sub_sector else []
 
     # ------------------------------------------------------------

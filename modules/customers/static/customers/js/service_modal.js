@@ -100,7 +100,55 @@ window.ServiceModal = {
             fields = fields.filter(f => f.group !== "customer");
 
             if (!fields.length) {
-                container.innerHTML = `<div class="cdm-empty">لا توجد حقول خدمة ديناميكية معرّفة لهذا القطاع حالياً.</div>`;
+                container.innerHTML = `
+                    <form id="service-form" class="sm-pane active" style="display:grid;gap:12px;padding:6px 2px;">
+                        <div style="font-size:12px;color:#94a3b8;padding:8px 10px;border:1px solid rgba(34,211,238,0.22);border-radius:10px;background:rgba(34,211,238,0.06);">
+                            نموذج تسجيل خدمة عام — جاهز للاستخدام مباشرةً لأي قطاع.
+                        </div>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+                            <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                                <span>نوع الخدمة</span>
+                                <select name="service_type" class="uie-input">
+                                    <option value="support">دعم فني</option>
+                                    <option value="maintenance">صيانة</option>
+                                    <option value="consultation">استشارة</option>
+                                    <option value="installation">تركيب / تسليم</option>
+                                    <option value="followup">متابعة عميل</option>
+                                    <option value="other">خدمة أخرى</option>
+                                </select>
+                            </label>
+                            <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                                <span>الحالة</span>
+                                <select name="status" class="uie-input">
+                                    <option value="open">مفتوحة</option>
+                                    <option value="in_progress">قيد التنفيذ</option>
+                                    <option value="completed">مكتملة</option>
+                                </select>
+                            </label>
+                            <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                                <span>الأولوية</span>
+                                <select name="priority" class="uie-input">
+                                    <option value="normal">عادية</option>
+                                    <option value="high">مرتفعة</option>
+                                    <option value="urgent">عاجلة</option>
+                                </select>
+                            </label>
+                            <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                                <span>تاريخ الخدمة</span>
+                                <input name="service_date" type="date" class="uie-input">
+                            </label>
+                        </div>
+                        <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                            <span>عنوان / ملخص الخدمة</span>
+                            <input name="title" type="text" class="uie-input" placeholder="مثال: متابعة طلب أو صيانة دورية" required>
+                        </label>
+                        <label style="display:grid;gap:4px;font-size:12px;color:#cbd5e1;">
+                            <span>التفاصيل والملاحظات</span>
+                            <textarea name="notes" rows="3" class="uie-input" placeholder="اكتب تفاصيل الخدمة المنفّذة أو المطلوبة..."></textarea>
+                        </label>
+                    </form>
+                `;
+
                 return;
             }
 
@@ -242,6 +290,10 @@ window.ServiceModal = {
         }
 
         const form = document.getElementById("service-form");
+        if (!form) {
+            UIE.toast.error("نموذج الخدمة غير جاهز بعد");
+            return;
+        }
         const payload = Object.fromEntries(new FormData(form).entries());
 
         const res = await fetch(`/customers/api/${this.customerId}/services`, {

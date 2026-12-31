@@ -166,8 +166,13 @@ def index():
     except Exception:
         pass
 
+
     # يجب أن يكون return خارج try/except — كان داخل except فيعید None (خطأ 500) عند سلامة التنفيذ
     return render_template("settings/index.html", setup_checks=setup_checks)
+
+
+
+
 
 
 # ------------------------------------------------------------

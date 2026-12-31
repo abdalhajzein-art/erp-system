@@ -134,7 +134,9 @@
         {% endif %}
         window.SSE_ENABLED = {{ 'true' if config.get('SSE_ENABLED', true) else 'false' }};
     </script>
+
     <script src="{{ url_for('static', filename='js/force_logout_sse.js', v='p20') }}"></script>
+
     <script src="{{ url_for('static', filename='uie/shell.js', v='phase24') }}"></script>
     <script>
         (function () {
