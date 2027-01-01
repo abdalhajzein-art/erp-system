@@ -175,8 +175,12 @@ def test_public_api_monthly_quota_uses_tenant_plan(client, db):
 def test_public_api_creates_customer_and_supplier_with_key_tenant(client, db):
     tenant_a = make_tenant(db, name="Write API tenant")
     tenant_b = make_tenant(db, name="Other write API tenant")
-    _, customer_token = _create_key(db, tenant_a.id, ["customers:write"])
-    _, supplier_token = _create_key(db, tenant_a.id, ["suppliers:write"])
+    _, customer_token = _create_key(
+        db, tenant_a.id, ["customers:read", "customers:write"]
+    )
+    _, supplier_token = _create_key(
+        db, tenant_a.id, ["suppliers:read", "suppliers:write"]
+    )
 
     customer_response = client.post(
         "/api/v1/customers",
@@ -236,6 +240,89 @@ def test_public_api_write_endpoints_require_write_scope_and_reject_untrusted_fie
     assert tenant_override.json["error"] == "unsupported_fields"
     assert missing_name.status_code == 400
     assert missing_name.json["error"] == "validation_error"
+
+
+def test_public_api_updates_and_archives_contacts_without_cross_tenant_access(
+    client, db
+):
+    tenant_a = make_tenant(db, name="Mutable API tenant")
+    _, customer_token = _create_key(
+        db, tenant_a.id, ["customers:read", "customers:write"]
+    )
+    _, supplier_token = _create_key(
+        db, tenant_a.id, ["suppliers:read", "suppliers:write"]
+    )
+
+    customer_create = client.post(
+        "/api/v1/customers",
+        headers={"Authorization": f"Bearer {customer_token}"},
+        json={"name": "Before", "phone": "555"},
+    )
+    supplier_create = client.post(
+        "/api/v1/suppliers",
+        headers={"Authorization": f"Bearer {supplier_token}"},
+        json={"name": "Supplier Before"},
+    )
+    customer_id = customer_create.json["data"]["id"]
+    supplier_id = supplier_create.json["data"]["id"]
+    foreign_customer = make_tenant(db, name="Foreign record owner")
+    from modules.customers.models.customers_model import Customer
+
+    foreign_record = Customer(
+        name="Foreign Customer",
+        tenant_id=foreign_customer.id,
+    )
+    db.session.add(foreign_record)
+    db.session.commit()
+
+    updated_customer = client.patch(
+        f"/api/v1/customers/{customer_id}",
+        headers={"Authorization": f"Bearer {customer_token}"},
+        json={"name": "After"},
+    )
+    updated_supplier = client.patch(
+        f"/api/v1/suppliers/{supplier_id}",
+        headers={"Authorization": f"Bearer {supplier_token}"},
+        json={"email": "updated@example.test"},
+    )
+    forbidden_update = client.patch(
+        f"/api/v1/customers/{foreign_record.id}",
+        headers={"Authorization": f"Bearer {customer_token}"},
+        json={"name": "Hijacked"},
+    )
+    assert updated_customer.status_code == 200
+    assert updated_customer.json["data"]["name"] == "After"
+    assert updated_customer.json["data"]["phone"] == "555"
+    assert updated_supplier.status_code == 200
+    assert updated_supplier.json["data"]["email"] == "updated@example.test"
+    assert forbidden_update.status_code == 404
+
+    archived_customer = client.delete(
+        f"/api/v1/customers/{customer_id}",
+        headers={"Authorization": f"Bearer {customer_token}"},
+    )
+    archived_supplier = client.delete(
+        f"/api/v1/suppliers/{supplier_id}",
+        headers={"Authorization": f"Bearer {supplier_token}"},
+    )
+    assert archived_customer.status_code == 204
+    assert archived_supplier.status_code == 204
+    assert client.delete(
+        f"/api/v1/customers/{customer_id}",
+        headers={"Authorization": f"Bearer {customer_token}"},
+    ).status_code == 204
+    assert client.get(
+        f"/api/v1/customers/{customer_id}",
+        headers={"Authorization": f"Bearer {customer_token}"},
+    ).status_code == 404
+    assert client.get(
+        "/api/v1/customers",
+        headers={"Authorization": f"Bearer {customer_token}"},
+    ).json["pagination"]["total"] == 0
+    assert client.get(
+        "/api/v1/suppliers",
+        headers={"Authorization": f"Bearer {supplier_token}"},
+    ).json["pagination"]["total"] == 0
 
 
 def test_my_plan_displays_monthly_api_usage(client, db):

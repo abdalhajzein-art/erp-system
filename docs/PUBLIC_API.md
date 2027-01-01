@@ -1,9 +1,10 @@
 # Public API v1
 
-The public API is read-only and tenant-scoped. Create a key in **Settings → API
-Keys**; the full secret is shown once. Store it in a secret manager and use HTTPS.
-Keys are stored as SHA-256 digests, can be scoped and expired, and can be revoked
-from the same settings page.
+The public API is tenant-scoped, with read access and limited customer/supplier
+write operations. Create a key in **Settings → API Keys**; the full secret is
+shown once. Store it in a secret manager and use HTTPS. Keys are stored as
+SHA-256 digests, can be scoped and expired, and can be revoked from the same
+settings page.
 
 ## Authentication
 
@@ -19,9 +20,9 @@ Available scopes:
 |---|---|
 | `items:read` | List and read items |
 | `customers:read` | List and read customers |
-| `customers:write` | Create customers |
+| `customers:write` | Create, update, and archive customers |
 | `suppliers:read` | List and read suppliers |
-| `suppliers:write` | Create suppliers |
+| `suppliers:write` | Create, update, and archive suppliers |
 
 Per-key request limits are enforced per fixed 60-second window using the
 tenant's plan: Starter `60`, Growth `300`, and Enterprise `1000` requests per
@@ -46,15 +47,23 @@ All responses use JSON. List endpoints accept `page` (default `1`) and
 | `GET` | `/api/v1/customers` | `customers:read` |
 | `GET` | `/api/v1/customers/{id}` | `customers:read` |
 | `POST` | `/api/v1/customers` | `customers:write` |
+| `PATCH` | `/api/v1/customers/{id}` | `customers:write` |
+| `DELETE` | `/api/v1/customers/{id}` | `customers:write` |
 | `GET` | `/api/v1/suppliers` | `suppliers:read` |
 | `GET` | `/api/v1/suppliers/{id}` | `suppliers:read` |
 | `POST` | `/api/v1/suppliers` | `suppliers:write` |
+| `PATCH` | `/api/v1/suppliers/{id}` | `suppliers:write` |
+| `DELETE` | `/api/v1/suppliers/{id}` | `suppliers:write` |
 
 Create requests require a JSON object with a non-empty `name`. Optional
 allowlisted string fields are `email`, `phone`, `address`, `type`, and `tags`.
 The tenant is always derived from the API key; tenant IDs and other fields are
 rejected. Successful creates return `201 Created`, the new record in `data`,
 and a `Location` header.
+Patch requests accept a non-empty subset of the same fields. Deleting a record
+archives it instead of physically removing it, preserving references from
+orders and accounting history; repeated deletion remains successful. Archived
+records are excluded from normal list and detail endpoints.
 
 Example:
 
@@ -78,7 +87,7 @@ An ID outside the key's tenant returns `404`.
 - `429` with `monthly_quota_exceeded`: tenant monthly API quota exceeded.
 - `404`: record not found in the key's tenant.
 
-Write access is limited to creating customers and suppliers. Updating/deleting
-records, item writes, webhooks, SDKs, and automated billing/payment processing
-are not implemented yet. Review usage and limits before broad third-party
-distribution.
+Write access is limited to creating/updating/archiving customers and suppliers.
+Item writes, restoring archived records, webhooks, SDKs, and automated
+billing/payment processing are not implemented yet. Review usage and limits
+before broad third-party distribution.

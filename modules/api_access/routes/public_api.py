@@ -1,5 +1,6 @@
 from flask import Blueprint, g, jsonify, request
 from extensions import db
+from sqlalchemy import or_
 
 from modules.api_access.models.api_key_model import api_key_required
 from modules.customers.models.customers_model import Customer
@@ -73,6 +74,14 @@ def _list_response(model, serializer):
 
     page, per_page = pagination
     query = model.query.filter(model.tenant_id == g.current_tenant_id)
+    if model is Customer:
+        query = query.filter(
+            or_(Customer.status.is_(None), Customer.status != "archived")
+        )
+    elif model is Supplier:
+        query = query.filter(
+            or_(Supplier.is_archived.is_(False), Supplier.is_archived.is_(None))
+        )
     total = query.count()
     rows = (
         query.order_by(model.id.asc())
@@ -98,46 +107,69 @@ def _detail_response(model, record_id, serializer):
         id=record_id,
         tenant_id=g.current_tenant_id,
     ).first()
+    if row and (
+        (model is Customer and row.status == "archived")
+        or (model is Supplier and row.is_archived)
+    ):
+        row = None
     if not row:
         return jsonify(error="not_found"), 404
     return jsonify(data=serializer(row))
 
 
-def _create_contact(model, serializer):
+def _validated_contact_values(require_name):
     payload = request.get_json(silent=True)
     if not isinstance(payload, dict):
-        return jsonify(error="invalid_json", message="A JSON object is required"), 400
+        return None, (jsonify(error="invalid_json", message="A JSON object is required"), 400)
 
     unknown_fields = set(payload) - CONTACT_FIELDS.keys()
     if unknown_fields:
-        return jsonify(
-            error="unsupported_fields",
-            fields=sorted(unknown_fields),
-        ), 400
+        return None, (
+            jsonify(error="unsupported_fields", fields=sorted(unknown_fields)),
+            400,
+        )
+    if not payload and not require_name:
+        return None, (
+            jsonify(error="validation_error", message="At least one field is required"),
+            400,
+        )
 
-    name = payload.get("name")
-    if not isinstance(name, str) or not name.strip():
-        return jsonify(error="validation_error", fields={"name": "required"}), 400
-    if len(name.strip()) > CONTACT_FIELDS["name"]:
-        return jsonify(error="validation_error", fields={"name": "too_long"}), 400
-
-    values = {"name": name.strip(), "tenant_id": g.current_tenant_id}
+    values = {}
     for field, max_length in CONTACT_FIELDS.items():
-        if field == "name" or field not in payload:
+        if field not in payload:
             continue
         value = payload[field]
+        if field == "name" and (not isinstance(value, str) or not value.strip()):
+            return None, (
+                jsonify(error="validation_error", fields={"name": "required"}),
+                400,
+            )
         if value is not None and not isinstance(value, str):
-            return jsonify(
-                error="validation_error",
-                fields={field: "must_be_string"},
-            ), 400
+            return None, (
+                jsonify(
+                    error="validation_error",
+                    fields={field: "must_be_string"},
+                ),
+                400,
+            )
         if isinstance(value, str) and len(value.strip()) > max_length:
-            return jsonify(
-                error="validation_error",
-                fields={field: "too_long"},
-            ), 400
+            return None, (
+                jsonify(error="validation_error", fields={field: "too_long"}),
+                400,
+            )
         values[field] = value.strip() if isinstance(value, str) else value
 
+    if require_name and "name" not in values:
+        return None, (jsonify(error="validation_error", fields={"name": "required"}), 400)
+    return values, None
+
+
+def _create_contact(model, serializer):
+    values, error = _validated_contact_values(require_name=True)
+    if error:
+        return error
+
+    values["tenant_id"] = g.current_tenant_id
     row = model(**values)
     db.session.add(row)
     db.session.commit()
@@ -145,6 +177,44 @@ def _create_contact(model, serializer):
     response.status_code = 201
     response.headers["Location"] = request.base_url.rstrip("/") + f"/{row.id}"
     return response
+
+
+def _update_contact(model, record_id, serializer):
+    values, error = _validated_contact_values(require_name=False)
+    if error:
+        return error
+
+    row = model.query.filter_by(
+        id=record_id,
+        tenant_id=g.current_tenant_id,
+    ).first()
+    if row and (
+        (model is Customer and row.status == "archived")
+        or (model is Supplier and row.is_archived)
+    ):
+        row = None
+    if not row:
+        return jsonify(error="not_found"), 404
+
+    for field, value in values.items():
+        setattr(row, field, value)
+    db.session.commit()
+    return jsonify(data=serializer(row))
+
+
+def _archive_contact(model, record_id):
+    row = model.query.filter_by(
+        id=record_id,
+        tenant_id=g.current_tenant_id,
+    ).first()
+    if not row:
+        return jsonify(error="not_found"), 404
+
+    row.status = "archived"
+    if model is Supplier:
+        row.is_archived = True
+    db.session.commit()
+    return "", 204
 
 
 @bp.get("/items")
@@ -177,6 +247,18 @@ def create_customer():
     return _create_contact(Customer, _customer_data)
 
 
+@bp.patch("/customers/<int:customer_id>")
+@api_key_required("customers:write")
+def update_customer(customer_id):
+    return _update_contact(Customer, customer_id, _customer_data)
+
+
+@bp.delete("/customers/<int:customer_id>")
+@api_key_required("customers:write")
+def archive_customer(customer_id):
+    return _archive_contact(Customer, customer_id)
+
+
 @bp.get("/suppliers")
 @api_key_required("suppliers:read")
 def list_suppliers():
@@ -193,3 +275,15 @@ def get_supplier(supplier_id):
 @api_key_required("suppliers:write")
 def create_supplier():
     return _create_contact(Supplier, _supplier_data)
+
+
+@bp.patch("/suppliers/<int:supplier_id>")
+@api_key_required("suppliers:write")
+def update_supplier(supplier_id):
+    return _update_contact(Supplier, supplier_id, _supplier_data)
+
+
+@bp.delete("/suppliers/<int:supplier_id>")
+@api_key_required("suppliers:write")
+def archive_supplier(supplier_id):
+    return _archive_contact(Supplier, supplier_id)

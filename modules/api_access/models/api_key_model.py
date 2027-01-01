@@ -17,9 +17,9 @@ from modules.tenants.models.tenant_model import Tenant
 API_KEY_SCOPES = {
     "items:read": "قراءة الأصناف",
     "customers:read": "قراءة العملاء",
-    "customers:write": "إنشاء العملاء",
+    "customers:write": "إدارة العملاء",
     "suppliers:read": "قراءة الموردين",
-    "suppliers:write": "إنشاء الموردين",
+    "suppliers:write": "إدارة الموردين",
 }
 API_KEY_PREFIX_LENGTH = 20
 API_RATE_LIMITS_PER_MINUTE = {
