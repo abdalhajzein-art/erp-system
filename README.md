@@ -92,6 +92,15 @@ pip install pytest
 pytest tests/ -v
 ```
 
+تعمل الاختبارات افتراضياً على SQLite مؤقتة. لاختبار PostgreSQL استخدم قاعدة اختبار
+معزولة ينتهي اسمها بـ`_test`؛ الاختبارات تحذف الجداول وتعيد إنشاءها:
+
+```bash
+TEST_DATABASE_URL='postgresql+psycopg://USER:PASSWORD@HOST/erp_system_test' pytest tests/ -v
+```
+
+GitHub Actions يشغّل المجموعة على SQLite وPostgreSQL 16.
+
 ## سكربتات الصيانة
 
 | الأمر | الوظيفة |

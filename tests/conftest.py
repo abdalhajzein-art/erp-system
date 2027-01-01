@@ -10,8 +10,19 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-_TEST_DB_DIR = tempfile.mkdtemp(prefix="erp_tests_")
-os.environ["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{_TEST_DB_DIR}/test.db"
+_TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL")
+if _TEST_DATABASE_URL:
+    from sqlalchemy.engine import make_url
+
+    _test_database = make_url(_TEST_DATABASE_URL)
+    if _test_database.get_backend_name() == "postgresql" and not (
+        _test_database.database or ""
+    ).endswith("_test"):
+        raise RuntimeError("TEST_DATABASE_URL must target a PostgreSQL database ending in '_test'")
+    os.environ["SQLALCHEMY_DATABASE_URI"] = _TEST_DATABASE_URL
+else:
+    _TEST_DB_DIR = tempfile.mkdtemp(prefix="erp_tests_")
+    os.environ["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{_TEST_DB_DIR}/test.db"
 os.environ["FLASK_ENV"] = "testing"
 os.environ["TENANT_MODE"] = "disabled"
 os.environ.setdefault("SECRET_KEY", "test-secret-key-for-pytest-only")
