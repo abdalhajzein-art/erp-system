@@ -892,6 +892,10 @@ with app.app_context():
     try:
         json_type = "JSONB" if db.get_engine().dialect.name == "postgresql" else "TEXT"
         _ensure_columns("tenants", [
+            # أعمدة حقيقة الـ DNA (نموذج Tenant منذ البداية؛ تُضمن هنا لقواعد قديمة جداً)
+            ("sector", "VARCHAR(120)"),
+            ("sub_sector", "VARCHAR(120)"),
+            ("dna_json", json_type),
             ("plan", "VARCHAR(40) DEFAULT 'starter'"),
             ("status", "VARCHAR(30) DEFAULT 'active'"),
             ("complexity_tier", "VARCHAR(30) DEFAULT 'smb'"),
@@ -911,6 +915,22 @@ with app.app_context():
         ])
     except Exception as e:
         print(f"⚠ تخطي الترقية التلقائية للأعمدة: {e}")
+
+    # ============================================================
+    # 🧬 ترميم حقيقة الـ DNA (idempotent):
+    # الشركات المؤسَّسة قبل هذا الترميم خزّنت قطاعها في settings_json فقط، وبقيت
+    # أعمدة sector/sub_sector وdna_json فارغة، فأعادت الواجهات DNA فارغاً.
+    # يُملأ كل ناقص مرة واحدة؛ الشركة المكتملة تُتخطى ولا يُعاد توليد سجلها.
+    # يجب أن يأتي بعد ضمان الأعمدة أعلاه.
+    # ============================================================
+    try:
+        from core.dna.context import backfill_dna_columns
+        repaired_dna = backfill_dna_columns()
+        if repaired_dna:
+            print(f"🧬 ترميم الـ DNA: مُلئت أعمدة القطاع لـ {repaired_dna} شركة قائمة")
+    except Exception as e:
+        db.session.rollback()
+        print(f"⚠ تخطي ترميم أعمدة الـ DNA: {e}")
 
     # ============================================================
     # 🔧 إسناد صلاحيات الامتثال للأدوار القائمة (idempotent)

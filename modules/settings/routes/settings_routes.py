@@ -315,14 +315,18 @@ def company():
         flash("تم تحديث بيانات المنشأة بنجاح وأمان", "success")
         return redirect(url_for("settings.company"))
 
-    # 🟢 GET — قراءة وفحص حالة الـ DNA الحقيقية من قاعدة البيانات
+    # 🟢 GET — قراءة حالة الـ DNA الحقيقية من قاعدة البيانات
     dna = tenant.dna_json or {}
-    
-    # محاكاة ذكية لفحص السلامة المعمارية للتأكد من تطابق بيانات الـ Tenant مع ميثاق الـ DNA
-    is_architecture_healthy = True
-    if tenant.sector != dna.get("sector") or tenant.billing_model != dna.get("invoices", {}).get("billing_model"):
-        # إذا تم كشف أي تلاعب أو اختلاف غير طبيعي بالخلفية
-        is_architecture_healthy = False
+
+    # فحص اتساق: الأعمدة والسجل المطبّع (dna_json) يقولان القطاع نفسه.
+    # كان يقارن مع billing_model — عمود لا يُكتب — فكانت النتيجة دائماً «سليم» بلا معنى.
+    def _norm(value):
+        return str(value or "").strip().lower()
+
+    is_architecture_healthy = (not dna) or (
+        _norm(tenant.sector) == _norm(dna.get("sector"))
+        and _norm(tenant.sub_sector) == _norm(dna.get("sub_sector"))
+    )
 
     effects = {
         "is_healthy": is_architecture_healthy,

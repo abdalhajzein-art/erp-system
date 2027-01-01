@@ -83,6 +83,9 @@ with app.app_context():
             existing_cols = {c["name"] for c in insp.get_columns("tenants")}
             json_type = "JSONB" if eng.dialect.name == "postgresql" else "TEXT"
             for col_name, col_ddl in [
+                ("sector", "VARCHAR(120)"),
+                ("sub_sector", "VARCHAR(120)"),
+                ("dna_json", json_type),
                 ("plan", "VARCHAR(40) DEFAULT 'starter'"),
                 ("status", "VARCHAR(30) DEFAULT 'active'"),
                 ("complexity_tier", "VARCHAR(30) DEFAULT 'smb'"),
@@ -95,3 +98,16 @@ with app.app_context():
                         conn.execute(text(f"ALTER TABLE tenants ADD COLUMN {col_name} {col_ddl}"))
     except Exception as e:
         print(f"⚠ تخطي ترقية أعمدة SaaS: {e}")
+
+    # ترميم حقيقة الـ DNA للشركات القائمة (idempotent — بعد ضمان الأعمدة أعلاه)
+    try:
+        from core.dna.context import backfill_dna_columns
+        repaired_dna = backfill_dna_columns()
+        if repaired_dna:
+            print(f"🧬 ترميم الـ DNA: مُلئت أعمدة القطاع لـ {repaired_dna} شركة قائمة")
+    except Exception as e:
+        try:
+            db.session.rollback()
+        except Exception:
+            pass
+        print(f"⚠ تخطي ترميم أعمدة الـ DNA: {e}")
