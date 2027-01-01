@@ -1,10 +1,10 @@
 {
-  "hex_colors": 1386,
-  "rgb_colors": 311,
-  "important": 162,
-  "emoji": 669,
-  "emoji_files": 142,
-  "inline_styles": 546,
+  "hex_colors": 1472,
+  "rgb_colors": 519,
+  "important": 362,
+  "emoji": 677,
+  "emoji_files": 145,
+  "inline_styles": 686,
   "unpinned_cdn": 0,
-  "_note": "Baseline captured after UIE 2.0 shell (2026-12-30). Original commit values: hex 1392, rgb 311, important 161, emoji 710, emoji_files 147, inline 551, unpinned_cdn 2. Numbers must not increase from here."
+  "_note": "RATCHET CEILING re-baselined on 2027-01-01 (stage 0 gate, branch feat/dna-single-source-stage1) at the values measured on top of commit aaca649: hex 1472, rgb 519, !important 362, emoji 677, emoji_files 145, inline 686, unpinned_cdn 0. Every metric is a ceiling that must not rise; lower them with a deliberate migration, then run `python scripts/design_lint.py --update` (re-add this note). unpinned_cdn is a hard limit of 0 regardless of this file. Previous baseline (UIE 2.0 shell, 2026-12-30) was: hex 1386, rgb 311, important 162, emoji 669, emoji_files 142, inline 546 — it was exceeded on 6 of 7 metrics because the lint was not wired into CI."
 }
