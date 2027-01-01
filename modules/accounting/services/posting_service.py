@@ -5,12 +5,18 @@
 كل قسم عند حدثه المالي (اعتماد/استلام/إنشاء) يولّد قيداً محاسبياً متوازناً:
   - المصاريف        → مصاريف تشغيلية (مدين) / الصندوق أو الموردون (دائن)
   - أوامر البيع     → العملاء (مدين) / إيرادات المبيعات (دائن)
-  - استلام الشراء   → المخزون (مدين) / الموردون (دائن)
+  - مستندات الاستلام → المخزون (مدين) / الموردون (دائن) — قيد لكل مستند بقيمته
+  - مرتجع البيع     → إيرادات المبيعات (مدين) / العملاء (دائن)
+  - مرتجع الشراء    → الموردون (مدين) / المخزون (دائن) — بالتكلفة
+  - التلف/الانتهاء  → خسائر التلف والانتهاء (مدين) / المخزون (دائن) — بالتكلفة
   - مسير الرواتب    → رواتب وأجور (مدين) / رواتب مستحقة (دائن)
 
 كل الدوال Idempotent: إذا وُجد قيد مرحّل لنفس المرجع لا يُنشأ قيد جديد.
 كل استدعاء من الأقسام الأخرى محمي بـ try/except في مصدر الاستدعاء
 حتى لا يتعطل عمل القسم الأصلي مهما حدث في المحاسبة.
+
+العزل: كل دالة تشتق المستأجر من مستندها (لا من العميل)، وحارس القيود على مستوى
+الجلسة (entry_guard.py) يرفض أي قيد بحساب يخص شركة أخرى — فيشمل كل مسار إنشاء.
 """
 from datetime import datetime
 from extensions import db
@@ -18,6 +24,7 @@ from extensions import db
 from modules.accounting.models.accounting_models import Account, JournalEntry
 from modules.accounting.services.accounting_service import (
     ensure_default_accounts,
+    ensure_standard_accounts,
     create_journal_entry,
 )
 
@@ -27,11 +34,19 @@ from modules.accounting.services.accounting_service import (
 # ============================================================
 
 def _get_account(tenant_id, code):
-    """إيجاد حساب برمز محدد (مع إنشاء الدليل الافتراضي عند الحاجة)"""
+    """إيجاد حساب برمز محدد (مع إنشاء الدليل الافتراضي عند الحاجة)
+
+    الشركة القائمة التي تأسست قبل إضافة حساب قياسي (مثل 5104) يُضاف لها الحساب
+    الناقص من الدليل القياسي — idempotent ولا يمسّ حسابًا قائمًا.
+    """
     acc = Account.query.filter_by(tenant_id=tenant_id, code=code).first()
     if not acc:
         # ربما شركة جديدة بلا دليل حسابات — أنشئه ثم أعد المحاولة
         ensure_default_accounts(tenant_id)
+        acc = Account.query.filter_by(tenant_id=tenant_id, code=code).first()
+    if not acc:
+        # دليل قائم أُنشئ قبل هذا الحساب القياسي — أضفه وحده
+        ensure_standard_accounts(tenant_id, codes=[code])
         acc = Account.query.filter_by(tenant_id=tenant_id, code=code).first()
     return acc
 
@@ -152,9 +167,12 @@ def post_sales_order_journal(order_id):
 
 def post_purchase_receiving_journal(order_id):
     """
-    بضاعة مستلمة من أمر شراء:
-      مدين: المخزون (1104)
-      دائن: الموردون (2101)
+    بضاعة مستلمة من أمر شراء — قيد لكل مستند استلام مؤكد تابع للأمر
+    (مدين: المخزون / دائن: الموردون) بقيمة المستند الفعلية.
+
+    قبل المرحلة 4 كان يرحّل كامل قيمة أمر الشراء عند أول استلام (حتى لو جزئيًا)
+    بمرجع واحد فيمنع قيد أي استلام لاحق. الآن يفوّض إلى post_receiving_journal
+    لكل مستند، وكل قيد معزول بمرجع مستنده.
     """
     from modules.purchase_orders.models.purchase_order_model import PurchaseOrder
 
@@ -162,22 +180,177 @@ def post_purchase_receiving_journal(order_id):
     if not order or not order.tenant_id:
         return None
 
-    amount = float(
-        getattr(order, "grand_total", 0)
-        or getattr(order, "total_amount", 0)
-        or 0
-    )
-    if amount <= 0:
+    entry_id = None
+    for header in order.receiving_headers:
+        if (header.status or "").lower() != "confirmed":
+            continue
+        entry_id = post_receiving_journal(header.id) or entry_id
+    return entry_id
+
+
+# ============================================================
+#   3ب) مستند الاستلام (GRN) → قيد مخزون معزول بالمستند
+# ============================================================
+
+def post_receiving_journal(receiving_header_id):
+    """
+    مستند استلام مؤكد:
+      مدين: المخزون (1104)
+      دائن: الموردون (2101)
+    المبلغ = Σ (الكمية المستلمة × سعر الاستلام) — لا قيمة أمر الشراء كاملة.
+    """
+    from modules.receiving.models.receiving_header import ReceivingHeader
+
+    header = db.session.get(ReceivingHeader, receiving_header_id)
+    if not header or not header.tenant_id:
+        return None
+    if (header.status or "").lower() != "confirmed":
         return None
 
+    from modules.purchase_orders.models.purchase_order_model import PurchaseOrderItem
+    po_prices = {
+        row.id: float(row.unit_price or 0)
+        for row in PurchaseOrderItem.query.filter_by(purchase_order_id=header.po_id).all()
+    }
+    amount = 0.0
+    for line in header.lines:
+        unit_price = float(line.unit_price or 0) or po_prices.get(line.po_item_id, 0.0)
+        amount += float(line.received_qty or 0) * unit_price
+
     return _post_simple(
-        tenant_id=order.tenant_id,
-        reference_type="purchase_receiving",
-        reference_id=order.id,
-        description=f"استلام بضاعة أمر شراء رقم {order.id}",
+        tenant_id=header.tenant_id,
+        reference_type="receiving",
+        reference_id=header.id,
+        description=f"استلام مستند رقم {header.grn_number or header.id} (أمر شراء {header.po_id})",
         debit_code="1104",
         credit_code="2101",
+        amount=round(amount, 2),
+        entry_date=header.received_at or datetime.utcnow(),
+    )
+
+
+# ============================================================
+#   3ج) مرتجع الشراء → قيد معزول بالمرتجع
+# ============================================================
+
+def post_purchase_return_journal(return_id):
+    """
+    مرتجع شراء مؤكد — البضاعة تعود للمورد بالتكلفة:
+      مدين: الموردون (2101)
+      دائن: المخزون (1104)
+    المبلغ = تكلفة البضاعة المرتجعة من حركة الصرف المرتبطة (المتوسط المتحرك).
+    """
+    from modules.purchase_orders.models.purchase_return_model import PurchaseReturnHeader
+    from modules.inventory.models.stock_movement_model import StockMovement
+
+    header = db.session.get(PurchaseReturnHeader, return_id)
+    if not header or not header.tenant_id:
+        return None
+
+    cost = db.session.query(
+        db.func.coalesce(db.func.sum(StockMovement.total_cost), 0)
+    ).filter(
+        StockMovement.tenant_id == header.tenant_id,
+        StockMovement.reference_type == "purchase_return",
+        StockMovement.reference_id == header.id,
+        StockMovement.movement_type == "OUT",
+    ).scalar()
+
+    amount = float(cost or 0)
+    if amount <= 0:
+        # حركة بلا تكلفة مرصّدة: قيمة سطور المرتجع بالسعر
+        amount = sum(float(ln.returned_qty or 0) * float(ln.unit_price or 0) for ln in header.lines)
+
+    return _post_simple(
+        tenant_id=header.tenant_id,
+        reference_type="purchase_return",
+        reference_id=header.id,
+        description=f"مرتجع شراء رقم {header.id} (أمر شراء {header.po_id})",
+        debit_code="2101",
+        credit_code="1104",
         amount=amount,
+        entry_date=header.confirmed_at or datetime.utcnow(),
+    )
+
+
+# ============================================================
+#   3د) مرتجع البيع → قيد معزول بالمرتجع
+# ============================================================
+
+def post_sales_return_journal(return_id):
+    """
+    مرتجع بيع مؤكد — إيراد البيع يُسترد والذمة تُخفَّض:
+      مدين: إيرادات المبيعات (4101)
+      دائن: العملاء (1103)
+    المبلغ = Σ (الكمية المرتجعة × سعر البيع) لسطور المرتجع.
+    """
+    from modules.sales_orders.models.sales_return_model import SalesReturnHeader, SalesReturnLine
+    from modules.sales_orders.models.sales_orders_model import SalesOrderItem
+
+    header = db.session.get(SalesReturnHeader, return_id)
+    if not header or not header.tenant_id:
+        return None
+
+    prices = {
+        row.id: float(row.unit_price or 0)
+        for row in SalesOrderItem.query.filter(SalesOrderItem.id.in_([ln.so_item_id for ln in header.lines])).all()
+    } if header.lines else {}
+
+    amount = sum(
+        float(ln.returned_qty or 0) * (float(ln.unit_price or 0) or prices.get(ln.so_item_id, 0.0))
+        for ln in header.lines
+    )
+
+    return _post_simple(
+        tenant_id=header.tenant_id,
+        reference_type="sales_return",
+        reference_id=header.id,
+        description=f"مرتجع بيع رقم {header.id} (أمر بيع {header.so_id})",
+        debit_code="4101",
+        credit_code="1103",
+        amount=amount,
+        entry_date=header.confirmed_at or datetime.utcnow(),
+    )
+
+
+# ============================================================
+#   3هـ) خسارة التلف / انتهاء الصلاحية → قيد معزول بالمستند
+# ============================================================
+
+def post_damage_loss_journal(expiry_damage_id):
+    """
+    مستند تلف أو انتهاء صلاحية مرحّل — البضاعة التالفة تُخرج بالمخزون وتُحمَّل خسارة:
+      مدين: خسائر التلف والانتهاء (5104)
+      دائن: المخزون (1104)
+    المبلغ = تكلفة الكمية التالفة من حركة الصرف المرتبطة (المتوسط المتحرك).
+    """
+    from modules.expiry_damage.models.expiry_damage_model import ExpiryDamage
+    from modules.inventory.models.stock_movement_model import StockMovement
+
+    obj = db.session.get(ExpiryDamage, expiry_damage_id)
+    if not obj or not obj.tenant_id:
+        return None
+    if (obj.status or "").upper() != "POSTED":
+        return None
+
+    cost = db.session.query(
+        db.func.coalesce(db.func.sum(StockMovement.total_cost), 0)
+    ).filter(
+        StockMovement.tenant_id == obj.tenant_id,
+        StockMovement.reference_type == "EXPIRY_DAMAGE",
+        StockMovement.reference_id == obj.id,
+        StockMovement.movement_type == "OUT",
+    ).scalar()
+
+    reason_label = "انتهاء صلاحية" if (obj.reason or "").upper() == "EXPIRY" else "تلف"
+    return _post_simple(
+        tenant_id=obj.tenant_id,
+        reference_type="expiry_damage",
+        reference_id=obj.id,
+        description=f"خسارة {reason_label} — مستند رقم {obj.id} ({obj.qty} وحدة)",
+        debit_code="5104",
+        credit_code="1104",
+        amount=float(cost or 0),
         entry_date=datetime.utcnow(),
     )
 

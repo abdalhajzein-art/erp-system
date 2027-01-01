@@ -120,6 +120,16 @@ class PurchaseReturnService:
         header.confirmed_by_id = current_user.id
 
         db.session.commit()
+
+        # 🔗 قيد محاسبي معزول للمرتجع (مدين: الموردون / دائن: المخزون) بقيمة
+        # البضاعة المرتجعة بالتكلفة (من حركة الصرف المرتبطة)؛ فشله لا يتراجع عن الحركة
+        try:
+            from modules.accounting.services.posting_service import post_purchase_return_journal
+            post_purchase_return_journal(header.id)
+        except Exception as e:  # pragma: no cover - مسار دفاعي
+            db.session.rollback()
+            print(f"⚠ تعذر ترحيل قيد مرتجع الشراء رقم {header.id}: {e}")
+
         return header
 
     # ============================================================

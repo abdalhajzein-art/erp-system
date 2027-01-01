@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/static/inventory_hub/intelligence/css/transfers.css">
 
 <link rel="stylesheet" href="/static/inventory_hub/css/operation_modal.css">
+<link rel="stylesheet" href="/static/alerts/css/smart_alerts.css">
 {% endblock %}
 
 {% block content %}
@@ -87,6 +88,10 @@
     </div>
 
 </div>
+
+{% if alerts %}
+{% include 'alerts/smart_alerts_panel.html' %}
+{% endif %}
 
     <!-- ============================
          عمليات سريعة — COLLAPSIBLE

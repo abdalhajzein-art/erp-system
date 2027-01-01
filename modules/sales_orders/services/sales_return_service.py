@@ -106,7 +106,7 @@ class SalesReturnService:
         # تحقق من المرتجع الزائد
         SalesReturnService._validate_over_return(header)
 
-       # تنفيذ IN (رجوع بضاعة من العميل للمستودع)
+       # تنفيذ IN (رجوع بضاعة من العميل للمستودع) — بتكلفة سطر المرتجع
         for line in header.lines:
             OperationsCoordinator.apply_in(
                 tenant_id=header.tenant_id,
@@ -115,6 +115,7 @@ class SalesReturnService:
                 qty=line.returned_qty,
                 ref_type="sales_return",
                 ref_id=header.id,
+                cost=line.unit_price,
             )
 
         header.status = "confirmed"
@@ -122,6 +123,16 @@ class SalesReturnService:
         header.confirmed_by_id = current_user.id
 
         db.session.commit()
+
+        # 🔗 قيد محاسبي معزول للمرتجع (مدين: إيرادات المبيعات / دائن: العملاء)
+        # بمستأجر المستند؛ فشله لا يتراجع عن حركة المخزون
+        try:
+            from modules.accounting.services.posting_service import post_sales_return_journal
+            post_sales_return_journal(header.id)
+        except Exception as e:  # pragma: no cover - مسار دفاعي
+            db.session.rollback()
+            print(f"⚠ تعذر ترحيل قيد مرتجع البيع رقم {header.id}: {e}")
+
         return header
 
     # ============================================================

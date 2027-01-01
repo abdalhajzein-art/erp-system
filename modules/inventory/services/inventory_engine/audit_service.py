@@ -1,6 +1,11 @@
-from modules.inventory.models.inventory_model import InventoryItem
-from modules.inventory.models.stock_movement_model import StockMovement
-from sqlalchemy import func
+# -*- coding: utf-8 -*-
+# audit_service.py
+# تدقيق المخزون — يفوّض إلى مدقّق الدفتر inventory_engine/costing.py (LedgerAuditor).
+# قبل المرحلة 4 كان يجمع الأنواع يدويًا وينسى الحركات المعكوسة (REV_*) ويطرح
+# COM سالبًا فيُحتسب مرة ثانية، فيظهر تباين وهمي أو يختفي تباين حقيقي.
+
+from modules.inventory.services.inventory_engine.costing import LedgerAuditor
+from modules.inventory.services.core.operations_coordinator import resolve_tenant_id
 
 
 class AuditService:
@@ -9,65 +14,32 @@ class AuditService:
         pass
 
     # ---------------------------------------------------------
-    # تحليل المخزون واكتشاف التناقضات
+    # تحليل المخزون واكتشاف التناقضات بين الرصيد ودفتر الحركات
     # ---------------------------------------------------------
     def audit_inventory(self, warehouse_id, item_id=None):
-        """
-        يقوم بتحليل المخزون:
-        - الكمية النظرية (on_hand)
-        - مجموع الحركات IN
-        - مجموع الحركات OUT
-        - الفرق بينهما
-        """
-
-        query = InventoryItem.query.filter_by(warehouse_id=warehouse_id)
-
-        if item_id:
-            query = query.filter_by(item_id=item_id)
-
-        records = query.all()
-        results = []
-
-        for record in records:
-            item_id = record.item_id
-
-            # مجموع الحركات IN
-            total_in = (
-                StockMovement.query
-                .filter_by(item_id=item_id, warehouse_id=warehouse_id)
-                .filter(StockMovement.movement_type.in_([
-                    "IN", "ADJ_IN", "CORR_IN", "TR_IN", "CC_IN"
-                ]))
-                .with_entities(func.sum(StockMovement.quantity))
-                .scalar() or 0
-            )
-
-            # مجموع الحركات OUT
-            total_out = (
-                StockMovement.query
-                .filter_by(item_id=item_id, warehouse_id=warehouse_id)
-                .filter(StockMovement.movement_type.in_([
-                    "OUT", "ADJ_OUT", "CORR_OUT", "TR_OUT", "CC_OUT", "COM"
-                ]))
-                .with_entities(func.sum(StockMovement.quantity))
-                .scalar() or 0
-            )
-
-            theoretical = total_in - total_out
-            system_qty = record.on_hand
-            diff = system_qty - theoretical
-
-            results.append({
-                "item_id": item_id,
-                "warehouse_id": warehouse_id,
-                "system_qty": system_qty,
-                "theoretical_qty": theoretical,
-                "difference": diff,
-                "status": "MATCH" if diff == 0 else "MISMATCH"
+        """يعيد لكل رصيد: الكمية الدفترية، الكمية المحسوبة من الحركات، الفرق، والحالة
+        (MATCH / MISMATCH)، إضافة إلى تباين القيمة وانقطاعات سلسلة before/after."""
+        auditor = LedgerAuditor(resolve_tenant_id(None))
+        report = auditor.audit(warehouse_id=warehouse_id, item_id=item_id)
+        items = []
+        for row in report["items"]:
+            items.append({
+                "item_id": row["item_id"],
+                "item_name": row["item_name"],
+                "warehouse_id": row["warehouse_id"],
+                "system_qty": row["book_qty"],
+                "theoretical_qty": row["ledger_qty"],
+                "difference": row["qty_difference"],
+                "book_value": row["book_value"],
+                "ledger_cost": row["ledger_cost"],
+                "value_difference": row["value_difference"],
+                "chain_broken": row["chain_broken"],
+                "status": row["status"],
             })
-
         return {
             "status": "completed",
             "warehouse_id": warehouse_id,
-            "items": results
+            "integrity": report["status"],
+            "mismatch_count": report["mismatch_count"],
+            "items": items,
         }

@@ -25,7 +25,7 @@ def create_receiving():
         return jsonify({"ok": False, "error": "po_id مطلوب"}), 400
 
     try:
-        header = ReceivingService.create_receiving(po_id)
+        header = ReceivingService.create_receiving(po_id=po_id)
         return jsonify({
             "ok": True,
             "message": "تم إنشاء مستند الاستلام",
@@ -74,9 +74,11 @@ def confirm_receiving(receiving_id):
 
 
 # ============================================================
-#   جلب مستند استلام
+#   جلب مستند استلام — 🔒 كان بلا توثيق: أي عميل يقرأ مستند استلام بمعرّفه
 # ============================================================
 @receiving_api.route("/receiving/<int:receiving_id>", methods=["GET"])
+@login_required
+@permission_required("purchase_orders.view")
 def get_receiving(receiving_id):
     header = ReceivingService.get_receiving(receiving_id)
     if not header:

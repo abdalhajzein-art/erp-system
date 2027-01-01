@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template, g, redirect, request
+from flask_login import current_user
 from flask_login import login_required
 from rbac.middleware.access_control import permission_required
 
@@ -21,7 +22,12 @@ bp = Blueprint(
 @login_required
 @permission_required("inventory.view")
 def hub():
-    return render_template("inventory_hub/hub.html")
+    # التنبيهات الذكية المشتركة (المرحلة 4): نفس اللوحة المعروضة في لوحة التحكم
+    from modules.alerts.services.smart_alerts import build_smart_alerts
+
+    tenant_id = getattr(g, "current_tenant_id", None) or getattr(current_user, "tenant_id", None)
+    alerts = build_smart_alerts(tenant_id, limit=12) if tenant_id is not None else None
+    return render_template("inventory_hub/hub.html", alerts=alerts)
 
 
 # ---------------------------------------------------------
@@ -172,7 +178,6 @@ def op_movement_add():
 # Snapshot API
 # ---------------------------------------------------------
 from flask import request, jsonify
-from flask_login import current_user
 from modules.inventory_hub.services.snapshot_service import SnapshotService
 
 

@@ -57,6 +57,25 @@ with app.app_context():
             pass
         print(f"⚠ تخطي ترقية نطاق المستأجر: {e}")
 
+    # ترقية أعمدة التكلفة والعمر الافتراضي (المرحلة 4 — idempotent، مطابق لما في app.py):
+    # items.shelf_life_days/expiry_date، inventory.avg_unit_cost،
+    # stock_movements.unit_cost/total_cost — قبل أي استعلام ORM عليها.
+    try:
+        from modules.inventory.schema_upgrade import upgrade_inventory_costing_schema
+
+        costing = upgrade_inventory_costing_schema()
+        if costing["columns_added"]:
+            print(f"🧮 التكلفة: أُضيفت الأعمدة: {', '.join(costing['columns_added'])}")
+        if costing["backfilled"]:
+            zeroed = ", ".join(f"{c}={n}" for c, n in costing["backfilled"].items())
+            print(f"🧮 التكلفة: قيم فارغة ثُبّتت على صفر: {zeroed}")
+    except Exception as e:
+        try:
+            db.session.rollback()
+        except Exception:
+            pass
+        print(f"⚠ تخطي ترقية أعمدة التكلفة: {e}")
+
     # مزامنة الصلاحيات (idempotent — يضيف صلاحيات الوحدات الجديدة للقواعد القائمة)
     try:
         from rbac.utils.permission_map import sync_permissions_to_db

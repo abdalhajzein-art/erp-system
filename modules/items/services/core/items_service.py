@@ -6,7 +6,12 @@ from sqlalchemy import func, insert, text
 from extensions import db
 
 # Models
-from modules.items.models.items_model import Item, PendingItemDeletion
+from modules.items.models.items_model import (
+    Item,
+    PendingItemDeletion,
+    parse_expiry_date,
+    parse_shelf_life_days,
+)
 
 # Core Services (Legacy)
 from modules.items.services.core.core_service import (
@@ -151,6 +156,8 @@ class ItemsService:
             "is_serial_tracked": bool(data.get("is_serial_tracked", False)),
             "base_price": float(data.get("base_price") or 0),
             "cost_price": float(data.get("cost_price") or 0),
+            "shelf_life_days": parse_shelf_life_days(data.get("shelf_life_days")),
+            "expiry_date": parse_expiry_date(data.get("expiry_date")),
             "status": data.get("status") or "active",
             "tenant_id": tenant_id,
             "created_at": now,
@@ -448,6 +455,9 @@ class ItemsService:
             is_serial_tracked=data.get("is_serial_tracked", False),
             base_price=float(data.get("base_price") or 0),
             cost_price=float(data.get("cost_price") or 0),
+            # العمر الافتراضي وتاريخ الانتهاء (المرحلة 4) — تحليل صارم يرفض القيم الخاطئة
+            shelf_life_days=parse_shelf_life_days(data.get("shelf_life_days")),
+            expiry_date=parse_expiry_date(data.get("expiry_date")),
             status="active",
             tenant_id=self._get_tenant_id(),
             # حقول قطاع الشركة التي تخص الصنف — تخزين نظيف (انظر core/dna/sector_fields.py)
@@ -573,6 +583,7 @@ class ItemsService:
                  :{prefix}_is_composite, :{prefix}_is_expirable,
                  :{prefix}_is_batch_tracked, :{prefix}_is_serial_tracked,
                  :{prefix}_base_price, :{prefix}_cost_price,
+                 :{prefix}_shelf_life_days, :{prefix}_expiry_date,
                  'active', :{prefix}_tenant_id)
             """)
 
@@ -589,6 +600,8 @@ class ItemsService:
             params[f"{prefix}_is_serial_tracked"] = row["is_serial_tracked"]
             params[f"{prefix}_base_price"] = row["base_price"]
             params[f"{prefix}_cost_price"] = row["cost_price"]
+            params[f"{prefix}_shelf_life_days"] = row.get("shelf_life_days")
+            params[f"{prefix}_expiry_date"] = row.get("expiry_date")
             params[f"{prefix}_tenant_id"] = row["tenant_id"]
 
         sql = text(f"""
@@ -596,7 +609,7 @@ class ItemsService:
             (name, normalized_name, code, type, behavior,
              has_weight, has_volume, is_composite, is_expirable,
              is_batch_tracked, is_serial_tracked,
-             base_price, cost_price, status, tenant_id)
+             base_price, cost_price, shelf_life_days, expiry_date, status, tenant_id)
             VALUES {",".join(values)}
         """)
 
@@ -733,6 +746,12 @@ class ItemsService:
         if "dynamic_fields" in data:
             # الحقول الديناميكية لا تمرّ عبر الإسناد العام: تُدمج منظّفةً فقط
             item.dynamic_fields = self._clean_dynamic_fields(item.dynamic_fields, data.get("dynamic_fields"))
+
+        # العمر الافتراضي وتاريخ الانتهاء (المرحلة 4): تحليل صارم قبل الإسناد العام
+        if "shelf_life_days" in data:
+            data = {**data, "shelf_life_days": parse_shelf_life_days(data.get("shelf_life_days"))}
+        if "expiry_date" in data:
+            data = {**data, "expiry_date": parse_expiry_date(data.get("expiry_date"))}
 
         for key, value in data.items():
             if key not in ("name", "dynamic_fields") and hasattr(item, key):

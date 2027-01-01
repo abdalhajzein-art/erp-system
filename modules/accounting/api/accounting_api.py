@@ -25,6 +25,10 @@ from modules.accounting.services.posting_service import (
     post_sales_order_journal,
     post_purchase_receiving_journal,
     post_payroll_journal,
+    post_receiving_journal,
+    post_sales_return_journal,
+    post_purchase_return_journal,
+    post_damage_loss_journal,
 )
 
 bp = Blueprint("accounting_api", __name__, url_prefix="/api/accounting")
@@ -218,6 +222,14 @@ def api_manual_post():
             entry_id = post_purchase_receiving_journal(int(ref_id))
         elif ref_type == "payroll":
             entry_id = post_payroll_journal(int(ref_id))
+        elif ref_type == "receiving":
+            entry_id = post_receiving_journal(int(ref_id))
+        elif ref_type == "sales_return":
+            entry_id = post_sales_return_journal(int(ref_id))
+        elif ref_type == "purchase_return":
+            entry_id = post_purchase_return_journal(int(ref_id))
+        elif ref_type == "expiry_damage":
+            entry_id = post_damage_loss_journal(int(ref_id))
         else:
             return jsonify({"ok": False, "error": "reference_type غير مدعوم"}), 400
         return jsonify({"ok": True, "entry_id": entry_id,

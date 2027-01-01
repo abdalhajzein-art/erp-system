@@ -1,5 +1,41 @@
 from extensions import db
-from datetime import datetime
+from datetime import datetime, date
+
+
+def parse_expiry_date(value):
+    """يقبل تاريخ انتهاء كنص ISO (YYYY-MM-DD) أو كائن date، ويعيد date أو None.
+
+    رفع ValueError على صيغة غير مفهومة يجعل الخطأ صريحاً بدل تخزين قيمة خاطئة
+    في عمود تاريخ (المرحلة 4 — صرامة القلب المحاسبي والمخزني).
+    """
+    if value is None or value == "":
+        return None
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    text = str(value).strip()
+    if not text:
+        return None
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d.%m.%Y"):
+        try:
+            return datetime.strptime(text, fmt).date()
+        except ValueError:
+            continue
+    raise ValueError("تاريخ الانتهاء يجب أن يكون بصيغة YYYY-MM-DD")
+
+
+def parse_shelf_life_days(value):
+    """عمر افتراضي بالأيام: عدد صحيح موجب أو None. يرفض السالب والنص غير الرقمي."""
+    if value is None or value == "":
+        return None
+    try:
+        days = int(float(value))
+    except (TypeError, ValueError):
+        raise ValueError("العمر الافتراضي يجب أن يكون عددًا صحيحًا بالأيام")
+    if days <= 0:
+        raise ValueError("العمر الافتراضي يجب أن يكون أكبر من الصفر")
+    return days
 
 
 # ============================================================
@@ -68,6 +104,14 @@ class Item(db.Model):
     is_expirable = db.Column(db.Boolean, default=False)
     is_batch_tracked = db.Column(db.Boolean, default=False)
     is_serial_tracked = db.Column(db.Boolean, default=False)
+
+    # -----------------------------
+    # Shelf Life (المرحلة 4) — العمر الافتراضي للصنف بالأيام وتاريخ انتهاء
+    # صريح للصنف (لما يُتتبع بلا دفعات). ترقية آمنة عند الإقلاع (app.py /
+    # wsgi.py) وترحيل Alembic g1b7d3e8f2a4 تضيف العمودين لقواعد قائمة.
+    # -----------------------------
+    shelf_life_days = db.Column(db.Integer, nullable=True)
+    expiry_date = db.Column(db.Date, nullable=True)
 
     # -----------------------------
     # Pricing
@@ -156,6 +200,9 @@ class Item(db.Model):
             "is_expirable": self.is_expirable,
             "is_batch_tracked": self.is_batch_tracked,
             "is_serial_tracked": self.is_serial_tracked,
+
+            "shelf_life_days": self.shelf_life_days,
+            "expiry_date": self.expiry_date.isoformat() if self.expiry_date else None,
 
             "base_price": self.base_price,
             "cost_price": self.cost_price,

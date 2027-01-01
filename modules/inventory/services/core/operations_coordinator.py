@@ -1,3 +1,18 @@
+# -*- coding: utf-8 -*-
+"""
+modules/inventory/services/core/operations_coordinator.py — المنسّق الموحّد
+لعمليات المخزون.
+
+المرحلة 4 (صرامة القلب المحاسبي والمخزني):
+  • كل حركة — استلام، بيع، مرتجع، تلف، جرد، تحويل، حجز، عكس — تسجّل
+    on_hand_before / on_hand_after وunit_cost / total_cost. المعادلات في
+    inventory_engine/costing.py وحدها (المتوسط المتحرك).
+  • tenant_id اختياري في الواجهة القديمة: إن لم يُمرَّر يُشتق من مستأجر
+    الجلسة (flask.g.current_tenant_id) ولا يُقبل من العميل. المسارات التي كانت
+    تستدعي بلا مستأجر (تلف، حجز، إلغاء أمر بيع، نقاط movement/*) كانت تنهار
+    بـ TypeError؛ الآن تعمل بمستأجر الجلسة.
+  • عكس حركة يعيد البضاعة بتكلفتها الأصلية ويؤشّر الحركة الأصلية is_reversed.
+"""
 from datetime import datetime
 from typing import Any, Dict, Callable, Optional
 
@@ -8,6 +23,33 @@ from modules.inventory.models.stock_movement_model import StockMovement
 from modules.inventory.models.stock_transfer_model import StockTransfer
 from modules.inventory.services.inventory_engine.validation import ValidationEngine
 from modules.inventory.services.inventory_engine.errors import InventoryErrors
+from modules.inventory.services.inventory_engine.costing import CostingEngine, _num, QTY_EPSILON
+
+# الأنواع القابلة للعكس وعكسها
+REVERSIBLE_TYPES = ("IN", "OUT", "TR_IN", "TR_OUT")
+
+
+def resolve_tenant_id(tenant_id=None) -> int:
+    """مستأجر العملية: الصريح من المستند، وإلا مستأجر الجلسة، وإلا خطأ.
+
+    لا يُقبل مستأجر من حمولة العميل: المتصل إما يمرّر مستأجر مستنده (الذي قرئه
+    عبر فلتر العزل) أو لا يمرّر شيئًا فيُشتق من سياق الطلب.
+    """
+    if tenant_id is not None:
+        return int(tenant_id)
+    try:
+        from flask import g, has_request_context
+        from flask_login import current_user
+
+        if has_request_context():
+            session_tenant = getattr(g, "current_tenant_id", None)
+            if session_tenant is None and getattr(current_user, "is_authenticated", False):
+                session_tenant = getattr(current_user, "tenant_id", None)
+            if session_tenant is not None:
+                return int(session_tenant)
+    except Exception:
+        pass
+    raise ValueError("لا يوجد سياق شركة لتنفيذ عملية المخزون")
 
 
 class OperationsCoordinator:
@@ -65,14 +107,32 @@ class OperationsCoordinator:
                 on_hand=0,
                 reserved=0,
                 incoming=0,
+                avg_unit_cost=0,
             )
             db.session.add(item)
+
+        # رصيد قديم أُنشئ قبل عمود التكلفة: قيمة NULL تُعامَل صفرًا
+        if item.avg_unit_cost is None:
+            item.avg_unit_cost = 0.0
 
         return item
 
     # ============================================================
     #   MOVEMENT CREATION (WITH TENANT)
     # ============================================================
+
+    @staticmethod
+    def _item_for_tenant(item_id: int, tenant_id: int):
+        """الصنف يجب أن يخص شركة العملية — لا حركة على صنف مستأجر آخر.
+
+        (رصيد مخزون معلّق لا يحمّل علاقته بالصنف تلقائيًا، لذا يُقرأ صراحة.)
+        """
+        from modules.items.models.items_model import Item
+
+        item = db.session.get(Item, item_id)
+        if item is None or int(item.tenant_id) != int(tenant_id):
+            raise ValueError("❌ الصنف غير موجود في هذه الشركة")
+        return item
 
     @staticmethod
     def _create_movement(
@@ -86,6 +146,10 @@ class OperationsCoordinator:
         supplier_id: Optional[int],
         note: Optional[str],
         tenant_id: int,
+        on_hand_before: float,
+        on_hand_after: float,
+        unit_cost: float = 0.0,
+        total_cost: float = 0.0,
     ) -> StockMovement:
 
         movement = StockMovement(
@@ -98,14 +162,19 @@ class OperationsCoordinator:
             supplier_id=supplier_id,
             note=note,
             tenant_id=tenant_id,
+            on_hand_before=on_hand_before,
+            on_hand_after=on_hand_after,
+            unit_cost=unit_cost,
+            total_cost=total_cost,
             created_at=datetime.utcnow(),
         )
         db.session.add(movement)
         return movement
 
+
 # ============================================================
-    #   LOW LEVEL OPERATIONS (WITH TENANT)
-    # ============================================================
+#   LOW LEVEL OPERATIONS (WITH TENANT)
+# ============================================================
 
     @staticmethod
     def _ensure_positive_qty(qty, msg):
@@ -122,17 +191,26 @@ class OperationsCoordinator:
         if item.reserved < qty:
             raise ValueError(msg)
 
+    # ---------------------------------------------------------
+    # دخول (IN) — بالمتوسط المتحرك
+    # ---------------------------------------------------------
     @classmethod
-    def _apply_in(cls, *, item_id, warehouse_id, qty, movement_type, ref_type, ref_id, supplier_id=None, note=None, tenant_id=None):
-
+    def _apply_in(cls, *, item_id, warehouse_id, qty, movement_type, ref_type, ref_id,
+                  supplier_id=None, note=None, tenant_id=None, unit_cost=None):
         cls._ensure_positive_qty(qty, "❌ الكمية المستلمة يجب أن تكون أكبر من الصفر")
-
+        tenant_id = resolve_tenant_id(tenant_id)
         item = cls._get_or_create_inventory_item(item_id, warehouse_id, tenant_id)
 
-        before = item.on_hand
-        item.on_hand += qty
+        before = _num(item.on_hand)
+        before_value = before * _num(item.avg_unit_cost)
+        # تكلفة الدخول: صريحة من المستند، وإلا متوسط الصنف، وإلا سعر الشراء (لا سعر البيع)
+        item_cost_price = _num(getattr(cls._item_for_tenant(item_id, tenant_id), "cost_price", None))
+        cost = CostingEngine.receipt_unit_cost(unit_cost, _num(item.avg_unit_cost), item_cost_price)
+
+        after, _value, avg = CostingEngine.moving_average(before, before_value, qty, cost)
+        item.on_hand = after
+        item.avg_unit_cost = avg
         item.updated_at = datetime.utcnow()
-        after = item.on_hand
 
         mv = cls._create_movement(
             item_id=item_id,
@@ -144,27 +222,47 @@ class OperationsCoordinator:
             supplier_id=supplier_id,
             note=note,
             tenant_id=tenant_id,
+            on_hand_before=before,
+            on_hand_after=after,
+            unit_cost=cost,
+            total_cost=CostingEngine.issue_cost(qty, cost),
         )
-
-        mv.on_hand_before = before
-        mv.on_hand_after = after
-
         return item
 
+    # ---------------------------------------------------------
+    # خروج (OUT) — بالمتوسط المتحرك (أو بتكلفة صريحة لعكس دخول)
+    # ---------------------------------------------------------
     @classmethod
-    def _apply_out(cls, *, item_id, warehouse_id, qty, movement_type, ref_type, ref_id, note, tenant_id):
-
+    def _apply_out(cls, *, item_id, warehouse_id, qty, movement_type, ref_type, ref_id, note,
+                   tenant_id=None, at_cost=None):
         cls._ensure_positive_qty(qty, "❌ الكمية المصروفة يجب أن تكون أكبر من الصفر")
-
+        tenant_id = resolve_tenant_id(tenant_id)
         item = cls._get_or_create_inventory_item(item_id, warehouse_id, tenant_id)
 
         cls._validator.validate_negative_stock_policy(item, -qty)
         cls._ensure_sufficient_on_hand(item, qty, "❌ لا يمكن صرف كمية أكبر من الرصيد الفعلي")
 
-        before = item.on_hand
+        before = _num(item.on_hand)
+
+        # التكلفة: المتوسط المتحرك لحظة الصرف، أو التكلفة الأصلية عند عكس دخول
+        before_value = before * _num(item.avg_unit_cost)
+        if at_cost is not None:
+            cost = _num(at_cost)
+        else:
+            cost = _num(item.avg_unit_cost)
+        total_cost = CostingEngine.issue_cost(qty, cost)
 
         # خصم فعلي من المستودع
-        item.on_hand -= qty
+        after = before - qty
+        item.on_hand = after
+        remaining_value = before_value - total_cost
+        if after <= QTY_EPSILON:
+            item.on_hand = max(after, 0.0)
+            # نفاد الرصيد: يبقى المتوسط مرجعًا للتكلفة التالية لكن قيمة الرصيد صفر
+        elif remaining_value > 0:
+            item.avg_unit_cost = remaining_value / after
+        else:
+            item.avg_unit_cost = 0.0
 
         # خصم من المحجوز
         if item.reserved >= qty:
@@ -179,9 +277,8 @@ class OperationsCoordinator:
             item.allocated_for_shipping = 0
 
         item.updated_at = datetime.utcnow()
-        after = item.on_hand
 
-        mv = cls._create_movement(
+        cls._create_movement(
             item_id=item_id,
             warehouse_id=warehouse_id,
             movement_type=movement_type,
@@ -191,24 +288,28 @@ class OperationsCoordinator:
             supplier_id=None,
             note=note,
             tenant_id=tenant_id,
+            on_hand_before=before,
+            on_hand_after=item.on_hand,
+            unit_cost=cost,
+            total_cost=total_cost,
         )
-
-        mv.on_hand_before = before
-        mv.on_hand_after = after
 
         return item
 
+    # ---------------------------------------------------------
+    # حجز / فك حجز / تسليم من المحجوز
+    # ---------------------------------------------------------
     @classmethod
-    def _apply_rsv(cls, *, item_id, warehouse_id, qty, movement_type, ref_type, ref_id, note, tenant_id):
-
+    def _apply_rsv(cls, *, item_id, warehouse_id, qty, movement_type, ref_type, ref_id, note, tenant_id=None):
         cls._ensure_positive_qty(qty, "❌ الكمية المحجوزة يجب أن تكون أكبر من الصفر")
-
+        tenant_id = resolve_tenant_id(tenant_id)
         item = cls._get_or_create_inventory_item(item_id, warehouse_id, tenant_id)
 
         if item.available < qty:
             raise ValueError(InventoryErrors.RESERVATION_EXCEEDS_AVAILABLE)
 
-        item.reserved += qty
+        before = _num(item.on_hand)
+        item.reserved = _num(item.reserved) + qty
         item.updated_at = datetime.utcnow()
 
         cls._create_movement(
@@ -221,18 +322,22 @@ class OperationsCoordinator:
             supplier_id=None,
             note=note,
             tenant_id=tenant_id,
+            on_hand_before=before,
+            on_hand_after=before,
+            unit_cost=0.0,
+            total_cost=0.0,
         )
 
         return item
 
     @classmethod
-    def _apply_urs(cls, *, item_id, warehouse_id, qty, movement_type, ref_type, ref_id, note, tenant_id):
-
+    def _apply_urs(cls, *, item_id, warehouse_id, qty, movement_type, ref_type, ref_id, note, tenant_id=None):
         cls._ensure_positive_qty(qty, "❌ الكمية الملغاة يجب أن تكون أكبر من الصفر")
-
+        tenant_id = resolve_tenant_id(tenant_id)
         item = cls._get_or_create_inventory_item(item_id, warehouse_id, tenant_id)
         cls._ensure_sufficient_reserved(item, qty, "❌ لا يمكن إلغاء حجز أكثر من المحجوز")
 
+        before = _num(item.on_hand)
         item.reserved -= qty
         item.updated_at = datetime.utcnow()
 
@@ -246,20 +351,34 @@ class OperationsCoordinator:
             supplier_id=None,
             note=note,
             tenant_id=tenant_id,
+            on_hand_before=before,
+            on_hand_after=before,
+            unit_cost=0.0,
+            total_cost=0.0,
         )
 
         return item
 
     @classmethod
-    def _apply_com(cls, *, item_id, warehouse_id, qty, movement_type, ref_type, ref_id, note, tenant_id):
-
+    def _apply_com(cls, *, item_id, warehouse_id, qty, movement_type, ref_type, ref_id, note, tenant_id=None):
         cls._ensure_positive_qty(qty, "❌ الكمية المسلّمة يجب أن تكون أكبر من الصفر")
-
+        tenant_id = resolve_tenant_id(tenant_id)
         item = cls._get_or_create_inventory_item(item_id, warehouse_id, tenant_id)
         cls._ensure_sufficient_reserved(item, qty, "❌ لا يمكن تسليم كمية أكبر من المحجوز")
 
+        before = _num(item.on_hand)
+        before_value = before * _num(item.avg_unit_cost)
+        cost = _num(item.avg_unit_cost)
+        total_cost = CostingEngine.issue_cost(qty, cost)
+
         item.reserved -= qty
-        item.on_hand -= qty
+        after = before - qty
+        item.on_hand = after
+        remaining_value = before_value - total_cost
+        if after <= QTY_EPSILON:
+            item.on_hand = max(after, 0.0)
+        elif remaining_value > 0:
+            item.avg_unit_cost = remaining_value / after
         item.updated_at = datetime.utcnow()
 
         cls._create_movement(
@@ -272,21 +391,32 @@ class OperationsCoordinator:
             supplier_id=None,
             note=note,
             tenant_id=tenant_id,
+            on_hand_before=before,
+            on_hand_after=item.on_hand,
+            unit_cost=cost,
+            total_cost=total_cost,
         )
 
         return item
 
     # ============================================================
-    #   TRANSFER (WITH TENANT)
+    #   TRANSFER (WITH TENANT) — التكلفة تنتقل مع البضاعة
     # ============================================================
 
     @classmethod
-    def _apply_transfer(cls, *, item_id, from_warehouse_id, to_warehouse_id, qty, ref_type, ref_id, note, tenant_id):
-
+    def _apply_transfer(cls, *, item_id, from_warehouse_id, to_warehouse_id, qty, ref_type, ref_id, note,
+                        tenant_id=None):
         cls._ensure_positive_qty(qty, "❌ الكمية المحوّلة يجب أن تكون أكبر من الصفر")
+        tenant_id = resolve_tenant_id(tenant_id)
 
         if from_warehouse_id == to_warehouse_id:
             raise ValueError(InventoryErrors.TRANSFER_SAME_WAREHOUSE)
+
+        source = cls._get_or_create_inventory_item(item_id, from_warehouse_id, tenant_id)
+        if source.on_hand < qty:
+            raise ValueError("❌ لا يمكن تحويل كمية أكبر من الرصيد الفعلي")
+        # تكلفة التحويل = متوسط المستودع المصدر (تبقى مع البضاعة في الوجهة)
+        transfer_cost = _num(source.avg_unit_cost)
 
         transfer = StockTransfer(
             item_id=item_id,
@@ -310,7 +440,6 @@ class OperationsCoordinator:
             note=note,
             tenant_id=tenant_id,
         )
-
         cls._apply_in(
             item_id=item_id,
             warehouse_id=to_warehouse_id,
@@ -320,6 +449,7 @@ class OperationsCoordinator:
             ref_id=transfer.id,
             note=note,
             tenant_id=tenant_id,
+            unit_cost=transfer_cost if transfer_cost > 0 else None,
         )
 
         return transfer
@@ -329,7 +459,8 @@ class OperationsCoordinator:
     # ============================================================
 
     @classmethod
-    def reverse_movement(cls, *, movement_id, reason, tenant_id):
+    def reverse_movement(cls, *, movement_id, reason, tenant_id=None):
+        tenant_id = resolve_tenant_id(tenant_id)
 
         movement = StockMovement.query.filter_by(id=movement_id, tenant_id=tenant_id).first()
         if not movement:
@@ -338,26 +469,23 @@ class OperationsCoordinator:
         # منع العكس المزدوج — إذا للحركة REV سابق
         existing_rev = StockMovement.query.filter_by(
             reference_type="REV",
-            reference_id=movement_id,
+            reference_id=movement.id,
             tenant_id=tenant_id
         ).first()
-        if existing_rev:
+        if existing_rev or movement.is_reversed:
             raise ValueError("❌ تم عكس هذه الحركة مسبقًا ولا يمكن عكسها مرة أخرى.")
 
         original_type = movement.movement_type
 
         cls._validator.validate_reversal_policy(movement)
 
-        NON_REVERSIBLE = {"ADJ_IN", "ADJ_OUT", "CORR_IN", "CORR_OUT", "CC_IN", "CC_OUT", "COM", "RSV", "URS"}
-
-        if original_type in NON_REVERSIBLE:
-            raise ValueError(InventoryErrors.REVERSAL_NOT_ALLOWED)
-
         if original_type not in cls._REVERSAL_MAP:
             raise ValueError(InventoryErrors.REVERSAL_NOT_ALLOWED)
 
         reverse_type = cls._REVERSAL_MAP[original_type]
-        qty = abs(movement.quantity)
+        qty = abs(_num(movement.quantity))
+        if qty <= 0:
+            raise ValueError(InventoryErrors.REVERSAL_NOT_ALLOWED)
 
         item_id = movement.item_id
         warehouse_id = movement.warehouse_id
@@ -367,8 +495,13 @@ class OperationsCoordinator:
 
         note = reason or f"Reversal of movement #{movement.id}"
 
+        # تكلفة العكس = التكلفة الأصلية للحركة المعكوسة (تعيد الدفتر لحالته)
+        original_unit_cost = _num(movement.unit_cost) if _num(movement.quantity) else 0.0
+        if original_unit_cost <= 0 and qty > 0:
+            original_unit_cost = round(_num(movement.total_cost) / qty, 6)
+
         if original_type in ("IN", "TR_IN"):
-            return cls._apply_out(
+            result = cls._apply_out(
                 item_id=item_id,
                 warehouse_id=warehouse_id,
                 qty=qty,
@@ -377,10 +510,11 @@ class OperationsCoordinator:
                 ref_id=ref_id,
                 note=note,
                 tenant_id=tenant_id,
+                at_cost=original_unit_cost,
             )
 
         elif original_type in ("OUT", "TR_OUT"):
-            return cls._apply_in(
+            result = cls._apply_in(
                 item_id=item_id,
                 warehouse_id=warehouse_id,
                 qty=qty,
@@ -389,10 +523,16 @@ class OperationsCoordinator:
                 ref_id=ref_id,
                 note=note,
                 tenant_id=tenant_id,
+                unit_cost=original_unit_cost,
             )
 
         else:
             raise ValueError(InventoryErrors.REVERSAL_NOT_ALLOWED)
+
+        movement.is_reversed = True
+        movement.reversed_at = datetime.utcnow()
+
+        return result
 
     # ============================================================
     #   EXECUTOR (WITH TENANT)
@@ -400,8 +540,11 @@ class OperationsCoordinator:
 
     @classmethod
     def execute(cls, operation, payload):
+        if not isinstance(payload, dict):
+            raise ValueError("حمولة العملية يجب أن تكون قاموسًا")
 
-        tenant_id = payload["tenant_id"]
+        # المستأجر: من المستند فقط — النقاط تستمدّه من الجلسة ولا تمرّره من العميل
+        tenant_id = resolve_tenant_id(payload.get("tenant_id"))
 
         if cls._before_execute_hook:
             cls._before_execute_hook(operation, payload)
@@ -417,6 +560,7 @@ class OperationsCoordinator:
                 supplier_id=payload.get("supplier_id"),
                 note=payload.get("note"),
                 tenant_id=tenant_id,
+                unit_cost=payload.get("unit_cost", payload.get("cost")),
             )
 
         elif operation in ("shipment", "expiry_damage"):
@@ -469,6 +613,7 @@ class OperationsCoordinator:
                     supplier_id=payload.get("supplier_id"),
                     note=payload.get("note"),
                     tenant_id=tenant_id,
+                    unit_cost=payload.get("unit_cost", payload.get("cost")),
                 )
             else:
                 result = cls._apply_out(
@@ -526,6 +671,7 @@ class OperationsCoordinator:
                     supplier_id=payload.get("supplier_id"),
                     note=payload.get("note"),
                     tenant_id=tenant_id,
+                    unit_cost=payload.get("unit_cost", payload.get("cost")),
                 )
 
             else:
@@ -569,11 +715,11 @@ class OperationsCoordinator:
         return result
 
     # ============================================================
-    #   LEGACY PUBLIC API (WITH TENANT)
+    #   LEGACY PUBLIC API — tenant_id اختياري (يُشتق من الجلسة عند غيابه)
     # ============================================================
 
     @staticmethod
-    def apply_in(item_id, warehouse_id, qty, ref_type, ref_id, tenant_id, cost=None, supplier_id=None):
+    def apply_in(item_id, warehouse_id, qty, ref_type, ref_id, tenant_id=None, cost=None, supplier_id=None):
         return OperationsCoordinator._apply_in(
             item_id=item_id,
             warehouse_id=warehouse_id,
@@ -584,10 +730,11 @@ class OperationsCoordinator:
             supplier_id=supplier_id,
             note=None,
             tenant_id=tenant_id,
+            unit_cost=cost,
         )
 
     @staticmethod
-    def apply_out(item_id, warehouse_id, qty, ref_type, ref_id, tenant_id):
+    def apply_out(item_id, warehouse_id, qty, ref_type, ref_id, tenant_id=None, note=None, at_cost=None):
         return OperationsCoordinator._apply_out(
             item_id=item_id,
             warehouse_id=warehouse_id,
@@ -595,12 +742,13 @@ class OperationsCoordinator:
             movement_type="OUT",
             ref_type=ref_type,
             ref_id=ref_id,
-            note=None,
+            note=note,
             tenant_id=tenant_id,
+            at_cost=at_cost,
         )
 
     @staticmethod
-    def apply_rsv(item_id, warehouse_id, qty, ref_type, ref_id, tenant_id):
+    def apply_rsv(item_id, warehouse_id, qty, ref_type, ref_id, tenant_id=None):
         return OperationsCoordinator._apply_rsv(
             item_id=item_id,
             warehouse_id=warehouse_id,
@@ -613,7 +761,7 @@ class OperationsCoordinator:
         )
 
     @staticmethod
-    def apply_urs(item_id, warehouse_id, qty, ref_type, ref_id, tenant_id):
+    def apply_urs(item_id, warehouse_id, qty, ref_type, ref_id, tenant_id=None):
         return OperationsCoordinator._apply_urs(
             item_id=item_id,
             warehouse_id=warehouse_id,
@@ -626,7 +774,7 @@ class OperationsCoordinator:
         )
 
     @staticmethod
-    def apply_com(item_id, warehouse_id, qty, ref_type, ref_id, tenant_id):
+    def apply_com(item_id, warehouse_id, qty, ref_type, ref_id, tenant_id=None):
         return OperationsCoordinator._apply_com(
             item_id=item_id,
             warehouse_id=warehouse_id,
@@ -639,7 +787,8 @@ class OperationsCoordinator:
         )
 
     @staticmethod
-    def apply_transfer(item_id, from_warehouse_id, to_warehouse_id, qty, tenant_id, ref_type="TRANSFER", ref_id=None):
+    def apply_transfer(item_id, from_warehouse_id, to_warehouse_id, qty, tenant_id=None,
+                       ref_type="TRANSFER", ref_id=None, note=None):
         return OperationsCoordinator._apply_transfer(
             item_id=item_id,
             from_warehouse_id=from_warehouse_id,
@@ -647,6 +796,6 @@ class OperationsCoordinator:
             qty=qty,
             ref_type=ref_type,
             ref_id=ref_id,
-            note=None,
+            note=note,
             tenant_id=tenant_id,
         )

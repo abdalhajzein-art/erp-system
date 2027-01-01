@@ -2,9 +2,8 @@ from extensions import db
 from flask_login import current_user
 
 from modules.inventory.models.inventory_model import InventoryItem
-from modules.inventory.services.core.operations_coordinator import OperationsCoordinator
+from modules.inventory.services.core.operations_coordinator import OperationsCoordinator, resolve_tenant_id
 from modules.inventory.services.inventory_engine.validation import ValidationEngine
-from modules.inventory.services.inventory_engine.correction_service import CorrectionService
 
 from modules.cycle_count.models.cycle_count_header_model import CycleCountHeader
 from modules.cycle_count.models.cycle_count_line_model import CycleCountLine
@@ -14,7 +13,11 @@ class CycleCountService:
 
     def __init__(self):
         self.validation = ValidationEngine()
-        self.correction = CorrectionService()
+
+    @staticmethod
+    def _tenant_id():
+        """مستأجر الجلسة (يشمل الانتحال) — لا يُقبل من العميل."""
+        return resolve_tenant_id(None)
 
     # ---------------------------------------------------------
     # Create header
@@ -24,8 +27,8 @@ class CycleCountService:
             warehouse_id=warehouse_id,
             note=note,
             status="DRAFT",
-            counted_by=current_user.id,
-            tenant_id=current_user.tenant_id
+            counted_by=getattr(current_user, "id", None),
+            tenant_id=self._tenant_id()
         )
         db.session.add(header)
         db.session.commit()
@@ -39,7 +42,7 @@ class CycleCountService:
         record = InventoryItem.query.filter_by(
             item_id=item_id,
             warehouse_id=header.warehouse_id,
-            tenant_id=current_user.tenant_id
+            tenant_id=self._tenant_id()
         ).first()
 
         system_qty = record.on_hand if record else 0
@@ -52,7 +55,7 @@ class CycleCountService:
             counted_qty=counted_qty,
             diff=diff,
             status="DRAFT",
-            tenant_id=current_user.tenant_id
+            tenant_id=self._tenant_id()
         )
 
         db.session.add(line)
@@ -102,28 +105,38 @@ class CycleCountService:
     # Post (generate corrections)
     # ---------------------------------------------------------
     def post(self, header: CycleCountHeader):
+        """ترحيل الجرد: كل سطر بفرق يُصحَّح عبر المنسّق الموحد (CC_IN / CC_OUT)
+        بتكلفة المتوسط المتحرك وتسجيل before/after. كان يستدعي دوال create/
+        approve/post غير موجودة على CorrectionService فكان الترحيل ينهار."""
         if header.status != "APPROVED":
             raise ValueError("لا يمكن الترحيل إلا من حالة APPROVED.")
 
-        for line in header.lines:
+        tenant_id = header.tenant_id or self._tenant_id()
 
+        for line in header.lines:
             if line.diff == 0:
                 line.status = "POSTED"
                 continue
 
-            qty = abs(line.diff)
-            direction = "IN" if line.diff > 0 else "OUT"
-
-            corr = self.correction.create(
+            record = InventoryItem.query.filter_by(
                 item_id=line.item_id,
                 warehouse_id=header.warehouse_id,
-                qty=qty,
-                direction=direction,
-                note=f"Cycle Count #{header.id} line #{line.id}"
-            )
+                tenant_id=tenant_id,
+            ).first()
+            # الكمية الدفترية الآن (قد تغيّرت بعد الجرد): الفرق يُحسب منها
+            system_qty = float(record.on_hand or 0) if record else 0.0
+            counted_qty = float(line.counted_qty or 0)
 
-            self.correction.approve(corr)
-            self.correction.post(corr)
+            OperationsCoordinator.execute("cycle_count", {
+                "item_id": line.item_id,
+                "warehouse_id": header.warehouse_id,
+                "current_qty": system_qty,
+                "target_qty": counted_qty,
+                "ref_type": "CYCLE_COUNT",
+                "ref_id": header.id,
+                "note": f"Cycle Count #{header.id} line #{line.id}",
+                "tenant_id": tenant_id,
+            })
 
             line.status = "POSTED"
 

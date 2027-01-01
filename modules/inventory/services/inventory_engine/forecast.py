@@ -3,11 +3,23 @@
 # ============================================================
 
 from datetime import datetime
-from sqlalchemy import func
+from sqlalchemy import case, func
 from modules.inventory.models.stock_movement_model import StockMovement
+from modules.inventory.services.inventory_engine.planning import (
+    CONSUMPTION_REVERSAL_TYPES,
+    CONSUMPTION_TYPES,
+    PlanningEngine,
+)
 
 
 class ForecastEngine:
+
+    # ============================================================
+    # 0) نقطة إعادة الطلب — المصدر الواحد planning.py (كانت الدالة مستدعاة
+    #    من IntelligenceService ولا وجود لها)
+    # ============================================================
+    def forecast_reorder_point(self, daily_usage, lead_time_days, safety_stock):
+        return PlanningEngine.reorder_point(daily_usage, lead_time_days, safety_stock)
 
     # ============================================================
     # 1) استخراج الاستهلاك اليومي من StockMovement
@@ -17,7 +29,7 @@ class ForecastEngine:
         q = StockMovement.query.filter(
             StockMovement.item_id == item_id,
             StockMovement.warehouse_id == warehouse_id,
-            StockMovement.movement_type.in_(["OUT", "COM"])
+            StockMovement.movement_type.in_(CONSUMPTION_TYPES + CONSUMPTION_REVERSAL_TYPES)
         )
 
         if date_from:
@@ -28,7 +40,13 @@ class ForecastEngine:
 
         rows = q.with_entities(
             func.date(StockMovement.created_at),
-            func.sum(StockMovement.quantity)
+            func.sum(
+                case(
+                    (StockMovement.movement_type.in_(CONSUMPTION_TYPES), func.abs(StockMovement.quantity)),
+                    (StockMovement.movement_type.in_(CONSUMPTION_REVERSAL_TYPES), -func.abs(StockMovement.quantity)),
+                    else_=0.0,
+                )
+            )
         ).group_by(func.date(StockMovement.created_at)).all()
 
         if not rows:
@@ -38,7 +56,7 @@ class ForecastEngine:
         for d, qty in rows:
             data.append({
                 "date": str(d),
-                "qty": abs(float(qty)),  # OUT/COM بالسالب → نخليها موجبة
+                "qty": float(qty or 0),  # المصروف موجب، وعكس الصرف سالب
             })
 
         data.sort(key=lambda x: x["date"])

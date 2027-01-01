@@ -245,7 +245,9 @@ def api_movement_in():
             qty=qty,
             ref_type=ref_type,
             ref_id=ref_id,
-            supplier_id=supplier_id
+            supplier_id=supplier_id,
+            tenant_id=current_user.tenant_id,
+            cost=data.get("unit_cost") or data.get("cost"),
         )
         db.session.commit()
         return jsonify({"ok": True})
@@ -268,7 +270,8 @@ def api_movement_out():
             warehouse_id=data["warehouse_id"],
             qty=data["quantity"],
             ref_type=data.get("reference_type", "manual"),
-            ref_id=data.get("reference_id")
+            ref_id=data.get("reference_id"),
+            tenant_id=current_user.tenant_id
         )
         db.session.commit()
         return jsonify({"ok": True})
@@ -291,7 +294,8 @@ def api_movement_reserve():
             warehouse_id=data["warehouse_id"],
             qty=data["quantity"],
             ref_type=data.get("reference_type", "manual"),
-            ref_id=data.get("reference_id")
+            ref_id=data.get("reference_id"),
+            tenant_id=current_user.tenant_id
         )
         db.session.commit()
         return jsonify({"ok": True})
@@ -314,7 +318,8 @@ def api_movement_unreserve():
             warehouse_id=data["warehouse_id"],
             qty=data["quantity"],
             ref_type=data.get("reference_type", "manual"),
-            ref_id=data.get("reference_id")
+            ref_id=data.get("reference_id"),
+            tenant_id=current_user.tenant_id
         )
         db.session.commit()
         return jsonify({"ok": True})
@@ -337,7 +342,8 @@ def api_movement_commit():
             warehouse_id=data["warehouse_id"],
             qty=data["quantity"],
             ref_type=data.get("reference_type", "manual"),
-            ref_id=data.get("reference_id")
+            ref_id=data.get("reference_id"),
+            tenant_id=current_user.tenant_id
         )
         db.session.commit()
         return jsonify({"ok": True})

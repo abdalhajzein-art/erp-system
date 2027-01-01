@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from datetime import datetime, timedelta
 from sqlalchemy import func
 from extensions import db
@@ -10,6 +11,19 @@ from .abc_analysis import ABCAnalysisEngine
 from .aging import AgingEngine
 from .forecast import ForecastEngine
 from .safety_stock import SafetyStockEngine
+from .costing import CostingEngine
+from .planning import (
+    CONSUMPTION_TYPES,
+    DEFAULT_LEAD_TIME_DAYS,
+    DEFAULT_USAGE_WINDOW_DAYS,
+    PlanningEngine,
+    STATUS_BELOW_REORDER,
+    STATUS_STOCKOUT_RISK,
+)
+
+# الأصناف التي بلا حركة صرف منذ هذا العدد من الأيام تُعد بطيئة/راكدة (مطابق لـ AgingEngine)
+SLOW_MOVEMENT_DAYS = 90
+DEAD_MOVEMENT_DAYS = 180
 
 
 class OverviewEngine:
@@ -37,21 +51,47 @@ class OverviewEngine:
         }
 
     # ---------------------------------------------------------
+    #   Helpers — التقييم بالتكلفة من مصدر واحد
+    # ---------------------------------------------------------
+    @staticmethod
+    def _tenant_id():
+        from modules.inventory.services.core.operations_coordinator import resolve_tenant_id
+
+        return resolve_tenant_id(None)
+
+    @classmethod
+    def _valued_rows(cls, warehouse_id):
+        """صفوف (item_id, name, code, on_hand, unit_cost, value) بتكلفة التقييم الموحّدة."""
+        tenant_id = cls._tenant_id()
+        unit_cost = CostingEngine.valuation_expression().label("unit_cost")
+        query = (
+            db.session.query(
+                Item.id, Item.name, Item.code, InventoryItem.on_hand, unit_cost,
+            )
+            .join(InventoryItem, InventoryItem.item_id == Item.id)
+            .filter(InventoryItem.tenant_id == tenant_id, Item.tenant_id == tenant_id)
+        )
+        if warehouse_id:
+            query = query.filter(InventoryItem.warehouse_id == warehouse_id)
+        rows = []
+        for item_id, name, code, on_hand, cost in query.all():
+            rows.append({
+                "item_id": item_id, "name": name, "code": code,
+                "on_hand": float(on_hand or 0), "unit_cost": float(cost or 0),
+                "value": round(float(on_hand or 0) * float(cost or 0), 2),
+            })
+        return rows
+
+    # ---------------------------------------------------------
     #   KPIs
     # ---------------------------------------------------------
     def get_kpis(self, warehouse_id):
-        total_items = (
-            InventoryItem.query.filter_by(warehouse_id=warehouse_id).count()
-        )
+        query = InventoryItem.query
+        if warehouse_id:
+            query = query.filter(InventoryItem.warehouse_id == warehouse_id)
+        total_items = query.count()
 
-        total_value = (
-            db.session.query(
-                func.sum(InventoryItem.on_hand * Item.cost_price)
-            )
-            .join(Item, Item.id == InventoryItem.item_id)
-            .filter(InventoryItem.warehouse_id == warehouse_id)
-            .scalar() or 0
-        )
+        total_value = sum(r["value"] for r in self._valued_rows(warehouse_id))
 
         return {
             "total_items": total_items,
@@ -59,24 +99,10 @@ class OverviewEngine:
         }
 
     # ---------------------------------------------------------
-    #   ABC Snapshot
+    #   ABC Snapshot — بالتكلفة (متوسط متحرك، ثم سعر الشراء)
     # ---------------------------------------------------------
     def get_abc_snapshot(self, warehouse_id):
-        items = (
-            db.session.query(
-                Item.id,
-                Item.cost_price,
-                InventoryItem.on_hand
-            )
-            .join(InventoryItem, InventoryItem.item_id == Item.id)
-            .filter(InventoryItem.warehouse_id == warehouse_id)
-            .all()
-        )
-
-        values = [
-            {"item_id": i.id, "value": (i.cost_price or 0) * (i.on_hand or 0)}
-            for i in items
-        ]
+        values = [{"item_id": r["item_id"], "value": r["value"]} for r in self._valued_rows(warehouse_id)]
 
         classified_list = self.abc.classify(values)
 
@@ -106,7 +132,7 @@ class OverviewEngine:
             "bucket_181_plus": 0
         }
 
-        items = InventoryItem.query.filter_by(warehouse_id=warehouse_id).all()
+        items = InventoryItem.query.filter_by(warehouse_id=warehouse_id).all() if warehouse_id else InventoryItem.query.all()
 
         for inv in items:
             last_move = (
@@ -140,7 +166,7 @@ class OverviewEngine:
     # ---------------------------------------------------------
     def get_movement_snapshot(self, warehouse_id):
         today = datetime.utcnow()
-        last_90 = today - timedelta(days=90)
+        last_90 = today - timedelta(days=SLOW_MOVEMENT_DAYS)
 
         movements = (
             db.session.query(
@@ -174,37 +200,31 @@ class OverviewEngine:
         }
 
     # ---------------------------------------------------------
-    #   Safety Snapshot
+    #   Safety Snapshot — نموذج planning.py لكل رصيد (لا قاعدة تقريبية)
     # ---------------------------------------------------------
     def get_safety_snapshot(self, warehouse_id):
-        today = datetime.utcnow()
-        last_90 = today - timedelta(days=90)
+        tenant_id = self._tenant_id()
+        query = InventoryItem.query.filter(InventoryItem.tenant_id == tenant_id)
+        if warehouse_id:
+            query = query.filter(InventoryItem.warehouse_id == warehouse_id)
 
         below = 0
         critical = 0
 
-        inventory = InventoryItem.query.filter_by(warehouse_id=warehouse_id).all()
-
-        for inv in inventory:
-            total_out = (
-                db.session.query(func.sum(func.abs(StockMovement.quantity)))
-                .filter(
-                    StockMovement.item_id == inv.item_id,
-                    StockMovement.warehouse_id == warehouse_id,
-                    StockMovement.movement_type == "OUT",
-                    StockMovement.created_at >= last_90
-                )
-                .scalar() or 0
+        for inv in query.all():
+            plan = PlanningEngine.plan(
+                inv.item_id, inv.warehouse_id,
+                days=DEFAULT_USAGE_WINDOW_DAYS, lead_time_days=DEFAULT_LEAD_TIME_DAYS,
+                tenant_id=tenant_id,
             )
-
-            daily = total_out / 90 if total_out > 0 else 0
-
-            safety = daily * 7
-            crit = daily * 3
-
-            if inv.on_hand < crit:
+            # من لا استهلاك له خلال النافذة لا يُحكم عليه بالعجز: يُقارن بالحد الأدنى المسجّل
+            if plan["daily_usage"] <= 0:
+                if float(inv.min_quantity or 0) > 0 and float(inv.on_hand or 0) < float(inv.min_quantity):
+                    critical += 1
+                continue
+            if plan["status"] == STATUS_STOCKOUT_RISK:
                 critical += 1
-            elif inv.on_hand < safety:
+            elif plan["status"] == STATUS_BELOW_REORDER:
                 below += 1
 
         return {
@@ -220,7 +240,7 @@ class OverviewEngine:
             db.session.query(func.sum(func.abs(StockMovement.quantity)))
             .filter(
                 StockMovement.warehouse_id == warehouse_id,
-                StockMovement.movement_type == "OUT"
+                StockMovement.movement_type.in_(CONSUMPTION_TYPES)
             )
             .scalar() or 0
         )
@@ -230,34 +250,14 @@ class OverviewEngine:
         }
 
     # ---------------------------------------------------------
-    #   Top Items Snapshot
+    #   Top Items Snapshot — بالتكلفة
     # ---------------------------------------------------------
     def get_top_items_snapshot(self, warehouse_id):
-        items = (
-            db.session.query(
-                Item.name,
-                Item.code,
-                Item.cost_price,
-                InventoryItem.on_hand
-            )
-            .join(InventoryItem, InventoryItem.item_id == Item.id)
-            .filter(InventoryItem.warehouse_id == warehouse_id)
-            .all()
-        )
-
-        ranked = sorted(
-            items,
-            key=lambda x: (x.cost_price or 0) * (x.on_hand or 0),
-            reverse=True
-        )[:10]
+        ranked = sorted(self._valued_rows(warehouse_id), key=lambda x: x["value"], reverse=True)[:10]
 
         by_value = [
-            {
-                "name": i.name,
-                "code": i.code,
-                "value": round((i.cost_price or 0) * (i.on_hand or 0), 2)
-            }
-            for i in ranked
+            {"name": r["name"], "code": r["code"], "value": r["value"]}
+            for r in ranked
         ]
 
         return {
@@ -273,16 +273,10 @@ class OverviewEngine:
         months = []
         values = []
 
+        total_value = sum(r["value"] for r in self._valued_rows(warehouse_id))
+
         for m in range(12):
             month_start = (today - timedelta(days=30 * m)).replace(day=1)
-
-            total_value = (
-                db.session.query(func.sum(InventoryItem.on_hand * Item.cost_price))
-                .join(Item, Item.id == InventoryItem.item_id)
-                .filter(InventoryItem.warehouse_id == warehouse_id)
-                .scalar() or 0
-            )
-
             months.append(month_start.strftime("%Y-%m"))
             values.append(round(total_value, 2))
 

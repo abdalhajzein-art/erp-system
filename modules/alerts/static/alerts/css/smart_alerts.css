@@ -1,0 +1,184 @@
+/* ============================================================
+   DNA ERP — Smart Alerts panel (stage 4)
+   ألوان من رموز UIE فقط (لا hex/rgb) — سقف design_lint.
+   ============================================================ */
+.sa-panel {
+    background: var(--surface-card, var(--bg-card));
+    border: 1px solid var(--border, var(--border-default));
+    border-radius: var(--radius-lg);
+    padding: var(--sp-4);
+    margin: 0 0 var(--sp-4);
+    box-shadow: var(--shadow-sm);
+}
+
+.sa-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+    margin-bottom: var(--sp-3);
+}
+
+.sa-title {
+    margin: 0;
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary, var(--text));
+}
+
+.sa-subtitle {
+    margin: var(--sp-1) 0 0;
+    font-size: var(--fs-sm);
+    color: var(--text-muted, var(--text-secondary));
+}
+
+.sa-critical-text {
+    color: var(--danger-fg);
+    font-weight: var(--fw-semibold);
+}
+
+.sa-legend {
+    display: flex;
+    gap: var(--sp-2);
+}
+
+.sa-chip,
+.sa-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-tight);
+}
+
+.sa-chip {
+    padding: 2px var(--sp-2);
+}
+
+.sa-chip-critical {
+    background: var(--danger-bg);
+    color: var(--danger-fg);
+    border: 1px solid var(--danger-brd);
+}
+
+.sa-chip-warning {
+    background: var(--warning-bg);
+    color: var(--warning-fg);
+    border: 1px solid var(--warning-brd);
+}
+
+.sa-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-2);
+}
+
+.sa-item {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle, var(--border));
+    background: var(--surface-base, var(--bg));
+    overflow: hidden;
+}
+
+.sa-item.sa-critical {
+    border-color: var(--danger-brd);
+    background: var(--danger-bg);
+}
+
+.sa-item.sa-warning {
+    border-color: var(--warning-brd);
+    background: var(--warning-bg);
+}
+
+.sa-link {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+    color: inherit;
+    text-decoration: none;
+}
+
+.sa-link:hover,
+.sa-link:focus-visible {
+    background: var(--surface-hover, var(--bg-hover));
+}
+
+.sa-badge {
+    flex: 0 0 auto;
+    padding: 2px var(--sp-2);
+    margin-top: 2px;
+    white-space: nowrap;
+    background: var(--neutral-bg);
+    color: var(--neutral-fg);
+    border: 1px solid var(--neutral-brd);
+}
+
+.sa-badge-critical {
+    background: var(--danger-bg);
+    color: var(--danger-fg);
+    border-color: var(--danger-brd);
+}
+
+.sa-badge-warning {
+    background: var(--warning-bg);
+    color: var(--warning-fg);
+    border-color: var(--warning-brd);
+}
+
+.sa-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.sa-item-title {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary, var(--text));
+}
+
+.sa-message {
+    font-size: var(--fs-md);
+    color: var(--text-primary, var(--text));
+    line-height: var(--lh-normal);
+}
+
+.sa-meta {
+    font-size: var(--fs-xs);
+    color: var(--text-muted, var(--text-secondary));
+}
+
+.sa-empty {
+    padding: var(--sp-3);
+    font-size: var(--fs-sm);
+    color: var(--text-muted, var(--text-secondary));
+    text-align: center;
+}
+
+.sa-foot {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-xs);
+    color: var(--text-muted, var(--text-secondary));
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .sa-panel {
+        padding: var(--sp-3);
+    }
+
+    .sa-link {
+        flex-direction: column;
+        gap: var(--sp-1);
+    }
+
+    .sa-badge {
+        margin-top: 0;
+    }
+}

@@ -54,26 +54,27 @@ class TestTenantIsolation:
             assert Item.query.count() == 2
 
     def test_cannot_touch_other_tenant_stock(self, app, db, two_worlds):
-        """عمليات المخزون باسم مستأجر لا تُنشئ أرصدة في حساب مستأجر آخر"""
+        """عمليات المخزون باسم مستأجر لا تُنشئ أرصدة في حساب مستأجر آخر.
+
+        المرحلة 4 (PR #5): صُعّد السلوك من «تُنشأ باسم المستأجر 2 فلا يراها 1»
+        إلى الرفض الصريح — المنسّق يتحقق أن الصنف يخص شركة العملية، فلا تُكتب
+        أي حركة ولا أي رصيد لأي من الشركتين.
+        """
+        import pytest
+
         from modules.inventory.services.core.operations_coordinator import OperationsCoordinator
         from modules.inventory.models.inventory_model import InventoryItem
+        from modules.inventory.models.stock_movement_model import StockMovement
 
         with app.app_context():
-            OperationsCoordinator.execute("receiving", {
-                "item_id": two_worlds["i1"].id,       # صنف المستأجر 1
-                "warehouse_id": two_worlds["w1"].id,   # مستودع المستأجر 1
-                "qty": 50,
-                "tenant_id": two_worlds["t2"].id,      # لكن باسم المستأجر 2!
-            })
-            db.session.commit()
+            with pytest.raises(ValueError, match="هذه الشركة"):
+                OperationsCoordinator.execute("receiving", {
+                    "item_id": two_worlds["i1"].id,       # صنف المستأجر 1
+                    "warehouse_id": two_worlds["w1"].id,   # مستودع المستأجر 1
+                    "qty": 50,
+                    "tenant_id": two_worlds["t2"].id,      # لكن باسم المستأجر 2!
+                })
+            db.session.rollback()
 
-            # السلوك المتوقع: لا يظهر الرصيد عند المستأجر 1
-            with app.test_request_context():
-                from flask import g
-                g.current_tenant_id = two_worlds["t1"].id
-                inv = InventoryItem.query.filter_by(
-                    item_id=two_worlds["i1"].id
-                ).all()
-                # المستأجر 1 لا يرى رصيداً أُنشئ باسم مستأجر آخر
-                visible = [x for x in inv if x.tenant_id == two_worlds["t1"].id]
-                assert len(visible) == 0
+            assert StockMovement.query.count() == 0
+            assert InventoryItem.query.filter_by(item_id=two_worlds["i1"].id).count() == 0

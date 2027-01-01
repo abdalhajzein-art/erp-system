@@ -40,7 +40,56 @@ DEFAULT_CHART = [
     ("5101", "تكلفة المبيعات", "expense", False, "5"),
     ("5102", "مصاريف تشغيلية", "expense", False, "5"),
     ("5103", "رواتب وأجور", "expense", False, "5"),
+    # المرحلة 4: خسائر التلف وانتهاء الصلاحية (ترحيل تلقائي من مستندات التلف)
+    ("5104", "خسائر التلف والانتهاء", "expense", False, "5"),
 ]
+
+# الأكواد القياسية التي تضمنها الشركات القائمة عند الترحيل التلقائي (idempotent)
+STANDARD_ACCOUNT_CODES = tuple(code for code, _, _, _, _ in DEFAULT_CHART)
+
+
+def ensure_standard_accounts(tenant_id, codes=None):
+    """يضيف لحسابات شركة قائمة أي حساب قياسي ناقص (مثل 5104 لخسائر التلف)
+    مع أبوه التجميعي إن نقص. idempotent — لا يعدّل حسابًا قائمًا.
+
+    ensure_default_accounts تنشئ الدليل كاملًا للشركات الجديدة فقط؛ هذه الدالة
+    تكمل الشركات التي تأسست قبل إضافة حساب قياسي جديد. تعيد قائمة الأكواد المضافة.
+    """
+    if not tenant_id:
+        return []
+    wanted = set(codes) if codes else set(STANDARD_ACCOUNT_CODES)
+    chart = {code: (name, acc_type, is_group, parent_code)
+             for code, name, acc_type, is_group, parent_code in DEFAULT_CHART}
+    existing = {acc.code: acc for acc in Account.query.filter_by(tenant_id=tenant_id).all()}
+
+    added = []
+
+    def _create(code):
+        if code in existing or code not in chart:
+            return existing.get(code)
+        name, acc_type, is_group, parent_code = chart[code]
+        parent = _create(parent_code) if parent_code else None
+        acc = Account(
+            tenant_id=tenant_id,
+            code=code,
+            name=name,
+            account_type=acc_type,
+            is_group=is_group,
+            parent_id=parent.id if parent else None,
+            is_active=True,
+        )
+        db.session.add(acc)
+        db.session.flush()
+        existing[code] = acc
+        added.append(code)
+        return acc
+
+    for code in sorted(wanted):
+        _create(code)
+
+    if added:
+        db.session.commit()
+    return added
 
 
 def ensure_default_accounts(tenant_id):
@@ -414,7 +463,8 @@ def update_journal_entry(entry_id, data, lines):
 
     for l in clean:
         acc = get_account(l["account_id"])
-        if not acc or acc.is_group:
+        # نفس فحص الإنشاء: الحساب موجود وتفصيلي ويخص شركة القيد (لا حساب مستأجر آخر)
+        if not acc or acc.is_group or acc.tenant_id != entry.tenant_id:
             raise ValueError("أحد الحسابات غير صالح للتقييد")
         db.session.add(JournalEntryLine(entry_id=entry.id, **l))
 
