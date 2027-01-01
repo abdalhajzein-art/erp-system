@@ -5,7 +5,7 @@
 #audit-modal-content {
     direction: rtl;
     font-family: "Tajawal", sans-serif;
-    color: #f2f2f2;
+    color: var(--text-primary);
     padding-bottom: 40px;
 }
 
@@ -17,23 +17,23 @@
     right: 0;
     max-height: 220px;
     overflow-y: auto;
-    background: #1f1f1f;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: var(--surface-card);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
     border-radius: 10px;
     padding: 6px 0;
     z-index: 99999;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    box-shadow: 0 4px 12px rgb(var(--shadow-rgb) / 0.4);
 }
 
 .smart-item {
     padding: 8px 12px;
     cursor: pointer;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
 }
 
 .smart-item:hover,
 .smart-item.active {
-    background: #2c2c2c;
+    background: var(--surface-card);
 }
 
 /* KPI GRID */
@@ -44,10 +44,10 @@
 }
 
 .uie-kpi {
-    background: #1f1f1f;
+    background: var(--surface-card);
     padding: 14px;
     border-radius: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
     text-align: center;
 }
 
@@ -60,13 +60,13 @@
 .uie-kpi-value {
     font-size: 20px;
     font-weight: bold;
-    color: #4fc3f7;
+    color: var(--accent);
 }
 
 /* TABLE */
 .table-wrapper {
     overflow-x: auto;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
     border-radius: 10px;
     margin-top: 10px;
 }
@@ -79,27 +79,27 @@
 }
 
 #audit-table th {
-    background: #222;
-    color: #fff;
+    background: var(--surface-card);
+    color: var(--text-primary);
     padding: 10px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
     white-space: nowrap;
 }
 
 #audit-table td {
     padding: 10px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
     white-space: nowrap;
-    color: #b5b5b5;
+    color: var(--text-secondary);
     text-align: center;
 }
 
 /* INSIGHTS */
 .uie-insight-item {
-    background: #1f1f1f;
+    background: var(--surface-card);
     padding: 12px;
     border-radius: 10px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
     margin-bottom: 10px;
 }
 

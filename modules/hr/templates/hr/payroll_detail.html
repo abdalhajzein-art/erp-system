@@ -43,7 +43,7 @@
 {% if run.journal_entry %}
 <div class="flashes">
     <div class="flash-msg flash-success">
-        🔗 مرتبط بقيد محاسبي مرحّل:
+        <span class="uie-icon uie-icon-sm" data-icon="link"></span> مرتبط بقيد محاسبي مرحّل:
         <a href="{{ url_for('accounting.journal_detail', entry_id=run.journal_entry.id) }}">
             <span class="acc-code">{{ run.journal_entry.entry_no }}</span>
         </a>

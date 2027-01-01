@@ -11,7 +11,7 @@
     border-radius: 10px;
     padding: 12px 14px;                 /* أخف – بدون نفخ */
     border: 1px solid var(--border);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.18); /* ظل خفيف جداً */
+    box-shadow: 0 2px 6px rgb(var(--shadow-rgb) / 0.18); /* ظل خفيف جداً */
 
     transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
@@ -19,7 +19,7 @@
 .uie-card:hover {
     background: var(--bg-soft);
     transform: translateY(-1px);        /* حركة ناعمة */
-    box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+    box-shadow: 0 4px 10px rgb(var(--shadow-rgb) / 0.22);
 }
 
 /* ============================================================

@@ -15,6 +15,12 @@
     <div class="uie-topbar-spacer"></div>
 
     <div class="uie-topbar-actions">
+        <button type="button" class="uie-icon-btn" data-cmdk-open aria-label="{{ t('nav.quick_search', 'بحث سريع وانتقال') }}">
+            <span class="uie-icon" data-icon="search"></span>
+        </button>
+        <button type="button" class="uie-icon-btn" data-theme-toggle aria-label="الوضع النهاري">
+            <span class="uie-icon" data-icon="sun"></span>
+        </button>
         {% if can("notifications.view") %}
         <a href="/notifications" class="uie-icon-btn" aria-label="{{ t('nav.notifications', 'الإشعارات') }}">
             <span class="uie-icon" data-icon="bell"></span>

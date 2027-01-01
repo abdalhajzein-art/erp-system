@@ -131,7 +131,7 @@ textarea.uie-input {
 
 .uie-tab.active {
     background: var(--accent);
-    color: #fff;
+    color: var(--text-on-brand);
 }
 
 /* ============================================================

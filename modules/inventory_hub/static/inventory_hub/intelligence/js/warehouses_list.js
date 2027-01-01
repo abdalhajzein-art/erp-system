@@ -24,7 +24,7 @@ async function loadWarehouses(filter = "active") {
                     <div class="warehouse-box">
                         <div class="warehouse-header">
                             <div class="warehouse-name">لا يوجد مستودعات</div>
-                            <div class="warehouse-icon">🏭</div>
+                            <div class="warehouse-icon"><span class="uie-icon uie-icon-sm" data-icon="factory"></span></div>
                         </div>
                     </div>
                 </div>
@@ -41,7 +41,7 @@ async function loadWarehouses(filter = "active") {
 
                     <div class="warehouse-header">
                         <div class="warehouse-name">${w.name}</div>
-                        <div class="warehouse-icon">🏭</div>
+                        <div class="warehouse-icon"><span class="uie-icon uie-icon-sm" data-icon="factory"></span></div>
                     </div>
 
                     <div class="warehouse-actions">

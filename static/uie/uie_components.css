@@ -15,7 +15,7 @@
     font-weight: 500;
 
     background: var(--accent);
-    color: #fff;
+    color: var(--text-on-brand);
     transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -25,18 +25,18 @@
 }
 
 .uie-badge-success {
-    background: #27ae60;
-    color: #fff;
+    background: var(--success-fg);
+    color: var(--text-on-brand);
 }
 
 .uie-badge-danger {
-    background: #d9534f;
-    color: #fff;
+    background: var(--danger-fg);
+    color: var(--text-on-brand);
 }
 
 .uie-badge-warning {
-    background: #f1c40f;
-    color: #000;
+    background: var(--warning-fg);
+    color: var(--text-on-brand);
 }
 
 /* ============================================================
@@ -91,9 +91,9 @@
 }
 
 .uie-divider-light {
-    background: rgba(255,255,255,0.04);
+    background: color-mix(in srgb, var(--text-primary) 4%, transparent);
 }
 
 .uie-divider-strong {
-    background: rgba(255,255,255,0.12);
+    background: color-mix(in srgb, var(--text-primary) 12%, transparent);
 }

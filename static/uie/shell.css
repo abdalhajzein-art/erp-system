@@ -201,7 +201,7 @@ body {
     position: fixed;
     inset: 0;
     z-index: var(--z-overlay);
-    background: rgba(0, 0, 0, 0.55);
+    background: color-mix(in srgb, var(--scrim) 92%, transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--motion-base) var(--ease-out);
@@ -290,7 +290,7 @@ body.nav-open #uie-overlay { opacity: 1; pointer-events: auto; }
     border-color: var(--danger-brd);
     color: var(--danger-fg);
 }
-.uie-btn.danger:hover, .uie-btn-danger:hover { background: var(--danger-fg); color: #fff; border-color: var(--danger-fg); }
+.uie-btn.danger:hover, .uie-btn-danger:hover { background: var(--danger-fg); color: var(--text-on-brand); border-color: var(--danger-fg); }
 /* زر بارز بحجم كبير للإجراء الرئيسي على الجوال */
 .uie-btn.uie-btn-lg { min-height: 48px; font-size: var(--fs-lg); border-radius: var(--radius-md); }
 /* مجموعة أزرار تلتف */
@@ -342,12 +342,12 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]), select, textarea { -webkit-appearance: none; appearance: none; }
 input[type="checkbox"], input[type="radio"] {
     -webkit-appearance: auto !important;
-    appearance: auto !important;
-    min-height: 0 !important;
+    appearance: auto;
+    min-height: 0;
     width: 18px !important;
     height: 18px !important;
-    padding: 0 !important;
-    accent-color: #3b82f6;
+    padding: 0;
+    accent-color: var(--brand-500);
     cursor: pointer;
     flex: 0 0 auto;
     vertical-align: middle;
@@ -432,7 +432,7 @@ select {
     padding: 0 5px;
     border-radius: var(--radius-pill);
     background: var(--danger-fg);
-    color: #fff;
+    color: var(--text-on-brand);
     font-size: 11px;
     font-weight: var(--fw-bold);
     line-height: 1;
@@ -800,7 +800,7 @@ select {
     html body .uie-grid-2,
     html body .uie-grid-3,
     html body .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
     }
 
@@ -810,7 +810,7 @@ select {
     }
     html body .hr-employees-table tbody {
         display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
     }
     html body .hr-employees-table tr {

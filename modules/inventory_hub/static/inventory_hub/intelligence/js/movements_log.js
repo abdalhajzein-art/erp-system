@@ -166,7 +166,7 @@ async function loadMovementsLog() {
                 ${
                     mv.can_reverse
                         ? `<button class="btn-mini mv-reverse-btn" data-id="${mv.id}">عكس</button>`
-                        : `<span class="mv-locked" title="هذه الحركة غير قابلة للعكس">🔒</span>`
+                        : `<span class="mv-locked" title="هذه الحركة غير قابلة للعكس"><span class="uie-icon uie-icon-sm" data-icon="lock"></span></span>`
                 }
             </td>
         `;

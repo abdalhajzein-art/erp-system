@@ -2,43 +2,77 @@
 {% block page_title %}لوحة التحكم التنفيذية — DNA ERP{% endblock %}
 
 {% block styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='dashboard/dashboard.css', v='phase30') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard/dashboard.css', v='stage5') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard/dashboard_exec.css', v='stage5') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='alerts/css/smart_alerts.css', v='stage4') }}">
 {% endblock %}
 
 {% block content %}
 <div class="dashboard-page">
 
-    <header class="dna-exec-head">
+    {# ------------------------------------------------------------------
+       الرأس: العنوان + اختصارات إنشاء سريعة (فاتورة / صنف / عميل / بحث)
+    ------------------------------------------------------------------ #}
+    <header class="dx-head">
         <div>
-            <h1>مركز القيادة التنفيذي</h1>
-            <p>مؤشرات حية مباشرة من قاعدة البيانات، حالة الاعتمادات، وأحدث الحركات المالية.</p>
+            <h1 class="dx-title">مركز القيادة التنفيذي</h1>
+            <p class="dx-sub">
+                {% if sector_ctx and sector_ctx.is_specialized %}
+                مؤشرات حية لقطاع {{ sector_ctx.name_ar }}{% if sector_ctx.sub_sector_ar %} — {{ sector_ctx.sub_sector_ar }}{% endif %}، حالة الاعتمادات، وأحدث الحركات المالية.
+                {% else %}
+                مؤشرات حية مباشرة من قاعدة البيانات، حالة الاعتمادات، وأحدث الحركات المالية.
+                {% endif %}
+            </p>
         </div>
-        <div class="dna-quick-actions">
-            <a href="/sales-orders/" class="dna-qa-btn primary"><span class="uie-icon" data-icon="plus"></span> أمر بيع</a>
-            <a href="/purchase-orders/" class="dna-qa-btn"><span class="uie-icon" data-icon="truck"></span> أمر شراء</a>
-            <a href="/pos/" class="dna-qa-btn"><span class="uie-icon" data-icon="monitor"></span> نقطة البيع</a>
-            <a href="/inventory-hub" class="dna-qa-btn"><span class="uie-icon" data-icon="warehouse"></span> المخزون</a>
-            <a href="/accounting/vouchers/" class="dna-qa-btn"><span class="uie-icon" data-icon="receipt"></span> سند مالي</a>
+        <div class="dx-actions" aria-label="إجراءات سريعة">
+            {% if tenant_has_module('pos') %}
+            <a href="/pos/" class="dx-quick is-primary"><span class="uie-icon uie-icon-sm" data-icon="shopping-cart"></span> فاتورة جديدة</a>
+            {% elif can("sales_orders.view") %}
+            <a href="/sales-orders/" class="dx-quick is-primary"><span class="uie-icon uie-icon-sm" data-icon="file-text"></span> أمر بيع جديد</a>
+            {% endif %}
+            {% if can("items.view") and tenant_has_module("items") %}
+            <a href="/items?new=1" class="dx-quick"><span class="uie-icon uie-icon-sm" data-icon="box"></span> صنف</a>
+            {% endif %}
+            {% if can("customers.view") and tenant_has_module("customers") %}
+            <a href="/customers?new=1" class="dx-quick"><span class="uie-icon uie-icon-sm" data-icon="user-plus"></span> عميل</a>
+            {% endif %}
+            {% if can("purchase_orders.view") %}
+            <a href="/purchase-orders/" class="dx-quick"><span class="uie-icon uie-icon-sm" data-icon="truck"></span> أمر شراء</a>
+            {% endif %}
+            <button type="button" class="dx-quick" data-cmdk-open>
+                <span class="uie-icon uie-icon-sm" data-icon="search"></span> بحث سريع
+                <kbd class="dx-quick-kbd">Ctrl K</kbd>
+            </button>
         </div>
     </header>
 
+    {# ------------------------------------------------------------------
+       شريحـة القطاع: حقول ومجموعات محرك المعرفة (تُخفى للقطاع العام)
+    ------------------------------------------------------------------ #}
     {% if sector_ctx and sector_ctx.is_specialized %}
-    <div class="dna-panel" style="margin-bottom:14px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-right:3px solid {{ sector_ctx.color }};">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-            <span class="dna-chip" style="border-color:{{ sector_ctx.color }};color:#f8fafc;">🧬 قطاع {{ sector_ctx.name_ar }}{% if sector_ctx.sub_sector_ar %} • {{ sector_ctx.sub_sector_ar }}{% endif %}</span>
-            <span style="font-size:12px;color:#94a3b8;">{{ sector_ctx.fields_count }} حقل تشغيلي • {{ sector_ctx.supplier_fields_count }} حقل موردين مفعّل من محرك المعرفة</span>
+    <section class="dx-sector sector-accent-{{ sector_accent }}" aria-label="قطاع الشركة">
+        <div class="dx-sector-main">
+            <span class="dx-sector-chip">
+                <span class="uie-icon uie-icon-sm" data-icon="dna"></span>
+                قطاع {{ sector_ctx.name_ar }}{% if sector_ctx.sub_sector_ar %} • {{ sector_ctx.sub_sector_ar }}{% endif %}
+            </span>
+            <span class="dx-sector-meta">
+                {{ sector_ctx.fields_count }} حقل تشغيلي • {{ sector_ctx.supplier_fields_count }} حقل موردين مفعّل من محرك المعرفة
+            </span>
         </div>
         {% if sector_ctx.groups %}
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <div class="dx-sector-groups">
             {% for g in sector_ctx.groups[:5] %}
-            <span class="dna-badge" style="background:rgba(34,211,238,0.12);color:#cbd5e1;font-size:11px;">{{ g.label }}</span>
+            <span class="dx-sector-group">{{ g.label }}</span>
             {% endfor %}
         </div>
         {% endif %}
-    </div>
+    </section>
     {% endif %}
 
+    {# ------------------------------------------------------------------
+       سلاسل العمل الأساسية
+    ------------------------------------------------------------------ #}
     <section class="dna-flow-strip" aria-label="سلاسل العمل الأساسية">
         <a href="/sales-orders/" class="dna-flow-step is-active">
             <span class="dna-flow-num">01 • الإيرادات</span>
@@ -52,7 +86,7 @@
         </a>
         <a href="/inventory-hub" class="dna-flow-step">
             <span class="dna-flow-num">03 • المخزون</span>
-            <span class="dna-flow-title">الأصناف والمستودعات</span>
+            <span class="dna-flow-title">{{ sector_ctx.labels.items_label if sector_ctx else 'الأصناف والمستودعات' }}</span>
             <span class="dna-flow-desc">{{ items_count }} صنف نشط • {{ inventory_items }} سجل رصيد</span>
         </a>
         <a href="/accounting/" class="dna-flow-step">
@@ -62,34 +96,37 @@
         </a>
     </section>
 
-    <section class="dna-exec-kpis">
-        <a href="/customers" class="dna-exec-kpi" style="--kpi-accent:#22d3ee;">
-            <div class="dna-exec-kpi-lbl">{{ sector_ctx.labels.customers_label if sector_ctx else 'إجمالي العملاء' }}</div>
+    {# ------------------------------------------------------------------
+       مؤشرات KPI — لون التمييز من صنف CSS (يدعم الليلي والنهاري)
+    ------------------------------------------------------------------ #}
+    <section class="dna-exec-kpis" aria-label="المؤشرات الرئيسية">
+        <a href="/customers" class="dna-exec-kpi kpi-cyan">
+            <div class="dna-exec-kpi-lbl"><span class="uie-icon uie-icon-sm" data-icon="users"></span>{{ sector_ctx.labels.customers_label if sector_ctx else 'إجمالي العملاء' }}</div>
             <div class="dna-exec-kpi-val" id="kpi-customers">{{ customers_count }}</div>
             <div class="dna-exec-kpi-sub">اضغط لإدارة ملفات العملاء</div>
         </a>
-        <a href="/suppliers" class="dna-exec-kpi" style="--kpi-accent:#6366f1;">
-            <div class="dna-exec-kpi-lbl">إجمالي الموردين</div>
+        <a href="/suppliers" class="dna-exec-kpi kpi-indigo">
+            <div class="dna-exec-kpi-lbl"><span class="uie-icon uie-icon-sm" data-icon="truck"></span>إجمالي الموردين</div>
             <div class="dna-exec-kpi-val" id="kpi-suppliers">{{ suppliers_count }}</div>
             <div class="dna-exec-kpi-sub">اضغط لمتابعة الموردين والعقود</div>
         </a>
-        <a href="/items" class="dna-exec-kpi" style="--kpi-accent:#38bdf8;">
-            <div class="dna-exec-kpi-lbl">المنتجات النشطة</div>
+        <a href="/items" class="dna-exec-kpi kpi-blue">
+            <div class="dna-exec-kpi-lbl"><span class="uie-icon uie-icon-sm" data-icon="box"></span>{{ sector_ctx.labels.items_label if sector_ctx else 'المنتجات النشطة' }}</div>
             <div class="dna-exec-kpi-val" id="kpi-items">{{ items_count }}</div>
             <div class="dna-exec-kpi-sub">ضمن دليل الأصناف الفعّال</div>
         </a>
-        <a href="/inventory-hub" class="dna-exec-kpi" style="--kpi-accent:#f59e0b;">
-            <div class="dna-exec-kpi-lbl">عناصر المخزون المسجّلة</div>
+        <a href="/inventory-hub" class="dna-exec-kpi kpi-amber">
+            <div class="dna-exec-kpi-lbl"><span class="uie-icon uie-icon-sm" data-icon="warehouse"></span>عناصر المخزون المسجّلة</div>
             <div class="dna-exec-kpi-val" id="kpi-inventory">{{ inventory_items }}</div>
             <div class="dna-exec-kpi-sub">أرصدة موزّعة على المستودعات</div>
         </a>
-        <a href="/inventory-hub" class="dna-exec-kpi" style="--kpi-accent:#10b981;">
-            <div class="dna-exec-kpi-lbl">قيمة المخزون بالتكلفة</div>
+        <a href="/inventory-hub" class="dna-exec-kpi kpi-green">
+            <div class="dna-exec-kpi-lbl"><span class="uie-icon uie-icon-sm" data-icon="banknote"></span>قيمة المخزون بالتكلفة</div>
             <div class="dna-exec-kpi-val" id="kpi-value">{{ "{:,.0f}".format(inventory_value or 0) }}</div>
             <div class="dna-exec-kpi-sub">الرصيد × متوسط التكلفة المتحرك</div>
         </a>
-        <a href="/sales-orders/" class="dna-exec-kpi" style="--kpi-accent:#f43f5e;">
-            <div class="dna-exec-kpi-lbl">الطلبات المفتوحة / قيد الاعتماد</div>
+        <a href="/sales-orders/" class="dna-exec-kpi kpi-rose">
+            <div class="dna-exec-kpi-lbl"><span class="uie-icon uie-icon-sm" data-icon="clock"></span>الطلبات المفتوحة / قيد الاعتماد</div>
             <div class="dna-exec-kpi-val">{{ order_stats.sales_pending + order_stats.purchase_pending }}</div>
             <div class="dna-exec-kpi-sub">بيع: {{ order_stats.sales_pending }} • شراء: {{ order_stats.purchase_pending }}</div>
         </a>
@@ -99,27 +136,42 @@
     {% include 'alerts/smart_alerts_panel.html' %}
     {% endif %}
 
+    {# ------------------------------------------------------------------
+       الرسوم — البيانات من خصائص data-* والألوان من رموز النظام
+    ------------------------------------------------------------------ #}
     <section class="dna-exec-charts">
         <div class="dna-panel">
             <div class="dna-panel-head">
                 <h3>ملخص الأصول التشغيلية للشركة</h3>
                 <span class="dna-chip">بيانات حية</span>
             </div>
-            <div class="dna-chart-box"><canvas id="dnaOpsChart"></canvas></div>
+            <div class="dna-chart-box">
+                <canvas id="dnaOpsChart" data-chart="ops"
+                        data-labels="{{ (sector_ctx.labels.customers_label if sector_ctx else 'العملاء') }}|الموردون|{{ (sector_ctx.labels.items_label if sector_ctx else 'المنتجات النشطة') }}|أرصدة المخزون"
+                        data-values="{{ customers_count }},{{ suppliers_count }},{{ items_count }},{{ inventory_items }}"
+                        data-label="العدد الفعلي"></canvas>
+            </div>
         </div>
         <div class="dna-panel">
             <div class="dna-panel-head">
                 <h3>توزيع أوامر البيع والشراء</h3>
                 <span class="dna-chip">{{ order_stats.sales_orders + order_stats.purchase_orders }} إجمالي</span>
             </div>
-            <div class="dna-chart-box"><canvas id="dnaOrdersChart"></canvas></div>
+            <div class="dna-chart-box">
+                <canvas id="dnaOrdersChart" data-chart="orders"
+                        data-so="{{ order_stats.sales_orders }}" data-po="{{ order_stats.purchase_orders }}"
+                        data-label-so="أوامر البيع" data-label-po="أوامر الشراء" data-label-empty="لا توجد أوامر بعد"></canvas>
+            </div>
         </div>
     </section>
 
-    <section class="dna-panel" style="margin-bottom:16px;">
+    {# ------------------------------------------------------------------
+       أحدث الحركات المالية
+    ------------------------------------------------------------------ #}
+    <section class="dna-panel dx-transactions">
         <div class="dna-panel-head">
             <h3>أحدث الحركات المالية</h3>
-            <a href="/accounting/journal" class="dna-qa-btn" style="padding:5px 11px;font-size:12px;">عرض دفتر اليومية</a>
+            <a href="/accounting/journal" class="dx-panel-link"><span class="uie-icon uie-icon-sm" data-icon="eye"></span>عرض دفتر اليومية</a>
         </div>
         <div class="table-wrapper">
             <table>
@@ -136,15 +188,26 @@
                     {% if recent_transactions %}
                         {% for tx in recent_transactions %}
                         <tr>
-                            <td><strong>{{ tx.id }}</strong></td>
-                            <td>{{ tx.tx_type if tx.tx_type is defined else (tx.transaction_type if tx.transaction_type is defined else '—') }}</td>
+                            <td>{{ tx.id }}</td>
+                            <td><span class="dx-tx-type">{{ tx.tx_type if tx.tx_type is defined else (tx.transaction_type if tx.transaction_type is defined else '—') }}</span></td>
                             <td>{{ tx.description if tx.description is defined else (tx.notes if tx.notes is defined else '—') }}</td>
-                            <td><strong>{{ "{:,.2f}".format(tx.amount) if tx.amount is defined and tx.amount is not none else '—' }}</strong></td>
-                            <td>{{ tx.created_at.strftime('%Y-%m-%d %H:%M') if tx.created_at is defined and tx.created_at else '—' }}</td>
+                            <td class="dx-tx-amount">{{ "{:,.2f}".format(tx.amount) if tx.amount is defined and tx.amount is not none else '—' }}</td>
+                            <td class="dx-tx-time">{{ tx.created_at.strftime('%Y-%m-%d %H:%M') if tx.created_at is defined and tx.created_at else '—' }}</td>
                         </tr>
                         {% endfor %}
                     {% else %}
-                        <tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:18px;">لا توجد حركات مالية مسجّلة حتى الآن — ستظهر هنا فور إصدار أول فاتورة أو سند.</td></tr>
+                        <tr>
+                            <td colspan="5">
+                                <div class="dx-empty">
+                                    <span class="uie-icon" data-icon="receipt"></span>
+                                    <div class="dx-empty-title">لا توجد حركات مالية مسجّلة بعد</div>
+                                    <div>ستظهر هنا فور إصدار أول فاتورة أو سند.</div>
+                                    {% if tenant_has_module('pos') %}
+                                    <a href="/pos/" class="dx-quick is-primary"><span class="uie-icon uie-icon-sm" data-icon="shopping-cart"></span> إصدار أول فاتورة</a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
                     {% endif %}
                 </tbody>
             </table>
@@ -210,57 +273,6 @@
 {% endblock %}
 
 {% block scripts %}
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    if (typeof Chart === 'undefined') return;
-    const opsCtx = document.getElementById('dnaOpsChart');
-    if (opsCtx) {
-        new Chart(opsCtx, {
-            type: 'bar',
-            data: {
-                labels: ['العملاء', 'الموردون', 'المنتجات النشطة', 'أرصدة المخزون'],
-                datasets: [{
-                    label: 'العدد الفعلي',
-                    data: [{{ customers_count }}, {{ suppliers_count }}, {{ items_count }}, {{ inventory_items }}],
-                    backgroundColor: ['#22d3ee', '#6366f1', '#38bdf8', '#f59e0b'],
-                    borderRadius: 8
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    x: { ticks: { color: '#cbd5e1', font: { family: 'Cairo' } }, grid: { color: 'rgba(148,163,184,0.08)' } },
-                    y: { beginAtZero: true, ticks: { color: '#94a3b8', precision: 0 }, grid: { color: 'rgba(148,163,184,0.08)' } }
-                }
-            }
-        });
-    }
-    const ordCtx = document.getElementById('dnaOrdersChart');
-    if (ordCtx) {
-        const so = {{ order_stats.sales_orders }};
-        const po = {{ order_stats.purchase_orders }};
-        const hasAny = (so + po) > 0;
-        new Chart(ordCtx, {
-            type: 'doughnut',
-            data: {
-                labels: hasAny ? ['أوامر البيع', 'أوامر الشراء'] : ['لا توجد أوامر بعد'],
-                datasets: [{
-                    data: hasAny ? [so, po] : [1],
-                    backgroundColor: hasAny ? ['#22d3ee', '#6366f1'] : ['#1e293b'],
-                    borderColor: '#101624',
-                    borderWidth: 3
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { family: 'Cairo' } } } }
-            }
-        });
-    }
-});
-</script>
+<script src="{{ url_for('static', filename='dashboard/dashboard_charts.js', v='stage5') }}"></script>
 <script src="{{ url_for('static', filename='js/dashboard.js', v='phase28') }}"></script>
 {% endblock %}

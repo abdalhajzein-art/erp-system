@@ -1,94 +1,21 @@
 {% extends "base.html" %}
 {% block page_title %}نقطة البيع (POS) — DNA ERP{% endblock %}
 
-{% block content %}
-<style>
-.pos-shell {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 16px;
-    align-items: start;
-}
-.pos-search-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-}
-.pos-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 10px;
-    max-height: 65dvh;
-    overflow-y: auto;
-    padding: 2px;
-}
-.pos-item-card {
-    background: var(--dna-surface, #101624);
-    border: 1px solid var(--dna-border, rgba(148,163,184,0.14));
-    border-radius: 14px;
-    padding: 12px;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    transition: border-color 0.15s ease, transform 0.12s ease;
-    text-align: right;
-    color: #f3f3f4;
-}
-.pos-item-card:hover { border-color: var(--dna-neon-blue, #38bdf8); box-shadow: 0 0 16px rgba(34,211,238,0.14); transform: translateY(-1px); }
-.pos-item-code { font-size: 11px; color: #9ca3af; }
-.pos-item-name { font-size: 14px; font-weight: 600; line-height: 1.3; }
-.pos-item-price { font-size: 15px; font-weight: 700; color: var(--dna-neon-cyan, #22d3ee); font-variant-numeric: tabular-nums; }
-.pos-cart {
-    background: var(--dna-surface, #101624);
-    border: 1px solid var(--dna-border, rgba(148,163,184,0.14));
-    border-radius: 16px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    position: sticky;
-    top: 12px;
-}
-.pos-cart-items { display: flex; flex-direction: column; gap: 8px; max-height: 36dvh; overflow-y: auto; }
-.pos-cart-row {
-    display: grid;
-    grid-template-columns: 1fr auto auto auto;
-    gap: 8px;
-    align-items: center;
-    background: var(--dna-surface-alt, #141c2e);
-    padding: 8px 10px;
-    border-radius: 10px;
-    font-size: 13px;
-}
-.pos-qty-btn {
-    width: 28px; height: 28px; border-radius: 8px;
-    border: 1px solid #3c3f46; background: #141518; color: #fff; cursor: pointer;
-}
-.pos-summary-line { display: flex; justify-content: space-between; font-size: 14px; color: #d1d5db; }
-.pos-total-line { display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; color: #fff; padding-top: 8px; border-top: 1px solid #2e3036; }
-.pos-pay-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.pos-pay-btn {
-    min-height: 40px; border-radius: 10px; border: 1px solid #353840;
-    background: #141518; color: #e5e7eb; cursor: pointer; font-weight: 600;
-}
-.pos-pay-btn.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
-@media (max-width: 900px) {
-    .pos-shell { grid-template-columns: 1fr; }
-    .pos-cart { position: static; }
-    .pos-grid { max-height: 45dvh; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-</style>
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='uie/uie_pos.css', v='stage5') }}">
+{% endblock %}
 
+{% block content %}
 <div class="page-title space-md">{{ t('nav.pos', 'نقطة البيع السريعة (POS)') }}</div>
 
 <div class="pos-shell">
     <div>
         <div class="pos-search-row">
-            <input type="text" id="pos-search" class="uie-input" style="flex:1;min-width:200px;min-height:44px;"
-                   placeholder="ابحث بالاسم أو امسح الباركود واضغط Enter...">
-            <select id="pos-warehouse" class="uie-input" style="min-height:44px;">
+            <div class="pos-search">
+                <input type="search" id="pos-search" class="uie-input" autocomplete="off"
+                       placeholder="ابحث بالاسم أو امسح الباركود واضغط Enter..." aria-label="بحث صنف أو باركود">
+            </div>
+            <select id="pos-warehouse" class="uie-input pos-warehouse" aria-label="المستودع">
                 <option value="">المستودع الافتراضي</option>
                 {% for w in warehouses %}
                 <option value="{{ w.id }}">{{ w.name }}</option>
@@ -96,7 +23,7 @@
             </select>
         </div>
 
-        <div class="pos-grid" id="pos-grid">
+        <div class="pos-grid" id="pos-grid" aria-label="الأصناف">
             {% for it in items %}
             <button type="button" class="pos-item-card"
                     data-id="{{ it.id }}"
@@ -109,21 +36,34 @@
                 <span class="pos-item-price">{{ "{:,.2f}".format(it.base_price or 0) }}</span>
             </button>
             {% else %}
-            <div style="grid-column:1/-1;color:#9ca3af;padding:24px;text-align:center;">
-                لا توجد منتجات نشطة بعد — أضف أصنافاً من قسم المنتجات أولاً.
+            <div class="uie-empty pos-grid-empty">
+                <span class="uie-icon" data-icon="box"></span>
+                <div class="uie-empty-title">لا توجد منتجات نشطة بعد</div>
+                <div class="uie-empty-text">أضف أصنافًا من قسم المنتجات أولًا لتظهر هنا.</div>
+                {% if can("items.edit") %}
+                <a href="/items?new=1" class="uie-btn primary"><span class="uie-icon uie-icon-sm" data-icon="plus"></span> إضافة صنف</a>
+                {% endif %}
             </div>
             {% endfor %}
+            <div class="uie-empty pos-grid-empty is-hidden" id="pos-grid-no-results">
+                <span class="uie-icon" data-icon="search"></span>
+                <div class="uie-empty-title">لا نتائج مطابقة</div>
+                <div class="uie-empty-text">جرّب اسمًا آخر أو امسح الباركود.</div>
+            </div>
         </div>
     </div>
 
-    <div class="pos-cart">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:16px;">السلة الحالية</strong>
-            <button type="button" class="uie-btn light" onclick="posClear()">تفريغ</button>
+    <div class="pos-cart" aria-label="سلة البيع">
+        <div class="pos-cart-head">
+            <span class="pos-cart-title"><span class="uie-icon uie-icon-sm" data-icon="shopping-cart"></span> السلة الحالية</span>
+            <button type="button" class="uie-btn light uie-btn-compact" onclick="posClear()"><span class="uie-icon uie-icon-sm" data-icon="trash"></span> تفريغ</button>
         </div>
 
-        <div class="pos-cart-items" id="pos-cart-items">
-            <div style="color:#9ca3af;text-align:center;padding:18px;">أضف منتجات من القائمة</div>
+        <div class="pos-cart-items" id="pos-cart-items" aria-live="polite">
+            <div class="uie-empty" id="pos-cart-empty">
+                <span class="uie-icon" data-icon="shopping-cart"></span>
+                <div class="uie-empty-text">أضف منتجات من القائمة</div>
+            </div>
         </div>
 
         <div class="pos-summary-line">
@@ -131,12 +71,12 @@
             <span id="pos-subtotal" class="money">0.00</span>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <label style="font-size:12px;color:#9ca3af;display:flex;flex-direction:column;gap:4px;">
+        <div class="pos-money-grid">
+            <label class="pos-field">
                 خصم
                 <input type="number" id="pos-discount" min="0" step="0.01" value="0" class="uie-input money" oninput="posRender()">
             </label>
-            <label style="font-size:12px;color:#9ca3af;display:flex;flex-direction:column;gap:4px;">
+            <label class="pos-field">
                 المدفوع
                 <input type="number" id="pos-paid" min="0" step="0.01" value="" placeholder="مطابق للإجمالي" class="uie-input money" oninput="posRender()">
             </label>
@@ -147,28 +87,27 @@
             <span id="pos-total" class="pos-total-value">0.00</span>
         </div>
 
-        <div class="pos-summary-line" style="font-size:13px;">
+        <div class="pos-summary-line is-small">
             <span>الباقي للعميل</span>
-            <span id="pos-change" class="money" style="color:#4ade80;font-weight:700;">0.00</span>
+            <span id="pos-change" class="money pos-change">0.00</span>
         </div>
 
-        <div class="pos-pay-modes">
+        <div class="pos-pay-modes" role="group" aria-label="طريقة الدفع">
             <button type="button" class="pos-pay-btn active" data-mode="cash" onclick="posSetMode(this)">نقدي</button>
             <button type="button" class="pos-pay-btn" data-mode="card" onclick="posSetMode(this)">بطاقة</button>
             <button type="button" class="pos-pay-btn" data-mode="transfer" onclick="posSetMode(this)">تحويل</button>
         </div>
 
-        <button type="button" class="uie-btn primary" style="min-height:48px;font-size:16px;font-weight:700;" onclick="posCheckout()">
-            إتمام البيع وإصدار الإيصال
+        <button type="button" class="uie-btn primary pos-checkout" onclick="posCheckout()">
+            <span class="uie-icon uie-icon-sm" data-icon="check"></span> إتمام البيع وإصدار الإيصال
         </button>
 
         {% if recent_sales %}
-        <div style="border-top:1px solid #2c2e33;padding-top:10px;">
-            <div style="font-size:12px;color:#9ca3af;margin-bottom:6px;">آخر الإيصالات</div>
-            <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="pos-recent">
+            <div class="pos-recent-title">آخر الإيصالات</div>
+            <div class="pos-recent-list">
                 {% for s in recent_sales[:4] %}
-                <a href="{{ url_for('pos.receipt', sale_id=s.id) }}" target="_blank"
-                   style="display:flex;justify-content:space-between;color:#d1d5db;text-decoration:none;font-size:12px;background:#222429;padding:6px 10px;border-radius:8px;">
+                <a href="{{ url_for('pos.receipt', sale_id=s.id) }}" target="_blank" rel="noopener" class="pos-recent-link">
                     <span>{{ s.receipt_no }}</span>
                     <span class="money">{{ "{:,.2f}".format(s.total) }}</span>
                 </a>
@@ -182,6 +121,11 @@
 <script>
 let posCart = [];
 let posPaymentMode = 'cash';
+
+function posNotify(kind, message) {
+    if (window.UIE && UIE.notify && typeof UIE.notify[kind] === 'function') UIE.notify[kind](message);
+    else window.alert(message);
+}
 
 function posAddItem(btn) {
     const id = Number(btn.dataset.id);
@@ -224,17 +168,18 @@ function posSetMode(btn) {
 function posRender() {
     const wrap = document.getElementById('pos-cart-items');
     if (posCart.length === 0) {
-        wrap.innerHTML = '<div style="color:#9ca3af;text-align:center;padding:18px;">أضف منتجات من القائمة</div>';
+        wrap.innerHTML = '<div class="uie-empty" id="pos-cart-empty"><span class="uie-icon" data-icon="shopping-cart"></span>' +
+            '<div class="uie-empty-text">أضف منتجات من القائمة</div></div>';
     } else {
         wrap.innerHTML = posCart.map(it => `
             <div class="pos-cart-row">
                 <div>
-                    <div style="font-weight:600;">${it.name}</div>
-                    <div style="font-size:11px;color:#9ca3af;">${it.price.toFixed(2)}</div>
+                    <div class="pos-cart-row-name">${it.name}</div>
+                    <div class="pos-cart-row-price">${it.price.toFixed(2)}</div>
                 </div>
-                <button type="button" class="pos-qty-btn" onclick="posChangeQty(${it.id}, -1)">-</button>
-                <strong style="min-width:22px;text-align:center;">${it.qty}</strong>
-                <button type="button" class="pos-qty-btn" onclick="posChangeQty(${it.id}, 1)">+</button>
+                <button type="button" class="pos-qty-btn" aria-label="إنقاص الكمية" onclick="posChangeQty(${it.id}, -1)"><span class="uie-icon uie-icon-sm" data-icon="minus"></span></button>
+                <strong class="pos-qty-value">${it.qty}</strong>
+                <button type="button" class="pos-qty-btn" aria-label="زيادة الكمية" onclick="posChangeQty(${it.id}, 1)"><span class="uie-icon uie-icon-sm" data-icon="plus"></span></button>
             </div>
         `).join('');
     }
@@ -252,19 +197,22 @@ function posRender() {
 
 document.getElementById('pos-search').addEventListener('input', function () {
     const q = this.value.trim().toLowerCase();
+    let visible = 0;
     document.querySelectorAll('.pos-item-card').forEach(card => {
         const match = !q || card.dataset.name.toLowerCase().includes(q) || card.dataset.code.toLowerCase().includes(q);
-        card.style.display = match ? '' : 'none';
+        card.classList.toggle('is-hidden', !match);
+        if (match) visible += 1;
     });
+    const noResults = document.getElementById('pos-grid-no-results');
+    if (noResults) noResults.classList.toggle('is-hidden', visible > 0);
 });
 
 document.getElementById('pos-search').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') {
         e.preventDefault();
         const q = this.value.trim().toLowerCase();
-        const exact = Array.from(document.querySelectorAll('.pos-item-card')).find(
-            c => c.dataset.code.toLowerCase() === q
-        ) || Array.from(document.querySelectorAll('.pos-item-card')).find(c => c.style.display !== 'none');
+        const cards = Array.from(document.querySelectorAll('.pos-item-card'));
+        const exact = cards.find(c => c.dataset.code.toLowerCase() === q) || cards.find(c => !c.classList.contains('is-hidden'));
         if (exact) {
             posAddItem(exact);
             this.value = '';
@@ -275,7 +223,7 @@ document.getElementById('pos-search').addEventListener('keydown', function (e) {
 
 async function posCheckout() {
     if (posCart.length === 0) {
-        alert('السلة فارغة');
+        posNotify('warning', 'السلة فارغة');
         return;
     }
     const discount = parseFloat(document.getElementById('pos-discount').value) || 0;
@@ -293,7 +241,7 @@ async function posCheckout() {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
-        alert(data.error || 'تعذر إتمام البيع');
+        posNotify('error', data.error || 'تعذر إتمام البيع');
         return;
     }
     posClear();

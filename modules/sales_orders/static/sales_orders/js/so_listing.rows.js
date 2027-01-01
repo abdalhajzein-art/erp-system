@@ -55,7 +55,7 @@ SOListing.renderList = function(groups) {
                 <div class="so-row so-row-customer" data-type="customer" data-id="${c.id}">
                     <div class="so-row-main">
                         <div class="so-row-line-flex">
-                            <span class="so-id">👤 ${c.name}</span>
+                            <span class="so-id"><span class="uie-icon uie-icon-sm" data-icon="user"></span> ${c.name}</span>
                             <span class="sep">—</span>
                             <span class="so-customer">${c.company ?? "-"}</span>
                             <span class="sep">—</span>
@@ -76,7 +76,7 @@ SOListing.renderList = function(groups) {
                 <div class="so-row so-row-item" data-type="item" data-id="${it.id}">
                     <div class="so-row-main">
                         <div class="so-row-line-flex">
-                            <span class="so-id">📦 ${it.name}</span>
+                            <span class="so-id"><span class="uie-icon uie-icon-sm" data-icon="box"></span> ${it.name}</span>
                             <span class="sep">—</span>
                             <span class="so-customer">الكود: ${it.code ?? "-"}</span>
                             <span class="sep">—</span>
@@ -97,7 +97,7 @@ SOListing.renderList = function(groups) {
                 <div class="so-row so-row-warehouse" data-type="warehouse" data-id="${w.id}">
                     <div class="so-row-main">
                         <div class="so-row-line-flex">
-                            <span class="so-id">🏬 ${w.name}</span>
+                            <span class="so-id"><span class="uie-icon uie-icon-sm" data-icon="store"></span> ${w.name}</span>
                             <span class="sep">—</span>
                             <span class="so-customer">${w.location ?? "-"}</span>
                             <span class="sep">—</span>
@@ -118,7 +118,7 @@ SOListing.renderList = function(groups) {
                 <div class="so-row so-row-so" data-type="so" data-id="${so.id}">
                     <div class="so-row-main">
                         <div class="so-row-line-flex">
-                            <span class="so-id">🧾 أمر #${so.id}</span>
+                            <span class="so-id"><span class="uie-icon uie-icon-sm" data-icon="receipt"></span> أمر #${so.id}</span>
                             <span class="sep">—</span>
                             <span class="so-customer">${so.customer_name || "-"}</span>
                             <span class="sep">—</span>

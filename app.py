@@ -425,6 +425,7 @@ def create_app():
     from modules.hr.api.hr_api import bp as hr_api_bp
     from modules.api_access.routes.public_api import bp as public_api_bp
     from modules.alerts.routes.alerts_routes import bp as alerts_api_bp
+    from modules.quick_search.routes import bp as quick_search_api_bp
 
 
     api_blueprints = [
@@ -443,6 +444,7 @@ def create_app():
         hr_api_bp,
         public_api_bp,
         alerts_api_bp,
+        quick_search_api_bp,
     ]
 
     for bp in api_blueprints:

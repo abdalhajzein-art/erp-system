@@ -5,14 +5,14 @@
 .items-actions-wrapper {
     padding: 12px;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.08);
-    background: rgba(255,255,255,0.015);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
+    background: color-mix(in srgb, var(--text-primary) 2%, transparent);
     display: flex;
     flex-direction: column;
 }
 
 .items-actions-wrapper > * + * {
-    border-top: 1px solid rgba(255,255,255,0.08); /* أوضح */
+    border-top: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent); /* أوضح */
     margin-top: 14px;   /* مسافة أنظف */
     padding-top: 10px;  /* توازن بصري */
 }
@@ -35,12 +35,12 @@
     padding: 6px 12px;
     font-size: 13px;
     border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.08);
-    background: rgba(255,255,255,0.02);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
+    background: color-mix(in srgb, var(--text-primary) 2%, transparent);
 }
 
 .items-secondary-actions .uie-btn:hover {
-    background: rgba(255,255,255,0.05);
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent);
 }
 
 /* ============================================================
@@ -66,19 +66,19 @@
 
 /* زر الإضافة */
 .items-primary-actions .uie-btn.primary {
-    background: #3b82f6 !important;
-    border-color: #3b82f6 !important;
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
     color: white !important;
 }
 
 .items-primary-actions .uie-btn.primary:hover {
-    background: #4a8fff !important;
+    background: var(--accent) !important;
 }
 
 /* باقي الأزرار */
 .items-primary-actions .uie-btn:not(.primary) {
-    border: 1px solid rgba(255,255,255,0.08);
-    background: rgba(255,255,255,0.03);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
+    background: color-mix(in srgb, var(--text-primary) 3%, transparent);
 }
 
 /* ============================================================
@@ -102,13 +102,13 @@
     padding: 8px 14px;                       /* نفس primary actions */
     font-size: 14px;
     border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.08);
-    background: rgba(255,255,255,0.02);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
+    background: color-mix(in srgb, var(--text-primary) 2%, transparent);
     flex-shrink: 0;
 }
 
 .items-action-bar .uie-btn:hover {
-    background: rgba(255,255,255,0.05);
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent);
 }
 
 /* ============================================================
@@ -122,21 +122,21 @@
 
     padding: 10px 12px;
     border-radius: 12px;
-    background: rgba(255,255,255,0.01);
-    border: 1px solid rgba(255,255,255,0.04);
+    background: color-mix(in srgb, var(--text-primary) 1%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 4%, transparent);
 }
 
 .filter-btn {
     font-size: 14px;
     padding: 8px 14px;
     border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.08);
-    background: rgba(255,255,255,0.02);
-    color: #ffffff; /* ← النص الأبيض */
+    border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
+    background: color-mix(in srgb, var(--text-primary) 2%, transparent);
+    color: var(--text-primary); /* ← النص الأبيض */
 }
 
 .filter-btn:hover {
-    background: rgba(255,255,255,0.05);
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent);
 }
 
 /* ============================================================
@@ -148,7 +148,7 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    color: #e0e0e0;
+    color: var(--text-secondary);
 }
 
 /* HEADER */
@@ -156,13 +156,13 @@
     font-size: 22px !important;
     font-weight: 700;
     margin-bottom: 4px;
-    color: #ffffff;
+    color: var(--text-primary);
 }
 
 .uie-subtitle {
     font-size: 14px !important;
     opacity: 0.8;
-    color: #cccccc;
+    color: var(--text-secondary);
 }
 
 /* ============================================================
@@ -179,27 +179,27 @@
     font-size: 15px;
     padding: 10px 14px;
     border-radius: 10px;
-    border: 3px solid rgba(255,255,255,0.10);
-    background: rgba(255,255,255,0.03);
+    border: 3px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+    background: color-mix(in srgb, var(--text-primary) 3%, transparent);
 }
 
 .uie-search-bar input:focus {
-    border-color: rgba(255,255,255,0.18);
+    border-color: color-mix(in srgb, var(--text-primary) 18%, transparent);
 }
 
 /* AUTOCOMPLETE */
 .autocomplete-box {
     position: absolute;
-    background: #1f1f1f;
-    border: 1px solid #333;
+    background: var(--surface-card);
+    border: 1px solid var(--border-default);
     width: clamp(200px, 40vw, 300px);
     max-height: 200px;
     overflow-y: auto;
     display: none;
     z-index: 50;
     border-radius: 8px;
-    color: #e0e0e0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    color: var(--text-secondary);
+    box-shadow: 0 4px 12px rgb(var(--shadow-rgb) / 0.5);
 }
 
 /* ============================================================

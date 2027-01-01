@@ -14,7 +14,7 @@
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 12px rgb(var(--shadow-rgb) / 0.2);
     margin-bottom: 28px;
     padding: 0 !important;
 }
@@ -55,15 +55,15 @@
 }
 
 .settings-tab:hover {
-    background: #2e2e2e;
+    background: var(--surface-card);
     color: var(--text);
-    border-color: #444;
+    border-color: var(--border-strong);
 }
 
 .settings-tab.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--text-on-brand);
     font-weight: bold;
     box-shadow: 0 2px 6px var(--accent-soft);
 }
@@ -121,8 +121,8 @@
 
 /* --- الحماية المعمارية والأقفال الذكية --- */
 .field-locked {
-    background: #1e2225 !important;
-    color: #8a99a6 !important;
+    background: var(--surface-card) !important;
+    color: var(--text-primary) !important;
     cursor: not-allowed;
     border: 1px dashed var(--border) !important;
     font-weight: 500;
@@ -135,7 +135,7 @@
 }
 
 .locked-fields-notice {
-    color: #e0a800;
+    color: var(--warning-fg);
     font-size: 13px;
     margin-bottom: 18px;
     display: flex;
@@ -173,8 +173,8 @@
 
 /* حقل الدرع الأمني للـ DB المستقر */
 .dna-health-shield-box {
-    background: rgba(13, 71, 161, 0.15);
-    border-color: #0d47a1;
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border-color: var(--accent);
     color: var(--text);
 }
 
@@ -182,7 +182,7 @@
     margin: 0 0 10px 0;
     font-size: 15px;
     font-weight: 700;
-    color: #4dabf7;
+    color: var(--accent);
 }
 
 .dna-health-shield-box p {
@@ -209,7 +209,7 @@
 }
 
 .capability-status-box:hover {
-    border-color: #444;
+    border-color: var(--border-strong);
 }
 
 .capability-row-flex {
@@ -234,15 +234,15 @@
 }
 
 .badge-active {
-    background: rgba(30, 126, 52, 0.15);
-    color: #28a745;
-    border: 1px solid rgba(40, 167, 69, 0.3);
+    background: color-mix(in srgb, var(--success-fg) 15%, transparent);
+    color: var(--success-fg);
+    border: 1px solid color-mix(in srgb, var(--success-fg) 30%, transparent);
 }
 
 .badge-inactive {
-    background: rgba(189, 33, 48, 0.15);
-    color: #dc3545;
-    border: 1px solid rgba(220, 53, 69, 0.3);
+    background: color-mix(in srgb, var(--danger-fg) 15%, transparent);
+    color: var(--danger-fg);
+    border: 1px solid color-mix(in srgb, var(--danger-fg) 30%, transparent);
 }
 
 /* --- الهوية البصرية --- */

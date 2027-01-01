@@ -110,7 +110,7 @@ window.ItemsModal = {
 
     renderContent() {
         const tpl = document.getElementById("item-modal-content");
-        return tpl ? tpl.innerHTML : "<p>❌ template غير موجود</p>";
+        return tpl ? tpl.innerHTML : '<p><span class="uie-icon uie-icon-sm" data-icon="x"></span> template غير موجود</p>';
     },
 
     renderActions() {
@@ -235,7 +235,7 @@ window.ItemsModal = {
 
         if (dup.similar_matches?.length) {
             warnHTML += `
-                <div class="warn-similar-title">⚠ أصناف مشابهة:</div>
+                <div class="warn-similar-title"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> أصناف مشابهة:</div>
                 ${dup.similar_matches
                     .map(m => `<div class="warn-item">${m.name}</div>`)
                     .join("")}
@@ -649,7 +649,7 @@ window.ItemsModal = {
 
         let html = `
             <div class="duplicate-box">
-                <div class="duplicate-title">⚠ تشابه في أسماء الأصناف</div>
+                <div class="duplicate-title"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> تشابه في أسماء الأصناف</div>
         `;
 
         if (existing) {

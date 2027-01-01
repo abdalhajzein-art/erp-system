@@ -1,0 +1,280 @@
+/* ============================================================================
+   DNA ERP — لوحة القيادة التنفيذية (المرحلة 5)
+   امتداد لـ dashboard.css: رأس الصفحة، اختصارات الإنشاء السريع، شريط القطاع،
+   ألوان مؤشرات KPI من الرموز (بلا أنماط مضمّنة)، وحالات الفراغ.
+   كل الألوان من static/uie/tokens.css ليدعم الوضعين الليلي والنهاري.
+============================================================================ */
+
+/* ---- الرأس ---- */
+.dx-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    margin-block-end: var(--sp-4);
+}
+
+.dx-title {
+    margin: 0;
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.dx-sub {
+    margin: var(--sp-1) 0 0;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+.dx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+}
+
+.dx-quick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding-inline: var(--sp-3);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-card);
+    color: var(--text-secondary);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out),
+        background var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+
+.dx-quick:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+}
+
+.dx-quick.is-primary {
+    background: var(--accent-gradient);
+    border-color: transparent;
+    color: var(--text-on-brand);
+}
+
+.dx-quick.is-primary:hover {
+    color: var(--text-on-brand);
+    filter: brightness(1.08);
+}
+
+.dx-quick .uie-icon {
+    color: currentColor;
+}
+
+.dx-quick-kbd {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background: var(--surface-sunken);
+    color: var(--text-muted);
+}
+
+/* ---- شريط القطاع ---- */
+.dx-sector {
+    --sector-accent: var(--accent-cyan);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    margin-block-end: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid color-mix(in srgb, var(--sector-accent) 30%, var(--border-default));
+    border-inline-start: 3px solid var(--sector-accent);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--sector-accent) 7%, var(--surface-card));
+}
+
+.sector-accent-cyan { --sector-accent: var(--accent-cyan); }
+.sector-accent-blue { --sector-accent: var(--accent); }
+.sector-accent-indigo { --sector-accent: var(--accent-indigo); }
+.sector-accent-violet { --sector-accent: var(--accent-indigo); }
+.sector-accent-green { --sector-accent: var(--success-fg); }
+.sector-accent-amber { --sector-accent: var(--warning-fg); }
+.sector-accent-rose { --sector-accent: var(--danger-fg); }
+.sector-accent-teal { --sector-accent: var(--accent-cyan); }
+
+.dx-sector-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+}
+
+.dx-sector-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--sector-accent) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--sector-accent) 40%, transparent);
+    color: var(--text-primary);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.dx-sector-chip .uie-icon {
+    color: var(--sector-accent);
+}
+
+.dx-sector-meta {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+}
+
+.dx-sector-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.dx-sector-group {
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* ---- مؤشرات KPI: لون التمييز من صنف لا من نمط مضمّن ---- */
+.dna-exec-kpi.kpi-cyan { --kpi-accent: var(--accent-cyan); }
+.dna-exec-kpi.kpi-blue { --kpi-accent: var(--accent); }
+.dna-exec-kpi.kpi-indigo { --kpi-accent: var(--accent-indigo); }
+.dna-exec-kpi.kpi-amber { --kpi-accent: var(--warning-fg); }
+.dna-exec-kpi.kpi-green { --kpi-accent: var(--success-fg); }
+.dna-exec-kpi.kpi-rose { --kpi-accent: var(--danger-fg); }
+
+.dna-exec-kpi-lbl {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dna-exec-kpi-lbl .uie-icon {
+    color: var(--kpi-accent);
+}
+
+/* ---- حالات الفراغ والجداول ---- */
+.dx-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-8) var(--sp-4);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.dx-empty-title {
+    color: var(--text-secondary);
+    font-weight: var(--fw-semibold);
+}
+
+.dx-empty .dx-quick {
+    margin-block-start: var(--sp-2);
+}
+
+.dx-tx-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-hover);
+    color: var(--text-secondary);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+}
+
+.dx-tx-amount {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.dx-tx-time {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.dx-panel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+    padding-inline: var(--sp-3);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+}
+
+.dx-panel-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.dx-chart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+/* ---- الجوال: أزرار إنشاء بعرض كامل وأهداف لمس 44px ---- */
+@media (max-width: 767px) {
+    .dx-head {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .dx-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--sp-2);
+    }
+
+    .dx-quick {
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    .dx-quick-kbd {
+        display: none;
+    }
+
+    .dx-sector {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dx-quick {
+        transition: none;
+    }
+}
+
+/* درجات قيمة المؤشر (يضبطها js/dashboard.js عبر data-tone) — ألوان من الرموز */
+.dna-exec-kpi-val[data-tone="zero"] { color: var(--text-muted); }
+.dna-exec-kpi-val[data-tone="low"] { color: var(--accent); }
+.dna-exec-kpi-val[data-tone="high"] { color: var(--success-fg); }

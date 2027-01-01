@@ -2,7 +2,7 @@
 #uie-confirm-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.35);
+    background: color-mix(in srgb, var(--scrim) 58%, transparent);
     backdrop-filter: blur(6px);
     z-index: 999998;
 }
@@ -14,14 +14,14 @@
     left: 50%;
     transform: translate(-50%, -50%);
     
-    background: #1e1e1e;
-    color: #f2f2f2;
+    background: var(--surface-raised);
+    color: var(--text-primary);
     
     padding: 22px 26px;
     border-radius: 14px;
     width: 380px;
     
-    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    box-shadow: 0 8px 30px rgb(var(--shadow-rgb) / 0.45);
     z-index: 999999;
     
     text-align: center;
@@ -49,21 +49,21 @@
 }
 
 #uie-confirm-yes {
-    background: #d9534f;
+    background: var(--danger-fg);
     color: white;
 }
 
 #uie-confirm-no {
-    background: #444;
-    color: #ddd;
+    background: var(--surface-hover);
+    color: var(--text-secondary);
 }
 
 #uie-confirm-no:hover {
-    background: #555;
+    background: var(--surface-hover);
 }
 
 #uie-confirm-yes:hover {
-    background: #c64541;
+    background: var(--danger-fg);
 }
 
 @keyframes uieConfirmFadeIn {

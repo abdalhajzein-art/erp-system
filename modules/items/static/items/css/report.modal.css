@@ -20,7 +20,7 @@
 
 #uie-modal-body .report-modal label {
     font-size: 13px;
-    color: #bdbdbd;
+    color: var(--text-secondary);
 }
 
 /* ============================================================
@@ -28,16 +28,16 @@
 ============================================================ */
 #uie-modal-body .report-modal select {
     padding: 10px 12px;
-    background: #222;
-    border: 1px solid #3a3a3a;
+    background: var(--surface-card);
+    border: 1px solid var(--border-strong);
     border-radius: 6px;
-    color: #eaeaea;
+    color: var(--text-secondary);
     font-size: 14px;
     transition: 0.15s;
 }
 
 #uie-modal-body .report-modal select:focus {
-    border-color: #0d6efd;
+    border-color: var(--accent);
     outline: none;
 }
 
@@ -48,9 +48,9 @@
     margin-top: 10px;
     max-height: 350px;
     overflow-y: auto;
-    border: 1px solid #2a2a2a;
+    border: 1px solid var(--border-default);
     border-radius: 8px;
-    background: #161616;
+    background: var(--surface-raised);
 }
 
 #uie-modal-body #report-results table {
@@ -59,23 +59,23 @@
 }
 
 #uie-modal-body #report-results th {
-    background: #222;
-    color: #ddd;
+    background: var(--surface-card);
+    color: var(--text-secondary);
     padding: 10px;
     font-size: 13px;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid var(--border-default);
     text-align: left;
 }
 
 #uie-modal-body #report-results td {
     padding: 10px;
     font-size: 13px;
-    color: #ccc;
-    border-bottom: 1px solid #2a2a2a;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-default);
 }
 
 #uie-modal-body #report-results tr:hover td {
-    background: #1f1f1f;
+    background: var(--surface-card);
 }
 
 /* ============================================================
@@ -84,7 +84,7 @@
 #uie-modal-body #report-results .empty {
     padding: 20px;
     text-align: center;
-    color: #aaa;
+    color: var(--text-secondary);
     font-size: 14px;
 }
 

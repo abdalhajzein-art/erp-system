@@ -25,12 +25,12 @@
         <div class="uie-details-actions">
             <button class="uie-btn primary"
                     onclick="CustomerEditModal.open({{ customer | tojson }})">
-                ✏️ تعديل
+                <span class="uie-icon uie-icon-sm" data-icon="pencil"></span> تعديل
             </button>
 
             <button class="uie-btn danger"
                     onclick="UIEDeleteModal.open({{ customer.id }}, '{{ customer.name }}')">
-                🗑️ حذف
+                <span class="uie-icon uie-icon-sm" data-icon="trash"></span> حذف
             </button>
         </div>
 
@@ -43,10 +43,10 @@
         <div class="uie-card">
             <div class="uie-section-title">المعلومات الأساسية</div>
 
-            <div class="uie-row"><span>📞 الهاتف</span> <strong>{{ customer.phone or "—" }}</strong></div>
-            <div class="uie-row"><span>📍 العنوان</span> <strong>{{ customer.address or "—" }}</strong></div>
-            <div class="uie-row"><span>⚡ الحالة</span> <strong>{{ customer.status }}</strong></div>
-            <div class="uie-row"><span>🏷️ الوسوم</span> <strong>{{ customer.tags or "—" }}</strong></div>
+            <div class="uie-row"><span><span class="uie-icon uie-icon-sm" data-icon="phone"></span> الهاتف</span> <strong>{{ customer.phone or "—" }}</strong></div>
+            <div class="uie-row"><span><span class="uie-icon uie-icon-sm" data-icon="map-pin"></span> العنوان</span> <strong>{{ customer.address or "—" }}</strong></div>
+            <div class="uie-row"><span><span class="uie-icon uie-icon-sm" data-icon="zap"></span> الحالة</span> <strong>{{ customer.status }}</strong></div>
+            <div class="uie-row"><span><span class="uie-icon uie-icon-sm" data-icon="tag"></span> الوسوم</span> <strong>{{ customer.tags or "—" }}</strong></div>
         </div>
 
         <!-- DYNAMIC INFO -->
@@ -54,23 +54,23 @@
         <div class="uie-card">
             <div class="uie-section-title">بيانات الطبيب</div>
             <div class="uie-row"><span>🩺 الاختصاص</span> <strong>{{ customer.specialty or "—" }}</strong></div>
-            <div class="uie-row"><span>📞 هاتف العيادة</span> <strong>{{ customer.clinic_phone or "—" }}</strong></div>
-            <div class="uie-row"><span>📍 عنوان العيادة</span> <strong>{{ customer.clinic_address or "—" }}</strong></div>
+            <div class="uie-row"><span><span class="uie-icon uie-icon-sm" data-icon="phone"></span> هاتف العيادة</span> <strong>{{ customer.clinic_phone or "—" }}</strong></div>
+            <div class="uie-row"><span><span class="uie-icon uie-icon-sm" data-icon="map-pin"></span> عنوان العيادة</span> <strong>{{ customer.clinic_address or "—" }}</strong></div>
         </div>
 
         {% elif customer.type == "company" %}
         <div class="uie-card">
             <div class="uie-section-title">بيانات الشركة</div>
-            <div class="uie-row"><span>🏢 اسم الشركة</span> <strong>{{ customer.company_name or "—" }}</strong></div>
-            <div class="uie-row"><span>🧾 السجل التجاري</span> <strong>{{ customer.registration or "—" }}</strong></div>
-            <div class="uie-row"><span>👤 الشخص المسؤول</span> <strong>{{ customer.contact_person or "—" }}</strong></div>
-            <div class="uie-row"><span>📞 هاتف المسؤول</span> <strong>{{ customer.contact_phone or "—" }}</strong></div>
+            <div class="uie-row"><span><span class="uie-icon uie-icon-sm" data-icon="building"></span> اسم الشركة</span> <strong>{{ customer.company_name or "—" }}</strong></div>
+            <div class="uie-row"><span><span class="uie-icon uie-icon-sm" data-icon="receipt"></span> السجل التجاري</span> <strong>{{ customer.registration or "—" }}</strong></div>
+            <div class="uie-row"><span><span class="uie-icon uie-icon-sm" data-icon="user"></span> الشخص المسؤول</span> <strong>{{ customer.contact_person or "—" }}</strong></div>
+            <div class="uie-row"><span><span class="uie-icon uie-icon-sm" data-icon="phone"></span> هاتف المسؤول</span> <strong>{{ customer.contact_phone or "—" }}</strong></div>
         </div>
 
         {% elif customer.type == "supplier" %}
         <div class="uie-card">
             <div class="uie-section-title">بيانات المورد</div>
-            <div class="uie-row"><span>📦 نوع التوريد</span> <strong>{{ customer.supply_type or "—" }}</strong></div>
+            <div class="uie-row"><span><span class="uie-icon uie-icon-sm" data-icon="box"></span> نوع التوريد</span> <strong>{{ customer.supply_type or "—" }}</strong></div>
         </div>
 
         {% elif customer.type == "patient" %}

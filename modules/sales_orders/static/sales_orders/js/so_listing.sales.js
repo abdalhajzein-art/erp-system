@@ -25,7 +25,7 @@ SOListing.renderSOCard = async function(id) {
         if (!raw?.ok) {
             box.innerHTML = `
                 <div class="so-details-inner so-smart-card">
-                    <div class="uie-error-box">⚠️ تعذر تحميل تفاصيل أمر البيع</div>
+                    <div class="uie-error-box"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> تعذر تحميل تفاصيل أمر البيع</div>
                 </div>
             `;
             return;
@@ -49,7 +49,7 @@ SOListing.renderSOCard = async function(id) {
 
                 <!-- HEADER -->
                 <div class="so-card-header">
-                    <div class="so-card-title">🧾 أمر بيع #${o.id}</div>
+                    <div class="so-card-title"><span class="uie-icon uie-icon-sm" data-icon="receipt"></span> أمر بيع #${o.id}</div>
                     <div class="so-card-subtitle">${o.customer?.name || "-"}</div>
                 </div>
 
@@ -73,10 +73,10 @@ SOListing.renderSOCard = async function(id) {
 
                 <!-- MODE BUTTONS -->
                 <div class="so-mode-buttons" data-context="so" data-id="${o.id}">
-                    <button type="button" data-mode="overview">📌 نظرة عامة</button>
-                    <button type="button" data-mode="items">📦 الأصناف</button>
-                    <button type="button" data-mode="files">📁 الملفات</button>
-                    <button type="button" data-mode="timeline">🕒 النشاط</button>
+                    <button type="button" data-mode="overview"><span class="uie-icon uie-icon-sm" data-icon="pin"></span> نظرة عامة</button>
+                    <button type="button" data-mode="items"><span class="uie-icon uie-icon-sm" data-icon="box"></span> الأصناف</button>
+                    <button type="button" data-mode="files"><span class="uie-icon uie-icon-sm" data-icon="folder"></span> الملفات</button>
+                    <button type="button" data-mode="timeline"><span class="uie-icon uie-icon-sm" data-icon="history"></span> النشاط</button>
                 </div>
 
                 <!-- MODE CONTENT -->
@@ -115,7 +115,7 @@ SOListing.renderSOCard = async function(id) {
         console.error(err);
         box.innerHTML = `
             <div class="so-details-inner so-smart-card">
-                <div class="uie-error-box">⚠️ لم يتم الاتصال بالخادم</div>
+                <div class="uie-error-box"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> لم يتم الاتصال بالخادم</div>
             </div>
         `;
     }
@@ -136,11 +136,11 @@ SOListing.renderSOModeContent = function(o, items, files, timeline, mode) {
             <div class="so-mode-section">
                 <div class="so-details-title">ملخص أمر البيع</div>
 
-                <div class="so-summary-line">👤 العميل: ${o.customer?.name || "-"}</div>
-                <div class="so-summary-line">🏬 المستودع: ${o.warehouse?.name || "-"}</div>
-                <div class="so-summary-line">📅 التاريخ: ${formatArabicDate(o.order_date)}</div>
-                <div class="so-summary-line">💰 الإجمالي: ${o.totals?.total_amount || 0}</div>
-                <div class="so-summary-line">📝 ملاحظات: ${o.notes || "-"}</div>
+                <div class="so-summary-line"><span class="uie-icon uie-icon-sm" data-icon="user"></span> العميل: ${o.customer?.name || "-"}</div>
+                <div class="so-summary-line"><span class="uie-icon uie-icon-sm" data-icon="store"></span> المستودع: ${o.warehouse?.name || "-"}</div>
+                <div class="so-summary-line"><span class="uie-icon uie-icon-sm" data-icon="calendar"></span> التاريخ: ${formatArabicDate(o.order_date)}</div>
+                <div class="so-summary-line"><span class="uie-icon uie-icon-sm" data-icon="banknote"></span> الإجمالي: ${o.totals?.total_amount || 0}</div>
+                <div class="so-summary-line"><span class="uie-icon uie-icon-sm" data-icon="file-text"></span> ملاحظات: ${o.notes || "-"}</div>
             </div>
         `;
     }

@@ -26,7 +26,7 @@
                 border-color 0.3s ease, 
                 background 0.3s ease, 
                 box-shadow 0.3s ease;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 5px rgb(var(--shadow-rgb) / 0.1);
 }
 
 /* تأثير التمرير الفاخر (Hover FX) */
@@ -34,7 +34,7 @@
     background: linear-gradient(145deg, var(--bg-card), var(--bg-soft));
     border-color: var(--accent);
     transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 
+    box-shadow: 0 8px 20px rgb(var(--shadow-rgb) / 0.3), 
                 0 0 0 1px var(--accent-soft);
 }
 
@@ -86,7 +86,7 @@
 }
 
 .settings-item:hover .settings-title {
-    color: #fff; /* إبراز العنوان بلون ناصع عند التفاعل */
+    color: var(--text-primary); /* إبراز العنوان بلون ناصع عند التفاعل */
 }
 
 .settings-desc {

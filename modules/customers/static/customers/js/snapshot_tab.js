@@ -123,14 +123,14 @@ window.SnapshotTab = {
                 <div class="snapshot-card">
                     <div class="section-title">مؤشرات المخاطر</div>
                     <ul class="snapshot-list">
-                        ${(a.risks || []).map(r => `<li>⚠️ ${r}</li>`).join("") || "<div class='empty'>لا يوجد</div>"}
+                        ${(a.risks || []).map(r => `<li><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> ${r}</li>`).join("") || "<div class='empty'>لا يوجد</div>"}
                     </ul>
                 </div>
 
                 <div class="snapshot-card">
                     <div class="section-title">فرص البيع</div>
                     <ul class="snapshot-list">
-                        ${(a.opportunities || []).map(o => `<li>🚀 ${o}</li>`).join("") || "<div class='empty'>لا يوجد</div>"}
+                        ${(a.opportunities || []).map(o => `<li><span class="uie-icon uie-icon-sm" data-icon="zap"></span> ${o}</li>`).join("") || "<div class='empty'>لا يوجد</div>"}
                     </ul>
                 </div>
 

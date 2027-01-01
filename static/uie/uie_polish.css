@@ -96,18 +96,18 @@ td.email-cell, .users-table td, .user-email {
     }
 
     #lines-table thead {
-        display: none !important;
+        display: none;
     }
 
     #lines-table tbody,
     #lines-table tr.line-row {
         display: block !important;
-        width: 100% !important;
+        width: 100%;
     }
 
     #lines-table tr.line-row {
-        background: #202124;
-        border: 1px solid #2e3035;
+        background: var(--surface-card);
+        border: 1px solid var(--border-default);
         border-radius: 12px;
         padding: 12px;
         margin-bottom: 12px;
@@ -120,8 +120,8 @@ td.email-cell, .users-table td, .user-email {
     #lines-table tr.line-row td {
         display: block !important;
         padding: 0 !important;
-        border: none !important;
-        width: 100% !important;
+        border: none;
+        width: 100%;
     }
 
     /* Account select full width across both columns */
@@ -134,14 +134,14 @@ td.email-cell, .users-table td, .user-email {
         content: "مدين";
         display: block;
         font-size: 12px;
-        color: #4ade80;
+        color: var(--success-fg);
         margin-bottom: 4px;
     }
     #lines-table tr.line-row td:nth-child(3)::before {
         content: "دائن";
         display: block;
         font-size: 12px;
-        color: #f87171;
+        color: var(--danger-fg);
         margin-bottom: 4px;
     }
 
@@ -153,7 +153,7 @@ td.email-cell, .users-table td, .user-email {
         content: "البيان";
         display: block;
         font-size: 12px;
-        color: #9ca3af;
+        color: var(--text-primary);
         margin-bottom: 4px;
     }
 
@@ -166,8 +166,8 @@ td.email-cell, .users-table td, .user-email {
 
     #lines-table tr.line-row input,
     #lines-table tr.line-row select {
-        width: 100% !important;
-        min-height: 44px !important;
+        width: 100%;
+        min-height: 44px;
         font-size: 15px !important;
         box-sizing: border-box;
     }
@@ -193,8 +193,8 @@ td.email-cell, .users-table td, .user-email {
 }
 
 .kpi-card {
-    background: #1b1c1f;
-    border: 1px solid #2c2e33;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-default);
     border-radius: 14px;
     padding: 14px 16px;
     display: flex;
@@ -204,13 +204,13 @@ td.email-cell, .users-table td, .user-email {
 
 .kpi-label {
     font-size: 12px;
-    color: #9ca3af;
+    color: var(--text-primary);
 }
 
 .kpi-value {
     font-size: 22px;
     font-weight: 700;
-    color: #f3f4f6;
+    color: var(--text-primary);
     font-variant-numeric: tabular-nums;
 }
 
@@ -224,13 +224,13 @@ td.email-cell, .users-table td, .user-email {
     white-space: nowrap;
 }
 
-.status-draft     { background: rgba(251, 191, 36, 0.14); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
-.status-pending   { background: rgba(96, 165, 250, 0.14); color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.35); }
+.status-draft     { background: color-mix(in srgb, var(--warning-fg) 14%, transparent); color: var(--warning-fg); border: 1px solid color-mix(in srgb, var(--warning-fg) 35%, transparent); }
+.status-pending   { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
 .status-confirmed,
 .status-approved,
-.status-posted    { background: rgba(74, 222, 128, 0.14); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35); }
+.status-posted    { background: color-mix(in srgb, var(--success-fg) 14%, transparent); color: var(--success-fg); border: 1px solid color-mix(in srgb, var(--success-fg) 35%, transparent); }
 .status-cancelled,
-.status-rejected  { background: rgba(248, 113, 113, 0.14); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.35); }
+.status-rejected  { background: color-mix(in srgb, var(--danger-fg) 14%, transparent); color: var(--danger-fg); border: 1px solid color-mix(in srgb, var(--danger-fg) 35%, transparent); }
 
 /* ============================================================
    BILINGUAL LTR / RTL SAFETY
@@ -251,22 +251,22 @@ html[dir="ltr"] th, html[dir="ltr"] td { text-align: left; }
 .sidebar-menu .menu-parent .icon,
 .sidebar-menu .submenu-item .icon,
 .sidebar-menu .uie-icon {
-    color: #93c5fd !important;
-    opacity: 1 !important;
+    color: var(--accent);
+    opacity: 1;
 }
 .sidebar-menu .menu-parent:hover .icon,
 .sidebar-menu .menu-parent.is-active .icon,
 .sidebar-menu .submenu-item:hover .icon,
 .sidebar-menu .submenu-item.is-active .icon {
-    color: #60a5fa !important;
+    color: var(--accent) !important;
 }
 .sidebar-menu .so-zone .icon,
 .sidebar-menu .so-zone-label .icon {
-    color: #38bdf8 !important;
+    color: var(--accent) !important;
 }
 .sidebar-menu .so-zone,
 .sidebar-menu .menu-parent {
-    color: #f1f5f9 !important;
+    color: var(--accent);
 }
 
 /* ============================================================
@@ -308,7 +308,7 @@ label:has(> input[type="radio"]) {
     padding-inline-start: 14px;
 }
 .sidebar-menu .submenu.open {
-    display: flex !important;
+    display: flex;
 }
 .menu-parent.has-sub {
     cursor: pointer;

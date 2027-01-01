@@ -169,7 +169,7 @@
                         <input id="cl-orders-label" class="uie-input" type="text" value="${esc(l.orders_label || "")}" placeholder="مثال: طلبات المطعم والتوصيل">
                     </label>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
-                        <button type="submit" class="uie-btn primary" style="padding:8px 16px;">💾 حفظ المسميات</button>
+                        <button type="submit" class="uie-btn primary" style="padding:8px 16px;"><span class="uie-icon uie-icon-sm" data-icon="save"></span> حفظ المسميات</button>
                     </div>
                 </form>
             `;

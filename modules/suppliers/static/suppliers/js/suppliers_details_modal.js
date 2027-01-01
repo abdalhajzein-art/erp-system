@@ -222,7 +222,7 @@ const SupplierDetailsModal = {
             ? files.map(f => `
                 <div class="sdm-file-item">
                     <div class="sdm-file-main">
-                        <span>📄</span>
+                        <span><span class="uie-icon uie-icon-sm" data-icon="file-text"></span></span>
                         <div>
                             <div class="sdm-file-name">${f.name}</div>
                             <div class="sdm-file-size">${f.size}</div>
@@ -238,7 +238,7 @@ const SupplierDetailsModal = {
         return `
             <div style="margin-bottom:12px;">
                 <input type="file" id="sdm-file-upload" style="display:none;">
-                <button class="sdm-btn primary" id="sdm-upload-btn">📤 رفع ملف</button>
+                <button class="sdm-btn primary" id="sdm-upload-btn"><span class="uie-icon uie-icon-sm" data-icon="upload"></span> رفع ملف</button>
             </div>
 
             <div class="sdm-files-list">${list}</div>
@@ -411,7 +411,7 @@ const SupplierDetailsModal = {
             html += `
                 <div class="sdm-field smart-field">
                     <div class="sdm-field-label">
-                        <span class="smart-icon">⚙️</span>
+                        <span class="smart-icon"><span class="uie-icon uie-icon-sm" data-icon="settings"></span></span>
                         ${label}
                     </div>
                     <div class="sdm-field-value">${formatted}</div>

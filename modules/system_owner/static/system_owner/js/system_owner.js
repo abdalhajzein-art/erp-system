@@ -158,7 +158,7 @@ function generateOwnerInvite(tenantId) {
             <input type="text" readonly value="${data.invite_url}" id="so-invite-url-input"
                    style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;direction:ltr;box-sizing:border-box;">
             <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
-                <button type="button" class="btn-so btn-so-success btn-sm" onclick="copyInviteUrl()">📋 نسخ الرابط</button>
+                <button type="button" class="btn-so btn-so-success btn-sm" onclick="copyInviteUrl()"><span class="uie-icon uie-icon-sm" data-icon="clipboard-list"></span> نسخ الرابط</button>
                 <button type="button" class="btn-so btn-so-danger btn-sm" onclick="closeSoDynamicModal()">إغلاق</button>
             </div>
             `
@@ -254,7 +254,7 @@ function openSaasSettingsModal(tenantId, status, plan, tier, maxUsers, activeMod
             </div>
             <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
                 <button type="button" class="btn-so btn-so-danger btn-sm" onclick="closeSoDynamicModal()">إلغاء</button>
-                <button type="submit" class="btn-so btn-so-success btn-sm" id="so-saas-save-btn">💾 حفظ التغييرات</button>
+                <button type="submit" class="btn-so btn-so-success btn-sm" id="so-saas-save-btn"><span class="uie-icon uie-icon-sm" data-icon="save"></span> حفظ التغييرات</button>
             </div>
         </form>
         `
@@ -331,7 +331,7 @@ function openSoDynamicModal(title, bodyHtml) {
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
                 <h3 class="modal-title" style="margin:0;font-size:17px;font-weight:700;">${title}</h3>
                 <button type="button" onclick="closeSoDynamicModal()" aria-label="إغلاق"
-                        style="background:transparent;border:none;color:#94a3b8;font-size:20px;cursor:pointer;line-height:1;">✕</button>
+                        style="background:transparent;border:none;color:#94a3b8;font-size:20px;cursor:pointer;line-height:1;"><span class="uie-icon uie-icon-sm" data-icon="x"></span></button>
             </div>
             <div>${bodyHtml}</div>
         </div>

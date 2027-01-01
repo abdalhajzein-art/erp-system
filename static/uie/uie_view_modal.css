@@ -32,7 +32,7 @@
 
     font-size: 22px;
     font-weight: 700;
-    color: #fff;
+    color: var(--text-on-brand);
 
     box-shadow: var(--shadow-sm);
 }
@@ -125,7 +125,7 @@
     width: 40px;
     height: 100%;
     pointer-events: none;
-    background: linear-gradient(to left, rgba(0,0,0,0.35), transparent);
+    background: linear-gradient(to left, color-mix(in srgb, var(--scrim) 58%, transparent), transparent);
 }
 
 /* Fade Left */
@@ -137,5 +137,5 @@
     width: 40px;
     height: 100%;
     pointer-events: none;
-    background: linear-gradient(to right, rgba(0,0,0,0.35), transparent);
+    background: linear-gradient(to right, color-mix(in srgb, var(--scrim) 58%, transparent), transparent);
 }

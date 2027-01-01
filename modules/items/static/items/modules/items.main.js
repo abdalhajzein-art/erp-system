@@ -380,7 +380,15 @@ function initPage() {
 
     loadKPIs();
     initEvents();
-    console.log("🚀 initPage() CALLED");
+
+    // روابط عميقة (لوحة البحث السريع واختصارات لوحة التحكم): ?open=<id> يفتح الصنف، ?new=1 يفتح الإنشاء
+    const params = new URLSearchParams(window.location.search);
+    const openId = Number(params.get("open"));
+    if (openId) {
+        setTimeout(() => window.ItemsModal && ItemsModal.openEdit(openId), 200);
+    } else if (params.get("new")) {
+        setTimeout(() => window.ItemsModal && ItemsModal.open(), 200);
+    }
 }
 
 /* ============================================================

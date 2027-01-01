@@ -18,7 +18,7 @@
 .smart-line:hover {
     background: var(--bg-card);
     border-color: var(--accent);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / 0.12);
 }
 
 /* ============================================================
@@ -62,7 +62,7 @@
     padding: 18px 20px;
     margin-bottom: 14px;
     animation: fadeIn 0.25s ease;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);   /* تمييز ألطف */
+    box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / 0.12);   /* تمييز ألطف */
 }
 
 .detail-row {
@@ -147,7 +147,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.55);
+    background: color-mix(in srgb, var(--scrim) 92%, transparent);
     display: none;
     align-items: center;
     justify-content: center;
@@ -162,7 +162,7 @@
     border-radius: 14px;
     width: 360px;
     padding: 20px 22px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    box-shadow: 0 6px 20px rgb(var(--shadow-rgb) / 0.25);
     animation: scaleIn 0.25s ease;
 }
 
@@ -240,7 +240,7 @@
 
 #enter-as-modal .uie-btn.primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--text-on-brand);
     border: none;
 }
 
@@ -310,14 +310,14 @@
 }
 
 /* ألوان رسمية حسب الدور — Dark Mode Friendly */
-.role-owner        { background: #3b1f1f; color: #ffb3b3; border-color: #5a2a2a; }
-.role-gm           { background: #1f2a3b; color: #b3d1ff; border-color: #2a3e5a; }
-.role-sales        { background: #1f3b36; color: #b3fff0; border-color: #2a5a52; }
-.role-procurement  { background: #3b2f1f; color: #ffe0b3; border-color: #5a442a; }
-.role-warehouse    { background: #3b331f; color: #ffe9b3; border-color: #5a4c2a; }
-.role-accountant   { background: #1f3b21; color: #b3ffbf; border-color: #2a5a31; }
-.role-hr           { background: #2f1f3b; color: #e0b3ff; border-color: #442a5a; }
-.role-viewer       { background: #2b2b2b; color: #d0d0d0; border-color: #444; }
+.role-owner        { background: var(--surface-card); color: var(--danger-fg); border-color: var(--danger-fg); }
+.role-gm           { background: var(--surface-card); color: var(--accent); border-color: var(--accent); }
+.role-sales        { background: var(--surface-card); color: var(--accent-cyan); border-color: var(--accent-cyan); }
+.role-procurement  { background: var(--surface-card); color: var(--warning-fg); border-color: var(--warning-fg); }
+.role-warehouse    { background: var(--surface-card); color: var(--warning-fg); border-color: var(--warning-fg); }
+.role-accountant   { background: var(--surface-card); color: var(--success-fg); border-color: var(--success-fg); }
+.role-hr           { background: var(--surface-card); color: var(--accent-indigo); border-color: var(--accent-indigo); }
+.role-viewer       { background: var(--surface-card); color: var(--text-secondary); border-color: var(--border-strong); }
 
 /* ============================================================
    ROLE BADGE HEARTBEAT — نبضة رسمية ناعمة

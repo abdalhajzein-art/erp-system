@@ -13,10 +13,10 @@
 <div class="card space-lg">
 
     <div class="tabs-bar">
-        <div class="settings-tab" data-tab="info">🏢 معلومات المنشأة</div>
-        <div class="settings-tab" data-tab="business">📊 نموذج التشغيل</div>
-        <div class="settings-tab" data-tab="dna">🧬 ميثاق الـ DNA</div>
-        <div class="settings-tab" data-tab="ops">⚙️ إدارة القدرات الحية</div>
+        <div class="settings-tab" data-tab="info"><span class="uie-icon uie-icon-sm" data-icon="building"></span> معلومات المنشأة</div>
+        <div class="settings-tab" data-tab="business"><span class="uie-icon uie-icon-sm" data-icon="bar-chart"></span> نموذج التشغيل</div>
+        <div class="settings-tab" data-tab="dna"><span class="uie-icon uie-icon-sm" data-icon="dna"></span> ميثاق الـ DNA</div>
+        <div class="settings-tab" data-tab="ops"><span class="uie-icon uie-icon-sm" data-icon="settings"></span> إدارة القدرات الحية</div>
         <div class="settings-tab" data-tab="branding">🎨 الهوية البصرية</div>
         <div class="settings-tab" data-tab="advanced">🧩 بنية النظام</div>
     </div>
@@ -132,7 +132,7 @@
 
                 <div class="capability-status-box">
                     <div class="capability-row-flex">
-                        <strong>📦 حزمة المستودعات والمخازن الذكية</strong>
+                        <strong><span class="uie-icon uie-icon-sm" data-icon="box"></span> حزمة المستودعات والمخازن الذكية</strong>
                         <span class="badge-status {{ 'badge-active' if tenant.has_inventory else 'badge-inactive' }}">
                             {{ 'نشط ومتصل 🟢' if tenant.has_inventory else 'غير مفعل 🔴' }}
                         </span>
@@ -142,14 +142,14 @@
 
                 <div class="capability-status-box">
                     <div class="capability-row-flex">
-                        <strong>🧾 موديول المبيعات والطلبات المتكاملة</strong>
+                        <strong><span class="uie-icon uie-icon-sm" data-icon="receipt"></span> موديول المبيعات والطلبات المتكاملة</strong>
                         <span class="badge-status badge-active">نشط ومتصل دائماً 🟢</span>
                     </div>
                 </div>
 
                 <div class="capability-status-box">
                     <div class="capability-row-flex">
-                        <strong>👥 محرك إدارة علاقات العملاء (CRM)</strong>
+                        <strong><span class="uie-icon uie-icon-sm" data-icon="users"></span> محرك إدارة علاقات العملاء (CRM)</strong>
                         <span class="badge-status {{ 'badge-active' if tenant.needs_crm else 'badge-inactive' }}">
                             {{ 'نشط ومتصل 🟢' if tenant.needs_crm else 'غير مفعل 🔴' }}
                         </span>
@@ -159,7 +159,7 @@
 
                 <div class="capability-status-box">
                     <div class="capability-row-flex">
-                        <strong>🧑‍💼 لوحة الموردين وحسابات المشتريات</strong>
+                        <strong>🧑‍<span class="uie-icon uie-icon-sm" data-icon="briefcase"></span> لوحة الموردين وحسابات المشتريات</strong>
                         <span class="badge-status {{ 'badge-active' if tenant.needs_pos else 'badge-inactive' }}">
                             {{ 'نشط ومتصل 🟢' if tenant.needs_pos else 'غير مفعل 🔴' }}
                         </span>
@@ -172,7 +172,7 @@
             <div class="tab-content" id="tab-branding" style="display:none;">
                 <div class="card-title">الهوية البصرية للمنشأة</div>
                 <p class="branding-coming-soon">
-                    ⚙️ موديول التخصيص البصري (رفع الشعار الفوري، تعيين كود الـ HEX للألوان، وتوليد الثيم الداكن والمطفي) قيد التهيئة المعمارية الختامية وستظهر هنا قريباً.
+                    <span class="uie-icon uie-icon-sm" data-icon="settings"></span> موديول التخصيص البصري (رفع الشعار الفوري، تعيين كود الـ HEX للألوان، وتوليد الثيم الداكن والمطفي) قيد التهيئة المعمارية الختامية وستظهر هنا قريباً.
                 </p>
             </div>
 
@@ -194,9 +194,9 @@
                 </div>
 
                 <div class="form-group">
-                    <label>حالة استقرار الترابط المعماري الحالي 🛡️</label>
+                    <label>حالة استقرار الترابط المعماري الحالي <span class="uie-icon uie-icon-sm" data-icon="shield"></span></label>
                     <div class="dna-health-shield-box">
-                        <h4>📌 فحص أمان البنية الرقمية:</h4>
+                        <h4><span class="uie-icon uie-icon-sm" data-icon="pin"></span> فحص أمان البنية الرقمية:</h4>
                         <p>قواعد البيانات، فلاتر الـ Multi-Tenancy، ومحرك فحص الـ DNA متطابقة بالكامل بنسبة 100% مع الجداول الفعلية المسجلة بنظام الخادم. النظام مستقر وآمن تماماً للعمليات المالية والمخزنية.</p>
                     </div>
                 </div>

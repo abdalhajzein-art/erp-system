@@ -9,7 +9,7 @@
 <div class="smart-line-list space-md">
     <div class="smart-line smart-gray">
         <div class="smart-line-side"></div>
-        <div class="smart-line-icon">🛡️</div>
+        <div class="smart-line-icon"><span class="uie-icon uie-icon-sm" data-icon="shield"></span></div>
         <div class="smart-line-title">عدد الأدوار</div>
         <div class="smart-line-number">{{ roles|length if roles else 0 }}</div>
         <div class="smart-line-note">إجمالي الأدوار المتاحة</div>
@@ -20,7 +20,7 @@
 <div class="space-md">
     {% if can('roles.add') %}
     <a href="{{ url_for('roles.create') }}" class="uie-btn primary" style="width:100%;">
-        ➕ إضافة دور
+        <span class="uie-icon uie-icon-sm" data-icon="plus"></span> إضافة دور
     </a>
     {% endif %}
 </div>

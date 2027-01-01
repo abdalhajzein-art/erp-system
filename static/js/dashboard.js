@@ -42,9 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function colorize(el, value) {
         if (!el) return;
 
-        if (value === 0) el.style.color = "#888";        // رمادي
-        else if (value < 10) el.style.color = "#4da3ff"; // أزرق
-        else el.style.color = "#4dff88";                 // أخضر
+        // الدرجة من رموز النظام (CSS) لا من قيم ثابتة — يدعم الوضعين الليلي والنهاري
+        el.dataset.tone = value === 0 ? "zero" : (value < 10 ? "low" : "high");
     }
 
     /* ============================================================

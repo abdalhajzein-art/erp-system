@@ -19,7 +19,7 @@ POListing.renderItemCard = async function (id) {
         if (!raw.ok) {
             box.innerHTML = `
                 <div class="po-details-inner po-smart-card">
-                    <div class="uie-error-box">⚠️ تعذر تحميل بيانات الصنف</div>
+                    <div class="uie-error-box"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> تعذر تحميل بيانات الصنف</div>
                 </div>
             `;
             return;
@@ -34,7 +34,7 @@ POListing.renderItemCard = async function (id) {
             <div class="po-details-inner po-smart-card">
 
                 <div class="po-card-header">
-                    <div class="po-card-title">📦 ${ov.name || "-"}</div>
+                    <div class="po-card-title"><span class="uie-icon uie-icon-sm" data-icon="box"></span> ${ov.name || "-"}</div>
                     <div class="po-card-subtitle">الكود: ${ov.code || "-"}</div>
                 </div>
 
@@ -54,9 +54,9 @@ POListing.renderItemCard = async function (id) {
                 </div>
 
                 <div class="po-mode-buttons" data-context="item" data-id="${id}">
-                    <button type="button" data-mode="overview">📌 نظرة عامة</button>
+                    <button type="button" data-mode="overview"><span class="uie-icon uie-icon-sm" data-icon="pin"></span> نظرة عامة</button>
                     <button type="button" data-mode="units">📏 الوحدات</button>
-                    <button type="button" data-mode="attributes">🏷️ الخصائص</button>
+                    <button type="button" data-mode="attributes"><span class="uie-icon uie-icon-sm" data-icon="tag"></span> الخصائص</button>
                 </div>
 
                 <div class="po-mode-content" id="po_mode_item_${id}">
@@ -77,7 +77,7 @@ POListing.renderItemCard = async function (id) {
         console.error(err);
         box.innerHTML = `
             <div class="po-details-inner po-smart-card">
-                <div class="uie-error-box">⚠️ لم يتم الاتصال بالخادم</div>
+                <div class="uie-error-box"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> لم يتم الاتصال بالخادم</div>
             </div>
         `;
     }

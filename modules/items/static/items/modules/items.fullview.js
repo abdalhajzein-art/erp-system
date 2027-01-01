@@ -122,7 +122,7 @@ window.ItemsFullView = {
                                         <span>=</span>
                                         <span class="value" data-editable="unit_factor:${u.id}">${u.factor}</span>
                                         <span>${o.base_unit}</span>
-                                        <button class="btn-delete-unit" data-delete-unit="${u.id}">🗑</button>
+                                        <button class="btn-delete-unit" data-delete-unit="${u.id}"><span class="uie-icon uie-icon-sm" data-icon="trash"></span></button>
                                     </div>
                                 `).join("")
                                 : `<p class="empty">لا توجد وحدات مرتبطة</p>`
@@ -139,7 +139,7 @@ window.ItemsFullView = {
                                     <div class="row attr-row" data-attr-id="${a.id}">
                                         <span class="value" data-editable="attr_key:${a.id}">${a.key}</span>
                                         <span class="value" data-editable="attr_value:${a.id}">${a.value}</span>
-                                        <button class="btn-delete-attr" data-delete-attr="${a.id}">🗑</button>
+                                        <button class="btn-delete-attr" data-delete-attr="${a.id}"><span class="uie-icon uie-icon-sm" data-icon="trash"></span></button>
                                     </div>
                                 `).join("")
                                 : `<p class="empty">لا توجد خصائص</p>`
@@ -469,7 +469,7 @@ window.ItemsFullView = {
                 root.innerHTML = `
                     <div style="padding:18px;border:1px dashed rgba(148,163,184,0.28);border-radius:12px;text-align:center;">
                         <div style="margin-bottom:10px;color:#cbd5e1;">لم تضف أي حقول مخصّصة لشركتك بعد.</div>
-                        <button type="button" class="uie-btn primary" onclick="if(window.ItemsCustomizer) ItemsCustomizer.open();">⚙️ تخصيص الحقول الآن</button>
+                        <button type="button" class="uie-btn primary" onclick="if(window.ItemsCustomizer) ItemsCustomizer.open();"><span class="uie-icon uie-icon-sm" data-icon="settings"></span> تخصيص الحقول الآن</button>
                     </div>`;
                 return;
             }
@@ -494,8 +494,8 @@ window.ItemsFullView = {
                         ${inputs}
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <button type="submit" class="uie-btn primary" style="padding:8px 16px;">💾 حفظ القيم المخصّصة</button>
-                        <button type="button" class="uie-btn light" style="padding:8px 14px;" onclick="if(window.ItemsCustomizer) ItemsCustomizer.open();">⚙️ إدارة الحقول</button>
+                        <button type="submit" class="uie-btn primary" style="padding:8px 16px;"><span class="uie-icon uie-icon-sm" data-icon="save"></span> حفظ القيم المخصّصة</button>
+                        <button type="button" class="uie-btn light" style="padding:8px 14px;" onclick="if(window.ItemsCustomizer) ItemsCustomizer.open();"><span class="uie-icon uie-icon-sm" data-icon="settings"></span> إدارة الحقول</button>
                     </div>
                 </form>`;
         } catch (err) {

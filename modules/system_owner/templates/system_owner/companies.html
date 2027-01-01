@@ -17,7 +17,7 @@
     <p class="page-subtitle">عرض وتعديل الشركات المسجلة في النظام.</p>
 
     <a href="/system-owner/companies/create" class="btn-so btn-so-primary create-company-btn">
-        ➕ إنشاء شركة جديدة
+        <span class="uie-icon uie-icon-sm" data-icon="plus"></span> إنشاء شركة جديدة
     </a>
 
     <div class="companies-list">
@@ -38,7 +38,7 @@
 
                     <!-- الهوية القانونية -->
                     <div class="info-box">
-                        <p class="info-title">📌 الهوية القانونية</p>
+                        <p class="info-title"><span class="uie-icon uie-icon-sm" data-icon="pin"></span> الهوية القانونية</p>
                         <p><strong>الاسم القانوني:</strong> {{ t.legal_name }}</p>
                         <p><strong>نوع الكيان:</strong> {{ t.entity_type }}</p>
                         <p><strong>الدولة:</strong> {{ t.country }}</p>
@@ -49,7 +49,7 @@
                     <!-- 🧬 DNA الجديد (محصّن ضد الشركات بلا تحليل DNA) -->
                     {% set dna = (t.settings_json or {}).get('dna') or {} %}
                     <div class="info-box">
-                        <p class="info-title">🧬 بيانات الشركة (DNA)</p>
+                        <p class="info-title"><span class="uie-icon uie-icon-sm" data-icon="dna"></span> بيانات الشركة (DNA)</p>
 
                         <p><strong>القطاع:</strong> {{ dna.get('sector') or "—" }}</p>
                         <p><strong>النشاط الفرعي:</strong> {{ dna.get('subsector') or "—" }}</p>
@@ -87,19 +87,19 @@
                     <!-- دعوة المالك (رابط تفعيل لمرة واحدة) -->
                     <button class="btn-so btn-so-info btn-sm"
                             onclick="event.stopPropagation(); generateOwnerInvite({{ t.id }})">
-                        🔗 دعوة المالك
+                        <span class="uie-icon uie-icon-sm" data-icon="link"></span> دعوة المالك
                     </button>
 
                     <!-- إعدادات SaaS -->
                     <button class="btn-so btn-so-warning btn-sm"
                             onclick='event.stopPropagation(); openSaasSettingsModal({{ t.id }}, {{ (t.status or "active")|tojson }}, {{ (t.plan or "starter")|tojson }}, {{ (t.complexity_tier or "smb")|tojson }}, {{ t.max_users or 10 }}, {{ (t.active_modules or [])|tojson }})'>
-                        ⚙️ SaaS
+                        <span class="uie-icon uie-icon-sm" data-icon="settings"></span> SaaS
                     </button>
 
                     <!-- Reset RBAC -->
                     <button class="btn-so btn-so-warning btn-sm"
                             onclick="event.stopPropagation(); resetRBAC({{ t.id }})">
-                        🔄 Reset RBAC
+                        <span class="uie-icon uie-icon-sm" data-icon="refresh-cw"></span> Reset RBAC
                     </button>
 
                     <!-- Delete (POST + CSRF) -->

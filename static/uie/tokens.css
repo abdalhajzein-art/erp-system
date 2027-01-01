@@ -25,54 +25,68 @@
     --brand-700: #274a6e;
 
     /* ------------------------------------------------------------------
+       1ب) ACCENT — ألوان التمييز (Neon) للأزرار الرئيسية والروابط النشطة
+            والرسوم. --accent هو اللون الأساسي للتمييز؛ البقية عائلة تكميلية.
+    ------------------------------------------------------------------ */
+    --accent:        #38bdf8;
+    --accent-cyan:   #22d3ee;
+    --accent-indigo: #6366f1;
+    --accent-soft:   rgba(56, 189, 248, 0.14);
+    --accent-glow:   0 0 0 1px rgba(56, 189, 248, 0.45), 0 0 18px rgba(34, 211, 238, 0.16);
+    --accent-gradient: linear-gradient(135deg, #0284c7, #4f46e5);
+    --scrim:         rgba(0, 0, 0, 0.60);   /* خلفية التعتيم فوق المحتوى */
+    --shadow-rgb:    0 0 0;                 /* rgb(var(--shadow-rgb) / a) للظلال */
+
+    /* ------------------------------------------------------------------
        2) SURFACES — الأسطح (الوضع الداكن الافتراضي)
     ------------------------------------------------------------------ */
-    --surface-base:    #1b1b1b;   /* خلفية الصفحة */
-    --surface-raised:  #222222;   /* الشريط الجانبي، أشرطة المودال */
-    --surface-card:    #262626;   /* البطاقات */
-    --surface-hover:   #2e2e2e;   /* حالة المرور */
-    --surface-sunken:  #151515;   /* حقول الإدخال داخل البطاقات */
+    --surface-base:    #070a10;   /* خلفية الصفحة */
+    --surface-raised:  #0c111b;   /* الشريط الجانبي، أشرطة المودال */
+    --surface-card:    #101624;   /* البطاقات */
+    --surface-hover:   #192338;   /* حالة المرور */
+    --surface-sunken:  #0b101a;   /* حقول الإدخال داخل البطاقات */
     --surface-inverse: #e6e6e6;
 
     /* ------------------------------------------------------------------
        3) BORDERS
     ------------------------------------------------------------------ */
-    --border-subtle: rgba(255, 255, 255, 0.06);
-    --border-default: #34363b;
-    --border-strong:  #46494f;
+    --border-subtle: rgba(148, 163, 184, 0.12);
+    --border-default: rgba(148, 163, 184, 0.14);
+    --border-strong:  rgba(148, 163, 184, 0.28);
     --border-focus:   var(--brand-400);
 
     /* ------------------------------------------------------------------
        4) TEXT
     ------------------------------------------------------------------ */
-    --text-primary:   #ececed;
-    --text-secondary: #bfbfbf;
-    --text-muted:     #8d9199;
+    --text-primary:   #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted:     #8694ab;
     --text-disabled:  #5c6066;
     --text-on-brand:  #ffffff;
+    --text-on-accent: #06121f;   /* نص داكن فوق سطوع التمييز (الوضع الليلي) */
 
     /* ------------------------------------------------------------------
        5) STATUS — الحالات (مؤشرات، شارات، تنبيهات)
     ------------------------------------------------------------------ */
-    --success-fg:   #3fbf88;
-    --success-bg:   rgba(63, 191, 136, 0.14);
-    --success-brd:  rgba(63, 191, 136, 0.38);
+    --success-fg:   #10b981;
+    --success-bg:   rgba(16, 185, 129, 0.14);
+    --success-brd:  rgba(16, 185, 129, 0.36);
 
-    --warning-fg:   #e0a52a;
-    --warning-bg:   rgba(224, 165, 42, 0.14);
-    --warning-brd:  rgba(224, 165, 42, 0.40);
+    --warning-fg:   #f59e0b;
+    --warning-bg:   rgba(245, 158, 11, 0.14);
+    --warning-brd:  rgba(245, 158, 11, 0.36);
 
-    --danger-fg:    #e5605a;
-    --danger-bg:    rgba(229, 96, 90, 0.14);
-    --danger-brd:   rgba(229, 96, 90, 0.40);
+    --danger-fg:    #f43f5e;
+    --danger-bg:    rgba(244, 63, 94, 0.14);
+    --danger-brd:   rgba(244, 63, 94, 0.36);
 
-    --info-fg:      #4f9fe0;
-    --info-bg:      rgba(79, 159, 224, 0.14);
-    --info-brd:     rgba(79, 159, 224, 0.40);
+    --info-fg:      #38bdf8;
+    --info-bg:      rgba(56, 189, 248, 0.14);
+    --info-brd:     rgba(56, 189, 248, 0.36);
 
-    --neutral-fg:   #bfbfbf;
-    --neutral-bg:   rgba(191, 191, 191, 0.10);
-    --neutral-brd:  rgba(191, 191, 191, 0.26);
+    --neutral-fg:   #cbd5e1;
+    --neutral-bg:   rgba(203, 213, 225, 0.10);
+    --neutral-brd:  rgba(203, 213, 225, 0.26);
 
     /* ------------------------------------------------------------------
        6) SPACING — سلّم 4px
@@ -161,8 +175,7 @@
     --bg-hover: var(--surface-hover);
     --text: var(--text-primary);
     --text-soft: var(--text-secondary);
-    --accent: var(--brand-500);
-    --accent-soft: rgba(58, 110, 165, 0.25);
+    /* --accent / --accent-soft تُعرَّفان في عائلة ACCENT أعلاه */
     --border: var(--border-default);
     --danger-color: var(--danger-fg);
     --background-dark: var(--surface-base);
@@ -174,6 +187,43 @@
     /* رموز قديمة كانت تُعرَّف في uie_design.css بنفس الأسماء */
     --radius-sm-legacy: var(--radius-sm);
     --shadow-sm-legacy: var(--shadow-sm);
+
+    /* ------------------------------------------------------------------
+       13) توافق خلفي — أسماء --dna-* (المرحلة 30) تشير الآن إلى الرموز
+           الدلالية نفسها، فتعمل في الوضعين الداكن والفاتح بلا قيم ثابتة.
+           (كانت تُعرَّف في dna_tokens.css بقيم hex مكررة.)
+    ------------------------------------------------------------------ */
+    --dna-bg:            var(--surface-base);
+    --dna-bg-elevated:   var(--surface-raised);
+    --dna-surface:       var(--surface-card);
+    --dna-surface-alt:   var(--surface-hover);
+    --dna-surface-hover: var(--surface-hover);
+    --dna-border:        var(--border-default);
+    --dna-border-strong: var(--border-strong);
+    --dna-text:          var(--text-primary);
+    --dna-text-soft:     var(--text-secondary);
+    --dna-text-muted:    var(--text-muted);
+    --dna-neon-cyan:     var(--accent-cyan);
+    --dna-neon-blue:     var(--accent);
+    --dna-neon-indigo:   var(--accent-indigo);
+    --dna-neon-glow:     var(--accent-glow);
+    --dna-indigo-glow:   0 0 0 1px color-mix(in srgb, var(--accent-indigo) 50%, transparent), 0 0 20px color-mix(in srgb, var(--accent-indigo) 20%, transparent);
+    --dna-success:       var(--success-fg);
+    --dna-success-bg:    var(--success-bg);
+    --dna-success-brd:   var(--success-brd);
+    --dna-warning:       var(--warning-fg);
+    --dna-warning-bg:    var(--warning-bg);
+    --dna-warning-brd:   var(--warning-brd);
+    --dna-danger:        var(--danger-fg);
+    --dna-danger-bg:     var(--danger-bg);
+    --dna-danger-brd:    var(--danger-brd);
+    --dna-info:          var(--info-fg);
+    --dna-info-bg:       var(--info-bg);
+    --dna-info-brd:      var(--info-brd);
+    --dna-r-sm:          var(--radius-sm);
+    --dna-r-md:          var(--radius-md);
+    --dna-r-lg:          var(--radius-lg);
+    --dna-r-xl:          var(--radius-xl);
 }
 
 /* ----------------------------------------------------------------------------
@@ -200,12 +250,19 @@
     --text-muted:     #6b7280;
     --text-disabled:  #a0a6ae;
     --text-on-brand:  #ffffff;
+    --text-on-accent: #ffffff;   /* التمييز أغمق في النهار فيلائمه نص أبيض */
 
     --success-fg:   #1f8a5b;  --success-bg:  rgba(31, 138, 91, 0.10);  --success-brd: rgba(31, 138, 91, 0.35);
     --warning-fg:   #a8700a;  --warning-bg:  rgba(168, 112, 10, 0.12);  --warning-brd: rgba(168, 112, 10, 0.35);
     --danger-fg:    #c63b35;  --danger-bg:   rgba(198, 59, 53, 0.10);   --danger-brd:  rgba(198, 59, 53, 0.35);
     --info-fg:      #2371b8;  --info-bg:     rgba(35, 113, 184, 0.10);  --info-brd:    rgba(35, 113, 184, 0.35);
     --neutral-fg:   #4b515b;  --neutral-bg:  rgba(75, 81, 91, 0.08);    --neutral-brd: rgba(75, 81, 91, 0.22);
+    --accent:        #0284c7;
+    --accent-cyan:   #0e7490;
+    --accent-indigo: #4f46e5;
+    --accent-soft:   rgba(2, 132, 199, 0.12);
+    --accent-glow:   0 0 0 1px rgba(2, 132, 199, 0.35), 0 0 0 4px rgba(2, 132, 199, 0.12);
+    --accent-gradient: linear-gradient(135deg, #0369a1, #4338ca);
 
     --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.10);
     --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08), 0 12px 32px rgba(16, 24, 40, 0.08);

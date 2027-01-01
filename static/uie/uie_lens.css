@@ -14,12 +14,12 @@
 
     background: radial-gradient(
         circle at center,
-        rgba(255,255,255,0.12),
+        color-mix(in srgb, var(--text-primary) 12%, transparent),
         transparent 70%
     );
 
     pointer-events: none;
 }
 #uie-lens.hidden {
-    display: none !important;
+    display: none;
 }

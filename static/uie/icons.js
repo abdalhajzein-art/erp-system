@@ -109,6 +109,9 @@
         "zap": '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
         "flame": '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 0 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
         "flag": '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
+        "compass": '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+        "folder": '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+        "pin": '<line x1="12" x2="12" y1="17" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/>',
         "factory": '<path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/>',
         "utensils": '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
         "paperclip": '<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
@@ -139,7 +142,15 @@
         "\u{1F5CE}": "file-text", "\u{1F4CE}": "paperclip", "\u{1F517}": "link", "\u2B50": "star",
         "\u{1F3AF}": "target", "\u{1F9E0}": "sparkles", "\u{1F916}": "bot", "\u{1F4AC}": "message-square",
         "\u{1F4DE}": "phone", "\u{1F195}": "sparkles", "\u26A1": "zap", "\u{1F525}": "flame",
-        "\u{1F3C1}": "flag", "\u{1F37D}\uFE0F": "utensils", "\u{1F37D}": "utensils"
+        "\u{1F3C1}": "flag", "\u{1F37D}\uFE0F": "utensils", "\u{1F37D}": "utensils",
+        "\u{1F4C4}": "file-text", "\u{1F4DD}": "file-text", "\u{1F4CC}": "pin", "\u{1F4CD}": "map-pin",
+        "\u2714\uFE0F": "check", "\u2714": "check", "\u270F\uFE0F": "pencil", "\u270F": "pencil",
+        "\u{1F6E0}\uFE0F": "wrench", "\u{1F6E0}": "wrench", "\u{1F4E4}": "upload", "\u{1F4E5}": "download",
+        "\u2B07\uFE0F": "download", "\u2B07": "download", "\u{1F4F1}": "scan-line", "\u{1F510}": "lock",
+        "\u{1F9ED}": "compass", "\u{1F9EC}": "dna", "\u{1F3EC}": "store", "\u{1F31F}": "star",
+        "\u{1F680}": "zap", "\u{1F441}\uFE0F": "eye", "\u{1F441}": "eye", "\u{267B}\uFE0F": "refresh-cw",
+        "\u{267B}": "refresh-cw", "\u{1F4ED}": "mail", "\u{2709}\uFE0F": "mail", "\u{2709}": "mail",
+        "\u{1F4C1}": "folder", "\u{1F4C2}": "folder", "\u{1F5C2}": "folder"
     };
 
     function svg(name, cls) {

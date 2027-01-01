@@ -63,8 +63,8 @@
     width: 260px;
     height: 100vh;
 
-    background: var(--sidebar-bg, #1e1e1e);
-    border-left: 1px solid var(--border, #333);
+    background: var(--surface-raised);
+    border-left: 1px solid var(--border);
 
     transform: translateX(260px);
     transition: transform 0.3s ease;
@@ -95,15 +95,15 @@
     cursor: pointer;
     z-index: 1000;
 
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 15%, transparent);
     border-radius: 8px;
     backdrop-filter: blur(4px);
 }
 
 .sidebar-toggle .bar {
     height: 3px;
-    background: var(--text, #fff);
+    background: var(--text);
     border-radius: 3px;
     transition: 0.2s ease;
 }
@@ -114,7 +114,7 @@
 @media (min-width: 900px) {
 
     .sidebar {
-        transform: none !important;
+        transform: none;
         position: fixed;
         top: 0;
         right: 0;

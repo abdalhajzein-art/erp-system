@@ -13,7 +13,7 @@
 
     <!-- HEADER -->
     <div class="uie-header">
-        <h1 class="uie-title">🗑️ سلة المحذوفات</h1>
+        <h1 class="uie-title"><span class="uie-icon uie-icon-sm" data-icon="trash"></span> سلة المحذوفات</h1>
         <p class="uie-subtitle">العناصر التي تم حذفها — يمكنك استعادتها أو حذفها نهائيًا.</p>
     </div>
 
@@ -35,13 +35,13 @@
         <!-- PRIMARY ACTIONS -->
         <div class="items-primary-actions">
             <a href="/items" class="uie-btn light">🏠 العودة للمحرك</a>
-            <a href="/items/archive" class="uie-btn outline">📦 الأرشيف</a>
+            <a href="/items/archive" class="uie-btn outline"><span class="uie-icon uie-icon-sm" data-icon="box"></span> الأرشيف</a>
         </div>
 
         <!-- SECONDARY ACTIONS -->
         <div class="items-secondary-actions">
-            <button class="uie-btn primary" onclick="restoreAllRecycle()">♻️ استعادة الجميع</button>
-            <button class="uie-btn danger" onclick="recycleDeleteAllForever()">❌ حذف الجميع نهائيًا</button>
+            <button class="uie-btn primary" onclick="restoreAllRecycle()"><span class="uie-icon uie-icon-sm" data-icon="refresh-cw"></span> استعادة الجميع</button>
+            <button class="uie-btn danger" onclick="recycleDeleteAllForever()"><span class="uie-icon uie-icon-sm" data-icon="x"></span> حذف الجميع نهائيًا</button>
         </div>
 
         <!-- ACTION BAR (مستقبلًا) -->
@@ -104,7 +104,7 @@ window.restoreFromRecycle = id => ItemsArchive.recycleRestore(id);
 window.purgeItem = id => ItemsArchive.purge(id);
 window.recycleDeleteAllForever = () => ItemsArchive.recycleDeleteAllForever();
 
-// ⭐ استعادة جميع العناصر المحذوفة
+// استعادة جميع العناصر المحذوفة
 window.restoreAllRecycle = async () => {
     if (!confirm("هل تريد استعادة جميع العناصر المحذوفة؟")) return;
 

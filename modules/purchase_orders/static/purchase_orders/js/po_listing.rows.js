@@ -55,7 +55,7 @@ POListing.renderList = function(groups) {
                 <div class="po-row po-row-supplier" data-type="supplier" data-id="${s.id}">
                     <div class="po-row-main">
                         <div class="po-row-line-flex">
-                            <span class="po-id">👤 ${s.name}</span>
+                            <span class="po-id"><span class="uie-icon uie-icon-sm" data-icon="user"></span> ${s.name}</span>
                             <span class="sep">—</span>
                             <span class="po-supplier">${s.company ?? "-"}</span>
                             <span class="sep">—</span>
@@ -76,7 +76,7 @@ POListing.renderList = function(groups) {
                 <div class="po-row po-row-item" data-type="item" data-id="${it.id}">
                     <div class="po-row-main">
                         <div class="po-row-line-flex">
-                            <span class="po-id">📦 ${it.name}</span>
+                            <span class="po-id"><span class="uie-icon uie-icon-sm" data-icon="box"></span> ${it.name}</span>
                             <span class="sep">—</span>
                             <span class="po-supplier">الكود: ${it.code ?? "-"}</span>
                             <span class="sep">—</span>
@@ -97,7 +97,7 @@ POListing.renderList = function(groups) {
                 <div class="po-row po-row-warehouse" data-type="warehouse" data-id="${w.id}">
                     <div class="po-row-main">
                         <div class="po-row-line-flex">
-                            <span class="po-id">🏬 ${w.name}</span>
+                            <span class="po-id"><span class="uie-icon uie-icon-sm" data-icon="store"></span> ${w.name}</span>
                             <span class="sep">—</span>
                             <span class="po-supplier">${w.location ?? "-"}</span>
                             <span class="sep">—</span>
@@ -118,7 +118,7 @@ POListing.renderList = function(groups) {
                 <div class="po-row po-row-po" data-type="po" data-id="${po.id}">
                     <div class="po-row-main">
                         <div class="po-row-line-flex">
-                            <span class="po-id">🧾 أمر شراء ${po.po_number}</span>
+                            <span class="po-id"><span class="uie-icon uie-icon-sm" data-icon="receipt"></span> أمر شراء ${po.po_number}</span>
                             <span class="sep">—</span>
                             <span class="po-supplier">${po.supplier_name || "-"}</span>
                             <span class="sep">—</span>

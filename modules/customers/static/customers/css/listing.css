@@ -75,12 +75,12 @@
 .smart-line.customer-row:hover {
     background: var(--bg-card);
     border-color: var(--accent);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / 0.12);
 }
 
 .badge-transferred {
-    background: #ff6b6b22;
-    color: #ff6b6b;
+    background: color-mix(in srgb, var(--danger-fg) 13%, transparent);
+    color: var(--danger-fg);
     padding: 2px 8px;
     border-radius: 8px;
     font-size: 11px;
@@ -93,9 +93,9 @@
 ============================================================ */
 
 .smart-line.customer-row.transferred-empty {
-    border-right: 4px solid #ff6b6b;
-    background: rgba(255, 0, 0, 0.06);
-    box-shadow: 0 0 8px rgba(255, 0, 0, 0.12);
+    border-right: 4px solid var(--danger-fg);
+    background: color-mix(in srgb, var(--danger-fg) 6%, transparent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--danger-fg) 12%, transparent);
 }
 
 /* ============================================================
@@ -348,11 +348,11 @@
 
 .customer-details-box {
     background: var(--bg-card);
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
     border-radius: 12px;
     padding: 16px;
     margin: 10px 0;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 0.22);
     backdrop-filter: blur(4px);
     transition: 0.2s ease;
 
@@ -370,7 +370,7 @@
     display: flex;
     flex-direction: column;
     padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
 
 .detail-item:last-child {
@@ -431,7 +431,7 @@
 }
 
 .details-icons .icon-btn:hover {
-    background: #2a2a2a;
+    background: var(--surface-card);
 }
 .customer-details-box {
     position: relative;
@@ -449,7 +449,7 @@
     bottom: 70px;          /* ينتهي قبل الأزرار */
     left: 50%;
     width: 1px;
-    background: rgba(255,255,255,0.05);
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent);
     transform: translateX(-50%);
     pointer-events: none;
 }
@@ -458,9 +458,9 @@
 }
 
 @keyframes pulseGlow {
-    0%   { box-shadow: 0 0 0px rgba(255,255,255,0.0); }
-    50%  { box-shadow: 0 0 14px rgba(255,255,255,0.22); }
-    100% { box-shadow: 0 0 0px rgba(255,255,255,0.0); }
+    0%   { box-shadow: 0 0 0px color-mix(in srgb, var(--text-primary) 0%, transparent); }
+    50%  { box-shadow: 0 0 14px color-mix(in srgb, var(--text-primary) 22%, transparent); }
+    100% { box-shadow: 0 0 0px color-mix(in srgb, var(--text-primary) 0%, transparent); }
 }
 
 /* ============================================================
@@ -495,9 +495,9 @@
 .overview-card {
     background: linear-gradient(
         145deg,
-        #2E2F33 0%,   /* ← أفتح بشعرة من السابق */
-        #1d1f24 70%,  /* ← تخفيف بسيط للعمق */
-        #1d1f24 100%  /* ← ما زال داكن بس مو فخم زيادة */
+        var(--surface-card) 0%,   /* ← أفتح بشعرة من السابق */
+        var(--surface-card) 70%,  /* ← تخفيف بسيط للعمق */
+        var(--surface-card) 100%  /* ← ما زال داكن بس مو فخم زيادة */
     );
 
     border-radius: 18px;
@@ -505,10 +505,7 @@
     position: relative;
     overflow: hidden;
 
-    box-shadow:
-        0 0 0 1px rgba(255,255,255,0.03) inset,
-       
-}
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-primary) 3%, transparent) inset,}
 
 .overview-card::before {
     content: "";
@@ -516,10 +513,10 @@
     inset: 0;
     background: linear-gradient(
         135deg,
-        rgba(255,255,255,0.025) 0%,  /* ← تخفيف اللمعة بنسبة بسيطة */
+        color-mix(in srgb, var(--text-primary) 2%, transparent) 0%,  /* ← تخفيف اللمعة بنسبة بسيطة */
         transparent 40%,
         transparent 80%,
-        rgba(255,255,255,0.012) 100%
+        color-mix(in srgb, var(--text-primary) 1%, transparent) 100%
     );
     pointer-events: none;
     mix-blend-mode: normal;
@@ -560,12 +557,12 @@
 }
 
 .card-title {
-    color: #8f9ba8;
+    color: var(--text-primary);
     font-size: 14px;
 }
 
 .card-value {
-    color: #ffffff;
+    color: var(--text-primary);
     font-size: 26px;
     font-weight: 700;
 }
@@ -573,17 +570,17 @@
 .radial-sub {
     margin-top: 10px;
     text-align: center;
-    color: #9aa5b1;
+    color: var(--text-primary);
     font-size: 13px;
 }
 
 .radial-sub .sub-a {
-    color: #4fc3f7;
+    color: var(--accent);
     font-weight: 600;
 }
 
 .radial-sub .sub-b {
-    color: #777;
+    color: var(--text-muted);
 }
 
 canvas {
@@ -606,7 +603,7 @@ canvas {
     }
 }
 .card-title {
-    color: #8f9ba8;
+    color: var(--text-primary);
     font-size: 14px;
     animation: pulseTitle 3.2s infinite ease-in-out;
 }

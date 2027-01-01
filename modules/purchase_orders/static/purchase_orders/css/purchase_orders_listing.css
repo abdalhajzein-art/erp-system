@@ -16,7 +16,7 @@
 .po-row:hover {
     background: var(--bg-card);
     border-color: var(--accent);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / 0.12);
 }
 
 .po-row-main {
@@ -89,27 +89,27 @@
 
 /* مسودة */
 .po-status.draft {
-    color: #555;
+    color: var(--text-disabled);
 }
 
 /* معتمد */
 .po-status.approved {
-    color: #007bff;
+    color: var(--accent);
 }
 
 /* استلام جزئي */
 .po-status.partial_receiving {
-    color: #ff9800;
+    color: var(--warning-fg);
 }
 
 /* مستلم بالكامل */
 .po-status.received_full {
-    color: #4caf50;
+    color: var(--success-fg);
 }
 
 /* ملغى */
 .po-status.cancelled {
-    color: #e91e63;
+    color: var(--danger-fg);
 }
 
 /* الفواصل لم نعد نحتاجها */
@@ -162,7 +162,7 @@
     .fv-table::-webkit-scrollbar-thumb,
     .recv-table::-webkit-scrollbar-thumb,
     .fv-receiving-table::-webkit-scrollbar-thumb {
-        background: rgba(0,0,0,0.2);
+        background: color-mix(in srgb, var(--scrim) 33%, transparent);
         border-radius: 4px;
     }
 }
@@ -311,17 +311,17 @@
 
     /* حالات الألوان */
     .fv-approval-step.pending {
-        border-color: #6b7280;
+        border-color: var(--border-strong);
     }
     .fv-approval-step.approved {
-        border-color: #22c55e;
+        border-color: var(--success-fg);
     }
     .fv-approval-step.rejected {
-        border-color: #ef4444;
+        border-color: var(--danger-fg);
     }
     .fv-approval-step.skipped {
         border-style: dashed;
-        border-color: #475569;
+        border-color: var(--border-strong);
     }
 
     /* موبايل */
@@ -332,23 +332,23 @@
     }
     
 #fv-reject-step-btn {
-    background: #5B1010 !important;
-    border-color: #5B1010 !important;
+    background: var(--surface-hover) !important;
+    border-color: var(--border-strong) !important;
     color: white !important;
 }    
 
 /* فرق إيجابي (السعر الفعلي أعلى من الأصلي) */
 .fv-receiving-table tbody tr.fv-variance-positive {
-    background-color: #1f2a1f !important; /* أخضر داكن ناعم */
+    background-color: var(--surface-card) !important; /* أخضر داكن ناعم */
 }
 .fv-receiving-table tbody tr.fv-variance-positive:hover {
-    background-color: #263326 !important;
+    background-color: var(--surface-card) !important;
 }
 
 /* فرق سلبي (السعر الفعلي أقل من الأصلي) */
 .fv-receiving-table tbody tr.fv-variance-negative {
-    background-color: #2a1f1f !important; /* أحمر داكن ناعم */
+    background-color: var(--surface-card) !important; /* أحمر داكن ناعم */
 }
 .fv-receiving-table tbody tr.fv-variance-negative:hover {
-    background-color: #332626 !important;
+    background-color: var(--surface-card) !important;
 }

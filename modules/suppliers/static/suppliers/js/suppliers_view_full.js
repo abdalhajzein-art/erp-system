@@ -28,7 +28,7 @@ const viewFull = {
 
             container.innerHTML = items.map(t => `
                 <div class="uie-timeline-item">
-                    <div class="uie-timeline-icon">🕒</div>
+                    <div class="uie-timeline-icon"><span class="uie-icon uie-icon-sm" data-icon="history"></span></div>
                     <div class="uie-timeline-content">
                         <div class="uie-timeline-title">${t.title || "بدون عنوان"}</div>
                         <div class="uie-timeline-text">${t.text || ""}</div>
@@ -61,7 +61,7 @@ const viewFull = {
 
             container.innerHTML = files.map(f => `
                 <div class="uie-file-item">
-                    <div class="uie-file-icon">📄</div>
+                    <div class="uie-file-icon"><span class="uie-icon uie-icon-sm" data-icon="file-text"></span></div>
                     <div class="uie-file-info">
                         <div class="uie-file-name">${f.name}</div>
                         <div class="uie-file-size">${f.size}</div>

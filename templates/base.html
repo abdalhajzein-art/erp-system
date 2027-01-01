@@ -6,6 +6,12 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
     <meta name="theme-color" content="#1d4ed8">
+    <script>
+        // الوضع الليلي/النهاري: يُطبَّق قبل رسم الصفحة لمنع الوميض (القيمة من localStorage)
+        (function () {
+            try { if (localStorage.getItem('dna-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+        })();
+    </script>
     <title>{% block page_title %}نظام إدارة الموارد{% endblock %}</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
@@ -28,6 +34,9 @@
     {% block styles %}{% endblock %}
     <!-- Phase 20: طبقة التوحيد — تُحمَّل أخيراً لتفرض لغة بصرية واحدة فوق كل أنماط الوحدات -->
     <link rel="stylesheet" href="{{ url_for('static', filename='uie/dna_unify.css', v='phase30') }}">
+    {% if current_user.is_authenticated %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/cmdk.css', v='stage5') }}">
+    {% endif %}
 </head>
 
 <body class="{% block body_class %}{% endblock %}">
@@ -143,6 +152,10 @@
     <script src="{{ url_for('static', filename='js/force_logout_sse.js', v='p20') }}"></script>
 
     <script src="{{ url_for('static', filename='uie/shell.js', v='phase24') }}"></script>
+    {% if current_user.is_authenticated %}
+    <script src="{{ url_for('static', filename='uie/cmdk.js', v='stage5') }}"></script>
+    <script src="{{ url_for('static', filename='uie/theme_toggle.js', v='stage5') }}"></script>
+    {% endif %}
     <script>
         (function () {
             const meta = document.querySelector('meta[name="csrf-token"]');
