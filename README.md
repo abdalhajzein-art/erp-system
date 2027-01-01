@@ -74,6 +74,17 @@ python app.py        # أو: flask run
 لبيئة محلية مؤقتة فقط، اضبط `DEMO_BOOTSTRAP=1` و`DEMO_PASSWORD` (12 حرفاً على الأقل)
 قبل التشغيل. لا تفعّلها على خادم متاح للعامة.
 
+## فحوصات التشغيل والنسخ الاحتياطي
+
+```bash
+# فحص أن الخادم حي، وفحص مستقل أن قاعدة البيانات جاهزة
+curl http://127.0.0.1:5000/health/live
+curl http://127.0.0.1:5000/health/ready
+
+# نسخ SQLite/PostgreSQL مضغوط في مجلد backups/
+python scripts/backup_database.py
+```
+
 ## الاختبارات
 
 ```bash

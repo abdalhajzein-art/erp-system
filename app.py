@@ -692,6 +692,43 @@ def create_app():
         resp.headers["Cache-Control"] = "no-store"
         return resp
 
+    @app.route("/health/live")
+    def health_live():
+        """Liveness probe: confirms the Flask process is serving requests."""
+        resp = jsonify({
+            "ok": True,
+            "status": "alive",
+            "service": "dna-erp",
+        })
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+
+    @app.route("/health/ready")
+    def health_ready():
+        """Readiness probe: verifies database connectivity and application readiness."""
+        try:
+            from sqlalchemy import text
+            db.session.execute(text("SELECT 1"))
+            db.session.rollback()
+            resp = jsonify({
+                "ok": True,
+                "status": "ready",
+                "service": "dna-erp",
+                "database": "connected",
+            })
+            resp.headers["Cache-Control"] = "no-store"
+            return resp
+        except Exception:
+            db.session.rollback()
+            resp = jsonify({
+                "ok": False,
+                "status": "not_ready",
+                "service": "dna-erp",
+                "database": "unavailable",
+            })
+            resp.headers["Cache-Control"] = "no-store"
+            return resp, 503
+
     @app.route("/sse/session")
     def sse_session():
         from extensions import db

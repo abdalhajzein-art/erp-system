@@ -309,6 +309,169 @@
     }
 }
 
+    /* Phase 31 — executive command center */
+    .dashboard-page .dna-exec-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+        margin: 4px 0 18px;
+    }
+    .dashboard-page .dna-exec-head h1 {
+        margin: 0;
+        font-size: clamp(24px, 3vw, 34px);
+        letter-spacing: -0.02em;
+    }
+    .dashboard-page .dna-exec-head p {
+        margin: 7px 0 0;
+        color: var(--text-muted, #94a3b8);
+    }
+    .dashboard-page .dna-quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+    .dashboard-page .dna-qa-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 40px;
+        padding: 8px 12px;
+        border: 1px solid var(--border-default, #273448);
+        border-radius: 10px;
+        background: var(--surface-card, #101624);
+        color: var(--text-primary, #f1f5f9);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+    }
+    .dashboard-page .dna-qa-btn.primary {
+        border-color: rgba(34,211,238,.45);
+        background: linear-gradient(135deg, #22d3ee, #38bdf8);
+        color: #07111f;
+    }
+    .dashboard-page .dna-qa-btn .uie-icon {
+        width: 17px;
+        height: 17px;
+    }
+    .dashboard-page .dna-exec-kpis {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+        margin: 12px 0 16px;
+    }
+    .dashboard-page .dna-exec-kpi {
+        min-height: 124px;
+        padding: 14px;
+        border: 1px solid var(--border-default, #273448);
+        border-radius: 14px;
+        background: var(--surface-card, #101624);
+        color: var(--text-primary, #f1f5f9);
+        text-decoration: none;
+        box-shadow: inset 3px 0 0 var(--kpi-accent);
+    }
+    .dashboard-page .dna-exec-kpi-lbl {
+        min-height: 38px;
+        color: var(--text-muted, #94a3b8);
+        font-size: 12px;
+    }
+    .dashboard-page .dna-exec-kpi-val {
+        margin-top: 5px;
+        font-size: clamp(22px, 2vw, 30px);
+        line-height: 1.1;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+    }
+    .dashboard-page .dna-exec-kpi-sub {
+        margin-top: 8px;
+        color: var(--text-muted, #94a3b8);
+        font-size: 11px;
+    }
+    .dashboard-page .dna-exec-charts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .dashboard-page .dna-panel {
+        border: 1px solid var(--border-default, #273448);
+        border-radius: 14px;
+        background: var(--surface-card, #101624);
+    }
+    .dashboard-page .dna-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px 8px;
+    }
+    .dashboard-page .dna-panel-head h3 {
+        margin: 0;
+        font-size: 15px;
+    }
+    .dashboard-page .dna-chart-box {
+        height: 280px;
+        padding: 8px 12px 14px;
+    }
+    .dashboard-page .dna-flow-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+    .dashboard-page .dna-flow-step {
+        display: grid;
+        gap: 5px;
+        min-height: 108px;
+        padding: 13px;
+        border: 1px solid var(--border-default, #273448);
+        border-radius: 12px;
+        background: var(--surface-card, #101624);
+        color: var(--text-primary, #f1f5f9);
+        text-decoration: none;
+    }
+    .dashboard-page .dna-flow-num {
+        color: var(--brand-400, #38bdf8);
+        font-size: 11px;
+        font-weight: 800;
+    }
+    .dashboard-page .dna-flow-title {
+        font-size: 14px;
+        font-weight: 800;
+    }
+    .dashboard-page .dna-flow-desc {
+        color: var(--text-muted, #94a3b8);
+        font-size: 12px;
+    }
+    @media (max-width: 1100px) {
+        .dashboard-page .dna-exec-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 767px) {
+        .dashboard-page .dna-exec-head {
+            align-items: stretch;
+            flex-direction: column;
+        }
+        .dashboard-page .dna-quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: 100%;
+        }
+        .dashboard-page .dna-qa-btn {
+            min-width: 0;
+            width: 100%;
+            padding-inline: 6px;
+            white-space: normal;
+            text-align: center;
+        }
+        .dashboard-page .dna-flow-strip,
+        .dashboard-page .dna-exec-kpis,
+        .dashboard-page .dna-exec-charts {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
 /* Unified operational work queue */
 .workbench-page .workbench-header {
     display: flex;
