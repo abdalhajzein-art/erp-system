@@ -145,6 +145,11 @@
         </a>
         {% endif %}
 
+        <a href="/jobs/" class="menu-parent">
+            <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span>مهام الخلفية</span>
+        </a>
+
         <!-- 4) Sales Orders -->
         {% if can("sales_orders.view") 
            or can("sales_orders.ship") 

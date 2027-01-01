@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block page_title %}مهام الخلفية — DNA ERP{% endblock %}
+{% block content %}
+<div class="page-title space-md">مهام الخلفية والتقارير</div>
+<div class="card space-md" style="padding:16px;">
+    <form id="job-form" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <select id="job-type" class="uie-input">
+            <option value="pos_daily_summary">ملخص مبيعات POS اليومي</option>
+            <option value="stock_rebuild">إعادة فحص رصيد المخزون</option>
+            <option value="webhook_retry">إعادة تسليم Webhooks</option>
+        </select>
+        <button type="button" class="uie-btn primary" onclick="enqueueJob()">إرسال المهمة</button>
+    </form>
+</div>
+<div class="card" style="padding:16px;">
+    <h2 style="margin-top:0;">آخر المهام</h2>
+    {% if jobs %}
+    <div class="table-wrapper"><table><thead><tr><th>النوع</th><th>الحالة</th><th>المحاولات</th><th>النتيجة</th></tr></thead><tbody>
+    {% for job in jobs %}
+    <tr><td><code dir="ltr">{{ job.job_type }}</code></td><td>{{ job.status }}</td><td>{{ job.attempts }}</td><td>{{ job.result or job.error or '—' }}</td></tr>
+    {% endfor %}
+    </tbody></table></div>
+    {% else %}<p>لا توجد مهام بعد.</p>{% endif %}
+</div>
+<script>
+async function enqueueJob() {
+    const type = document.getElementById('job-type').value;
+    const response = await fetch('/jobs/api/enqueue', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({job_type:type})
+    });
+    if (response.ok) location.reload();
+}
+</script>
+{% endblock %}

@@ -437,6 +437,7 @@ def create_app():
     from modules.pos.routes.pos_routes import pos_bp
     from modules.manufacturing.routes.manufacturing_routes import manufacturing_bp
     from modules.ecommerce.routes.ecommerce_routes import ecommerce_bp
+    from modules.jobs.routes.jobs_routes import jobs_bp
     from modules.shipments.routes.shipments_pages import bp as shipments_pages_bp
     from modules.shipments.api.shipments_api import shipment_api
     from modules.billing.routes.billing_routes import billing_bp
@@ -462,6 +463,7 @@ def create_app():
         pos_bp,
         manufacturing_bp,
         ecommerce_bp,
+        jobs_bp,
         shipments_pages_bp,
         billing_bp,
         compliance_bp,
