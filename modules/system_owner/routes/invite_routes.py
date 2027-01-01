@@ -9,6 +9,7 @@ from flask import Blueprint, jsonify, redirect, render_template, request, url_fo
 from flask_login import login_required
 
 from extensions import db
+from modules.billing.entitlements import apply_plan
 from modules.tenants.models.tenant_model import Tenant
 from rbac.models.password_reset_token import PasswordResetToken
 from modules.system_owner.routes.system_owner_routes import (
@@ -58,7 +59,8 @@ def update_saas_settings(tenant_id):
 
     plan = str(data.get("plan", tenant.plan or "starter")).strip().lower()
     if plan in allowed_plans:
-        tenant.plan = plan
+        if tenant.plan != plan:
+            apply_plan(tenant, plan)
 
     tier = str(data.get("complexity_tier", tenant.complexity_tier or "smb")).strip().lower()
     if tier in allowed_tiers:

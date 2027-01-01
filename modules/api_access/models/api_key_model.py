@@ -10,6 +10,7 @@ from sqlalchemy.dialects.postgresql import insert as postgresql_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
 from extensions import db
+from modules.billing.entitlements import PLAN_ENTITLEMENTS
 from modules.tenants.models.tenant_model import Tenant
 
 
@@ -20,9 +21,8 @@ API_KEY_SCOPES = {
 }
 API_KEY_PREFIX_LENGTH = 20
 API_RATE_LIMITS_PER_MINUTE = {
-    "starter": 60,
-    "growth": 300,
-    "enterprise": 1000,
+    plan: entitlements["api_requests_per_minute"]
+    for plan, entitlements in PLAN_ENTITLEMENTS.items()
 }
 
 

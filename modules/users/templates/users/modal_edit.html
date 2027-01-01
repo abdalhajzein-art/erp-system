@@ -4,6 +4,12 @@
 
 <form method="POST" action="{{ form_action }}" class="uie-form">
 
+    {% if plan_limit_error %}
+    <div class="uie-alert warning">
+        وصلت الشركة إلى الحد الأقصى للمستخدمين في باقتها. ارفع الباقة أو عطّل مستخدماً قبل إضافة حساب جديد.
+    </div>
+    {% endif %}
+
     <!-- اسم المستخدم -->
     <div class="form-group">
         <label>اسم المستخدم</label>

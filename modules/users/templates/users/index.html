@@ -16,6 +16,9 @@
     <div class="uie-header">
         <h1 class="uie-title"><span class="uie-icon" data-icon="users"></span> المستخدمون</h1>
         <p class="uie-subtitle">إدارة المستخدمين — عرض، تعديل، صلاحيات، وتعطيل الحسابات</p>
+        {% if user_limit %}
+        <p class="uie-subtitle">المقاعد النشطة: {{ active_user_count }} / {{ user_limit }}</p>
+        {% endif %}
     </div>
 
     <nav class="dna-module-nav" aria-label="إدارة الفريق والإعدادات">

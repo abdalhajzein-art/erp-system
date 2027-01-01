@@ -12,6 +12,12 @@
 
         {% if can("users.add") %}
 
+        {% if plan_limit_error %}
+        <div class="alert alert-danger" role="alert">
+            وصلت الشركة إلى الحد الأقصى للمستخدمين في باقتها. ارفع الباقة أو عطّل مستخدماً قبل إضافة حساب جديد.
+        </div>
+        {% endif %}
+
         <form action="{{ url_for('users.add') }}" method="POST">
 
             <!-- اسم المستخدم -->

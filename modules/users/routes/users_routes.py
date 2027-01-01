@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_required, current_user
 
+from extensions import db
 from rbac.middleware.access_control import permission_required
 from rbac.utils.permission_map import ROLE_ARABIC_MAP
 
@@ -15,6 +16,8 @@ from modules.users.services.users_service import (
     disable_user,
     activate_user,
 )
+from modules.billing.entitlements import user_limit_for_tenant
+from modules.tenants.models.tenant_model import Tenant
 
 # لم نعد نستخدم list_roles العامة، سنجلب الأدوار من Role مع tenant_id
 from rbac.models.roles import Role
@@ -67,8 +70,17 @@ def index():
 
     # جلب أدوار الشركة الحالية (بدون Owner)
     roles = get_tenant_roles_for_current_user()
+    tenant = db.session.get(Tenant, current_user.tenant_id) if current_user.tenant_id else None
+    active_user_count = sum(1 for user in users if user.get("is_active"))
 
-    return render_template("users/index.html", users=users, roles=roles, ROLE_ARABIC_MAP=ROLE_ARABIC_MAP)
+    return render_template(
+        "users/index.html",
+        users=users,
+        roles=roles,
+        ROLE_ARABIC_MAP=ROLE_ARABIC_MAP,
+        active_user_count=active_user_count,
+        user_limit=user_limit_for_tenant(tenant) if tenant else None,
+    )
 
 
 # ============================
@@ -156,7 +168,8 @@ def add():
                 form_action=form_action,
                 username_error=(error_type == "username_exists"),
                 email_error=(error_type == "email_exists"),
-                password_error=(error_type == "password_exists")
+                password_error=(error_type == "password_exists"),
+                plan_limit_error=(error_type == "tenant_user_limit_reached"),
             )
 
         except Exception:
@@ -306,8 +319,13 @@ def disable(id):
 @login_required
 @permission_required("users.edit")
 def activate(id):
-    activate_user(id)
-    flash("تم تفعيل المستخدم", "success")
+    try:
+        activate_user(id)
+        flash("تم تفعيل المستخدم", "success")
+    except ValueError as error:
+        if str(error) != "tenant_user_limit_reached":
+            raise
+        flash("وصلت الشركة إلى الحد الأقصى للمستخدمين في باقتها.", "error")
     return redirect(url_for("users.index"))
 
 

@@ -12,6 +12,7 @@ from flask import Blueprint, flash, g, redirect, render_template, request, url_f
 from flask_login import current_user, login_required
 
 from extensions import db
+from modules.billing.entitlements import apply_plan
 from modules.billing.models.billing_model import PLAN_PRICES, SubscriptionInvoice
 from modules.tenants.models.tenant_model import Tenant
 from modules.system_owner.routes.system_owner_routes import system_owner_required
@@ -98,11 +99,8 @@ def mark_paid(inv_id):
     tenant = db.session.get(Tenant, inv.tenant_id)
     if tenant:
         tenant.status = "active"
-        tenant.plan = inv.plan
-        if inv.plan == "enterprise":
-            tenant.max_users = max(tenant.max_users or 10, 200)
-        elif inv.plan == "growth":
-            tenant.max_users = max(tenant.max_users or 10, 50)
+        if tenant.plan != inv.plan:
+            apply_plan(tenant, inv.plan)
 
     db.session.commit()
     flash(f"تم تأكيد دفع {inv.invoice_no} وتفعيل الشركة تلقائياً.", "success")

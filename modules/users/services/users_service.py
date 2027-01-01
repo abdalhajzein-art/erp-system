@@ -4,6 +4,7 @@ from rbac.models.roles import Role
 from rbac.models.userroles import UserRole
 from flask_login import current_user
 import hashlib
+from modules.billing.entitlements import ensure_user_capacity
 
 
 # ============================
@@ -126,6 +127,11 @@ def create_user(data):
     if role_id is not None and str(role_id) == "1":
         raise ValueError("invalid_role")
 
+    tenant_id = getattr(current_user, "tenant_id", None)
+    if tenant_id is None:
+        raise ValueError("tenant_required")
+    ensure_user_capacity(tenant_id)
+
     user = User(
         username=username,
         name=name,  # حفظ حقل الاسم في قاعدة البيانات
@@ -133,7 +139,7 @@ def create_user(data):
         password_fingerprint=fingerprint,
         is_active=True,
         is_owner=False,
-        tenant_id=current_user.tenant_id
+        tenant_id=tenant_id
     )
     user.set_password(raw_password)
 
@@ -253,6 +259,8 @@ def disable_user(user_id):
 
 def activate_user(user_id):
     user = User.query.get_or_404(user_id)
+    if not user.is_active and user.tenant_id is not None:
+        ensure_user_capacity(user.tenant_id)
     user.is_active = True
     db.session.commit()
     return True

@@ -88,6 +88,14 @@ def api_create_user():
     try:
         new_id = create_user(data)
         return jsonify({"ok": True, "id": new_id})
+    except ValueError as e:
+        if str(e) == "tenant_user_limit_reached":
+            return jsonify({
+                "ok": False,
+                "error": "tenant_user_limit_reached",
+                "message": "Tenant has reached its active-user plan limit.",
+            }), 409
+        return jsonify({"ok": False, "error": str(e)}), 400
     except Exception as e:
         return jsonify({"ok": False, "error": str(e)}), 400
 
