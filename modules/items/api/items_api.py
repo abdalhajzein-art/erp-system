@@ -18,6 +18,19 @@ from modules.notifications.services.notifications_service import notify_item
 
 
 # ============================================================
+# UI PROFILE — حقول قطاع الصنف الديناميكية (ذكاء القطاع، PR #4)
+# ============================================================
+@bp.get("/ui-profile")
+@permission_required("items.view")
+def api_item_ui_profile():
+    """حقول الصنف الديناميكية الخاصة بقطاع الشركة الحالية + HTML جاهز.
+    قطاع بلا حقول تخص الأصناف يعيد count=0 وhtml فارغاً — لا إغراق للنموذج."""
+    from core.dna.sector_fields import entity_form_payload
+
+    return _success(entity_form_payload("item"))
+
+
+# ============================================================
 # Helpers
 # ============================================================
 

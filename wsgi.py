@@ -118,6 +118,14 @@ with app.app_context():
                 if col_name not in existing_cols:
                     with eng.begin() as conn:
                         conn.execute(text(f"ALTER TABLE tenants ADD COLUMN {col_name} {col_ddl}"))
+
+        # حقول قطاع الصنف الديناميكية (المرحلة 3 — مطابق لما في app.py)
+        if "items" in insp.get_table_names():
+            item_json = "JSONB" if eng.dialect.name == "postgresql" else "TEXT"
+            item_cols = {c["name"] for c in insp.get_columns("items")}
+            if "dynamic_fields" not in item_cols:
+                with eng.begin() as conn:
+                    conn.execute(text(f"ALTER TABLE items ADD COLUMN dynamic_fields {item_json}"))
     except Exception as e:
         print(f"⚠ تخطي ترقية أعمدة SaaS: {e}")
 

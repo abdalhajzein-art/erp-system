@@ -679,6 +679,10 @@ def create_app():
         dna_ctx = get_sector_context(tenant)
 
         def tenant_has_module(name):
+            # مالك المنصة (is_system_owner) يرى كل الوحدات دائماً؛ صاحب الشركة يرى
+            # الوحدات المفعّلة في خطته فقط (active_modules) — بلا قائمة فارغة أو إغراق.
+            if current_user.is_authenticated and current_user.is_system_owner:
+                return True
             return tenant.has_module(name) if tenant else True
 
         def tenant_term(key, default=""):
@@ -1040,6 +1044,10 @@ with app.app_context():
         _ensure_columns("users", [
             ("totp_secret", "VARCHAR(32)"),
             ("totp_enabled", "BOOLEAN DEFAULT FALSE"),
+        ])
+        # حقول قطاع الصنف الديناميكية (المرحلة 3 — core/dna/sector_fields.py)
+        _ensure_columns("items", [
+            ("dynamic_fields", json_type),
         ])
     except Exception as e:
         print(f"⚠ تخطي الترقية التلقائية للأعمدة: {e}")

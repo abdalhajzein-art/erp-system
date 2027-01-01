@@ -353,6 +353,12 @@ class ItemsService:
     # ============================================================
     # ORM CREATE (Normalization + Intelligence + Identity)
     # ============================================================
+    def _clean_dynamic_fields(self, existing, incoming):
+        """دمج حقول قطاع الصنف فوق المخزّن بمفاتيح مسموحة فقط (تخزين نظيف)."""
+        from core.dna.sector_fields import allowed_names_for, merge_dynamic_fields
+
+        return merge_dynamic_fields(existing, incoming, allowed_names_for("item"))
+
     def create(self, data):
         self._validate(data)
 
@@ -444,6 +450,8 @@ class ItemsService:
             cost_price=float(data.get("cost_price") or 0),
             status="active",
             tenant_id=self._get_tenant_id(),
+            # حقول قطاع الشركة التي تخص الصنف — تخزين نظيف (انظر core/dna/sector_fields.py)
+            dynamic_fields=self._clean_dynamic_fields({}, data.get("dynamic_fields")),
         )
 
         item.identity_hash = identity_hash
@@ -722,8 +730,12 @@ class ItemsService:
             item.name = new_name
             item.normalized_name = normalized
 
+        if "dynamic_fields" in data:
+            # الحقول الديناميكية لا تمرّ عبر الإسناد العام: تُدمج منظّفةً فقط
+            item.dynamic_fields = self._clean_dynamic_fields(item.dynamic_fields, data.get("dynamic_fields"))
+
         for key, value in data.items():
-            if key != "name" and hasattr(item, key):
+            if key not in ("name", "dynamic_fields") and hasattr(item, key):
                 setattr(item, key, value)
 
         identity_payload = self._build_identity_payload(
@@ -903,6 +915,7 @@ class ItemsService:
             "master_code": getattr(i, "master_code", None),
             "variant_of": getattr(i, "variant_of", None),
             "tenant_id": getattr(i, "tenant_id", None),
+            "dynamic_fields": getattr(i, "dynamic_fields", None) or {},
         }
 
     def to_list_item(self, i):

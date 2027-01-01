@@ -4,6 +4,8 @@ Revision ID: f2a6c9d41b7e
 Revises: c8e4a1d2b901
 Create Date: 2027-01-02
 
+يضيف أيضاً items.dynamic_fields (JSON) لحقول قطاع الصنف الديناميكية.
+
 يضيف عمود tenant_id (INTEGER قابل للتفريغ) وفهرسه إلى:
 receiving_headers، receiving_lines، notifications، transactions
 ثم ينسب الصفوف القائمة إلى شركتها من السجل الأبوي (أمر الشراء / رأس
@@ -46,6 +48,10 @@ def upgrade():
         index_name = f"ix_{table}_tenant_id"
         if index_name not in {ix["name"] for ix in inspector.get_indexes(table)}:
             op.create_index(index_name, table, ["tenant_id"])
+
+    # حقول قطاع الصنف الديناميكية (المرحلة 3): items.dynamic_fields
+    if "items" in existing and "dynamic_fields" not in {c["name"] for c in inspector.get_columns("items")}:
+        op.add_column("items", sa.Column("dynamic_fields", sa.JSON(), nullable=True))
 
     metadata = sa.MetaData()
     sa.MetaData.reflect(metadata, bind=bind)
@@ -93,3 +99,7 @@ def downgrade():
             op.drop_index(index_name, table_name=table)
         with op.batch_alter_table(table, schema=None) as batch_op:
             batch_op.drop_column("tenant_id")
+
+    if "items" in existing and "dynamic_fields" in {c["name"] for c in inspector.get_columns("items")}:
+        with op.batch_alter_table("items", schema=None) as batch_op:
+            batch_op.drop_column("dynamic_fields")

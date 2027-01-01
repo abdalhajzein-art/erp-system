@@ -86,6 +86,12 @@ class Item(db.Model):
     tenant_id = db.Column(db.Integer, nullable=False, index=True)
 
     # -----------------------------
+    # Sector Dynamic Fields (PR #4) — حقول قطاع الشركة التي تخص الصنف
+    # (يقررها core/dna/sector_fields.py من SectorContext) بقيم نظيفة فقط.
+    # -----------------------------
+    dynamic_fields = db.Column(db.JSON, default=dict)
+
+    # -----------------------------
     # Timestamps
     # -----------------------------
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
@@ -156,6 +162,7 @@ class Item(db.Model):
 
             "status": self.status,
             "tenant_id": self.tenant_id,
+            "dynamic_fields": self.dynamic_fields or {},
             "created_at": self.created_at,
             "updated_at": self.updated_at,
         }

@@ -62,6 +62,22 @@ def api_list():
     return jsonify({"ok": True, "items": items})
 
 # ============================================================
+# UI PROFILE — الحقول الديناميكية لقطاع الشركة (ذكاء القطاع، PR #4)
+# ============================================================
+from flask_login import login_required as _customer_login_required
+
+
+@bp.get("/ui-profile")
+@_customer_login_required
+def api_customer_ui_profile():
+    """حقول العميل الديناميكية الخاصة بقطاع الشركة الحالية + HTML جاهز.
+    قطاع بلا حقول تخص العملاء يعيد count=0 وhtml فارغاً — لا إغراق للنموذج."""
+    from core.dna.sector_fields import entity_form_payload
+
+    return jsonify(entity_form_payload("customer"))
+
+
+# ============================================================
 # SEARCH
 # ============================================================
 @bp.get("/search")
@@ -677,36 +693,6 @@ def api_transfers_log():
 
     return jsonify({"ok": True, "items": result})
 
-# ============================================================
-# UI PROFILE — DYNAMIC FROM ACTIVE TENANT SECTOR KG
-# ============================================================
-@bp.get("/ui-profile")
-@permission_required("customers.add")
-def api_customer_ui_profile():
-    from core.knowledge_engine.loader import load_sector_kg
-    from modules.tenants.models.tenant_model import Tenant
-
-    tenant = Tenant.get_current()
-    if not tenant:
-        return jsonify({"ok": True, "sector": None, "customer_ui_profile": [], "fields": []})
-
-    # القطاع من المصدر الموحّد (dna_json → settings_json → الأعمدة)
-    ctx = get_sector_context(tenant)
-    sector = ctx.code if ctx.is_resolved else None
-    if not sector:
-        return jsonify({"ok": True, "sector": None, "customer_ui_profile": [], "fields": []})
-
-    kg = load_sector_kg(sector, mode="customer") or {}
-    ui = kg.get("ui") if isinstance(kg.get("ui"), dict) else {}
-    fields = kg.get("fields") if isinstance(kg.get("fields"), list) else []
-
-    return jsonify({
-        "ok": True,
-        "sector": sector,
-        "customer_ui_profile": ui,
-        "fields": fields,
-    })
-    
 @bp.get("/list")
 @permission_required("customers.view")
 def api_list_customers_old_route():

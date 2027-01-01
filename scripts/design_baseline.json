@@ -2,9 +2,9 @@
   "hex_colors": 1472,
   "rgb_colors": 519,
   "important": 362,
-  "emoji": 657,
-  "emoji_files": 140,
+  "emoji": 654,
+  "emoji_files": 138,
   "inline_styles": 639,
   "unpinned_cdn": 0,
-  "_note": "RATCHET CEILING (stage 2, branch feat/stage2-adaptive-ui-and-security, 2027-01-02). Lowered from the stage-0 ceiling: emoji 677->657, emoji_files 145->140, inline 686->639 by migrating items/customers/suppliers/sales/purchase/hub/base to UIE classes (shell.css stage-2 utilities, tokens only). hex/rgb/!important unchanged at 1472/519/362 — lower them only with a deliberate CSS migration. Every metric is a ceiling that must not rise; after a deliberate migration run `python scripts/design_lint.py --update` and re-add this note. unpinned_cdn is a hard limit of 0 regardless of this file."
+  "_note": "RATCHET CEILING (stage 3, branch feat/stage3-dynamic-forms-isolation, 2027-01-02). Lowered from the stage-2 ceiling: emoji 657->654, emoji_files 140->138 (customers add/edit modal titles and the items modal dynamic tab use text only; dynamic fields are server-rendered with UIE classes, no inline styles). hex/rgb/!important unchanged at 1472/519/362 — lower them only with a deliberate CSS migration. Every metric is a ceiling that must not rise; after a deliberate migration run `python scripts/design_lint.py --update` and re-add this note. unpinned_cdn is a hard limit of 0 regardless of this file."
 }
