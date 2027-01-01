@@ -136,6 +136,30 @@
     }
 }
 
+@media (max-width: 600px) {
+    .customer-toolbar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .customer-toolbar #customer_search {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .customer-toolbar .add-customer-small,
+    .customer-toolbar .dna-qa-btn {
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+}
+
 /* ============================================================
    تحسين المسافات العامة لصفحة العملاء
 ============================================================ */
