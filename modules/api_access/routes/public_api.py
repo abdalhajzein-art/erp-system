@@ -1,4 +1,5 @@
 from flask import Blueprint, g, jsonify, request
+from extensions import db
 
 from modules.api_access.models.api_key_model import api_key_required
 from modules.customers.models.customers_model import Customer
@@ -8,6 +9,14 @@ from modules.suppliers.models.suppliers_model import Supplier
 
 bp = Blueprint("public_api", __name__, url_prefix="/api/v1")
 MAX_PAGE_SIZE = 100
+CONTACT_FIELDS = {
+    "name": 150,
+    "email": 255,
+    "phone": 50,
+    "address": 255,
+    "type": 50,
+    "tags": 255,
+}
 
 
 def _item_data(item):
@@ -94,6 +103,50 @@ def _detail_response(model, record_id, serializer):
     return jsonify(data=serializer(row))
 
 
+def _create_contact(model, serializer):
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify(error="invalid_json", message="A JSON object is required"), 400
+
+    unknown_fields = set(payload) - CONTACT_FIELDS.keys()
+    if unknown_fields:
+        return jsonify(
+            error="unsupported_fields",
+            fields=sorted(unknown_fields),
+        ), 400
+
+    name = payload.get("name")
+    if not isinstance(name, str) or not name.strip():
+        return jsonify(error="validation_error", fields={"name": "required"}), 400
+    if len(name.strip()) > CONTACT_FIELDS["name"]:
+        return jsonify(error="validation_error", fields={"name": "too_long"}), 400
+
+    values = {"name": name.strip(), "tenant_id": g.current_tenant_id}
+    for field, max_length in CONTACT_FIELDS.items():
+        if field == "name" or field not in payload:
+            continue
+        value = payload[field]
+        if value is not None and not isinstance(value, str):
+            return jsonify(
+                error="validation_error",
+                fields={field: "must_be_string"},
+            ), 400
+        if isinstance(value, str) and len(value.strip()) > max_length:
+            return jsonify(
+                error="validation_error",
+                fields={field: "too_long"},
+            ), 400
+        values[field] = value.strip() if isinstance(value, str) else value
+
+    row = model(**values)
+    db.session.add(row)
+    db.session.commit()
+    response = jsonify(data=serializer(row))
+    response.status_code = 201
+    response.headers["Location"] = request.base_url.rstrip("/") + f"/{row.id}"
+    return response
+
+
 @bp.get("/items")
 @api_key_required("items:read")
 def list_items():
@@ -118,6 +171,12 @@ def get_customer(customer_id):
     return _detail_response(Customer, customer_id, _customer_data)
 
 
+@bp.post("/customers")
+@api_key_required("customers:write")
+def create_customer():
+    return _create_contact(Customer, _customer_data)
+
+
 @bp.get("/suppliers")
 @api_key_required("suppliers:read")
 def list_suppliers():
@@ -128,3 +187,9 @@ def list_suppliers():
 @api_key_required("suppliers:read")
 def get_supplier(supplier_id):
     return _detail_response(Supplier, supplier_id, _supplier_data)
+
+
+@bp.post("/suppliers")
+@api_key_required("suppliers:write")
+def create_supplier():
+    return _create_contact(Supplier, _supplier_data)

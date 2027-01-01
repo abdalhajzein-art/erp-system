@@ -19,7 +19,9 @@ Available scopes:
 |---|---|
 | `items:read` | List and read items |
 | `customers:read` | List and read customers |
+| `customers:write` | Create customers |
 | `suppliers:read` | List and read suppliers |
+| `suppliers:write` | Create suppliers |
 
 Per-key request limits are enforced per fixed 60-second window using the
 tenant's plan: Starter `60`, Growth `300`, and Enterprise `1000` requests per
@@ -43,8 +45,16 @@ All responses use JSON. List endpoints accept `page` (default `1`) and
 | `GET` | `/api/v1/items/{id}` | `items:read` |
 | `GET` | `/api/v1/customers` | `customers:read` |
 | `GET` | `/api/v1/customers/{id}` | `customers:read` |
+| `POST` | `/api/v1/customers` | `customers:write` |
 | `GET` | `/api/v1/suppliers` | `suppliers:read` |
 | `GET` | `/api/v1/suppliers/{id}` | `suppliers:read` |
+| `POST` | `/api/v1/suppliers` | `suppliers:write` |
+
+Create requests require a JSON object with a non-empty `name`. Optional
+allowlisted string fields are `email`, `phone`, `address`, `type`, and `tags`.
+The tenant is always derived from the API key; tenant IDs and other fields are
+rejected. Successful creates return `201 Created`, the new record in `data`,
+and a `Location` header.
 
 Example:
 
@@ -63,11 +73,12 @@ An ID outside the key's tenant returns `404`.
 - `401`: missing, invalid, expired, or revoked key.
 - `403`: missing scope or inactive tenant.
 - `400`: invalid pagination.
+- `400`: malformed create payload, unsupported fields, or field validation error.
 - `429`: per-key plan rate limit exceeded; retry after `Retry-After`.
 - `429` with `monthly_quota_exceeded`: tenant monthly API quota exceeded.
 - `404`: record not found in the key's tenant.
 
-This first version intentionally exposes read-only endpoints. Write scopes,
-webhooks, SDKs, monthly usage quotas, and automated billing/payment processing
+Write access is limited to creating customers and suppliers. Updating/deleting
+records, item writes, webhooks, SDKs, and automated billing/payment processing
 are not implemented yet. Review usage and limits before broad third-party
 distribution.

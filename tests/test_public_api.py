@@ -172,6 +172,72 @@ def test_public_api_monthly_quota_uses_tenant_plan(client, db):
     assert response.headers["X-API-Quota-Limit"] == "100000"
 
 
+def test_public_api_creates_customer_and_supplier_with_key_tenant(client, db):
+    tenant_a = make_tenant(db, name="Write API tenant")
+    tenant_b = make_tenant(db, name="Other write API tenant")
+    _, customer_token = _create_key(db, tenant_a.id, ["customers:write"])
+    _, supplier_token = _create_key(db, tenant_a.id, ["suppliers:write"])
+
+    customer_response = client.post(
+        "/api/v1/customers",
+        headers={"Authorization": f"Bearer {customer_token}"},
+        json={"name": "API Customer", "email": "customer@example.test"},
+    )
+    supplier_response = client.post(
+        "/api/v1/suppliers",
+        headers={"Authorization": f"Bearer {supplier_token}"},
+        json={"name": "API Supplier", "phone": "+123456"},
+    )
+
+    assert customer_response.status_code == 201
+    assert customer_response.json["data"]["name"] == "API Customer"
+    assert customer_response.headers["Location"].endswith(
+        f"/customers/{customer_response.json['data']['id']}"
+    )
+    assert supplier_response.status_code == 201
+    assert supplier_response.json["data"]["name"] == "API Supplier"
+
+    from modules.customers.models.customers_model import Customer
+    from modules.suppliers.models.suppliers_model import Supplier
+
+    customer = db.session.get(Customer, customer_response.json["data"]["id"])
+    supplier = db.session.get(Supplier, supplier_response.json["data"]["id"])
+    assert customer.tenant_id == tenant_a.id
+    assert supplier.tenant_id == tenant_a.id
+    assert Customer.query.filter_by(tenant_id=tenant_b.id).count() == 0
+    assert Supplier.query.filter_by(tenant_id=tenant_b.id).count() == 0
+
+
+def test_public_api_write_endpoints_require_write_scope_and_reject_untrusted_fields(
+    client, db
+):
+    tenant = make_tenant(db, name="Restricted write API")
+    _, read_token = _create_key(db, tenant.id, ["customers:read"])
+    _, write_token = _create_key(db, tenant.id, ["customers:write"])
+
+    forbidden = client.post(
+        "/api/v1/customers",
+        headers={"Authorization": f"Bearer {read_token}"},
+        json={"name": "Should not be created"},
+    )
+    tenant_override = client.post(
+        "/api/v1/customers",
+        headers={"Authorization": f"Bearer {write_token}"},
+        json={"name": "Tenant override", "tenant_id": tenant.id + 100},
+    )
+    missing_name = client.post(
+        "/api/v1/customers",
+        headers={"Authorization": f"Bearer {write_token}"},
+        json={"phone": "123"},
+    )
+
+    assert forbidden.status_code == 403
+    assert tenant_override.status_code == 400
+    assert tenant_override.json["error"] == "unsupported_fields"
+    assert missing_name.status_code == 400
+    assert missing_name.json["error"] == "validation_error"
+
+
 def test_my_plan_displays_monthly_api_usage(client, db):
     tenant = make_tenant(db, name="Plan API usage display")
     user = make_user(db, tenant.id, username="plan-usage-viewer")
