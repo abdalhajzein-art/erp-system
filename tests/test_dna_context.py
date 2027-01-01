@@ -552,3 +552,92 @@ class TestSettingsPageShowsDna:
         assert 'value="المطاعم"' in html               # كان "غير محدد"
         assert "وجبات سريعة" in html                   # تسميات الأنشطة الفرعية
         assert "نقطة بيع — فوترة فورية" in html       # مُشتق من الوحدات المفعّلة
+
+
+# ============================================================
+#   8) بيانات الاعتماد لا تُخزَّن أبداً في settings_json["dna"]
+#      (معالج التأسيس كان يخزّن كلمة مرور المالك نصاً خاماً)
+# ============================================================
+
+def _raw_settings_rows():
+    """قراءة عمود settings_json كما هو مخزَّن فعلاً في قاعدة البيانات (نص JSON خام)."""
+    from sqlalchemy import text
+
+    rows = db.session.execute(text("SELECT id, settings_json FROM tenants")).fetchall()
+    return {r[0]: str(r[1]) for r in rows}
+
+
+class TestCredentialsNeverPersisted:
+
+    def test_credential_key_matcher(self):
+        from core.dna.context import is_credential_key, scrub_credentials
+
+        for key in ("owner_password", "password", "passwd", "api_token", "access_token",
+                    "refresh_token", "secret", "client_secret", "api_key", "credentials"):
+            assert is_credential_key(key), key
+        for key in ("owner_email", "owner_name", "currency", "token_count", "sector", "capabilities"):
+            assert not is_credential_key(key), key
+
+        assert scrub_credentials({"a": 1, "owner_password": "x", "nested": {"api_token": "t", "keep": 2},
+                                   "list": [{"password": "p"}, "ok"]}) == \
+            {"a": 1, "nested": {"keep": 2}, "list": [{}, "ok"]}
+
+    def test_finalize_never_persists_owner_password(self, app, db, client):
+        from modules.tenants.models.tenant_model import Tenant
+
+        _make_system_owner(db)
+        _sync_permissions()
+        _login(client, SYSTEM_OWNER_EMAIL, SYSTEM_OWNER_PASSWORD)
+        tenant = _found_company(client, "secure-owner@test.local")
+        db.session.commit()
+
+        raw = _raw_settings_rows()[tenant.id]
+        assert "owner_password" not in raw
+        assert BUILDER_PASSWORD not in raw          # نص خام في قاعدة البيانات؟ لا
+
+        tenant = db.session.get(Tenant, tenant.id)
+        assert tenant.settings_json["dna"]["sector"] == "restaurant"   # بقية الحالة سليمة
+        assert tenant.settings_json["active_modules"]                 # بقية الإعدادات سليمة
+
+        # كلمة المرور استُخدمت لإنشاء الحساب فقط — الدخول بها يعمل
+        client.get("/auth/logout")
+        assert _login(client, "secure-owner@test.local", BUILDER_PASSWORD).status_code == 302
+
+    def test_boot_scrub_cleans_legacy_rows_and_is_idempotent(self, app, db):
+        from modules.tenants.models.tenant_model import Tenant
+        from core.dna.context import scrub_dna_state_credentials
+
+        legacy_plain = make_tenant(db, "قديمة بكلمة")
+        legacy_plain.settings_json = {"dna": {"sector": "retail", "owner_password": "Legacy#12345",
+                                              "owner_email": "a@b.c"}}
+        legacy_nested = make_tenant(db, "قديمة بمتداخل")
+        legacy_nested.settings_json = {"dna": {"sector": "pharmacy",
+                                               "nested": {"api_token": "tok_abc", "name": "x"},
+                                               "refresh_token": "r1"},
+                                       "active_modules": ["pos"]}
+        clean = make_tenant(db, "نظيفة")
+        clean.settings_json = {"dna": {"sector": "retail", "owner_name": "مالك"}}
+        no_dna = make_tenant(db, "بلا حالة")
+        db.session.commit()
+
+        assert scrub_dna_state_credentials() == 2
+
+        # قاعدة البيانات كلها خالية من أي بيانات اعتماد داخل حالة الـ DNA
+        for tid, blob in _raw_settings_rows().items():
+            assert "owner_password" not in blob and "Legacy#12345" not in blob
+            assert "api_token" not in blob and "tok_abc" not in blob
+            assert "refresh_token" not in blob
+            assert '"r1"' not in blob
+
+        legacy_plain = db.session.get(Tenant, legacy_plain.id)
+        legacy_nested = db.session.get(Tenant, legacy_nested.id)
+        assert legacy_plain.settings_json["dna"] == {"sector": "retail", "owner_email": "a@b.c"}
+        assert legacy_nested.settings_json["dna"] == {"sector": "pharmacy", "nested": {"name": "x"}}
+        assert legacy_nested.settings_json["active_modules"] == ["pos"]
+        assert db.session.get(Tenant, clean.id).settings_json["dna"] == {"sector": "retail", "owner_name": "مالك"}
+        # شركة settings_json خاوٍ (NULL) لا يُلمَس
+        assert db.session.get(Tenant, no_dna.id).settings_json is None
+
+        # idempotent: التشغيل الثاني لا يغيّر شيئاً
+        assert scrub_dna_state_credentials() == 0
+        assert legacy_plain.settings_json["dna"] == {"sector": "retail", "owner_email": "a@b.c"}

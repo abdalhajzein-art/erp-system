@@ -28,6 +28,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from functools import lru_cache
+import re
 from typing import Any, Dict, Tuple
 
 from flask import g, has_app_context
@@ -42,8 +43,30 @@ SOURCE_SETTINGS = "settings_json"
 SOURCE_COLUMN = "column"
 SOURCE_DEFAULT = "default"
 
-# مفاتيح لا يجوز أن تدخل السجل المطبّع أبداً (بيانات اعتماد من حالة المعالج)
-FORBIDDEN_DNA_KEYS = frozenset({"owner_password", "password", "owner_email"})
+# ============================================================
+#   بيانات الاعتماد لا تُخزَّن في حالة الـ DNA
+#   معالج التأسيس كان يخزّن state كاملاً — بما فيه owner_password نصاً خاماً —
+#   داخل settings_json["dna"]. هذا القسم يمنع ذلك عند التأسيس (scrub_credentials)
+#   ويحذفه من الشركات القائمة عند الإقلاع (scrub_dna_state_credentials).
+# ============================================================
+CREDENTIAL_KEY_RE = re.compile(
+    r"(?i)^(.*_)?(password|passwd|secret|token|api_?key|credentials?)(_\d+)?$"
+)
+FORBIDDEN_DNA_KEYS = frozenset({"owner_password", "password"})
+
+
+def is_credential_key(key: Any) -> bool:
+    """هل اسم المفتاح يبدو كبيان اعتماد؟ (password/passwd/secret/token/api_key/credentials)"""
+    return bool(CREDENTIAL_KEY_RE.search(str(key or "")))
+
+
+def scrub_credentials(obj):
+    """نسخة نظيفة من قاموس/قائمة: كل قيمة تحت مفتاح بيانات اعتماد تُحذف (بشكل تعامدي)."""
+    if isinstance(obj, dict):
+        return {k: scrub_credentials(v) for k, v in obj.items() if not is_credential_key(k)}
+    if isinstance(obj, list):
+        return [scrub_credentials(v) for v in obj]
+    return obj
 
 
 def _clean(value: Any) -> str:
@@ -335,8 +358,13 @@ def build_dna_record(
 
 
 def has_forbidden_keys(record: Dict[str, Any]) -> bool:
-    """فحص دفاعي: هل السجل يحتوي مفاتيح اعتماد؟"""
-    return any(k in FORBIDDEN_DNA_KEYS for k in (record or {}).keys())
+    """فحص دفاعي: هل السجل يحتوي أي مفتاح بيانات اعتماد (حتى المتداخل)؟"""
+    if not isinstance(record, dict):
+        return False
+    for key, value in record.items():
+        if is_credential_key(key) or has_forbidden_keys(value):
+            return True
+    return False
 
 
 # ============================================================
@@ -387,6 +415,39 @@ def backfill_dna_columns() -> int:
             if changed:
                 repaired += 1
 
+        if repaired:
+            db.session.commit()
+    except Exception:
+        db.session.rollback()
+        raise
+    return repaired
+
+
+def scrub_dna_state_credentials() -> int:
+    """عند الإقلاع: يحذف مفاتيح بيانات الاعتماد من settings_json["dna"] للشركات القائمة.
+
+    idempotent: الشركة النظيفة تُتخطى. يُرجع عدد الشركات التي نُظّفت.
+    يُعين قاموس جديد بالكامل حتى يلاحظ MutableDict التغيير في القاموس المتداخل.
+    """
+    from extensions import db
+    from modules.tenants.models.tenant_model import Tenant
+
+    repaired = 0
+    try:
+        for tenant in db.session.query(Tenant).all():
+            settings = getattr(tenant, "settings_json", None)
+            if not isinstance(settings, dict):
+                continue
+            state = settings.get("dna")
+            if not isinstance(state, dict):
+                continue
+            clean = scrub_credentials(state)
+            if clean == state:
+                continue
+            new_settings = dict(settings)
+            new_settings["dna"] = clean
+            tenant.settings_json = new_settings
+            repaired += 1
         if repaired:
             db.session.commit()
     except Exception:
