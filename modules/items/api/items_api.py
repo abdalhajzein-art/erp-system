@@ -101,6 +101,10 @@ def api_create_item_fast():
 
         # 🔥 إشعار: إنشاء صنف
         item = Item.query.get(new_id)
+        # المسار السريع (SQL خام) لا يمرّ على عمود الحقول الديناميكية — تُحفظ منظّفةً هنا
+        if data.get("dynamic_fields"):
+            item.dynamic_fields = items_service._clean_dynamic_fields({}, data.get("dynamic_fields"))
+            db.session.commit()
         notify_item("created", item)
 
         return _success({"item": new_id, "mode": "turbo"})
