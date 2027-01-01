@@ -175,65 +175,94 @@ def create_app():
 
     # ============================================================
     #   Global Multi‑Tenant ORM Enforcement (الحارس المعدل)
+    #
+    #   قواعد العزل (مصدر واحد للحقيقة: load_tenant_context أدناه):
+    #   1) مستخدم عادي → كل قراءة لنموذج يملك tenant_id تُقيَّد بمستأجر الجلسة.
+    #   2) مستخدم موثّق بلا شركة وليس مالك نظام → fail-closed: لا يرى أي صف
+    #      ذي نطاق مستأجر (وليس «يرى الجميع» كما كان قبل PR #3).
+    #   3) مالك النظام (is_system_owner) ومسارات /system-owner → خارج الفلتر.
+    #   4) الكتابة: tenant_id يُشتق من الجلسة حصراً — صف جديد أو تعديل يحمل
+    #      مستأجراً آخر يُثبَّت على مستأجر الجلسة (لا يُقبل من العميل).
     # ============================================================
 
-    from sqlalchemy import event
+    from sqlalchemy import event, false, inspect as sa_inspect
     from sqlalchemy.orm import Session
     from sqlalchemy.sql import Select
     from flask import g, request, has_request_context
 
     from sqlalchemy.orm import with_loader_criteria
 
+    def _owner_bypasses_filter() -> bool:
+        return request.path.startswith("/system-owner") or bool(getattr(g, "is_system_owner", False))
+
+    def _is_tenant_scoped(obj) -> bool:
+        """عمود tenant_id في جدار النموذج نفسه (لا خاصية Python عابرة)."""
+        return "tenant_id" in sa_inspect(obj).mapper.columns
+
     @event.listens_for(Session, "do_orm_execute")
     def add_tenant_filter(execute_state):
 
-        if not has_request_context():
+        if not has_request_context() or not execute_state.is_select:
             return
 
-        if request.path.startswith("/system-owner") or getattr(g, "is_system_owner", False):
+        if _owner_bypasses_filter():
             return
 
         tenant_id = getattr(g, "current_tenant_id", None)
-        if tenant_id is None:
+        fail_closed = bool(getattr(g, "tenant_context_missing", False))
+        if tenant_id is None and not fail_closed:
             return
 
-        if execute_state.is_select:
-            # فرض عزل المستأجر عبر with_loader_criteria (يعمل مع JOINs والـ SELECT/UPDATE/DELETE)
-            mapper = getattr(execute_state, "bind_mapper", None)
-            if mapper is not None:
-                model = mapper.class_
-                if hasattr(model, "tenant_id"):
-                    execute_state.statement = execute_state.statement.options(
-                        with_loader_criteria(
-                            model,
-                            lambda cls: cls.tenant_id == tenant_id,
-                            include_aliases=True,
-                        )
+        # معيار العزل: مستأجر الجلسة، أو «لا شيء» للمستخدم الموثّق بلا شركة.
+        # الشرط يُقيَّم خارج الـ lambda: SQLAlchemy يتتبع متغيرات الإغلاق لبناء مفتاح
+        # كاش للعبارة، فلا يجوز أن يعتمد شكل المعيار على قيمة داخلها.
+        if fail_closed:
+            def tenant_criterion(cls):
+                return false()
+        else:
+            def tenant_criterion(cls):
+                return cls.tenant_id == tenant_id
+
+        # فرض عزل المستأجر عبر with_loader_criteria (يعمل مع JOINs)
+        mapper = getattr(execute_state, "bind_mapper", None)
+        if mapper is not None and hasattr(mapper.class_, "tenant_id"):
+            execute_state.statement = execute_state.statement.options(
+                with_loader_criteria(
+                    mapper.class_,
+                    tenant_criterion,
+                    include_aliases=True,
+                )
+            )
+        # فرض العزل على جميع النماذج المربوطة في استعلامات SELECT متعددة الجداول
+        for m in getattr(execute_state, "all_mappers", ()):
+            cls = getattr(m, "class_", None)
+            if cls is not None and hasattr(cls, "tenant_id"):
+                execute_state.statement = execute_state.statement.options(
+                    with_loader_criteria(
+                        cls,
+                        tenant_criterion,
+                        include_aliases=True,
                     )
-            # فرض العزل على جميع النماذج المربوطة في استعلامات SELECT متعددة الجداول
-            if execute_state.is_select:
-                for m in getattr(execute_state, "all_mappers", ()):
-                    cls = getattr(m, "class_", None)
-                    if cls is not None and hasattr(cls, "tenant_id"):
-                        execute_state.statement = execute_state.statement.options(
-                            with_loader_criteria(
-                                cls,
-                                lambda c: c.tenant_id == tenant_id,
-                                include_aliases=True,
-                            )
-                        )
+                )
 
     @event.listens_for(Session, "before_flush")
-    def enforce_tenant_on_insert(session_obj, flush_context, instances):
-        if not has_request_context():
-            return
-        if request.path.startswith("/system-owner") or getattr(g, "is_system_owner", False):
+    def enforce_tenant_on_write(session_obj, flush_context, instances):
+        """tenant_id يُشتق من الجلسة حصراً: يُملأ إن غاب، ويُثبَّت إن حمله العميل
+        لشركة أخرى (صف جديد أو تعديل صف قائم). ومن لا سياق مستأجر له (موثّق بلا
+        شركة) لا يكتب باسم أي شركة: يُثبَّت على NULL فيبقى غير مرئي للمستأجرين."""
+        if not has_request_context() or _owner_bypasses_filter():
             return
         tenant_id = getattr(g, "current_tenant_id", None)
-        if tenant_id is None:
-            return
+        if tenant_id is None and not getattr(g, "tenant_context_missing", False):
+            return  # طلب بلا سياق مستأجر (عام/مفاتيح API/خلفية): يضبط سياقه بنفسه
         for obj in session_obj.new:
-            if hasattr(obj, "tenant_id") and getattr(obj, "tenant_id", None) is None:
+            if _is_tenant_scoped(obj) and getattr(obj, "tenant_id", None) != tenant_id:
+                setattr(obj, "tenant_id", tenant_id)
+        for obj in session_obj.dirty:
+            if not _is_tenant_scoped(obj):
+                continue
+            history = sa_inspect(obj).attrs.tenant_id.history
+            if history.has_changes() and getattr(obj, "tenant_id", None) != tenant_id:
                 setattr(obj, "tenant_id", tenant_id)
 
     # ============================================================
@@ -482,12 +511,26 @@ def create_app():
     app.register_blueprint(shipment_api)
 
     # ============================================================
-    #   Tenant Context Middleware
+    #   Tenant Context Middleware — مصدر واحد لحقيقة سياق المستأجر
+    #
+    #   is_system_owner خاصية منطقية (rbac/models/users.py). قبل PR #3 كانت دالة
+    #   عادية فكان getattr يعيد كائن الدالة (truthy) لكل مستخدم موثّق، فيُعامَل
+    #   الجميع كمالك نظام: g.is_system_owner=True و current_tenant_id=None،
+    #   فيتعطّل فلتر الـ ORM وحارس التعليق وفحص الجلسة.
+    #
+    #   سياق المستأجر يُشتق من الحساب الموثّق (current_user.tenant_id) لا من مفتاح
+    #   الجلسة: الجلسة موقّعة لكنها مصدر ثانٍ قد يتعذر (انتحال، تغيير شركة)،
+    #   والهوية الحقيقية هي الحساب. المستخدم الموثّق بلا شركة وليس مالك نظام
+    #   يُعلَّم fail-closed (tenant_context_missing) فلا يرى أي بيانات مستأجرين.
     # ============================================================
 
     @app.before_request
     def load_tenant_context():
-        if current_user.is_authenticated and getattr(current_user, "is_system_owner", False):
+        # تُهيَّأ الأعلام في كل طلب صراحةً: أمن الفلتر لا يعتمد على نظافة السياق
+        g.is_system_owner = False
+        g.tenant_context_missing = False
+
+        if current_user.is_authenticated and current_user.is_system_owner:
             g.is_system_owner = True
             # إذا كان مالك النظام ينتحل شركة حالياً نحتفظ بسياق المستأجر النشط
             imp_tid = session.get("current_tenant_id") if session.get("impersonate_original_user_id") else None
@@ -502,22 +545,19 @@ def create_app():
             g.current_tenant_id = None
             return
 
-        tenant_id = session.get("current_tenant_id")
-
+        tenant_id = getattr(current_user, "tenant_id", None)
         if tenant_id is None:
-            # 🛡️ حماية احتياطية: مستخدم موثّق بلا مفتاح جلسة (مثل الدخول
-            # التلقائي بعد التأسيس) — نأخذ مستأجره من حسابه بدل ترك
-            # السياق فارغاً فتنكسر الوحدات المعتمدة على current_tenant_id.
-            if current_user.is_authenticated and getattr(current_user, "tenant_id", None) is not None:
-                tenant_id = current_user.tenant_id
-                session["current_tenant_id"] = tenant_id
-                session["tenant_id"] = tenant_id
-                session.modified = True
-            else:
-                g.current_tenant_id = None
-                return
+            # مستخدم عادي بلا شركة: مغلق — لا سياق مستأجر ولا رؤية لبيانات أي مستأجر
+            g.current_tenant_id = None
+            g.tenant_context_missing = True
+            return
 
         g.current_tenant_id = int(tenant_id)
+        # مفتاح الجلسة يبقى مرآةً للحساب (تقرؤه وحدات كتراجع) — لا يصبح مصدراً ثانياً
+        if session.get("current_tenant_id") != tenant_id or session.get("tenant_id") != tenant_id:
+            session["current_tenant_id"] = tenant_id
+            session["tenant_id"] = tenant_id
+            session.modified = True
 
     # ============================================================
     #   Global Session Enforcement (المعدل)
@@ -661,7 +701,7 @@ def create_app():
             return
         if getattr(g, "is_system_owner", False) or session.get("impersonate_original_user_id"):
             return
-        if request.path.startswith(("/auth/", "/static/", "/webhook/", "/setup-account/", "/system-owner/")):
+        if request.path.startswith(("/auth/", "/static/", "/webhook/", "/setup-account/", "/system-owner/", "/session/terminated")):
             return
         tid = getattr(g, "current_tenant_id", None)
         if not tid:
@@ -853,6 +893,34 @@ def _repair_company_owner_flags() -> int:
     return result.rowcount or 0
 
 
+def audit_tenant_integrity() -> dict:
+    """تدقيق قراءة-only لاتساق عزل المستأجرين (idempotent، لا يعدّل بياناً).
+
+    بعد تفعيل فلتر الـ ORM فعلياً (PR #3) يصبح لكل مستخدم عادي إما شركة
+    صالحة يرى بياناتها حصراً، أو لا شيء (fail-closed). تُحصى الحالتان اللتان
+    تستحقان انتباه المشغّل وتُطبعان في سجل التشغيل عند الإقلاع فقط:
+      - users_without_tenant:      مستخدمون عاديون بلا شركة (محجوبون من كل
+                                   بيانات المستأجرين حتى تُسنَد لهم شركة).
+      - users_with_missing_tenant: مستخدمون مرتبطون بمعرّف شركة غير موجود.
+    لا تُطبع أي بيانات شخصية — الأعداد فقط.
+    """
+    from sqlalchemy import func, select
+    from rbac.models.users import User
+    from modules.tenants.models.tenant_model import Tenant
+
+    regular = func.coalesce(User.is_owner, False).is_(False)
+    without_tenant = db.session.scalar(
+        select(func.count()).select_from(User).where(regular, User.tenant_id.is_(None))
+    )
+    dangling = db.session.scalar(
+        select(func.count())
+        .select_from(User)
+        .outerjoin(Tenant, User.tenant_id == Tenant.id)
+        .where(User.tenant_id.is_not(None), Tenant.id.is_(None))
+    )
+    return {"users_without_tenant": int(without_tenant or 0), "users_with_missing_tenant": int(dangling or 0)}
+
+
 # ============================================================
 #   تهيئة قاعدة البيانات عند الإقلاع (مطابقة لسلوك wsgi.py)
 #   python app.py و flask run هما مدخلا التطوير الموثقان في README —
@@ -889,6 +957,23 @@ with app.app_context():
     except Exception as e:
         db.session.rollback()
         print(f"⚠ تخطي ترميم بيانات الملكية: {e}")
+
+    # ============================================================
+    # 🔍 تدقيق اتساق العزل (قراءة فقط، idempotent): يُظهر للمشغّل في سجل
+    # الإقلاع أي مستخدم عادي بلا شركة أو مرتبط بشركة غير موجودة. هؤلاء لا
+    # يرون أي بيانات مستأجرين (fail-closed)؛ إصلاحهم قرار مشغّل لا يُخمَّن.
+    # ============================================================
+    try:
+        audit = audit_tenant_integrity()
+        if audit["users_without_tenant"] or audit["users_with_missing_tenant"]:
+            print(
+                "⚠ تدقيق العزل: "
+                f"{audit['users_without_tenant']} مستخدمًا عاديًا بلا شركة، "
+                f"{audit['users_with_missing_tenant']} مستخدمًا مرتبطًا بشركة غير موجودة"
+            )
+    except Exception as e:
+        db.session.rollback()
+        print(f"⚠ تخطي تدقيق العزل: {e}")
 
     # ============================================================
     # 🔧 ترقية تلقائية آمنة (idempotent) لأعمدة SaaS في جدول tenants

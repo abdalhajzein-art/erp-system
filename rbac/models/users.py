@@ -106,8 +106,20 @@ class User(db.Model, UserMixin):
     # ------------------------------------------------------------
     # Owner Helpers
     # ------------------------------------------------------------
-    def is_system_owner(self):
-        return self.is_owner is True
+    @property
+    def is_system_owner(self) -> bool:
+        """مالك المنصة (System Owner): علم is_owner=true ولا ينتمي لأي شركة.
+
+        خاصية (property) وليست دالة: الوسطاء يقرؤونها بصيغة
+        ``getattr(current_user, "is_system_owner", False)``. لو كانت دالة عادية
+        لأعاد getattr كائن الدالة نفسه (قيمة truthy) فعُومِل كل مستخدم موثّق
+        كمالك نظام وتعطّل عزل المستأجرين بالكامل (ثغرة PR #3).
+
+        الشرطان معاً دفاع في العمق: ``is_owner`` حصري لمن ``tenant_id`` فارغ
+        (يرمّمه ``_repair_company_owner_flags`` عند الإقلاع)، فحتى حالة بيانات
+        غير صالحة (is_owner مع شركة) لا تمنح صلاحيات مالك المنصة.
+        """
+        return self.is_owner is True and self.tenant_id is None
 
     # ------------------------------------------------------------
     # Lockout Helpers

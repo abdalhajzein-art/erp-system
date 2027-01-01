@@ -28,6 +28,17 @@ def is_auth_path(path):
     return False
 
 
+def _forget_login_state():
+    """عند إنهاء الجلسة قسراً تُحذف مفاتيح الدخول العالقة (session_id وغيرها) حتى
+    لا يبقى الطالب في حلقة إعادة توجيه إلى /session/terminated؛ الطلب التالي
+    يعود مستخدماً مجهولاً فيُوجَّه إلى تسجيل الدخول طبيعياً."""
+    for key in ("session_id", "device_token", "user_id",
+                "current_tenant_id", "tenant_id",
+                "impersonate_original_user_id", "impersonated_role_id"):
+        session.pop(key, None)
+    session.modified = True
+
+
 # ============================================================
 #   التحقق من صلاحية الجلسة
 # ============================================================
@@ -44,9 +55,10 @@ def enforce_session_validity():
 
     # ============================================================
     #   SystemOwner Bypass — يدخل بأي ظرف
+    #   (is_system_owner خاصية منطقية؛ قبل PR #3 كانت دالة فكان التجاوز للجميع)
     # ============================================================
     try:
-        if current_user.is_authenticated and getattr(current_user, "is_system_owner", False):
+        if current_user.is_authenticated and current_user.is_system_owner:
             return
     except Exception:
         pass
@@ -72,6 +84,7 @@ def enforce_session_validity():
     # ------------------------------------------------------------
     if getattr(db_session, "force_terminated", False):
         logout_user()
+        _forget_login_state()
         return redirect("/session/terminated")
 
     # ------------------------------------------------------------
@@ -82,6 +95,7 @@ def enforce_session_validity():
             db_session.is_active = False
             db_session.logout_at = datetime.utcnow()
             logout_user()
+            _forget_login_state()
             return
 
     # ------------------------------------------------------------
