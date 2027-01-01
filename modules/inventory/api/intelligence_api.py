@@ -7,6 +7,8 @@ from extensions import db
 # خدمات الذكاء
 # -------------------------------
 from modules.inventory.services.inventory_engine.intelligence_service import IntelligenceService
+from modules.inventory.services.inventory_engine.costing import CostingEngine
+from modules.inventory.services.inventory_engine.planning import PlanningEngine, DEFAULT_LEAD_TIME_DAYS
 
 # -------------------------------
 # Models الأساسية
@@ -246,60 +248,22 @@ def api_demand_planning():
             return response_error("المستودع غير موجود")
 
         # ============================
-        # 3) حساب الاستهلاك اليومي
+        # 3) الخطة كاملة من المصدر الواحد (planning.py): استهلاك، انحراف،
+        #    مخزون أمان، نقطة طلب، توقع، كمية شراء، تغطية، مركز
         # ============================
-        daily_avg = service.demand.calculate_daily_avg(
-            item_id=item_obj.id,
-            warehouse_id=wh_obj.id,
-            days=period
+        plan = PlanningEngine.plan(
+            item_obj.id, wh_obj.id, days=period,
+            lead_time_days=getattr(item_obj, "lead_time_days", None) or DEFAULT_LEAD_TIME_DAYS,
         )
+        daily_avg = plan["daily_usage"]
+        forecast = plan["forecast"]
+        available = plan["on_hand"]
+        reserved = plan["reserved"]
+        safety_stock = plan["safety_stock"]
+        rop = plan["reorder_point"]
+        gap = (forecast + safety_stock) - (available - reserved + plan["incoming"])
+        suggested = plan["purchase_qty"]
 
-        # ============================
-        # 4) التنبؤ للفترة القادمة
-        # ============================
-        forecast = daily_avg * period
-
-        # ============================
-        # 5) جلب الكميات الحالية من InventoryItem
-        # ============================
-        inv = InventoryItem.query.filter_by(
-            item_id=item_obj.id,
-            warehouse_id=wh_obj.id
-        ).first()
-
-        available = inv.on_hand if inv else 0
-        reserved = inv.reserved if inv else 0
-
-        # ============================
-        # 7) حساب Safety Stock
-        # ============================
-        safety_stock = service.demand.calculate_safety_stock(
-            item_id=item_obj.id,
-            warehouse_id=wh_obj.id
-        )
-
-        # ============================
-        # 8) حساب ROP
-        # ============================
-        rop = service.demand.calculate_rop(
-            daily_usage=daily_avg,
-            lead_time=getattr(item_obj, "lead_time", 7),   # افتراضي 7 أيام
-            safety_stock=safety_stock
-        )
-
-        # ============================
-        # 9) حساب الفجوة
-        # ============================
-        gap = (forecast + safety_stock) - (available - reserved)
-
-        # ============================
-        # 10) الكمية المقترحة للشراء
-        # ============================
-        suggested = max(gap, 0)
-
-        # ============================
-        # 11) إرجاع البيانات
-        # ============================
         return response_ok(
             items=[{
                 "item_name": item_obj.name,
@@ -310,14 +274,18 @@ def api_demand_planning():
                 "safety_stock": safety_stock,
                 "rop": rop,
                 "gap": round(gap, 2),
-                "suggested": round(suggested, 2)
+                "suggested": round(suggested, 2),
+                "daily_usage": round(daily_avg, 4),
+                "days_of_supply": plan["days_of_supply"],
+                "status": plan["status"]
             }],
             kpis={
                 "forecast": round(forecast, 2),
                 "available": available,
                 "reserved": reserved,
                 "safety_stock": safety_stock,
-                "rop": rop
+                "rop": rop,
+                "status": plan["status"]
             }
         )
 
@@ -1718,7 +1686,7 @@ def api_warehouse_items_aging():
                 Item.code,
                 Item.name,
                 InventoryItem.on_hand,
-                Item.cost_price.label("unit_cost")
+                CostingEngine.valuation_expression().label("unit_cost")
             )
             .join(
                 InventoryItem,
@@ -1813,7 +1781,7 @@ def api_get_warehouse_items():
                 Item.id.label("item_id"),
                 Item.code,
                 Item.name,
-                Item.cost_price.label("unit_cost"),
+                CostingEngine.valuation_expression().label("unit_cost"),
                 InventoryItem.on_hand
             )
             .outerjoin(

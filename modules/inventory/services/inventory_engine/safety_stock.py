@@ -1,51 +1,22 @@
+# -*- coding: utf-8 -*-
 # safety_stock.py
-# حساب Safety Stock باستخدام الانحراف المعياري.
+# مخزون الأمان —يفوّض إلى المصدر الواحد للمعادلات inventory_engine/planning.py
+# (المرحلة 4). كان يحسب الانحراف على أيام الحركة فقط فيقلل المخزون الاحترازي.
 
-from datetime import datetime, timedelta
-from sqlalchemy import func
-import math
-
-from modules.inventory.models.stock_movement_model import StockMovement
+from modules.inventory.services.inventory_engine.planning import PlanningEngine
 
 
 class SafetyStockEngine:
 
     # ============================================================
-    # 1) حساب الانحراف المعياري للاستهلاك اليومي
+    # 1) الانحراف المعياري للاستهلاك اليومي (كل أيام النافذة، واليوم بلا صرف = 0)
     # ============================================================
     def calculate_daily_std(self, item_id: int, warehouse_id: int, days: int = 60):
-
-        since = datetime.utcnow() - timedelta(days=days)
-
-        rows = (
-            StockMovement.query
-            .filter(
-                StockMovement.item_id == item_id,
-                StockMovement.warehouse_id == warehouse_id,
-                StockMovement.created_at >= since,
-                StockMovement.movement_type.in_(["OUT", "COM"])
-            )
-            .with_entities(
-                func.date(StockMovement.created_at),
-                func.sum(StockMovement.quantity)
-            )
-            .group_by(func.date(StockMovement.created_at))
-            .all()
-        )
-
-        daily_values = [abs(row[1]) for row in rows]  # OUT/COM بالسالب → نخليها موجبة
-
-        if len(daily_values) < 2:
-            return 0
-
-        mean = sum(daily_values) / len(daily_values)
-        variance = sum((x - mean) ** 2 for x in daily_values) / (len(daily_values) - 1)
-
-        return math.sqrt(variance)
+        totals, _ = PlanningEngine.usage_totals(item_id, warehouse_id, days=days)
+        return round(PlanningEngine.std_daily(PlanningEngine.daily_series(totals, days)), 6)
 
     # ============================================================
-    # 2) حساب Safety Stock
+    # 2) مخزون الأمان = z × σ × √(زمن التوريد)
     # ============================================================
     def calculate_safety_stock(self, std_daily_usage: float, lead_time_days: int, service_level: float = 1.65):
-
-        return round(service_level * std_daily_usage * math.sqrt(lead_time_days), 2)
+        return PlanningEngine.safety_stock(std_daily_usage, lead_time_days, service_level)

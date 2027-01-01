@@ -281,6 +281,8 @@ window.ItemsModal = {
         set("#item-base-unit", item.base_unit);
         set("#item-base-price", item.base_price);
         set("#item-cost-price", item.cost_price);
+        set("#item-shelf-life-days", item.shelf_life_days);
+        set("#item-expiry-date", item.expiry_date);
 
         set("#item-net-weight", item.net_weight);
         set("#item-gross-weight", item.gross_weight);
@@ -405,6 +407,8 @@ window.ItemsModal = {
             base_unit: get("#item-base-unit")?.value.trim() || null,
             base_price: parseFloat(get("#item-base-price")?.value || 0),
             cost_price: parseFloat(get("#item-cost-price")?.value || 0),
+            shelf_life_days: get("#item-shelf-life-days")?.value || null,
+            expiry_date: get("#item-expiry-date")?.value || null,
 
             has_weight: get("#item-has-weight")?.checked || false,
             has_volume: get("#item-has-volume")?.checked || false,

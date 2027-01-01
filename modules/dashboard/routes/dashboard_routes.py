@@ -58,14 +58,11 @@ def _safe_order_stats(tenant_id):
 
 
 def _calc_inventory_value(tenant_id):
-    return float(
-        db.session.query(db.func.sum(InventoryItem.on_hand * Item.base_price))
-        .join(Item, Item.id == InventoryItem.item_id)
-        .filter(InventoryItem.tenant_id == tenant_id)
-        .filter(Item.tenant_id == tenant_id)
-        .scalar()
-        or 0
-    )
+    """قيمة المخزون بالتكلفة (المتوسط المتحرك) من المصدر الواحد CostingEngine —
+    كانت تُحسب بسعر البيع base_price فتبدّل ربحًا غير محقق أصلًا."""
+    from modules.inventory.services.inventory_engine.costing import CostingEngine
+
+    return CostingEngine.inventory_value(tenant_id)
 
 
 @bp.route("/")
@@ -99,8 +96,14 @@ def index():
     except Exception:
         sector_ctx = None
 
+    # التنبيهات الذكية المشتركة (المرحلة 4): مصدر واحد يشاركه مركز المخزون
+    from modules.alerts.services.smart_alerts import build_smart_alerts
+
+    alerts = build_smart_alerts(tenant_id, limit=6) if tenant_id is not None else None
+
     return render_template(
         "dashboard/dashboard.html",
+        alerts=alerts,
         customers_count=customers_count,
         suppliers_count=suppliers_count,
         items_count=items_count,

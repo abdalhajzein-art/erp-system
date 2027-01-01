@@ -108,7 +108,13 @@ def index():
             db.session.add(JournalEntryLine(entry_id=entry.id, account_id=other_acc_id, debit=amount, credit=0.0, description=full_desc[:255]))
             db.session.add(JournalEntryLine(entry_id=entry.id, account_id=cash_acc_id, debit=0.0, credit=amount, description=full_desc[:255]))
 
-        db.session.commit()
+        # حارس القيد المزدوج (المرحلة 4): رفض القيد يظهر رسالة واضحة لا خطأ 500
+        try:
+            db.session.commit()
+        except ValueError as e:
+            db.session.rollback()
+            flash(f"لم يُسجَّل السند: {e}", "error")
+            return redirect(url_for("accounting_vouchers.index"))
         flash(f"تم تسجيل وترحيل {label} رقم {entry.entry_no} بنجاح (قيد مزدوج تلقائي).", "success")
         return redirect(url_for("accounting_vouchers.index"))
 

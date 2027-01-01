@@ -6,7 +6,7 @@ from rbac.middleware.access_control import permission_required
 
 bp = Blueprint("items_api", __name__, url_prefix="/items/api")
 
-from modules.items.models.items_model import Item, ItemUnit, ItemAttribute
+from modules.items.models.items_model import Item, ItemUnit, ItemAttribute, parse_expiry_date, parse_shelf_life_days
 from modules.items.services.core.items_service import items_service
 from extensions import db
 from sqlalchemy import func, or_
@@ -987,11 +987,21 @@ def api_quick_create():
             })
 
         # Create new item
+        try:
+            shelf_life_days = parse_shelf_life_days(data.get("shelf_life_days"))
+            expiry_date = parse_expiry_date(data.get("expiry_date"))
+        except ValueError as e:
+            return _error(str(e))
+
         new_item = Item(
             name=name,
             normalized_name=normalized,
+            # items.code NOT NULL — كان الإنشاء السريع ينهار بلا رمز
+            code=data.get("code") or items_service._generate_next_code(),
             base_price=price or 0,
             cost_price=price or 0,
+            shelf_life_days=shelf_life_days,
+            expiry_date=expiry_date,
             status="active",
             tenant_id=current_user.tenant_id
         )

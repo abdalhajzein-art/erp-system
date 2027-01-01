@@ -1,5 +1,3 @@
-
-
 import sys as _sys
 import os as _os
 # تمكين التشغيل من داخل مجلد scripts/ أو tools/ (الجذر هو أب المجلد الحالي)
@@ -13,7 +11,12 @@ app.app_context().push()
 
 
 def rebuild_before_after(item_id=None, warehouse_id=None, from_date=None, to_date=None):
-    q = StockMovement.query.order_by(StockMovement.created_at.asc())
+    """يعيد بناء on_hand_before/after لسجل الحركات، ثم رصيد المخزون ومتوسط تكلفته.
+
+    المرحلة 4: الأثر على الرصيد يُشتق من نوع الحركة (StockMovement.signed_quantity)
+    لا من إشارة الكمية المخزنة — فحركات OUT تُخزَّن موجبة فكان السكربت القديم
+    يزيدها بدل أن ينقصها."""
+    q = StockMovement.query.order_by(StockMovement.id.asc())
 
     if item_id is not None:
         q = q.filter(StockMovement.item_id == item_id)
@@ -41,14 +44,25 @@ def rebuild_before_after(item_id=None, warehouse_id=None, from_date=None, to_dat
         # before = الرصيد قبل الحركة
         mv.on_hand_before = current_on_hand
 
-        qty = mv.quantity or 0
-
-        # after = الرصيد بعد الحركة
-        mv.on_hand_after = current_on_hand + qty
+        # after = الرصيد بعد الحركة (دخول + / خروج − / حجز 0)
+        mv.on_hand_after = current_on_hand + mv.signed_quantity
 
         # تحديث الرصيد في الكاش
         cache[key] = mv.on_hand_after
 
+    db.session.commit()
+
+    # رصيد المخزون ومتوسط التكلفة من الدفتر (idempotent)
+    from modules.inventory.services.inventory_engine.costing import rebuild_inventory_from_ledger
+
+    tenants = {mv.tenant_id for mv in movements}
+    for tenant_id in tenants:
+        report = rebuild_inventory_from_ledger(
+            tenant_id,
+            item_id=item_id,
+            warehouse_id=warehouse_id if warehouse_id is not None else None,
+        )
+        print(f"tenant {tenant_id}: rebuilt {report['rebuilt']} of {report['balances']} balances")
     db.session.commit()
     print("Done.")
 

@@ -3,6 +3,7 @@
 
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='dashboard/dashboard.css', v='phase30') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='alerts/css/smart_alerts.css', v='stage4') }}">
 {% endblock %}
 
 {% block content %}
@@ -83,9 +84,9 @@
             <div class="dna-exec-kpi-sub">أرصدة موزّعة على المستودعات</div>
         </a>
         <a href="/inventory-hub" class="dna-exec-kpi" style="--kpi-accent:#10b981;">
-            <div class="dna-exec-kpi-lbl">القيمة التقديرية للمخزون</div>
+            <div class="dna-exec-kpi-lbl">قيمة المخزون بالتكلفة</div>
             <div class="dna-exec-kpi-val" id="kpi-value">{{ "{:,.0f}".format(inventory_value or 0) }}</div>
-            <div class="dna-exec-kpi-sub">الكمية المتاحة × السعر الأساسي</div>
+            <div class="dna-exec-kpi-sub">الرصيد × متوسط التكلفة المتحرك</div>
         </a>
         <a href="/sales-orders/" class="dna-exec-kpi" style="--kpi-accent:#f43f5e;">
             <div class="dna-exec-kpi-lbl">الطلبات المفتوحة / قيد الاعتماد</div>
@@ -93,6 +94,10 @@
             <div class="dna-exec-kpi-sub">بيع: {{ order_stats.sales_pending }} • شراء: {{ order_stats.purchase_pending }}</div>
         </a>
     </section>
+
+    {% if alerts %}
+    {% include 'alerts/smart_alerts_panel.html' %}
+    {% endif %}
 
     <section class="dna-exec-charts">
         <div class="dna-panel">

@@ -1,6 +1,6 @@
+# -*- coding: utf-8 -*-
 # modules/inventory/services/inventory_engine/adjustment_service.py
 
-from flask_login import current_user
 from modules.inventory.services.core.operations_coordinator import OperationsCoordinator
 from modules.inventory.services.inventory_engine.validation import ValidationEngine
 
@@ -11,24 +11,21 @@ class AdjustmentService:
         self.validation = ValidationEngine()
 
     # ---------------------------------------------------------
-    # تعديل مخزون (زيادة أو نقصان)
+    # تعديل مخزون (زيادة أو نقصان) — tenant_id اختياري (مستأجر الجلسة عند غيابه)
     # ---------------------------------------------------------
     def adjust_stock(self, item_id, warehouse_id, qty, reason,
-                     reference_id=None, reference_type="ADJUST"):
+                     reference_id=None, reference_type="ADJUST", tenant_id=None, unit_cost=None):
         """
         تعديل مخزون:
         - qty > 0 → زيادة (IN)
         - qty < 0 → نقصان (OUT)
-        - تسجيل حركة موحدة
+        - تسجيل حركة موحدة بتكلفتها
         """
-
         if qty == 0:
             raise ValueError("الكمية يجب ألا تكون صفر.")
 
-        # تحقق من صحة الكمية
         self.validation.validate_qty(abs(qty))
 
-        # 🔥 زيادة مخزون
         if qty > 0:
             OperationsCoordinator.apply_in(
                 item_id=item_id,
@@ -36,17 +33,18 @@ class AdjustmentService:
                 qty=qty,
                 ref_type=reference_type,
                 ref_id=reference_id,
-                supplier_id=None
+                supplier_id=None,
+                tenant_id=tenant_id,
+                cost=unit_cost,
             )
-
-        # 🔥 نقصان مخزون
         else:
             OperationsCoordinator.apply_out(
                 item_id=item_id,
                 warehouse_id=warehouse_id,
                 qty=abs(qty),
                 ref_type=reference_type,
-                ref_id=reference_id
+                ref_id=reference_id,
+                tenant_id=tenant_id,
             )
 
         return {

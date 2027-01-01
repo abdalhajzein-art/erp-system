@@ -5,6 +5,7 @@ from modules.items.models.items_model import Item
 from modules.warehouses.models.warehouses_model import Warehouse
 from modules.inventory.models.inventory_model import InventoryItem
 from modules.inventory.models.stock_movement_model import StockMovement
+from modules.inventory.services.inventory_engine.costing import CostingEngine
 
 from openpyxl import Workbook
 from openpyxl.styles import Font
@@ -36,11 +37,13 @@ def get_inventory_report(filters=None):
     report = []
     total_value = 0
 
+    # تقييم موحّد بالتكلفة (المتوسط المتحرك، ثم سعر الشراء) — لا بسعر البيع
     for inv in inventory_items:
         item = Item.query.get(inv.item_id)
         warehouse = Warehouse.query.get(inv.warehouse_id)
 
-        stock_value = inv.on_hand * (item.base_price or 0)
+        unit_cost = CostingEngine.valuation_unit_cost(inv.avg_unit_cost, item.cost_price)
+        stock_value = round((inv.on_hand or 0) * unit_cost, 2)
         total_value += stock_value
 
         movement_query = StockMovement.query.filter_by(
@@ -62,6 +65,7 @@ def get_inventory_report(filters=None):
             "warehouse_id": warehouse.id,
             "warehouse_name": warehouse.name,
             "quantity": inv.on_hand,
+            "unit_cost": round(unit_cost, 4),
             "stock_value": stock_value,
             "last_movement_date": last_move.created_at.strftime("%Y-%m-%d") if last_move else "—",
             "last_movement_type": last_move.movement_type if last_move else None,

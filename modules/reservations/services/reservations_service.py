@@ -26,7 +26,8 @@ class ReservationService:
             warehouse_id=warehouse_id,
             qty=qty,
             ref_type="SO_ITEM",
-            ref_id=order_item_id
+            ref_id=order_item_id,
+            tenant_id=tenant_id or order_item.sales_order.tenant_id,
         )
 
         reservation = Reservation(
@@ -55,7 +56,8 @@ class ReservationService:
             warehouse_id=reservation.warehouse_id,
             qty=reservation.qty,
             ref_type="SO_ITEM",
-            ref_id=reservation.order_item_id
+            ref_id=reservation.order_item_id,
+            tenant_id=reservation.tenant_id,
         )
 
         reservation.status = STATUS_CANCELLED

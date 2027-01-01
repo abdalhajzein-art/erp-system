@@ -28,6 +28,15 @@ class InventoryItem(db.Model):
     incoming = db.Column(db.Float, default=0)
     min_quantity = db.Column(db.Float, default=0)
 
+    # ---------------------------------------------------------
+    # التكلفة (المرحلة 4) — المتوسط المتحرك للوحدة. مصدر واحد للمعادلات:
+    # modules/inventory/services/inventory_engine/costing.py. تُحدَّث مع كل
+    # حركة مخزنية (دخول بتكلفة / خروج بالمتوسط) وتُقارَن بدفتر الحركات
+    # بمدقّق يكشف أي تباين. قيمة الرصيد = on_hand × avg_unit_cost (محسوبة،
+    # لا تُخزَّن) حتى لا تنفصل عن الكمية.
+    # ---------------------------------------------------------
+    avg_unit_cost = db.Column(db.Float, default=0)
+
     # المخصص للشحن = نفس المحجوز، وينقص مع الشحن
     allocated_for_shipping = db.Column(db.Float, default=0)
 
@@ -52,6 +61,11 @@ class InventoryItem(db.Model):
     def available_to_reserve(self) -> float:
         return self.available
 
+    @property
+    def stock_value(self) -> float:
+        """قيمة الرصيد الدفترية بالتكلفة (المتوسط المتحرك) لا بسعر البيع."""
+        return round((self.on_hand or 0) * (self.avg_unit_cost or 0), 2)
+
     # ---------------------------------------------------------
     # JSON Output
     # ---------------------------------------------------------
@@ -65,6 +79,8 @@ class InventoryItem(db.Model):
             "incoming": self.incoming,
             "min_quantity": self.min_quantity,
             "allocated_for_shipping": self.allocated_for_shipping,
+            "avg_unit_cost": self.avg_unit_cost or 0,
+            "stock_value": self.stock_value,
             "tenant_id": self.tenant_id,
             "created_at": self.created_at,
             "updated_at": self.updated_at,

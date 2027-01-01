@@ -265,6 +265,7 @@ def cancel_sales_order(order_id: int):
                     qty=qty,
                     ref_type="SO",
                     ref_id=order.id,
+                    tenant_id=order.tenant_id,
                 )
         except ValueError as e:
             db.session.rollback()
@@ -467,6 +468,7 @@ def close_sales_order(order_id: int, reason: str = None):
                         qty=remaining,
                         ref_type="SO",
                         ref_id=order.id,
+                        tenant_id=order.tenant_id,
                     )
         except ValueError as e:
             db.session.rollback()

@@ -1,0 +1,57 @@
+{#-
+  لوحة التنبيهات الذكية المشتركة (المرحلة 4) — تُضمَّن في لوحة التحكم ومركز المخزون.
+  المتغيرات: alerts (حمولة build_smart_alerts) — صياغة العناوين من قطاع الشركة.
+  بلا إيموجي وبلا أنماط مضمّنة (سقف design_lint).
+-#}
+{% set summary = alerts.summary if alerts is defined else None %}
+{% set items_label = alerts.sector.items_label if alerts is defined and alerts.sector else 'الأصناف' %}
+{% set list = alerts.alerts if alerts is defined else [] %}
+
+<section class="sa-panel" id="smart-alerts-panel" data-sa-total="{{ summary.total if summary else 0 }}" aria-label="التنبيهات الذكية">
+    <header class="sa-head">
+        <div class="sa-head-text">
+            <h3 class="sa-title">التنبيهات الذكية</h3>
+            <p class="sa-subtitle">
+                {% if summary and summary.total %}
+                    {{ summary.total }} تنبيهًا لـ{{ items_label }}
+                    {% if summary.critical %} • <span class="sa-critical-text">{{ summary.critical }} حرج</span>{% endif %}
+                    {% if summary.warning %} • {{ summary.warning }} تحذير{% endif %}
+                {% else %}
+                    لا مخاطر مفتوحة على {{ items_label }} — النفاد، الدوران، الصلاحية، وسجل الحركات تحت المراقبة.
+                {% endif %}
+            </p>
+        </div>
+        <div class="sa-legend" aria-hidden="true">
+            <span class="sa-chip sa-chip-critical">حرج</span>
+            <span class="sa-chip sa-chip-warning">تحذير</span>
+        </div>
+    </header>
+
+    {% if list %}
+        <ul class="sa-list">
+            {% for a in list %}
+            <li class="sa-item sa-{{ a.severity }}" data-kind="{{ a.kind }}">
+                <a class="sa-link" href="{{ a.href }}">
+                    <span class="sa-badge sa-badge-{{ a.severity }}">{{ a.kind_label }}</span>
+                    <span class="sa-body">
+                        <span class="sa-item-title">{{ a.title }}</span>
+                        <span class="sa-message">{{ a.message }}</span>
+                        {% if a.item_code or a.warehouse_name %}
+                            <span class="sa-meta">
+                                {% if a.item_code %}<span>{{ a.item_code }}</span>{% endif %}
+                                {% if a.item_code and a.warehouse_name %} · {% endif %}
+                                {% if a.warehouse_name %}<span>{{ a.warehouse_name }}</span>{% endif %}
+                            </span>
+                        {% endif %}
+                    </span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% if summary and summary.hidden > 0 %}
+            <footer class="sa-foot">ويوجد {{ summary.hidden }} تنبيهًا آخر — تظهر كلها في مركز المخزون.</footer>
+        {% endif %}
+    {% else %}
+        <div class="sa-empty">كل الأرصدة والصلاحيات وسجل الحركات سليمة حتى الآن.</div>
+    {% endif %}
+</section>

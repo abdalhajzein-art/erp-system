@@ -202,6 +202,24 @@ def create_app():
     @event.listens_for(Session, "do_orm_execute")
     def add_tenant_filter(execute_state):
 
+        # ============================================================
+        #   (المرحلة 4) التحديث والحذف الجماعي بمستأجر الجلسة فقط
+        #   الفلتر كان يطبَّق على SELECT وحدها، فكان Query.update()/delete()
+        #   (وupdate()/delete() بأسلوب 2.0) يعدّلان صفوف أي مستأجر إذا عُرف
+        #   معرّفها. الآن يُضاف شرط tenant_id لكل عبارة UPDATE/DELETE على جدول
+        #   يملك العمود — مالم يكن الطلب من منطقة مالك النظام أو بلا سياق مستأجر.
+        # ============================================================
+        if has_request_context() and (execute_state.is_update or execute_state.is_delete):
+            if not _owner_bypasses_filter():
+                tenant_id = getattr(g, "current_tenant_id", None)
+                fail_closed = bool(getattr(g, "tenant_context_missing", False))
+                if tenant_id is not None or fail_closed:
+                    table = getattr(execute_state.statement, "table", None)
+                    if table is not None and "tenant_id" in table.c:
+                        criterion = false() if fail_closed else (table.c.tenant_id == tenant_id)
+                        execute_state.statement = execute_state.statement.where(criterion)
+            return
+
         if not has_request_context() or not execute_state.is_select:
             return
 
@@ -264,6 +282,16 @@ def create_app():
             history = sa_inspect(obj).attrs.tenant_id.history
             if history.has_changes() and getattr(obj, "tenant_id", None) != tenant_id:
                 setattr(obj, "tenant_id", tenant_id)
+
+    # ============================================================
+    #   🧱 حارس القيد المزدوج على مستوى الجلسة (المرحلة 4)
+    #   كل قيد يصل إلى flush — من الخدمة أو من أي إنشاء مباشر بالـ ORM — يُفحص:
+    #   متوازن، بسطرين فعّالين، بلا مبالغ سالبة، وكل حساباته تخص شركة القيد.
+    #   التركيب idempotent (مرة واحدة لصنف Session).
+    # ============================================================
+    from modules.accounting.services.entry_guard import install_journal_guard
+
+    install_journal_guard()
 
     # ============================================================
     #   SQLite PRAGMA (إضافية — SQLite فقط + لا تكسر الإقلاع)
@@ -396,6 +424,7 @@ def create_app():
     from modules.accounting.api.accounting_api import bp as accounting_api_bp
     from modules.hr.api.hr_api import bp as hr_api_bp
     from modules.api_access.routes.public_api import bp as public_api_bp
+    from modules.alerts.routes.alerts_routes import bp as alerts_api_bp
 
 
     api_blueprints = [
@@ -413,6 +442,7 @@ def create_app():
         accounting_api_bp,
         hr_api_bp,
         public_api_bp,
+        alerts_api_bp,
     ]
 
     for bp in api_blueprints:
@@ -959,6 +989,26 @@ with app.app_context():
     except Exception as e:
         db.session.rollback()
         print(f"⚠ تخطي ترقية نطاق المستأجر: {e}")
+
+    # ============================================================
+    # 🧮 ترقية أعمدة التكلفة والعمر الافتراضي (المرحلة 4، idempotent، SQLite/PostgreSQL)
+    # مباشرة بعد create_all وقبل أي استعلام ORM على inventory أو stock_movements:
+    # items.shelf_life_days وexpiry_date، وinventory.avg_unit_cost،
+    # وstock_movements.unit_cost وtotal_cost. لا تُحذف بيانات ولا تُخترع تكلفة
+    # لماضٍ بلا مستندات (NULL الرقمية تُثبَّت 0). الترحيل المكافئ: Alembic g1b7d3e8f2a4.
+    # ============================================================
+    try:
+        from modules.inventory.schema_upgrade import upgrade_inventory_costing_schema
+
+        costing = upgrade_inventory_costing_schema()
+        if costing["columns_added"]:
+            print(f"🧮 التكلفة: أُضيفت الأعمدة: {', '.join(costing['columns_added'])}")
+        if costing["backfilled"]:
+            zeroed = ", ".join(f"{c}={n}" for c, n in costing["backfilled"].items())
+            print(f"🧮 التكلفة: قيم فارغة ثُبّتت على صفر: {zeroed}")
+    except Exception as e:
+        db.session.rollback()
+        print(f"⚠ تخطي ترقية أعمدة التكلفة: {e}")
     try:
         from rbac.utils.permission_map import sync_permissions_to_db
         sync_permissions_to_db()
