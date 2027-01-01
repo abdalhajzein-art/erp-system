@@ -141,7 +141,13 @@
 }
 
 .dashboard-page .smart-collapse-header {
+    width: 100%;
     padding: 14px 16px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font: inherit;
+    text-align: start;
     cursor: pointer;
     display: flex;
     justify-content: space-between;
@@ -206,12 +212,51 @@
     margin-bottom: 10px;
 }
 
+.dashboard-page #behavior-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboard-page #behavior-section > .card {
+    min-width: 0;
+}
+
+.dashboard-page #behavior-section .table-wrapper {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
 /* ============================================================
    MOBILE
 ============================================================ */
 @media (max-width: 600px) {
     .dashboard-page .card-grid {
         grid-template-columns: 1fr;
+    }
+
+    .dashboard-page #behavior-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .dashboard-page #behavior-section > .card {
+        padding: 10px;
+    }
+
+    .dashboard-page #behavior-section .card-title {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 767px) {
+    .dashboard-page #behavior-section td[data-label="الحالة"] {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .dashboard-page #behavior-section td[data-label="الحالة"]::before {
+        display: none;
     }
 }
 

@@ -297,7 +297,7 @@ const listing = {
                 <td>${phone}</td>
                 <td>${type}</td>
                 <td><span class="dna-badge" style="${badgeStyle}">${st === "active" ? "نشط" : st}</span></td>
-                <td><button type="button" class="dna-qa-btn" style="padding:4px 10px;font-size:12px;" onclick="if(window.CustomerDetailsModal && CustomerDetailsModal.open) CustomerDetailsModal.open(${c.id}); else if(window.location) window.location.href='/customers/details/${c.id}';">عرض</button></td>
+                <td><button type="button" class="dna-qa-btn" style="padding:4px 10px;font-size:12px;" onclick="if(window.CustomerDetailsModal?.open) window.CustomerDetailsModal.open(${c.id}); else window.location.href='/customers/${c.id}/timeline';">عرض</button></td>
             </tr>`;
         }).join("");
 

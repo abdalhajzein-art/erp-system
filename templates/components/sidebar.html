@@ -69,7 +69,7 @@
         {% endif %}
 
         {% if can("roles.view") or can("permissions.view") or can("userroles.view") or can("rolepermissions.view") %}
-        <div class="menu-parent has-sub" data-target="submenuRbac" role="button" tabindex="0" aria-expanded="false">
+        <div class="menu-parent has-sub" data-target="submenuRbac" role="button" tabindex="0" aria-expanded="false" onclick="event.preventDefault(); event.stopPropagation(); var _s=document.getElementById('submenuRbac'); if(_s){var _o=_s.classList.toggle('open'); _s.style.display=_o?'flex':'none'; this.setAttribute('aria-expanded',_o?'true':'false');}">
             <span class="icon uie-icon" data-icon="shield-check"></span>
             <span>{{ t('nav.rbac', 'الأدوار والصلاحيات') }}</span>
             <span class="menu-arrow">▸</span>

@@ -249,7 +249,7 @@ class TestHR:
             "tenant_id": tenant.id, "full_name": "موظف بلا رمز",
             "base_salary": "500000",
         })
-        emp = get_employee(emp_id)
+        emp = get_employee(emp_id, tenant.id)
         assert emp.employee_code == "EMP-0001"
         assert emp.base_salary == 500_000
 

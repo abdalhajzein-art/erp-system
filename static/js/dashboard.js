@@ -1,4 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const behaviorToggle = document.getElementById("behavior-toggle");
+    const behaviorPanel = document.getElementById("behavior-panel");
+    if (behaviorToggle && behaviorPanel) {
+        behaviorToggle.addEventListener("click", () => {
+            const expanded = behaviorToggle.getAttribute("aria-expanded") !== "true";
+            behaviorToggle.classList.toggle("open", expanded);
+            behaviorPanel.classList.toggle("open", expanded);
+            behaviorToggle.setAttribute("aria-expanded", String(expanded));
+        });
+    }
 
     /* ============================================================
        Helper: Safe Setter
@@ -74,11 +84,18 @@ document.addEventListener("DOMContentLoaded", () => {
        2) Behavior Dashboard (سلوك المستخدمين)
     ============================================================ */
     async function loadBehavior() {
+        const section = document.getElementById("behavior-section");
+        if (!section) return;
+
         try {
-            // 🔧 إصلاح: المسار الصحيح لسلوك الـ API هو /api/behavior/dashboard
-            // (كان /dashboard/api/behavior → 404 دائم وأخطاء JSON بالمتصفح)
             const res = await fetch("/api/behavior/dashboard");
+            if (!res.ok) {
+                throw new Error(`Behavior dashboard request failed (${res.status})`);
+            }
             const data = await res.json();
+            if (!data.ok) {
+                throw new Error("Behavior dashboard returned an unsuccessful response");
+            }
 
             renderRiskyUsers(data.risky_users, data.users);
             renderSensitiveUsage(data.sensitive_usage);
@@ -87,6 +104,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (err) {
             console.error("Behavior Error:", err);
+            section.querySelectorAll("tbody").forEach(tbody => {
+                const columns = tbody.closest("table")?.querySelectorAll("thead th").length || 1;
+                tbody.innerHTML = `<tr><td colspan="${columns}" data-label="الحالة">تعذر تحميل بيانات الرقابة</td></tr>`;
+            });
         }
     }
 
@@ -98,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tbody.innerHTML = "";
 
         if (!rows.length) {
-            tbody.innerHTML = `<tr><td colspan="2">لا يوجد بيانات</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="2" data-label="الحالة">لا توجد بيانات</td></tr>`;
             return;
         }
 
@@ -106,8 +127,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const user = users.find(u => u.id === r.user_id);
             tbody.innerHTML += `
                 <tr>
-                    <td>${user ? user.username : "—"}</td>
-                    <td><span class="smart-dot-red"></span> ${r.risk_score}</td>
+                    <td data-label="المستخدم">${user ? user.username : "—"}</td>
+                    <td data-label="درجة الخطورة"><span class="smart-dot-red"></span> ${r.risk_score}</td>
                 </tr>
             `;
         });
@@ -121,15 +142,15 @@ document.addEventListener("DOMContentLoaded", () => {
         tbody.innerHTML = "";
 
         if (!rows.length) {
-            tbody.innerHTML = `<tr><td colspan="2">لا يوجد بيانات</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="2" data-label="الحالة">لا توجد بيانات</td></tr>`;
             return;
         }
 
         rows.forEach(r => {
             tbody.innerHTML += `
                 <tr>
-                    <td>${r.permission_code}</td>
-                    <td>${r.count}</td>
+                    <td data-label="الصلاحية">${r.permission_code}</td>
+                    <td data-label="عدد الاستخدامات">${r.count}</td>
                 </tr>
             `;
         });
@@ -143,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tbody.innerHTML = "";
 
         if (!rows.length) {
-            tbody.innerHTML = `<tr><td colspan="3">لا يوجد بيانات</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="3" data-label="الحالة">لا توجد بيانات</td></tr>`;
             return;
         }
 
@@ -151,9 +172,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const user = users.find(u => u.id === r.user_id);
             tbody.innerHTML += `
                 <tr>
-                    <td>${user ? user.username : "—"}</td>
-                    <td>${r.permission_code}</td>
-                    <td>${r.created_at}</td>
+                    <td data-label="المستخدم">${user ? user.username : "—"}</td>
+                    <td data-label="الصلاحية">${r.permission_code}</td>
+                    <td data-label="الوقت">${r.created_at}</td>
                 </tr>
             `;
         });
@@ -167,15 +188,15 @@ document.addEventListener("DOMContentLoaded", () => {
         tbody.innerHTML = "";
 
         if (!rows.length) {
-            tbody.innerHTML = `<tr><td colspan="2">لا يوجد بيانات</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="2" data-label="الحالة">لا توجد بيانات</td></tr>`;
             return;
         }
 
         rows.forEach(r => {
             tbody.innerHTML += `
                 <tr>
-                    <td>${r.channel}</td>
-                    <td>${r.count}</td>
+                    <td data-label="القناة">${r.channel}</td>
+                    <td data-label="عدد العمليات">${r.count}</td>
                 </tr>
             `;
         });

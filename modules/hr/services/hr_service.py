@@ -125,7 +125,11 @@ def delete_department(department_id):
 # ============================================================
 
 def list_employees(status=None, department_id=None, search=None):
-    q = Employee.query
+    tenant_id = current_tenant_id()
+    if tenant_id is None:
+        return []
+
+    q = Employee.query.filter_by(tenant_id=tenant_id)
     if status:
         q = q.filter(Employee.status == status)
     if department_id:
@@ -143,8 +147,11 @@ def list_employees(status=None, department_id=None, search=None):
     return q.order_by(Employee.employee_code.asc()).all()
 
 
-def get_employee(employee_id):
-    return db.session.get(Employee, employee_id)
+def get_employee(employee_id, tenant_id=None):
+    tenant_id = tenant_id or current_tenant_id()
+    if tenant_id is None:
+        return None
+    return Employee.query.filter_by(id=employee_id, tenant_id=tenant_id).first()
 
 
 def create_employee(data):
@@ -188,7 +195,7 @@ def create_employee(data):
 
 
 def update_employee(employee_id, data):
-    emp = get_employee(employee_id)
+    emp = get_employee(employee_id, current_tenant_id())
     if not emp:
         raise ValueError("الموظف غير موجود")
 
@@ -224,7 +231,7 @@ def update_employee(employee_id, data):
 
 
 def delete_employee(employee_id):
-    emp = get_employee(employee_id)
+    emp = get_employee(employee_id, current_tenant_id())
     if not emp:
         raise ValueError("الموظف غير موجود")
 
@@ -241,7 +248,11 @@ def delete_employee(employee_id):
 # ============================================================
 
 def list_attendance(target_date=None, employee_id=None):
-    q = AttendanceRecord.query
+    tenant_id = current_tenant_id()
+    if tenant_id is None:
+        return []
+
+    q = AttendanceRecord.query.filter_by(tenant_id=tenant_id)
     if target_date:
         q = q.filter(AttendanceRecord.date == target_date)
     if employee_id:
@@ -321,7 +332,11 @@ def attendance_summary(start_date=None, end_date=None):
 # ============================================================
 
 def list_leaves(status=None, employee_id=None):
-    q = LeaveRequest.query
+    tenant_id = current_tenant_id()
+    if tenant_id is None:
+        return []
+
+    q = LeaveRequest.query.filter_by(tenant_id=tenant_id)
     if status:
         q = q.filter(LeaveRequest.status == status)
     if employee_id:

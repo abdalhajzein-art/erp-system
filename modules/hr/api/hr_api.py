@@ -75,7 +75,7 @@ def api_employees():
 @login_required
 @permission_required("hr.view")
 def api_employee_details(employee_id):
-    e = get_employee(employee_id)
+    e = get_employee(employee_id, current_tenant_id())
     if not e:
         return jsonify({"ok": False, "error": "not_found"}), 404
     return jsonify({"ok": True, "employee": {

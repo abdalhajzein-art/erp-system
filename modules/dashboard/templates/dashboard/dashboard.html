@@ -2,7 +2,7 @@
 {% block page_title %}لوحة التحكم التنفيذية — DNA ERP{% endblock %}
 
 {% block styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='dashboard/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard/dashboard.css', v='phase28') }}">
 {% endblock %}
 
 {% block content %}
@@ -146,24 +146,25 @@
         </div>
     </section>
 
+    {% if can("logs.view") %}
     <section class="dashboard-section space-lg">
         <div class="smart-collapse">
-            <div class="smart-collapse-header"
-                 onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open')">
+            <button type="button" class="smart-collapse-header" id="behavior-toggle"
+                    aria-expanded="false" aria-controls="behavior-panel">
                 <span class="smart-collapse-title">
                     <span class="collapse-icon"><span class="uie-icon" data-icon="compass"></span></span>
                     الرقابة وسلوك المستخدمين (الأمان)
                 </span>
-                <span class="smart-collapse-toggle">+</span>
-            </div>
-            <div class="smart-collapse-body">
+                <span class="smart-collapse-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="smart-collapse-body" id="behavior-panel">
                 <div class="card-grid" id="behavior-section">
                     <div class="card">
                         <div class="card-title">أعلى المستخدمين خطورة</div>
                         <div class="table-wrapper">
                             <table>
                                 <thead><tr><th>المستخدم</th><th>درجة الخطورة</th></tr></thead>
-                                <tbody id="bhv-risky-users"><tr><td colspan="2">جاري التحميل…</td></tr></tbody>
+                                <tbody id="bhv-risky-users"><tr><td colspan="2" data-label="الحالة">جاري التحميل…</td></tr></tbody>
                             </table>
                         </div>
                     </div>
@@ -172,7 +173,7 @@
                         <div class="table-wrapper">
                             <table>
                                 <thead><tr><th>الصلاحية</th><th>عدد الاستخدامات</th></tr></thead>
-                                <tbody id="bhv-sensitive-usage"><tr><td colspan="2">جاري التحميل…</td></tr></tbody>
+                                <tbody id="bhv-sensitive-usage"><tr><td colspan="2" data-label="الحالة">جاري التحميل…</td></tr></tbody>
                             </table>
                         </div>
                     </div>
@@ -181,7 +182,7 @@
                         <div class="table-wrapper">
                             <table>
                                 <thead><tr><th>المستخدم</th><th>الصلاحية</th><th>الوقت</th></tr></thead>
-                                <tbody id="bhv-denied-attempts"><tr><td colspan="3">جاري التحميل…</td></tr></tbody>
+                                <tbody id="bhv-denied-attempts"><tr><td colspan="3" data-label="الحالة">جاري التحميل…</td></tr></tbody>
                             </table>
                         </div>
                     </div>
@@ -190,7 +191,7 @@
                         <div class="table-wrapper">
                             <table>
                                 <thead><tr><th>القناة</th><th>عدد العمليات</th></tr></thead>
-                                <tbody id="bhv-channel-stats"><tr><td colspan="2">جاري التحميل…</td></tr></tbody>
+                                <tbody id="bhv-channel-stats"><tr><td colspan="2" data-label="الحالة">جاري التحميل…</td></tr></tbody>
                             </table>
                         </div>
                     </div>
@@ -198,6 +199,7 @@
             </div>
         </div>
     </section>
+    {% endif %}
 
 </div>
 {% endblock %}
@@ -255,5 +257,5 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 </script>
-<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js', v='phase28') }}"></script>
 {% endblock %}

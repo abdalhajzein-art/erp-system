@@ -3,6 +3,11 @@
    Snapshot + Contact + Files (Preview) + Reports
 ============================================================ */
 
+const getCustomerModalBody = () => {
+    const bodies = document.querySelectorAll(".uie-modal-layer .uie-modal-body");
+    return bodies[bodies.length - 1] || document.querySelector("#uie-modal-body");
+};
+
 const CustomerDetailsModal = {
     currentId: null,
     reportLoaded: false,
@@ -31,7 +36,7 @@ const CustomerDetailsModal = {
         const tplRes = await fetch("/customers/details-modal-template");
         const tplHtml = await tplRes.text();
 
-        const body = document.querySelector("#uie-modal-body");
+        const body = getCustomerModalBody();
         if (body) body.innerHTML = tplHtml;
 
         this.loadAll(id);
@@ -71,7 +76,7 @@ const CustomerDetailsModal = {
             this.render(customer, timeline, files, analytics);
 
         } catch (e) {
-            const body = document.querySelector("#uie-modal-body");
+            const body = getCustomerModalBody();
             if (body) {
                 body.innerHTML = `
                     <div class="customer-details-modal">
@@ -86,7 +91,7 @@ const CustomerDetailsModal = {
        RENDER ALL TABS
     ============================================================ */
     render(customer, timeline, files, analytics) {
-        const body = document.querySelector("#uie-modal-body");
+        const body = getCustomerModalBody();
         if (!body) return;
 
         // SNAPSHOT
@@ -142,7 +147,7 @@ const CustomerDetailsModal = {
     },
 
     bindContactActions(c) {
-        const body = document.querySelector("#uie-modal-body");
+        const body = getCustomerModalBody();
         if (!body) return;
 
         body.querySelectorAll("[data-contact]").forEach(btn => {
@@ -241,7 +246,7 @@ const CustomerDetailsModal = {
     },
 
     bindFileActions(customerId) {
-        const body = document.querySelector("#uie-modal-body");
+        const body = getCustomerModalBody();
         if (!body) return;
 
         // حذف ملف
@@ -307,7 +312,7 @@ const CustomerDetailsModal = {
         if (this.reportLoaded) return;
         this.reportLoaded = true;
 
-        const body = document.querySelector("#uie-modal-body");
+        const body = getCustomerModalBody();
         if (!body) return;
 
         const loadingEl = body.querySelector(".cdm-report-loading");
@@ -362,7 +367,7 @@ const CustomerDetailsModal = {
     },
 
     bindReportExport(customerId) {
-        const body = document.querySelector("#uie-modal-body");
+        const body = getCustomerModalBody();
         if (!body) return;
 
         setTimeout(() => {
@@ -378,7 +383,7 @@ const CustomerDetailsModal = {
        TABS
     ============================================================ */
     bindTabEvents() {
-        const body = document.querySelector("#uie-modal-body");
+        const body = getCustomerModalBody();
         if (!body) return;
 
         const tabs = body.querySelectorAll(".cdm-tab");
@@ -401,3 +406,5 @@ const CustomerDetailsModal = {
         });
     }
 };
+
+window.CustomerDetailsModal = CustomerDetailsModal;
