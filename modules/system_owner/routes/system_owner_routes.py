@@ -402,7 +402,9 @@ def full_cleanup_for_tenant(tenant_id):
     from modules.tenants.models.tenant_model import Tenant
 
     try:
-        db.session.execute(text("PRAGMA foreign_keys = OFF;"))
+        sqlite_backend = db.engine.dialect.name == "sqlite"
+        if sqlite_backend:
+            db.session.execute(text("PRAGMA foreign_keys = OFF;"))
 
         sales_ids = [s.id for s in SalesOrder.query.filter_by(tenant_id=tenant_id).all()]
         po_ids    = [p.id for p in PurchaseOrder.query.filter_by(tenant_id=tenant_id).all()]
@@ -425,7 +427,12 @@ def full_cleanup_for_tenant(tenant_id):
             SalesOrderTimeline.query.filter(SalesOrderTimeline.sales_order_id.in_(sales_ids)).delete(synchronize_session=False)
             SalesOrder.query.filter(SalesOrder.id.in_(sales_ids)).delete(synchronize_session=False)
 
-        ShipmentLine.query.delete(synchronize_session=False)
+        tenant_shipment_ids = db.session.query(ShipmentHeader.id).filter_by(
+            tenant_id=tenant_id
+        )
+        ShipmentLine.query.filter(
+            ShipmentLine.header_id.in_(tenant_shipment_ids)
+        ).delete(synchronize_session=False)
         ShipmentHeader.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
 
         if po_ids:
@@ -456,12 +463,14 @@ def full_cleanup_for_tenant(tenant_id):
 
         Tenant.query.filter_by(id=tenant_id).delete()
 
-        db.session.execute(text("PRAGMA foreign_keys = ON;"))
+        if sqlite_backend:
+            db.session.execute(text("PRAGMA foreign_keys = ON;"))
         db.session.commit()
 
     except Exception as e:
         db.session.rollback()
-        db.session.execute(text("PRAGMA foreign_keys = ON;"))
+        if db.engine.dialect.name == "sqlite":
+            db.session.execute(text("PRAGMA foreign_keys = ON;"))
         raise
 
 

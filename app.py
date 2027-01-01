@@ -808,6 +808,21 @@ def create_app():
 
 app = create_app()
 
+
+def _repair_company_owner_flags() -> int:
+    """Keep the platform-owner flag exclusive to accounts without a tenant."""
+    from sqlalchemy import update
+    from rbac.models.users import User
+
+    result = db.session.execute(
+        update(User)
+        .where(User.is_owner.is_(True), User.tenant_id.is_not(None))
+        .values(is_owner=False)
+    )
+    db.session.commit()
+    return result.rowcount or 0
+
+
 # ============================================================
 #   تهيئة قاعدة البيانات عند الإقلاع (مطابقة لسلوك wsgi.py)
 #   python app.py و flask run هما مدخلا التطوير الموثقان في README —
@@ -838,14 +853,9 @@ with app.app_context():
     # بعضهم. الترميم: is_owner حصري لمن لا ينتمي لأي شركة (مالك المنصة).
     # ============================================================
     try:
-        from sqlalchemy import text
-        result = db.session.execute(text(
-            "UPDATE users SET is_owner = 0 "
-            "WHERE is_owner = 1 AND tenant_id IS NOT NULL"
-        ))
-        db.session.commit()
-        if result.rowcount:
-            print(f"🔧 ترميم الملكية: أُزيل علم مالك المنصة عن {result.rowcount} من مالكي الشركات")
+        repaired_owners = _repair_company_owner_flags()
+        if repaired_owners:
+            print(f"🔧 ترميم الملكية: أُزيل علم مالك المنصة عن {repaired_owners} من مالكي الشركات")
     except Exception as e:
         db.session.rollback()
         print(f"⚠ تخطي ترميم بيانات الملكية: {e}")

@@ -101,6 +101,24 @@ TEST_DATABASE_URL='postgresql+psycopg://USER:PASSWORD@HOST/erp_system_test' pyte
 
 GitHub Actions يشغّل المجموعة على SQLite وPostgreSQL 16.
 
+### ترحيل SQLite إلى PostgreSQL (تجريبي فقط)
+
+الأداة تنسخ لقطة متناسقة من ملف SQLite إلى قاعدة PostgreSQL **فارغة وجديدة**،
+وترفض أي هدف يحتوي جداول أو عروض. لا تستخدمها على الإنتاج قبل أخذ نسخة احتياطية
+واختبار الاستعادة، وتجربة الترحيل والتحقق على staging منفصل:
+
+```bash
+export TARGET_DATABASE_URL='postgresql+psycopg://USER:PASSWORD@HOST/erp_staging'
+python scripts/migrate_sqlite_to_postgres.py \
+  --source instance/dev.db \
+  --confirm-empty-target
+```
+
+الخيار `--confirm-empty-target` إقرار بأن الهدف قاعدة جديدة؛ فشل النسخ يترك
+المعاملة دون اعتماد، لكن مخطط الجداول الذي أنشأه التطبيق قد يبقى، وعندها أعد
+إنشاء قاعدة فارغة جديدة قبل إعادة المحاولة. لم تُرحّل بيانات PythonAnywhere
+ولا توجد بيانات اتصال بقاعدة الإنتاج في المستودع.
+
 ## سكربتات الصيانة
 
 | الأمر | الوظيفة |

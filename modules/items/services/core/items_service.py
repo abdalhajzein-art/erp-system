@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from flask_login import current_user
-from sqlalchemy import text, func
+from sqlalchemy import func, insert, text
 
 from extensions import db
 
@@ -514,19 +514,6 @@ class ItemsService:
 
         tenant_id = self._get_tenant_id()
 
-        sql = text("""
-            INSERT INTO items
-            (name, normalized_name, code, type, behavior,
-             has_weight, has_volume, is_composite, is_expirable,
-             is_batch_tracked, is_serial_tracked,
-             base_price, cost_price, status, tenant_id)
-            VALUES
-            (:name, :normalized_name, :code, :type, :behavior,
-             :has_weight, :has_volume, :is_composite, :is_expirable,
-             :is_batch_tracked, :is_serial_tracked,
-             :base_price, :cost_price, 'active', :tenant_id)
-        """)
-
         row = self._build_row({**data, "tenant_id": tenant_id})
         params = {
             "name": row["name"],
@@ -542,13 +529,14 @@ class ItemsService:
             "is_serial_tracked": row["is_serial_tracked"],
             "base_price": row["base_price"],
             "cost_price": row["cost_price"],
+            "status": "active",
             "tenant_id": row["tenant_id"],
         }
 
-        db.session.execute(sql, params)
+        new_id = db.session.execute(
+            insert(Item).values(**params).returning(Item.id)
+        ).scalar_one()
         db.session.commit()
-
-        new_id = db.session.execute(text("SELECT last_insert_rowid()")).scalar()
 
         self.recalc_identity(new_id, return_details=False)
 
