@@ -137,6 +137,7 @@ python scripts/migrate_sqlite_to_postgres.py \
 2. **لا ترفع ملفات قواعد البيانات** (`*.db`, `instance/`, `*.rdb`) — بيانات تشغيلية وليست كوداً.
 3. **كلمة مرور البريد** في `.env.local` يجب أن تكون App Password وليست كلمة مرور الحساب.
 4. أي ملف مرفوع من المستخدمين (`uploads/`) لا يُرفع للمستودع.
+5. **هوية المستأجر من الحساب الموثَّق فقط** — `User.is_system_owner` خاصية منطقية (`is_owner=True` **و** `tenant_id=NULL`) تُقرأ بلا أقواس؛ سياق المستأجر يُشتق في `load_tenant_context` من `current_user.tenant_id`، ولا يُقبل `tenant_id` من الطلب أو مفتاح الجلسة (فلتر الـ ORM وخطاف الكتابة في `app.py` يفرضانه).
 
 ## الترخيص
 
