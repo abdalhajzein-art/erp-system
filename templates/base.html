@@ -38,7 +38,7 @@
         <div class="uie-modal-window uie-size-auto">
             <div class="uie-modal-header">
                 <div id="uie-modal-title" class="uie-modal-title"></div>
-                <button class="uie-modal-close" onclick="UIEModal.close()">✖</button>
+                <button class="uie-modal-close" onclick="UIEModal.close()" aria-label="{{ t('common.close', 'إغلاق') }}"><span class="uie-icon" data-icon="x"></span></button>
             </div>
             <div id="uie-modal-body" class="uie-modal-body"></div>
             <div id="uie-modal-footer" class="uie-modal-footer"></div>
@@ -79,8 +79,9 @@
         {% endif %}
 
         {% if session.get("impersonate_original_user_id") %}
-        <div class="impersonation-banner" style="background:#3a2f0b;color:#ffe082;border:1px solid #6b5614;border-radius:10px;padding:10px 14px;margin:10px;text-align:center;font-weight:600;">
-            👑 أنت الآن داخل شركة «{{ impersonated_tenant_name or 'غير معروفة' }}» بدور
+        <div class="impersonation-banner" role="status">
+            <span class="uie-icon uie-icon-sm" data-icon="crown"></span>
+            أنت الآن داخل شركة «{{ impersonated_tenant_name or 'غير معروفة' }}» بدور
             {{ impersonated_role_name or 'غير محدد' }} —
             <a href="/system-owner/exit-impersonation" class="btn btn-sm btn-danger">
                 الخروج والعودة كـ مالك النظام

@@ -927,3 +927,58 @@ select {
         width: 100%;
     }
 }
+
+/* ============================================================================
+   Stage 2 — Adaptive UI: أصناف تحلّ محل الأنماط المضمّنة في الصفحات المُرحَّلة
+   (items, customers, suppliers, sales, purchase, inventory hub, base).
+   قاعدة: رموز فقط — لا hex، لا rgb()، لا !important (ميزانية design_lint).
+   المركّبات (مثل .dna-exec-kpis.uie-kpi-row) تتفوق على قواعد الوحدات المحمّلة
+   بعد هذا الملف (dna_tokens.css) دون حاجة إلى !important.
+   ============================================================================ */
+
+/* ألوان شريط بطاقات المؤشرات — بدل style="--kpi-accent:#hex" */
+.dna-exec-kpi.uie-accent-info { --kpi-accent: var(--info-fg); }
+.dna-exec-kpi.uie-accent-success { --kpi-accent: var(--success-fg); }
+.dna-exec-kpi.uie-accent-warning { --kpi-accent: var(--warning-fg); }
+.dna-exec-kpi.uie-accent-brand { --kpi-accent: var(--brand-400); }
+.dna-exec-kpi.uie-accent-danger { --kpi-accent: var(--danger-fg); }
+
+/* أدوات تخطيط — بدل style="gap:10px; margin-bottom:12px" وما شابه */
+.dna-exec-kpis.uie-kpi-row { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); margin-bottom: var(--sp-3); }
+.uie-toolbar { gap: var(--sp-3); margin-bottom: var(--sp-3); }
+.uie-grow { flex: 1 1 0; min-width: 0; }
+.uie-w-full { width: 100%; }
+.uie-minw-220 { min-width: 220px; }
+.uie-pt-1 { padding-top: var(--sp-1); }
+.uie-mt-4 { margin-top: var(--sp-4); }
+.dashboard-box.uie-px-4 { padding-inline: var(--sp-4); }
+.dna-qa-btn.uie-btn-compact { padding: var(--sp-1) var(--sp-3); font-size: var(--fs-xs); }
+
+/* شريط القطاع في صفحة الأصناف — متغير واحد من KG والبقية رموز */
+.dna-panel.uie-sector-bar {
+    margin-bottom: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    border-inline-start: 3px solid var(--sector-color, var(--brand-400));
+}
+.dna-chip.uie-sector-chip { border-color: var(--sector-color, var(--brand-400)); color: var(--text-primary); }
+
+/* شارة القطاع في الشريط الجانبي — لقطاع معروف فقط */
+.sidebar-sector { padding: var(--sp-3) var(--sp-3) 0; }
+
+/* شريط الانتحال — كان style= مضمّناً بألوان ثابتة في base.html */
+.impersonation-banner {
+    background: var(--warning-bg);
+    color: var(--warning-fg);
+    border: 1px solid var(--warning-brd);
+    border-radius: var(--radius-md);
+    padding: var(--sp-3) var(--sp-4);
+    margin: var(--sp-3);
+    text-align: center;
+    font-weight: var(--fw-semibold);
+}
+.impersonation-banner .uie-icon { vertical-align: text-bottom; }

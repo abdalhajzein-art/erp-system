@@ -33,18 +33,20 @@
 
     <!-- HEADER -->
     <div class="uie-header">
-        <h1 class="uie-title">📦 {{ sector_ctx.labels.items_title if sector_ctx else 'العناصر / المنتجات' }}</h1>
-        <h1 class="uie-title">📦 {{ sector_ctx.labels.items_title if sector_ctx else 'العناصر / المنتجات' }}</h1>
+        <h1 class="uie-title"><span class="uie-icon" data-icon="box"></span> {{ t('nav.items', sector_ctx.labels.items_title if sector_ctx else 'العناصر / المنتجات') }}</h1>
         <p class="uie-subtitle">{{ sector_ctx.labels.items_subtitle if sector_ctx else 'كتالوج الأصناف والخدمات بأسعارها وباركودها وتصنيفاتها.' }}</p>
 
     </div>
 
     {% if sector_ctx and sector_ctx.is_specialized %}
-    <div class="dna-panel" style="margin-bottom:12px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-right:3px solid {{ sector_ctx.color }};">
-        <span class="dna-chip" style="border-color:{{ sector_ctx.color }};color:#f8fafc;">🧬 متكيّف مع قطاع {{ sector_ctx.name_ar }}{% if sector_ctx.sub_sector_ar %} • {{ sector_ctx.sub_sector_ar }}{% endif %}</span>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+    <div class="dna-panel uie-sector-bar" style="--sector-color:{{ sector_ctx.color }}">
+        <span class="dna-chip uie-sector-chip">
+            <span class="uie-icon uie-icon-sm" data-icon="sparkles"></span>
+            متكيّف مع قطاع {{ sector_ctx.name_ar }}{% if sector_ctx.sub_sector_ar %} • {{ sector_ctx.sub_sector_ar }}{% endif %}
+        </span>
+        <div class="uie-cluster">
             {% for ss in sector_ctx.sub_sectors[:5] %}
-            <span class="dna-badge" style="background:rgba(99,102,241,0.14);color:#cbd5e1;font-size:11px;">{{ ss.label }}</span>
+            <span class="uie-badge uie-badge-info">{{ ss.label }}</span>
             {% endfor %}
         </div>
     </div>
@@ -96,17 +98,17 @@
 
         <!-- PRIMARY ACTIONS -->
         <div class="items-primary-actions">
-            <button class="uie-btn primary" id="btn-add-item">➕ عنصر جديد</button>
-            <button class="uie-btn light" type="button" onclick="if(window.ItemsCustomizer) ItemsCustomizer.open();">⚙️ تخصيص الحقول والمسميات</button>
-            <button class="uie-btn light" id="btn-report">📊 تقرير المنتجات</button>
-            <button class="uie-btn light" id="btn-show-all">👁️ عرض الكل</button>
+            <button class="uie-btn primary" id="btn-add-item"><span class="uie-icon uie-icon-sm" data-icon="plus"></span> عنصر جديد</button>
+            <button class="uie-btn light" type="button" onclick="if(window.ItemsCustomizer) ItemsCustomizer.open();"><span class="uie-icon uie-icon-sm" data-icon="settings"></span> تخصيص الحقول والمسميات</button>
+            <button class="uie-btn light" id="btn-report"><span class="uie-icon uie-icon-sm" data-icon="bar-chart"></span> تقرير {{ t('nav.items', 'المنتجات') }}</button>
+            <button class="uie-btn light" id="btn-show-all"><span class="uie-icon uie-icon-sm" data-icon="eye"></span> عرض الكل</button>
         </div>
 
         <!-- SECONDARY ACTIONS -->
         <div class="items-secondary-actions">
-            <button class="uie-btn light" id="btn-archive">🗂️ الأرشيف</button>
-            <button class="uie-btn light" id="btn-recycle">🗑️ المحذوفات</button>
-            <button class="uie-btn danger" id="btn-archive-all">🗄️ أرشفة الكل</button>
+            <button class="uie-btn light" id="btn-archive"><span class="uie-icon uie-icon-sm" data-icon="archive"></span> الأرشيف</button>
+            <button class="uie-btn light" id="btn-recycle"><span class="uie-icon uie-icon-sm" data-icon="trash"></span> المحذوفات</button>
+            <button class="uie-btn danger" id="btn-archive-all"><span class="uie-icon uie-icon-sm" data-icon="archive"></span> أرشفة الكل</button>
         </div>
 
         <!-- ACTION BAR (مستقبلًا) -->
