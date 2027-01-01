@@ -44,6 +44,8 @@ class User(db.Model, UserMixin):
     last_failed_at = db.Column(db.DateTime, nullable=True)
     last_login_at = db.Column(db.DateTime, nullable=True)
     suspended_until = db.Column(db.DateTime, nullable=True)
+    totp_secret = db.Column(db.String(32), nullable=True)
+    totp_enabled = db.Column(db.Boolean, default=False, nullable=False)
 
     # ------------------------------------------------------------
     # جلسات

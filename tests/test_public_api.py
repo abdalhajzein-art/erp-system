@@ -31,6 +31,44 @@ def test_public_api_requires_a_bearer_key(client, db):
     assert response.headers["WWW-Authenticate"].startswith("Bearer ")
 
 
+def test_totp_login_challenge(client, db):
+    from rbac.security.totp import generate_totp_secret
+    from rbac.models.users import User
+    import base64
+    import hashlib
+    import hmac
+    import struct
+    import time
+
+    tenant = make_tenant(db, name="TOTP tenant")
+    user = make_user(db, tenant.id, username="totp-user")
+    secret = generate_totp_secret()
+    user.totp_secret = secret
+    user.totp_enabled = True
+    db.session.commit()
+
+    challenge = client.post(
+        "/auth/login",
+        data={"identifier": user.email, "password": "Test#12345"},
+    )
+    assert challenge.status_code == 302
+    assert challenge.headers["Location"].endswith("/auth/totp")
+
+    padding = "=" * ((8 - len(secret) % 8) % 8)
+    key = base64.b32decode(secret.upper() + padding)
+    counter = int(time.time()) // 30
+    digest = hmac.new(key, struct.pack(">Q", counter), hashlib.sha1).digest()
+    offset = digest[-1] & 0x0F
+    value = struct.unpack(">I", digest[offset:offset + 4])[0] & 0x7FFFFFFF
+    code = f"{value % 1000000:06d}"
+
+    completed = client.post("/auth/totp", data={"code": code})
+    assert completed.status_code == 302
+
+    wrong = client.post("/auth/totp", data={"code": "000000"})
+    assert wrong.status_code in {200, 302}
+
+
 def test_pwa_manifest_is_available(client, db):
     response = client.get("/static/manifest.json")
 

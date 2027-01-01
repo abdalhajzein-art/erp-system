@@ -100,6 +100,51 @@ def api_keys():
     ), 400 if form_error else 200
 
 
+@bp.route("/security/totp", methods=["GET", "POST"])
+@login_required
+def totp_settings():
+    from rbac.security.totp import generate_totp_secret, totp_provisioning_uri, verify_totp
+
+    user = current_user
+    form_error = None
+    secret = session.get("totp_setup_secret")
+    if request.method == "POST" and request.form.get("action") == "start":
+        secret = generate_totp_secret()
+        session["totp_setup_secret"] = secret
+        session.modified = True
+    elif request.method == "POST" and request.form.get("action") == "enable":
+        code = (request.form.get("code") or "").strip()
+        if secret and verify_totp(secret, code):
+            user.totp_secret = secret
+            user.totp_enabled = True
+            db.session.commit()
+            session.pop("totp_setup_secret", None)
+            flash("تم تفعيل المصادقة الثنائية.", "success")
+            return redirect(url_for("settings.totp_settings"))
+        form_error = "رمز المصادقة غير صحيح."
+    elif request.method == "POST" and request.form.get("action") == "disable":
+        user.totp_secret = None
+        user.totp_enabled = False
+        db.session.commit()
+        session.pop("totp_setup_secret", None)
+        flash("تم تعطيل المصادقة الثنائية.", "success")
+        return redirect(url_for("settings.totp_settings"))
+
+    account_name = user.email or user.username or f"user-{user.id}"
+    provisioning_uri = (
+        totp_provisioning_uri(secret, account_name)
+        if secret
+        else None
+    )
+    return render_template(
+        "settings/totp.html",
+        totp_enabled=user.totp_enabled,
+        secret=secret,
+        provisioning_uri=provisioning_uri,
+        form_error=form_error,
+    )
+
+
 @bp.post("/api-keys/<int:key_id>/revoke")
 @login_required
 @permission_required("settings.edit")

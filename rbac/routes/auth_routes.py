@@ -66,12 +66,23 @@ def login():
             db.session.commit()
             return render_template("auth/login.html", error="بيانات الدخول غير صحيحة")
 
-        # نجاح تسجيل الدخول
+        # نجاح كلمة المرور
         user.failed_attempts = 0
         user.suspended_until = None
         user.last_login_at = datetime.utcnow()
         db.session.commit()
 
+        if user.totp_enabled:
+            session["pending_totp_user_id"] = user.id
+            session.modified = True
+            return redirect(url_for("auth.totp"))
+
+        return _complete_login(user)
+
+    return render_template("auth/login.html")
+
+
+def _complete_login(user):
         login_user(user)
 
         session["tenant_id"] = user.tenant_id
@@ -116,7 +127,22 @@ def login():
         )
         return resp
 
-    return render_template("auth/login.html")
+
+@bp.route("/totp", methods=["GET", "POST"])
+def totp():
+    user_id = session.get("pending_totp_user_id")
+    user = db.session.get(User, int(user_id)) if user_id else None
+    if not user or not user.totp_enabled:
+        return redirect(url_for("auth.login"))
+
+    if request.method == "POST":
+        from rbac.security.totp import verify_totp
+        code = (request.form.get("code") or "").strip()
+        if verify_totp(user.totp_secret, code):
+            session.pop("pending_totp_user_id", None)
+            return _complete_login(user)
+        return render_template("auth/totp.html", error="رمز المصادقة غير صحيح")
+    return render_template("auth/totp.html")
 
 # ============================================================
 # تسجيل الخروج

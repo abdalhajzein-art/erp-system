@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block page_title %}المصادقة الثنائية — DNA ERP{% endblock %}
+{% block body_class %}welcome-page{% endblock %}
+{% block content %}
+<div style="max-width:420px;margin:80px auto;padding:24px;">
+    <div class="card" style="padding:20px;">
+        <h1 style="margin-top:0;">المصادقة الثنائية</h1>
+        <p>أدخل رمزاً من تطبيق المصادقة.</p>
+        {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+        <form method="POST" action="{{ url_for('auth.totp') }}" style="display:grid;gap:12px;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required dir="ltr" placeholder="123456">
+            <button type="submit" class="uie-btn primary">تأكيد الدخول</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

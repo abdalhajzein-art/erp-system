@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block page_title %}المصادقة الثنائية — إعدادات الشركة{% endblock %}
+{% block content %}
+<div class="page-title space-md">المصادقة الثنائية TOTP</div>
+<div class="card" style="padding:16px;max-width:760px;">
+    {% if totp_enabled %}
+    <p><strong>المصادقة الثنائية مفعلة.</strong></p>
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="disable">
+        <button type="submit" class="uie-btn light">تعطيل المصادقة الثنائية</button>
+    </form>
+    {% else %}
+    {% if form_error %}<div class="alert alert-danger">{{ form_error }}</div>{% endif %}
+    {% if secret %}
+    <p>أضف المفتاح إلى تطبيق المصادقة، ثم أدخل الرمز الحالي للتفعيل:</p>
+    <div style="margin:12px 0;"><strong>المفتاح اليدوي:</strong> <code dir="ltr">{{ secret }}</code></div>
+    <code dir="ltr" style="display:block;overflow-wrap:anywhere;margin:12px 0;">{{ provisioning_uri }}</code>
+    <form method="POST" style="display:grid;gap:10px;max-width:260px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="enable">
+        <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required dir="ltr" placeholder="123456">
+        <button type="submit" class="uie-btn primary">تفعيل</button>
+    </form>
+    {% else %}
+    <p>أضف طبقة حماية عند الدخول بكلمة السر.</p>
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="start">
+        <button type="submit" class="uie-btn primary">بدء إعداد المصادقة الثنائية</button>
+    </form>
+    {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
