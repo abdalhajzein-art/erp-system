@@ -79,3 +79,13 @@ class TestRolesPages:
         db.session.add(owner); db.session.commit()
         r = client.get(f"/roles/edit/{owner.id}", follow_redirects=False)
         assert r.status_code in (302, 303)
+
+    def test_permission_assignment_uses_grid_and_arabic_names(self, app, client, admin_with_roles):
+        login(client, app, "roles_admin")
+        _, ids = admin_with_roles
+        r = client.get(f"/rolepermissions/assign/{ids[0]}")
+        assert r.status_code == 200
+        html = r.get_data(as_text=True)
+        assert "permissions-list" in html
+        assert "permission-name" in html
+        assert "roles.view" in html

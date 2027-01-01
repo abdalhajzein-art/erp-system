@@ -66,12 +66,16 @@ def assign(role_id):
             flash(str(e), "danger")
 
     current_permissions = get_role_permissions(role_id)
+    current_permission_ids = {
+        perm["id"] if isinstance(perm, dict) else perm.id
+        for perm in current_permissions
+    }
 
     return render_template(
         "rolepermissions/assign.html",
         role=role,
         grouped_permissions=grouped_permissions,
-        current_permissions=current_permissions,
+        current_permissions=current_permission_ids,
     )
 
 

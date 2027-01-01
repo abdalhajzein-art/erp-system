@@ -73,8 +73,11 @@
                                value="{{ perm.id }}"
                                {% if perm.id in current_permissions %}checked{% endif %}>
 
-                        <span>{{ perm.code }}</span>
-                        <small style="opacity:0.7;">{{ perm.description or "" }}</small>
+                        <span class="permission-name">{{ perm.arabic_name or perm.name or perm.code }}</span>
+                        <code class="permission-code">{{ perm.code }}</code>
+                        {% if perm.description %}
+                        <small>{{ perm.description }}</small>
+                        {% endif %}
 
                     </label>
                     {% endfor %}

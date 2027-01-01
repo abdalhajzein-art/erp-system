@@ -242,11 +242,11 @@ ARABIC_MAP = {
 # ============================================================
     # WAREHOUSE KEEPER (HOUSE KEEPER)
     # ============================================================
-    "warehouse.pick": "سحب الأصناف (Picking)",
-    "warehouse.pack": "تجهيز الطرود (Packing)",
-    "warehouse.scan": "مسح الباركود (Scanning)",
-    "warehouse.putaway": "إرجاع الأصناف للرفوف (Put-Away)",
-    "warehouse.count": "جرد المخزون (Counting)",
+    "warehouse.pick": "سحب الأصناف",
+    "warehouse.pack": "تجهيز الطرود",
+    "warehouse.scan": "مسح الباركود",
+    "warehouse.putaway": "إرجاع الأصناف للرفوف",
+    "warehouse.count": "جرد المخزون",
 
     # ============================================================
     # ACCOUNTING — المحاسبة

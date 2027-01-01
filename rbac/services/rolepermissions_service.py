@@ -2,6 +2,13 @@ from extensions import db
 from rbac.models.rolepermissions import RolePermission
 from rbac.models.roles import Role
 from rbac.models.permissions import Permission
+from rbac.utils.permission_map import ARABIC_MAP
+
+
+def _permission_arabic_name(permission):
+    if permission.code in ARABIC_MAP:
+        return ARABIC_MAP[permission.code]
+    return permission.arabic_name or permission.name or permission.code
 
 
 # ============================================================
@@ -63,7 +70,7 @@ def list_permissions():
             "id": p.id,
             "code": p.code,
             "name": p.name,
-            "arabic_name": p.arabic_name,
+            "arabic_name": _permission_arabic_name(p),
             "description": p.description,
             "group": p.group,
             "intent": p.intent,

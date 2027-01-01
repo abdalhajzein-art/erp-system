@@ -425,3 +425,151 @@ html body .permission-actions {
         padding-inline: 4px;
     }
 }
+
+/* =====================================================================
+   MOBILE COMPETITIVE ERP GRID — applies to every workflow/KPI summary
+   Keep critical navigation and indicators dense without horizontal scroll.
+===================================================================== */
+@media (max-width: 767px) {
+    html body .dna-module-nav,
+    html body .dna-filter-bar,
+    html body .dna-filter-pills,
+    html body .uie-btn-group {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        width: 100%;
+    }
+
+    html body .dna-module-nav a,
+    html body .dna-filter-bar > *,
+    html body .dna-filter-pills > *,
+    html body .uie-btn-group .uie-btn,
+    html body .uie-btn-group button {
+        min-width: 0 !important;
+        width: 100% !important;
+        justify-content: center;
+        white-space: normal;
+        text-align: center;
+    }
+
+    html body .dna-flow-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+    html body .dna-flow-step {
+        min-width: 0;
+        min-height: 104px;
+        padding: 10px !important;
+    }
+    html body .dna-flow-title,
+    html body .dna-flow-desc {
+        overflow-wrap: anywhere;
+    }
+
+    html body .dna-kpi-grid,
+    html body .kpi-grid,
+    html body .dna-exec-kpis,
+    html body .items-kpi-grid,
+    html body .ov-kpi-grid,
+    html body .uie-kpi-grid,
+    html body .sm-summary-grid,
+    html body .cdm-kpi-grid,
+    html body .sdm-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+    html body .dna-kpi-card,
+    html body .kpi-card,
+    html body .dna-exec-kpi,
+    html body .items-kpi-card,
+    html body .ov-kpi-card,
+    html body .uie-kpi-card,
+    html body .sm-summary-card,
+    html body .cdm-kpi,
+    html body .sdm-kpi {
+        min-width: 0;
+        min-height: 112px;
+        padding: 10px !important;
+        overflow-wrap: anywhere;
+    }
+
+    html body .smart-line-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+    html body .smart-line {
+        min-width: 0;
+        min-height: 96px;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "title number"
+            "note note";
+        gap: 6px;
+        padding: 10px !important;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-default);
+        background: var(--surface-card);
+    }
+    html body .smart-line-title { grid-area: title; min-width: 0; }
+    html body .smart-line-number { grid-area: number; }
+    html body .smart-line-note { grid-area: note; min-width: 0; }
+    html body .smart-line-icon,
+    html body .smart-line-side {
+        display: none;
+    }
+
+    html body .permission-group {
+        margin-bottom: 12px;
+    }
+    html body .permissions-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+    html body .permissions-list .checkbox-item {
+        min-width: 0;
+        min-height: 112px;
+        display: flex !important;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        padding: 10px !important;
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-md);
+        background: var(--surface-card);
+        overflow-wrap: anywhere;
+    }
+    html body .permissions-list .checkbox-item input {
+        order: -1;
+    }
+    html body .permissions-list .permission-name {
+        font-size: 12.5px;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+    html body .permissions-list .permission-code {
+        max-width: 100%;
+        color: var(--brand-400);
+        font-size: 9.5px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    html body .permissions-list small {
+        display: none;
+    }
+
+    html body .dna-exec-charts,
+    html body .dashboard-page .dna-exec-charts {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+    html body .dna-chart-box,
+    html body .dashboard-page .dna-chart-box {
+        height: 180px !important;
+        min-height: 180px !important;
+        padding: 6px !important;
+    }
+}
