@@ -6,6 +6,7 @@ from modules.api_access.models.api_key_model import api_key_required
 from modules.customers.models.customers_model import Customer
 from modules.items.models.items_model import Item
 from modules.suppliers.models.suppliers_model import Supplier
+from modules.api_access.services.webhooks_service import deliver_webhook, enqueue_webhook
 
 
 bp = Blueprint("public_api", __name__, url_prefix="/api/v1")
@@ -172,7 +173,14 @@ def _create_contact(model, serializer):
     values["tenant_id"] = g.current_tenant_id
     row = model(**values)
     db.session.add(row)
+    db.session.flush()
+    if model is Customer:
+        deliveries = enqueue_webhook(g.current_tenant_id, "customer.created", serializer(row))
+    else:
+        deliveries = enqueue_webhook(g.current_tenant_id, "supplier.created", serializer(row))
     db.session.commit()
+    for delivery in deliveries:
+        deliver_webhook(delivery)
     response = jsonify(data=serializer(row))
     response.status_code = 201
     response.headers["Location"] = request.base_url.rstrip("/") + f"/{row.id}"
@@ -198,7 +206,13 @@ def _update_contact(model, record_id, serializer):
 
     for field, value in values.items():
         setattr(row, field, value)
+    if model is Customer:
+        deliveries = enqueue_webhook(g.current_tenant_id, "customer.updated", serializer(row))
+    else:
+        deliveries = enqueue_webhook(g.current_tenant_id, "supplier.updated", serializer(row))
     db.session.commit()
+    for delivery in deliveries:
+        deliver_webhook(delivery)
     return jsonify(data=serializer(row))
 
 
@@ -213,7 +227,14 @@ def _archive_contact(model, record_id):
     row.status = "archived"
     if model is Supplier:
         row.is_archived = True
+    deliveries = enqueue_webhook(
+        g.current_tenant_id,
+        "customer.archived" if model is Customer else "supplier.archived",
+        {"id": row.id, "status": "archived"},
+    )
     db.session.commit()
+    for delivery in deliveries:
+        deliver_webhook(delivery)
     return "", 204
 
 

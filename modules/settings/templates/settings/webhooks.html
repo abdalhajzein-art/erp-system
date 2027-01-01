@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block page_title %}Webhooks — إعدادات الشركة{% endblock %}
+
+{% block content %}
+<div class="page-title space-md">وجهات Webhooks والأحداث</div>
+
+<div class="card space-md" style="padding:16px;">
+    <p>تستخدم الوجهة التوقيع <code dir="ltr">HMAC-SHA256</code> عبر الرأس <code dir="ltr">X-DNA-Signature</code>. استخدم خام الجسم بدقة دون إعادة تنسيق JSON.</p>
+    {% if new_secret %}
+    <div class="card space-sm" style="padding:14px;border:1px solid #16a34a;">
+        <strong>انسخ سر التوقيع الآن؛ لن يُعرض كاملاً مرة أخرى.</strong>
+        <code dir="ltr" style="display:block;overflow-wrap:anywhere;margin-top:8px;">{{ new_secret }}</code>
+    </div>
+    {% endif %}
+    {% if form_error %}
+    <div class="alert alert-danger" role="alert">{{ form_error }}</div>
+    {% endif %}
+    <form method="POST" action="{{ url_for('settings.webhooks') }}" style="display:grid;gap:12px;max-width:760px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>
+            الاسم
+            <input name="name" maxlength="80" minlength="2" required placeholder="مثال: متجر التجارة الإلكترونية">
+        </label>
+        <label>
+            عنوان التسليم HTTPS
+            <input name="url" type="url" maxlength="2048" required dir="ltr" placeholder="https://example.com/webhooks/dna">
+        </label>
+        <fieldset style="border:1px solid var(--border-color,#d1d5db);border-radius:8px;padding:12px;">
+            <legend>الأحداث</legend>
+            {% for event in supported_events %}
+            <label style="display:block;margin:6px 0;">
+                <input type="checkbox" name="events" value="{{ event }}">
+                <code dir="ltr">{{ event }}</code>
+            </label>
+            {% endfor %}
+        </fieldset>
+        <button type="submit" class="uie-btn primary" style="width:max-content;">إنشاء وجهة</button>
+    </form>
+</div>
+
+<div class="card space-md" style="padding:16px;">
+    <h2 style="margin-top:0;">الوجهات</h2>
+    {% if endpoints %}
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>الاسم</th><th>الرابط</th><th>الأحداث</th><th>الحالة</th><th>إجراء</th></tr></thead>
+            <tbody>
+                {% for endpoint in endpoints %}
+                <tr>
+                    <td><strong>{{ endpoint.name }}</strong></td>
+                    <td><code dir="ltr">{{ endpoint.url }}</code></td>
+                    <td>{{ endpoint.events | join(', ') }}</td>
+                    <td>{{ 'فعّالة' if endpoint.is_active else 'معطلة' }}</td>
+                    <td>
+                        {% if endpoint.is_active %}
+                        <form method="POST" action="{{ url_for('settings.disable_webhook', endpoint_id=endpoint.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="uie-btn light">تعطيل</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>لا توجد وجهات Webhook بعد.</p>
+    {% endif %}
+</div>
+
+<div class="card" style="padding:16px;">
+    <h2 style="margin-top:0;">آخر التسليمات</h2>
+    {% if deliveries %}
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>الحدث</th><th>المعرّف</th><th>الحالة</th><th>المحاولات</th><th>رد الوجهة</th><th>إجراء</th></tr></thead>
+            <tbody>
+                {% for delivery in deliveries %}
+                <tr>
+                    <td><code dir="ltr">{{ delivery.event_type }}</code></td>
+                    <td><code dir="ltr">{{ delivery.event_id[:12] }}</code></td>
+                    <td>{{ delivery.status }}</td>
+                    <td>{{ delivery.attempts }}</td>
+                    <td>{{ delivery.response_status or delivery.error or '—' }}</td>
+                    <td>
+                        {% if delivery.status in ['pending','retrying','failed'] %}
+                        <form method="POST" action="{{ url_for('settings.retry_webhook_delivery', delivery_id=delivery.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="uie-btn light">إعادة التسليم</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>لا توجد تسليمات بعد.</p>
+    {% endif %}
+</div>
+{% endblock %}

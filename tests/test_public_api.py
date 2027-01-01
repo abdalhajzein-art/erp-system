@@ -325,6 +325,108 @@ def test_public_api_updates_and_archives_contacts_without_cross_tenant_access(
     ).json["pagination"]["total"] == 0
 
 
+def test_webhook_endpoint_creation_rejects_private_url(client, db, monkeypatch):
+    tenant = make_tenant(db, name="Webhook tenant")
+    user = make_user(
+        db,
+        tenant.id,
+        username="webhook-admin",
+        role_name="Webhook Admin",
+        permissions=("settings.edit",),
+    )
+    client.post(
+        "/auth/login",
+        data={"identifier": user.email, "password": "Test#12345"},
+    )
+
+    monkeypatch.setattr(
+        "modules.api_access.services.webhooks_service.socket.getaddrinfo",
+        lambda *args, **kwargs: [
+            (2, 1, 6, "", ("127.0.0.1", 443)),
+        ],
+    )
+
+    response = client.post(
+        "/settings/webhooks",
+        data={
+            "name": "Local target",
+            "url": "http://localhost/hook",
+            "events": ["customer.created"],
+        },
+    )
+
+    assert response.status_code == 400
+    assert "شبكة خاصة" in response.get_data(as_text=True)
+
+
+def test_customer_create_delivers_signed_webhook(client, db, monkeypatch):
+    tenant = make_tenant(db, name="Webhook delivery tenant")
+    user = make_user(
+        db,
+        tenant.id,
+        username="webhook-delivery-admin",
+        role_name="Webhook Delivery Admin",
+        permissions=("settings.edit",),
+    )
+    client.post(
+        "/auth/login",
+        data={"identifier": user.email, "password": "Test#12345"},
+    )
+
+    monkeypatch.setattr(
+        "modules.api_access.services.webhooks_service.socket.getaddrinfo",
+        lambda *args, **kwargs: [
+            (2, 1, 6, "", ("93.184.216.34", 443)),
+        ],
+    )
+    created_endpoint = client.post(
+        "/settings/webhooks",
+        data={
+            "name": "Customer integration",
+            "url": "https://example.com/dna-hook",
+            "events": ["customer.created"],
+        },
+    )
+    assert created_endpoint.status_code == 200
+
+    from modules.api_access.models.webhook_model import (
+        WebhookDelivery,
+        WebhookEndpoint,
+    )
+
+    endpoint = WebhookEndpoint.query.filter_by(tenant_id=tenant.id).one()
+    _, token = _create_key(db, tenant.id, ["customers:write"])
+    calls = []
+
+    class MockResponse:
+        status_code = 204
+        text = ""
+
+    def mock_post(url, **kwargs):
+        calls.append((url, kwargs))
+        return MockResponse()
+
+    monkeypatch.setattr(
+        "modules.api_access.services.webhooks_service.requests.post",
+        mock_post,
+    )
+    response = client.post(
+        "/api/v1/customers",
+        headers={"Authorization": f"Bearer {token}"},
+        json={"name": "Webhook Customer"},
+    )
+
+    assert response.status_code == 201
+    assert len(calls) == 1
+    assert calls[0][0] == "https://example.com/dna-hook"
+    assert calls[0][1]["headers"]["X-DNA-Event"] == "customer.created"
+    assert calls[0][1]["headers"]["X-DNA-Signature"].startswith("sha256=")
+    delivery = WebhookDelivery.query.filter_by(tenant_id=tenant.id).one()
+    assert delivery.status == "delivered"
+    assert delivery.response_status == 204
+    assert endpoint.is_active is True
+
+
 def test_my_plan_displays_monthly_api_usage(client, db):
     tenant = make_tenant(db, name="Plan API usage display")
     user = make_user(db, tenant.id, username="plan-usage-viewer")

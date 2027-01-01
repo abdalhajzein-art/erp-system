@@ -88,6 +88,51 @@ An ID outside the key's tenant returns `404`.
 - `404`: record not found in the key's tenant.
 
 Write access is limited to creating/updating/archiving customers and suppliers.
-Item writes, restoring archived records, webhooks, SDKs, and automated
-billing/payment processing are not implemented yet. Review usage and limits
-before broad third-party distribution.
+Item writes, restoring archived records, SDKs, and automated billing/payment
+processing are not implemented yet. Review usage and limits before broad
+third-party distribution.
+
+## Webhooks
+
+Configure delivery endpoints under **Settings → API Keys → manage webhook
+destinations**. The endpoint supports HTTPS public hosts and an event allowlist.
+Private, loopback, link-local, reserved, and multicast destinations are rejected.
+
+Supported events:
+
+- `customer.created`
+- `customer.updated`
+- `customer.archived`
+- `supplier.created`
+- `supplier.updated`
+- `supplier.archived`
+
+Each delivery includes JSON over the request body and these headers:
+
+```http
+X-DNA-Event: customer.created
+X-DNA-Delivery: <event-id>
+X-DNA-Timestamp: <unix-timestamp>
+X-DNA-Signature: sha256=<hmac>
+```
+
+Verify the signature using the raw request body and the secret shown once when
+the endpoint is created:
+
+```python
+import hashlib
+import hmac
+
+expected = "sha256=" + hmac.new(
+    webhook_secret.encode("utf-8"),
+    raw_body,
+    hashlib.sha256,
+).hexdigest()
+
+valid = hmac.compare_digest(expected, signature_header)
+```
+
+Deliveries are persisted before dispatch. The UI and `scripts/deliver_webhooks.py`
+can retry pending, retrying, or failed deliveries. A successful HTTP `2xx`
+response marks the delivery delivered; non-2xx responses and transport errors
+use 60-second, 5-minute, and 15-minute retry delays before final failure.

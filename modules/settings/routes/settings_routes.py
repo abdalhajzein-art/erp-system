@@ -118,6 +118,119 @@ def revoke_api_key(key_id):
     return redirect(url_for("settings.api_keys"))
 
 
+@bp.route("/webhooks", methods=["GET", "POST"])
+@login_required
+@permission_required("settings.edit")
+def webhooks():
+    from modules.api_access.models.webhook_model import (
+        WebhookDelivery,
+        WebhookEndpoint,
+    )
+    from modules.api_access.services.webhooks_service import (
+        SUPPORTED_EVENTS,
+        create_webhook_secret,
+        validate_webhook_url,
+    )
+
+    tenant_id = getattr(g, "current_tenant_id", None) or getattr(
+        current_user, "tenant_id", None
+    )
+    if tenant_id is None:
+        abort(403)
+    tenant_id = int(tenant_id)
+
+    new_secret = None
+    form_error = None
+    if request.method == "POST":
+        name = (request.form.get("name") or "").strip()
+        url = (request.form.get("url") or "").strip()
+        selected_events = list(dict.fromkeys(
+            event for event in request.form.getlist("events")
+            if event in SUPPORTED_EVENTS
+        ))
+        try:
+            url = validate_webhook_url(url)
+        except ValueError as exc:
+            form_error = "رابط الوجهة غير صالح أو يستهدف شبكة خاصة." if str(exc) == "private_url" else "رابط الوجهة غير صالح."
+        if not 2 <= len(name) <= 80:
+            form_error = "اسم الوجهة يجب أن يكون بين حرفين و80 حرفاً."
+        elif not selected_events:
+            form_error = "اختر حدثاً واحداً على الأقل."
+        elif form_error is None:
+            secret, secret_prefix = create_webhook_secret()
+            endpoint = WebhookEndpoint(
+                tenant_id=tenant_id,
+                name=name,
+                url=url,
+                secret=secret,
+                secret_prefix=secret_prefix,
+                events=selected_events,
+                is_active=True,
+            )
+            db.session.add(endpoint)
+            db.session.commit()
+            new_secret = secret
+            flash("تم إنشاء وجهة Webhook بنجاح.", "success")
+
+    endpoints = (
+        WebhookEndpoint.query.filter_by(tenant_id=tenant_id)
+        .order_by(WebhookEndpoint.created_at.desc(), WebhookEndpoint.id.desc())
+        .all()
+    )
+    deliveries = (
+        WebhookDelivery.query.filter_by(tenant_id=tenant_id)
+        .order_by(WebhookDelivery.created_at.desc(), WebhookDelivery.id.desc())
+        .limit(50)
+        .all()
+    )
+    return render_template(
+        "settings/webhooks.html",
+        endpoints=endpoints,
+        deliveries=deliveries,
+        supported_events=sorted(SUPPORTED_EVENTS),
+        new_secret=new_secret,
+        form_error=form_error,
+    ), 400 if form_error else 200
+
+
+@bp.post("/webhooks/<int:endpoint_id>/disable")
+@login_required
+@permission_required("settings.edit")
+def disable_webhook(endpoint_id):
+    from modules.api_access.models.webhook_model import WebhookEndpoint
+
+    tenant_id = getattr(g, "current_tenant_id", None) or getattr(
+        current_user, "tenant_id", None
+    )
+    endpoint = WebhookEndpoint.query.filter_by(
+        id=endpoint_id,
+        tenant_id=int(tenant_id),
+    ).first_or_404()
+    endpoint.is_active = False
+    db.session.commit()
+    flash("تم تعطيل وجهة Webhook.", "success")
+    return redirect(url_for("settings.webhooks"))
+
+
+@bp.post("/webhooks/deliveries/<int:delivery_id>/retry")
+@login_required
+@permission_required("settings.edit")
+def retry_webhook_delivery(delivery_id):
+    from modules.api_access.models.webhook_model import WebhookDelivery
+    from modules.api_access.services.webhooks_service import deliver_webhook
+
+    tenant_id = getattr(g, "current_tenant_id", None) or getattr(
+        current_user, "tenant_id", None
+    )
+    delivery = WebhookDelivery.query.filter_by(
+        id=delivery_id,
+        tenant_id=int(tenant_id),
+    ).first_or_404()
+    deliver_webhook(delivery)
+    flash("تمت محاولة تسليم Webhook.", "success")
+    return redirect(url_for("settings.webhooks"))
+
+
 # ------------------------------------------------------------
 # صفحة الإعدادات العامة
 # ------------------------------------------------------------

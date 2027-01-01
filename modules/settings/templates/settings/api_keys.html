@@ -4,6 +4,11 @@
 {% block content %}
 <div class="page-title space-md">مفاتيح API والتكاملات</div>
 
+<div class="card space-md" style="padding:12px;">
+    <strong>Webhooks:</strong>
+    <a href="{{ url_for('settings.webhooks') }}" class="uie-btn light" style="margin-right:8px;">إدارة وجهات الأحداث</a>
+</div>
+
 <div class="card space-md" style="padding:16px;">
     <p>أنشئ مفتاحاً مستقلاً لكل تكامل، واختر أقل صلاحيات لازمة. لا تشارك المفتاح في الشيفرة أو السجلات.</p>
     {% if new_token %}
