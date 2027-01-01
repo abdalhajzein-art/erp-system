@@ -4,7 +4,7 @@
 
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/smart_line.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/suppliers_filters.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/suppliers_filters.css', v='phase30') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/listing.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/suppliers_mobile.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='suppliers/css/details_modal.css') }}">
@@ -96,12 +96,12 @@
     </script>
 
     <!-- الفلاتر الديناميكية -->
-    <script src="{{ url_for('static', filename='suppliers/js/dynamic_filter_ui.js') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/dynamic_filter_ui.js', v='phase30') }}"></script>
 
     <script src="{{ url_for('static', filename='suppliers/js/suppliers_archive_modal.js') }}"></script>
     <script src="{{ url_for('static', filename='uie/dna_customizer.js', v='phase26') }}"></script>
-    <script src="{{ url_for('static', filename='suppliers/js/suppliers_listing.js', v='phase20') }}"></script>
-    <script src="{{ url_for('static', filename='suppliers/js/suppliers_details_modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/suppliers_listing.js', v='phase30') }}"></script>
+    <script src="{{ url_for('static', filename='suppliers/js/suppliers_details_modal.js', v='phase30') }}"></script>
     <script src="{{ url_for('static', filename='suppliers/js/supplier_report_export.js') }}"></script>
     <script src="{{ url_for('static', filename='suppliers/js/supplier_report_export_pdf.js') }}"></script>
     <script src="{{ url_for('static', filename='suppliers/js/suppliers_add_modal.js', v='phase20') }}"></script>

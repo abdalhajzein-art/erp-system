@@ -1,0 +1,41 @@
+name: Production uptime check
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-production:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check liveness and readiness
+        env:
+          BASE_URL: https://abdalhajzein.pythonanywhere.com
+        run: |
+          set -euo pipefail
+          for endpoint in live ready; do
+            response="$(mktemp)"
+            curl --fail --silent --show-error \
+              --retry 2 --retry-delay 5 \
+              --connect-timeout 10 --max-time 30 \
+              "${BASE_URL}/health/${endpoint}" --output "$response"
+            python - "$endpoint" "$response" <<'PY'
+          import json
+          import sys
+
+          endpoint, path = sys.argv[1:]
+          with open(path, encoding="utf-8") as response:
+              payload = json.load(response)
+          expected = "alive" if endpoint == "live" else "ready"
+          if payload.get("status") != expected or payload.get("ok") is not True:
+              raise SystemExit(f"{endpoint} check failed: {payload}")
+          if endpoint == "ready" and payload.get("database") != "connected":
+              raise SystemExit(f"database readiness check failed: {payload}")
+          print(f"{endpoint}: {payload['status']}")
+          PY
+            rm "$response"
+          done

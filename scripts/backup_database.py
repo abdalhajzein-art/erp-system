@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Create a timestamped, compressed backup of the configured database."""
 
+import gzip
 import os
 import shutil
 import subprocess
@@ -19,8 +20,44 @@ def backup_sqlite(source: str, destination: Path) -> None:
     if not os.path.exists(source_path):
         raise FileNotFoundError(f"SQLite database not found: {source_path}")
 
-    with sqlite3.connect(source_path) as src, sqlite3.connect(destination) as dst:
-        src.backup(dst)
+    partial = destination.with_name(destination.name + ".partial")
+    try:
+        with sqlite3.connect(source_path) as src, sqlite3.connect(partial) as dst:
+            src.backup(dst)
+            check = dst.execute("PRAGMA integrity_check").fetchone()
+            if not check or check[0] != "ok":
+                raise RuntimeError(f"SQLite backup integrity check failed: {check}")
+        partial.replace(destination)
+    finally:
+        partial.unlink(missing_ok=True)
+
+
+def compress_backup(source: Path) -> Path:
+    destination = source.with_suffix(source.suffix + ".gz")
+    partial = destination.with_name(destination.name + ".partial")
+    try:
+        with source.open("rb") as src, gzip.open(partial, "wb") as dst:
+            shutil.copyfileobj(src, dst)
+        with gzip.open(partial, "rb") as compressed:
+            while compressed.read(1024 * 1024):
+                pass
+        partial.replace(destination)
+        source.unlink()
+        return destination
+    finally:
+        partial.unlink(missing_ok=True)
+
+
+def prune_old_backups(backup_dir: Path, retention_days: int) -> None:
+    cutoff = datetime.now(timezone.utc).timestamp() - retention_days * 86400
+    allowed_suffixes = (".sqlite3", ".sqlite3.gz", ".sql", ".sql.gz")
+    for path in backup_dir.glob("dna-erp-*"):
+        if (
+            path.is_file()
+            and path.name.endswith(allowed_suffixes)
+            and path.stat().st_mtime < cutoff
+        ):
+            path.unlink()
 
 
 def main() -> int:
@@ -49,19 +86,29 @@ def main() -> int:
         if shutil.which("pg_dump") is None:
             raise RuntimeError("pg_dump is required for PostgreSQL backups")
         destination = backup_dir / f"dna-erp-{stamp}.sql"
-        with destination.open("wb") as out:
-            subprocess.run(
-                ["pg_dump", "--format=plain", "--no-owner", uri],
-                stdout=out,
-                check=True,
-            )
+        partial = destination.with_name(destination.name + ".partial")
+        try:
+            with partial.open("wb") as out:
+                subprocess.run(
+                    ["pg_dump", "--format=plain", "--no-owner", uri],
+                    stdout=out,
+                    check=True,
+                )
+            if partial.stat().st_size == 0:
+                raise RuntimeError("PostgreSQL backup is empty")
+            partial.replace(destination)
+        finally:
+            partial.unlink(missing_ok=True)
     else:
         raise RuntimeError("Unsupported database URI")
 
     if os.getenv("BACKUP_COMPRESS", "1").strip().lower() not in ("0", "false", "no"):
-        compressed = destination.with_suffix(destination.suffix + ".gz")
-        subprocess.run(["gzip", "-f", str(destination)], check=True)
-        destination = compressed
+        destination = compress_backup(destination)
+
+    retention_days = int(os.getenv("BACKUP_RETENTION_DAYS", "30"))
+    if retention_days < 1:
+        raise ValueError("BACKUP_RETENTION_DAYS must be at least 1")
+    prune_old_backups(backup_dir, retention_days)
 
     print(destination)
     return 0
