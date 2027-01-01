@@ -80,10 +80,14 @@ def api_purchase_orders_search():
         "date_to": request.args.get("date_to") or None,
         "total_min": request.args.get("total_min") or None,
         "total_max": request.args.get("total_max") or None,
+        "has_files": request.args.get("has_files") or None,
     }
 
     from modules.purchase_orders.services.search_service import list_purchase_orders
-    results = list_purchase_orders(filters)
+    try:
+        results = list_purchase_orders(filters)
+    except (TypeError, ValueError):
+        return {"ok": False, "msg": "invalid_filters"}, 400
 
     return {"ok": True, "items": results}
 

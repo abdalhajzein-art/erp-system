@@ -23,7 +23,92 @@ const CustomerFilters = {
     init() {
         this.cacheElements();
         this.initTypeSelector();
+        this.bindPanels();
         this.attachAdvancedFilterEvents();
+        this.bindClearAll();
+        this.syncAppliedFilters();
+    },
+
+    bindPanels() {
+        this.activePanel = null;
+        this.activeButton = null;
+        this.buttons = [...document.querySelectorAll(".uie-page-customers .filter-btn")];
+        this.panels = [...document.querySelectorAll(".uie-page-customers .filter-panel")];
+
+        this.panels.forEach(panel => {
+            panel.style.display = "none";
+        });
+        this.buttons.forEach(button => {
+            button.setAttribute("aria-expanded", "false");
+            button.setAttribute("aria-controls", `panel_${button.dataset.filter}`);
+        });
+
+        document.addEventListener("click", event => {
+            const button = event.target.closest(".uie-page-customers .filter-btn");
+            if (button) {
+                event.preventDefault();
+                const panel = document.getElementById(`panel_${button.dataset.filter}`);
+                if (!panel) return;
+                const wasOpen = panel === this.activePanel;
+                this.closePanels();
+                if (!wasOpen) {
+                    panel.style.display = "block";
+                    button.classList.add("active");
+                    button.setAttribute("aria-expanded", "true");
+                    this.activePanel = panel;
+                    this.activeButton = button;
+                }
+                return;
+            }
+
+            if (this.activePanel && !this.activePanel.contains(event.target)) {
+                this.closePanels();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key !== "Escape" || !this.activePanel) return;
+            const button = this.activeButton;
+            this.closePanels();
+            button?.focus();
+        });
+    },
+
+    closePanels() {
+        this.panels?.forEach(panel => { panel.style.display = "none"; });
+        this.buttons?.forEach(button => {
+            button.classList.remove("active");
+            button.setAttribute("aria-expanded", "false");
+        });
+        this.activePanel = null;
+        this.activeButton = null;
+    },
+
+    syncAppliedFilters() {
+        this.buttons?.forEach(button => {
+            const panel = document.getElementById(`panel_${button.dataset.filter}`);
+            const hasValue = button.dataset.filter === "type"
+                ? Boolean(this.selectedType)
+                : panel && [...panel.querySelectorAll("input, select")]
+                    .some(input => input.value.trim() !== "");
+            button.classList.toggle("has-value", Boolean(hasValue));
+        });
+    },
+
+    bindClearAll() {
+        document.getElementById("clear_customer_filters")?.addEventListener("click", () => {
+            Object.keys(this.advanced).forEach(key => { this.advanced[key] = ""; });
+            [this.dateFrom, this.dateTo, this.status, this.tags, this.city, this.lastContact, this.hasFiles]
+                .forEach(input => { if (input) input.value = ""; });
+            this.selectedType = null;
+            listing.filters.types = [];
+            listing.filters.dynamic = {};
+            listing.filters.advanced = {};
+            DynamicFilterUI.clear();
+            this.initTypeSelector();
+            this.syncAppliedFilters();
+            listing.load();
+        });
     },
 
     /* ------------------------------------------------------------
@@ -62,6 +147,7 @@ const CustomerFilters = {
 
         const fields = CustomerDynamicFields.getFieldsForType(typeKey);
         DynamicFilterUI.render(fields);
+        this.syncAppliedFilters();
 
         if (typeKey) {
             const t = (window.CustomerTypes || {})[typeKey];
@@ -76,6 +162,7 @@ const CustomerFilters = {
     ------------------------------------------------------------ */
     updateDynamicFilters(dynamicObj) {
         listing.filters.dynamic = dynamicObj;
+        this.syncAppliedFilters();
         this.reloadIfSearchExists();
     },
 
@@ -155,7 +242,7 @@ const CustomerFilters = {
 
         document.getElementById("clear_files_filter_btn").onclick = () => {
             this.hasFiles.value = "";
-                       this.advanced.has_files = "";
+            this.advanced.has_files = "";
             this.applyAdvancedFilters();
         };
 
@@ -182,6 +269,7 @@ const CustomerFilters = {
     ------------------------------------------------------------ */
     applyAdvancedFilters() {
         listing.filters.advanced = { ...this.advanced };
+        this.syncAppliedFilters();
         this.reloadIfSearchExists();
     },
 
@@ -189,15 +277,6 @@ const CustomerFilters = {
        RELOAD ONLY IF SEARCH EXISTS
     ------------------------------------------------------------ */
     reloadIfSearchExists() {
-        const q = (listing.filters.search || "").trim();
-        if (q !== "") {
-            listing.load();
-
-            setTimeout(() => {
-                if (listing.items.length === 0) {
-                    UIE.toast.warning("لا توجد نتائج مطابقة للفلاتر");
-                }
-            }, 200);
-        }
+        listing.load();
     }
 };

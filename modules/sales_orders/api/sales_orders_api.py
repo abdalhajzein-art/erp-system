@@ -55,10 +55,14 @@ def api_sales_orders_search():
         "date_to": request.args.get("date_to") or None,
         "total_min": request.args.get("total_min") or None,
         "total_max": request.args.get("total_max") or None,
+        "has_files": request.args.get("has_files") or None,
     }
 
     from modules.sales_orders.services.search_service import list_sales_orders
-    results = list_sales_orders(filters)
+    try:
+        results = list_sales_orders(filters)
+    except (TypeError, ValueError):
+        return {"ok": False, "msg": "invalid_filters"}, 400
 
     return {"ok": True, "items": results}
 

@@ -132,7 +132,7 @@ const DynamicFilterUI = {
             input.addEventListener("input", () => {
                 const field = input.dataset.field;
                 const value = input.value.trim();
-                suppliersListing.filters.dynamic[`dyn_${field}`] = value;
+                suppliersListing.filters.dynamic[field] = value;
                 suppliersListing.load();
             });
         });
@@ -142,7 +142,7 @@ const DynamicFilterUI = {
                 const field = btn.dataset.field;
                 const input = document.querySelector(`#dyn_${field}`);
                 if (input) input.value = "";
-                suppliersListing.filters.dynamic[`dyn_${field}`] = "";
+                suppliersListing.filters.dynamic[field] = "";
                 suppliersListing.load();
             });
         });

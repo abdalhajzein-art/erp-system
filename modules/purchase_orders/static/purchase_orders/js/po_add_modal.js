@@ -31,11 +31,47 @@ window.POAddWizard = {
     },
 
     next() {
+        if (!this.validateCurrentStep()) return;
         if (this.current < this.total) this.showStep(this.current + 1);
     },
 
     prev() {
         if (this.current > 1) this.showStep(this.current - 1);
+    },
+
+    validateCurrentStep() {
+        if (this.current === 1 &&
+            (!POAddModal.state.supplier?.id || !POAddModal.state.warehouse?.id)) {
+            UIE.toast.warning("اختر المورد والمستودع قبل المتابعة");
+            return false;
+        }
+
+        if (this.current === 2) {
+            const rate = Number(document.getElementById("po_exchange_rate")?.value);
+            const discount = Number(document.getElementById("po_discount")?.value);
+            const tax = Number(document.getElementById("po_tax_rate")?.value);
+            const orderDate = document.getElementById("po_order_date")?.value;
+            const expectedDate = document.getElementById("po_expected_date")?.value;
+            if (!Number.isFinite(rate) || rate <= 0 || !Number.isFinite(discount) || discount < 0 ||
+                !Number.isFinite(tax) || tax < 0 || (expectedDate && orderDate && expectedDate < orderDate)) {
+                UIE.toast.warning("تحقق من سعر الصرف والخصم والضريبة وتواريخ الطلب");
+                return false;
+            }
+        }
+
+        if (this.current === 3) {
+            const rows = [...document.querySelectorAll("#po_items_table tr")];
+            if (!rows.length || rows.some(row => {
+                const quantity = Number(row.querySelector(".qty")?.value);
+                const price = Number(row.querySelector(".price")?.value);
+                return !Number.isFinite(quantity) || quantity <= 0 || !Number.isFinite(price) || price < 0;
+            })) {
+                UIE.toast.warning("أضف صنفًا واحدًا على الأقل وتحقق من الكمية والسعر");
+                return false;
+            }
+        }
+
+        return true;
     }
 };
 
@@ -106,7 +142,10 @@ window.POAddModal = {
                 this.resetState();
 
                 if (mode === "edit") {
-                    await this.loadExistingData(id);
+                    if (!(await this.loadExistingData(id))) {
+                        UIEModal.close();
+                        return;
+                    }
                 }
 
                 this.init();
@@ -166,15 +205,28 @@ window.POAddModal = {
        LOAD EXISTING DATA (EDIT MODE)
     --------------------------------------------------------- */
     async loadExistingData(id) {
-        const res = await fetch(`/api/purchase-orders/${id}/full`);
-        const data = await res.json();
-
-        if (!data.ok) {
-            UIE.toast.error("تعذر تحميل بيانات أمر الشراء");
-            return;
+        try {
+            const res = await fetch(`/api/purchase-orders/${id}/full`);
+            const data = await res.json();
+            if (!res.ok || !data.ok || !data.order) {
+                UIE.toast.error("تعذر تحميل بيانات أمر الشراء");
+                return false;
+            }
+            this.fill({
+                ...data.order,
+                supplier_id: data.order.supplier?.id,
+                supplier_name: data.order.supplier?.name,
+                warehouse_id: data.order.warehouse?.id,
+                warehouse_name: data.order.warehouse?.name,
+                date: data.order.order_date,
+                items: data.items || []
+            });
+            return true;
+        } catch (error) {
+            console.error("Purchase order edit load failed:", error);
+            UIE.toast.error("تعذر الاتصال بالخادم لتحميل أمر الشراء");
+            return false;
         }
-
-        this.fill(data.order);
     },
 
     /* ---------------------------------------------------------
@@ -182,6 +234,7 @@ window.POAddModal = {
     --------------------------------------------------------- */
     fill(o) {
 
+        this.state.status = (o.status || "").toUpperCase();
         this.state.supplier = { id: o.supplier_id, name: o.supplier_name };
         document.querySelector("#po_supplier").value = o.supplier_name;
 
@@ -201,14 +254,14 @@ window.POAddModal = {
         this.state.notes = o.notes || "";
         this.state.internal_notes = o.internal_notes || "";
 
-        this.state.items = o.items.map(it => ({
-            row_id: it.row_id,
+        this.state.items = (o.items || []).map(it => ({
+            row_id: it.row_id || it.id,
             item_id: it.item_id,
             name: it.name,
-            qty: it.qty,
-            price: it.price,
-            discount: it.discount,
-            tax_rate: it.tax_rate,
+            qty: it.qty ?? it.quantity,
+            price: it.price ?? it.unit_price,
+            discount: it.discount || 0,
+            tax_rate: it.tax_rate || 0,
             unit: it.unit,
             description: it.description
         }));
@@ -499,6 +552,7 @@ window.POAddModal = {
                         SAVE (ADD / EDIT)
     --------------------------------------------------------- */
     async save() {
+        if (this.saving) return;
 
         if (this.mode === "edit" && this.state.status !== "DRAFT") {
             UIE.toast.error("لا يمكن تعديل أمر شراء إلا في حالة المسودة");
@@ -576,25 +630,29 @@ window.POAddModal = {
             method = "PUT";
         }
         
-        const res = await fetch(url, {
-            method,
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-        });
+        this.saving = true;
+        try {
+            const res = await fetch(url, {
+                method,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
 
-        const data = await res.json();
+            if (!res.ok || !data.ok) {
+                UIE.toast.error(data.msg || "حدث خطأ أثناء حفظ أمر الشراء");
+                return;
+            }
 
-        if (!data.ok) {
-            UIE.toast.error(data.msg || "حدث خطأ أثناء حفظ أمر الشراء");
-            return;
-        }
-
-        UIE.toast.success("تم حفظ أمر الشراء بنجاح");
-
-        UIEModal.close();
-
-        if (window.PurchaseOrdersTable) {
-            PurchaseOrdersTable.reload();
+            UIE.toast.success("تم حفظ أمر الشراء بنجاح");
+            UIEModal.close();
+            if (window.POListing?.loadList) POListing.loadList();
+            if (window.PurchaseOrdersTable) PurchaseOrdersTable.reload();
+        } catch (error) {
+            console.error("Purchase order save failed:", error);
+            UIE.toast.error("تعذر الاتصال بالخادم لحفظ أمر الشراء");
+        } finally {
+            this.saving = false;
         }
     }
 };

@@ -5,6 +5,7 @@ from modules.sales_orders.models.sales_orders_model import SalesOrder, SalesOrde
 from modules.customers.models.customers_model import Customer
 from modules.warehouses.models.warehouses_model import Warehouse
 from modules.items.models.items_model import Item
+from modules.sales_orders.models.sales_order_file import SalesOrderFile
 
 
 STATUS_LABELS = {
@@ -14,6 +15,58 @@ STATUS_LABELS = {
     "SHIPPED": "مشحون بالكامل",
     "CANCELLED": "ملغى",
 }
+
+
+def _apply_order_filters(orders, filters):
+    if filters.get("customer"):
+        customer_id = int(filters["customer"])
+        orders = [order for order in orders if order.customer_id == customer_id]
+
+    if filters.get("warehouse"):
+        warehouse_id = int(filters["warehouse"])
+        orders = [order for order in orders if order.warehouse_id == warehouse_id]
+
+    if filters.get("status"):
+        status = filters["status"].lower()
+        orders = [order for order in orders if (order.status or "").lower() == status]
+
+    if filters.get("date_from"):
+        date_from = datetime.strptime(filters["date_from"], "%Y-%m-%d")
+        orders = [order for order in orders if order.order_date and order.order_date >= date_from]
+
+    if filters.get("date_to"):
+        date_to = datetime.strptime(filters["date_to"], "%Y-%m-%d") + timedelta(days=1)
+        orders = [order for order in orders if order.order_date and order.order_date < date_to]
+
+    if filters.get("total_min") not in (None, ""):
+        total_min = float(filters["total_min"])
+        orders = [order for order in orders if (order.total_amount or 0) >= total_min]
+
+    if filters.get("total_max") not in (None, ""):
+        total_max = float(filters["total_max"])
+        orders = [order for order in orders if (order.total_amount or 0) <= total_max]
+
+    has_files = filters.get("has_files")
+    if has_files in ("yes", "no"):
+        order_ids = {order.id for order in orders}
+        file_order_ids = set()
+        if order_ids:
+            file_order_ids = {
+                row[0]
+                for row in SalesOrderFile.query
+                .filter(
+                    SalesOrderFile.is_deleted.is_(False),
+                    SalesOrderFile.sales_order_id.in_(order_ids),
+                )
+                .with_entities(SalesOrderFile.sales_order_id)
+                .all()
+            }
+        orders = [
+            order for order in orders
+            if (order.id in file_order_ids) == (has_files == "yes")
+        ]
+
+    return orders
 
 
 def serialize_so(o: SalesOrder):
@@ -47,6 +100,7 @@ def list_sales_orders(filters=None):
     # --------------------------------------------------------
     if not q:
         sos = SalesOrder.query.order_by(SalesOrder.id.desc()).all()
+        sos = _apply_order_filters(sos, filters)
 
         return {
             "customers": [],
@@ -128,32 +182,9 @@ def list_sales_orders(filters=None):
     )
 
     # --------------------------------------------------------
-    # Apply filters (in Python)
+    # Apply filters
     # --------------------------------------------------------
-    final_sos = base_sos
-
-    if filters.get("customer"):
-        final_sos = [o for o in final_sos if o.customer_id == int(filters["customer"])]
-
-    if filters.get("warehouse"):
-        final_sos = [o for o in final_sos if o.warehouse_id == int(filters["warehouse"])]
-
-    if filters.get("status"):
-        final_sos = [o for o in final_sos if o.status == filters["status"]]
-
-    if filters.get("date_from"):
-        df = datetime.strptime(filters["date_from"], "%Y-%m-%d")
-        final_sos = [o for o in final_sos if o.order_date and o.order_date >= df]
-
-    if filters.get("date_to"):
-        dt = datetime.strptime(filters["date_to"], "%Y-%m-%d") + timedelta(days=1)
-        final_sos = [o for o in final_sos if o.order_date and o.order_date < dt]
-
-    if filters.get("total_min"):
-        final_sos = [o for o in final_sos if (o.total_amount or 0) >= float(filters["total_min"])]
-
-    if filters.get("total_max"):
-        final_sos = [o for o in final_sos if (o.total_amount or 0) <= float(filters["total_max"])]
+    final_sos = _apply_order_filters(base_sos, filters)
 
     # --------------------------------------------------------
     # Build results

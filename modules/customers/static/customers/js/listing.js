@@ -69,6 +69,7 @@ const listing = {
 
     _showAll: false,
     searchTimer: null,
+    requestId: 0,
 
     uiProfile: [],
     typeLabels: {},
@@ -145,6 +146,7 @@ const listing = {
     load() {
 
         if (window._archiveOpen) return;
+        const requestId = ++this.requestId;
 
         let q = (this.filters.search || "").trim();
 
@@ -155,18 +157,26 @@ const listing = {
             this._showAll = false;
         }
 
-        if (q === "" && !this._showAll) {
+        const adv = this.filters.advanced || {};
+        const hasAdvancedFilters = Object.values(adv).some(value => value !== "" && value != null);
+        const hasDynamicFilters = Object.values(this.filters.dynamic || {})
+            .some(value => value !== "" && value != null);
+        const hasFilters = this.filters.types.length > 0 || hasAdvancedFilters || hasDynamicFilters;
+
+        if (q === "" && !this._showAll && !hasFilters) {
 
             this.isLoading = true;
 
             fetch(this.apiList)
                 .then(r => r.json())
                 .then(data => {
+                    if (requestId !== this.requestId) return;
                     this.items = data.items || [];
                     this.isLoading = false;
                     this.renderOverview();
                 })
                 .catch(() => {
+                    if (requestId !== this.requestId) return;
                     this.items = [];
                     this.isLoading = false;
                     this.renderOverview();
@@ -177,13 +187,16 @@ const listing = {
 
         const params = new URLSearchParams();
 
-        if (!this._showAll) params.append("q", q);
+        if (!this._showAll && q) params.append("q", q);
 
         if (this.filters.types.length > 0) {
             params.append("types", this.filters.types.join(","));
         }
 
-        const adv = this.filters.advanced || {};
+        if (hasDynamicFilters) {
+            params.append("dynamic", JSON.stringify(this.filters.dynamic));
+        }
+
         if (adv.date_from) params.append("date_from", adv.date_from);
         if (adv.date_to) params.append("date_to", adv.date_to);
         if (adv.status) params.append("status", adv.status);
@@ -200,11 +213,13 @@ const listing = {
         fetch(url)
             .then(r => r.json())
             .then(data => {
+                if (requestId !== this.requestId) return;
                 this.items = data.items || [];
                 this.isLoading = false;
                 this.render();
             })
             .catch(() => {
+                if (requestId !== this.requestId) return;
                 this.items = [];
                 this.isLoading = false;
                 this.render();

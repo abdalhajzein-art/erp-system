@@ -71,7 +71,7 @@ def api_list():
 # UI PROFILE (DYNAMIC) — SUPPLIERS (FINAL VERSION)
 # ============================================================
 @bp.get("/ui-profile")
-@permission_required("suppliers.add")
+@permission_required("suppliers.view")
 def api_supplier_ui_profile():
     from core.knowledge_engine.loader import load_sector_kg
     from modules.tenants.models.tenant_model import Tenant

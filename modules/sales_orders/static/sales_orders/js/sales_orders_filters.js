@@ -7,26 +7,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const buttons = document.querySelectorAll(".filter-btn");
     const panels  = document.querySelectorAll(".filter-panel");
 
-    let activePanel  = null;
+    let activePanel = null;
     let activeButton = null;
-
-    // ------------------------------------------------------------
-    //  SEARCH STATE
-    // ------------------------------------------------------------
-    let searchActive = false;
-
-    window.setSearchActive = function (state) {
-        searchActive = state;
-
-        if (!searchActive) {
-            closeAll();
-        }
-    };
 
     // ------------------------------------------------------------
     //  Hide all panels initially
     // ------------------------------------------------------------
     panels.forEach(p => p.style.display = "none");
+    buttons.forEach(button => {
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-controls", `panel_${button.dataset.filter}`);
+    });
+
+    function syncAppliedFilters() {
+        buttons.forEach(button => {
+            const panel = document.getElementById(`panel_${button.dataset.filter}`);
+            const hasValue = panel && [...panel.querySelectorAll("input, select")]
+                .some(input => input.value.trim() !== "");
+            button.classList.toggle("has-value", Boolean(hasValue));
+        });
+    }
 
     // ------------------------------------------------------------
     //  Panel open/close logic
@@ -35,9 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const btn = e.target.closest(".filter-btn");
         if (btn) {
-
-            if (!searchActive) return;
-
             e.stopPropagation();
             togglePanel(btn);
             return;
@@ -52,6 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const key   = btn.dataset.filter;
         const panel = document.getElementById(`panel_${key}`);
+        if (!panel) return;
 
         const isSame = (activePanel === panel);
 
@@ -61,6 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         panel.style.display = "block";
         btn.classList.add("active");
+        btn.setAttribute("aria-expanded", "true");
 
         activePanel  = panel;
         activeButton = btn;
@@ -68,10 +67,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function closeAll() {
         panels.forEach(p => p.style.display = "none");
-        buttons.forEach(b => b.classList.remove("active"));
+        buttons.forEach(b => {
+            b.classList.remove("active");
+            b.setAttribute("aria-expanded", "false");
+        });
         activePanel  = null;
         activeButton = null;
     }
+
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || !activePanel) return;
+        const buttonToFocus = activeButton;
+        closeAll();
+        buttonToFocus?.focus();
+    });
 
     // ------------------------------------------------------------
     //  🔥 أهم قسم: تشغيل الفلاتر فوراً
@@ -83,18 +92,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     filterInputs.forEach(el => {
         el.addEventListener("change", () => {
-
-            // فعّل وضع البحث
-            setSearchActive(true);
-
-            // نفّذ الفلترة فوراً
+            syncAppliedFilters();
             if (window.SOListing && SOListing.loadList) {
                 SOListing.loadList();
             }
         });
     });
 
+    document.getElementById("clear_order_filters")?.addEventListener("click", () => {
+        filterInputs.forEach(input => { input.value = ""; });
+        syncAppliedFilters();
+        window.SOListing?.loadList();
+    });
+    syncAppliedFilters();
+
     // كشف closeAll للملفات الأخرى
     window.closeAllFilterPanels = closeAll;
-
 });

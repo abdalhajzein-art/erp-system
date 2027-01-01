@@ -31,11 +31,47 @@ window.SOAddWizard = {
     },
 
     next() {
+        if (!this.validateCurrentStep()) return;
         if (this.current < this.total) this.showStep(this.current + 1);
     },
 
     prev() {
         if (this.current > 1) this.showStep(this.current - 1);
+    },
+
+    validateCurrentStep() {
+        if (this.current === 1 &&
+            (!SOAddModal.state.customer?.id || !SOAddModal.state.warehouse?.id)) {
+            UIE.toast.warning("اختر العميل والمستودع قبل المتابعة");
+            return false;
+        }
+
+        if (this.current === 2) {
+            const rate = Number(document.getElementById("so_exchange_rate")?.value);
+            const discount = Number(document.getElementById("so_discount")?.value);
+            const tax = Number(document.getElementById("so_tax_rate")?.value);
+            const orderDate = document.getElementById("so_order_date")?.value;
+            const expectedDate = document.getElementById("so_expected_date")?.value;
+            if (!Number.isFinite(rate) || rate <= 0 || !Number.isFinite(discount) || discount < 0 ||
+                !Number.isFinite(tax) || tax < 0 || (expectedDate && orderDate && expectedDate < orderDate)) {
+                UIE.toast.warning("تحقق من سعر الصرف والخصم والضريبة وتواريخ الطلب");
+                return false;
+            }
+        }
+
+        if (this.current === 3) {
+            const rows = [...document.querySelectorAll("#so_items_table tr")];
+            if (!rows.length || rows.some(row => {
+                const quantity = Number(row.querySelector(".qty")?.value);
+                const price = Number(row.querySelector(".price")?.value);
+                return !Number.isFinite(quantity) || quantity <= 0 || !Number.isFinite(price) || price < 0;
+            })) {
+                UIE.toast.warning("أضف صنفًا واحدًا على الأقل وتحقق من الكمية والسعر");
+                return false;
+            }
+        }
+
+        return true;
     }
 };
 
@@ -109,7 +145,10 @@ window.SOAddModal = {
                 this.resetState();
 
                 if (mode === "edit") {
-                    await this.loadExistingData(id);
+                    if (!(await this.loadExistingData(id))) {
+                        UIEModal.close();
+                        return;
+                    }
                 }
 
                 this.init();
@@ -159,15 +198,29 @@ window.SOAddModal = {
        LOAD EXISTING DATA (EDIT MODE)
     --------------------------------------------------------- */
     async loadExistingData(id) {
-        const res = await fetch(`/sales-orders/api/${id}`);
-        const data = await res.json();
-
-        if (!data.ok) {
-            UIE.toast.error("تعذر تحميل بيانات أمر البيع");
-            return;
+        try {
+            const res = await fetch(`/api/sales-orders/${id}/full`);
+            const data = await res.json();
+            if (!res.ok || !data.ok || !data.order) {
+                UIE.toast.error("تعذر تحميل بيانات أمر البيع");
+                return false;
+            }
+            this.fill({
+                ...data.order,
+                customer_id: data.order.customer?.id,
+                customer_name: data.order.customer?.name,
+                warehouse_id: data.order.warehouse?.id,
+                warehouse_name: data.order.warehouse?.name,
+                date: data.order.order_date,
+                dynamic_ops: data.operations_profile,
+                items: data.items || []
+            });
+            return true;
+        } catch (error) {
+            console.error("Sales order edit load failed:", error);
+            UIE.toast.error("تعذر الاتصال بالخادم لتحميل أمر البيع");
+            return false;
         }
-
-        this.fill(data.order);
     },
 
     /* ---------------------------------------------------------
@@ -175,6 +228,7 @@ window.SOAddModal = {
     --------------------------------------------------------- */
     fill(o) {
 
+        this.state.status = (o.status || "").toUpperCase();
         this.state.customer = { id: o.customer_id, name: o.customer_name };
         document.querySelector("#so_customer").value = o.customer_name;
 
@@ -194,14 +248,14 @@ window.SOAddModal = {
         this.state.notes = o.notes || "";
         this.state.internal_notes = o.internal_notes || "";
 
-        this.state.items = o.items.map(it => ({
-            row_id: it.row_id,
+        this.state.items = (o.items || []).map(it => ({
+            row_id: it.row_id || it.id,
             item_id: it.item_id,
             name: it.name,
-            qty: it.qty,
-            price: it.price,
-            discount: it.discount,
-            tax_rate: it.tax_rate,
+            qty: it.qty ?? it.quantity,
+            price: it.price ?? it.unit_price,
+            discount: it.discount || 0,
+            tax_rate: it.tax_rate || 0,
             unit: it.unit,
             description: it.description
         }));
@@ -678,6 +732,7 @@ window.SOAddModal = {
        SAVE (ADD / EDIT)
     --------------------------------------------------------- */
     async save() {
+        if (this.saving) return;
 
         if (this.mode === "edit" && this.state.status !== "DRAFT") {
             UIE.toast.error("لا يمكن تعديل أمر بيع إلا في حالة المسودة");
@@ -757,25 +812,29 @@ window.SOAddModal = {
             method = "PUT";
         }
 
-        const res = await fetch(url, {
-            method,
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-        });
+        this.saving = true;
+        try {
+            const res = await fetch(url, {
+                method,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
 
-        const data = await res.json();
+            if (!res.ok || !data.ok) {
+                UIE.toast.error(data.msg || "حدث خطأ أثناء حفظ أمر البيع");
+                return;
+            }
 
-        if (!data.ok) {
-            UIE.toast.error(data.msg || "حدث خطأ أثناء حفظ أمر البيع");
-            return;
-        }
-
-        UIE.toast.success("تم حفظ أمر البيع بنجاح");
-
-        UIEModal.close();
-
-        if (window.SalesOrdersTable) {
-            SalesOrdersTable.reload();
+            UIE.toast.success("تم حفظ أمر البيع بنجاح");
+            UIEModal.close();
+            if (window.SOListing?.loadList) SOListing.loadList();
+            if (window.SalesOrdersTable) SalesOrdersTable.reload();
+        } catch (error) {
+            console.error("Sales order save failed:", error);
+            UIE.toast.error("تعذر الاتصال بالخادم لحفظ أمر البيع");
+        } finally {
+            this.saving = false;
         }
     }
 };

@@ -36,7 +36,6 @@ const POListing = {
 
         this.currentOpen = null;
         this.debounceTimer = null;
-        this.resettingSearch = false; // ← NEW FLAG
 
         if (!this.listEl) {
             console.error("POListing: #po_list not found!");
@@ -45,7 +44,6 @@ const POListing = {
 
         this.renderEmptyState();
         this.bindSearch();
-        this.bindFilters();
 
         this.orchestrate();
 
@@ -69,20 +67,8 @@ const POListing = {
             // 🔥 FIXED: When search is cleared → reset UI + reload list
             if (q.length === 0) {
                 setSearchActive(false);
-
-                // Clear filters
-                document.querySelectorAll(".filter-panel select, .filter-panel input")
-                    .forEach(el => el.value = "");
-
                 if (window.closeAllFilterPanels) window.closeAllFilterPanels();
 
-                // 🔥 Activate reset mode
-                this.resettingSearch = true;
-
-                // 🔥 Immediately show "Start Searching"
-                this.renderEmptyState();
-
-                // 🔥 Then load default list
                 this.loadList();
                 return;
             }
@@ -96,24 +82,6 @@ const POListing = {
         });
     },
 
-    bindFilters() {
-        const filterInputs = document.querySelectorAll(".filter-panel select, .filter-panel input");
-        filterInputs.forEach(el => {
-            el.addEventListener("change", () => {
-                setSearchActive(true);
-                this.loadList();
-            });
-        });
-
-        const filterButtons = document.querySelectorAll(".filter-panel-actions button");
-        filterButtons.forEach(btn => {
-            btn.addEventListener("click", () => {
-                setSearchActive(true);
-                this.loadList();
-            });
-        });
-    },
-
     getFilters() {
         return {
             q: this.searchEl ? this.searchEl.value.trim() : "",
@@ -122,28 +90,33 @@ const POListing = {
             status: document.getElementById("filter_status")?.value || "",
             date_from: document.getElementById("filter_date_from")?.value || "",
             date_to: document.getElementById("filter_date_to")?.value || "",
+            total_min: document.getElementById("filter_total_min")?.value || "",
+            total_max: document.getElementById("filter_total_max")?.value || "",
+            has_files: document.getElementById("filter_has_files")?.value || "",
         };
     },
 
     async loadList() {
         const params = new URLSearchParams(this.getFilters());
-        const targetUrl = `/api/purchase-orders?${params.toString()}`;
+        const targetUrl = `/api/purchase-orders/search?${params.toString()}`;
+        const requestId = (this.requestId || 0) + 1;
+        this.requestId = requestId;
 
-        // 🔥 Only show loading if NOT resetting search
-        if (!this.resettingSearch) {
-            this.renderLoadingState();
-        }
+        this.renderLoadingState();
 
         try {
             const res = await fetch(targetUrl);
             const data = await res.json();
+            if (requestId !== this.requestId) return;
 
             if (!data.ok) {
                 this.renderErrorState("⚠️ خطأ في البيانات");
                 return;
             }
 
-            const safe = data || {};
+            const safe = data.items && typeof data.items === "object"
+                ? data.items
+                : data;
 
             const groups = {
                 suppliers: safe.suppliers || [],
@@ -158,11 +131,7 @@ const POListing = {
                 groups.items.length +
                 groups.warehouses.length;
 
-            // 🔥 FIX: If resetting search → DO NOT show "No Results"
             if (!hasResults) {
-                if (this.resettingSearch) {
-                    return; // Wait silently for next load
-                }
                 this.renderNoResults();
                 return;
             }
@@ -171,12 +140,10 @@ const POListing = {
                 this.renderList(groups);
             }
 
-            // 🔥 Reset mode is done
-            this.resettingSearch = false;
-
             this.orchestrate();
 
         } catch (err) {
+            if (requestId !== this.requestId) return;
             console.error("POListing: API Fetch Error:", err);
             this.renderErrorState("⚠️ لم يتم الاتصال بالخادم");
         }

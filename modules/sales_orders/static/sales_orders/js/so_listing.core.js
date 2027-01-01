@@ -44,7 +44,6 @@ const SOListing = {
 
         this.renderEmptyState();
         this.bindSearch();
-        this.bindFilters();
 
         // 🔥 أهم سطر — بدونه ما في أي أحداث تشتغل
         this.orchestrate();
@@ -65,14 +64,7 @@ const SOListing = {
 
             if (q.length === 0) {
                 setSearchActive(false);
-
-                document.querySelectorAll(".filter-panel select, .filter-panel input")
-                    .forEach(el => el.value = "");
-
-                if (window.closeAllFilterPanels) window.closeAllFilterPanels();
-
-                this.listEl.innerHTML = "";
-                this.renderEmptyState();
+                this.loadList();
                 return;
             }
 
@@ -85,24 +77,6 @@ const SOListing = {
         });
     },
 
-    bindFilters() {
-        const filterInputs = document.querySelectorAll(".filter-panel select, .filter-panel input");
-        filterInputs.forEach(el => {
-            el.addEventListener("change", () => {
-                setSearchActive(true);
-                this.loadList();
-            });
-        });
-
-        const filterButtons = document.querySelectorAll(".filter-panel-actions button");
-        filterButtons.forEach(btn => {
-            btn.addEventListener("click", () => {
-                setSearchActive(true);
-                this.loadList();
-            });
-        });
-    },
-
     getFilters() {
         return {
             q: this.searchEl ? this.searchEl.value.trim() : "",
@@ -111,18 +85,24 @@ const SOListing = {
             status: document.getElementById("filter_status")?.value || "",
             date_from: document.getElementById("filter_date_from")?.value || "",
             date_to: document.getElementById("filter_date_to")?.value || "",
+            total_min: document.getElementById("filter_total_min")?.value || "",
+            total_max: document.getElementById("filter_total_max")?.value || "",
+            has_files: document.getElementById("filter_has_files")?.value || "",
         };
     },
 
     async loadList() {
         const params = new URLSearchParams(this.getFilters());
         const targetUrl = `/sales-orders/api/sales-orders/search?${params.toString()}`;
-        
+        const requestId = (this.requestId || 0) + 1;
+        this.requestId = requestId;
+
         this.renderLoadingState();
 
         try {
             const res = await fetch(targetUrl);
             const data = await res.json();
+            if (requestId !== this.requestId) return;
 
             if (!data.ok) {
                 this.renderErrorState("⚠️ خطأ في البيانات");
@@ -157,6 +137,7 @@ const SOListing = {
             this.orchestrate();
 
         } catch (err) {
+            if (requestId !== this.requestId) return;
             console.error("SOListing: API Fetch Error:", err);
             this.renderErrorState("⚠️ لم يتم الاتصال بالخادم");
         }

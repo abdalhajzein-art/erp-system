@@ -56,7 +56,8 @@ def list_customers(filters):
         query = query.filter(Customer.created_at >= date_from)
 
     if date_to:
-        query = query.filter(Customer.created_at <= date_to)
+        date_to_exclusive = datetime.strptime(date_to, "%Y-%m-%d") + timedelta(days=1)
+        query = query.filter(Customer.created_at < date_to_exclusive)
 
     if status:
         query = query.filter(Customer.status == status)
@@ -87,14 +88,18 @@ def list_customers(filters):
     if has_files:
         if has_files == "yes":
             query = query.filter(
-                CustomerFile.query.filter(
-                    CustomerFile.customer_id == Customer.id
+                File.query.filter(
+                    File.entity_type == "customer",
+                    File.entity_id == Customer.id,
+                    File.tenant_id == Customer.tenant_id,
                 ).exists()
             )
         elif has_files == "no":
             query = query.filter(
-                ~CustomerFile.query.filter(
-                    CustomerFile.customer_id == Customer.id
+                ~File.query.filter(
+                    File.entity_type == "customer",
+                    File.entity_id == Customer.id,
+                    File.tenant_id == Customer.tenant_id,
                 ).exists()
             )
 

@@ -50,15 +50,6 @@ const DynamicFilterUI = {
                 // حفظ القيمة
                 listing.filters.dynamic[field] = value;
 
-                // لا تحميل بدون بحث
-                const q = (listing.filters.search || "").trim();
-                if (q === "") {
-                    listing.items = [];
-                    listing.render();
-                    return;
-                }
-
-                // تحميل النتائج بعد تغيير الفلتر
                 listing.load();
             });
         });

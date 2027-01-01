@@ -18,6 +18,7 @@ const suppliersListing = {
 
     _showAll: false,
     searchTimer: null,
+    requestId: 0,
 
     /* UI Profile */
     uiProfile: null,
@@ -40,12 +41,6 @@ const suppliersListing = {
             clearTimeout(this.searchTimer);
             this.searchTimer = setTimeout(() => this.load(), 300);
         });
-
-        /* تحميل UI Profile */
-        await this.loadUIProfile();
-
-        /* رسم الفلاتر الديناميكية */
-        this.renderDynamicFilters();
 
         /* تحميل النتائج */
         this.load();
@@ -162,6 +157,7 @@ const suppliersListing = {
     ============================================================ */
     load() {
         if (window._archiveOpen) return;
+        const requestId = ++this.requestId;
 
         let q = (this.filters.search || "").trim();
 
@@ -190,11 +186,13 @@ const suppliersListing = {
         fetch(url)
             .then(r => r.json())
             .then(data => {
+                if (requestId !== this.requestId) return;
                 this.items = data.items || [];
                 this.isLoading = false;
                 this.render();
             })
             .catch(() => {
+                if (requestId !== this.requestId) return;
                 this.items = [];
                 this.isLoading = false;
                 this.render();
