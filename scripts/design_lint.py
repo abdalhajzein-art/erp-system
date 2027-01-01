@@ -75,6 +75,9 @@ def collect():
             if f.endswith(".html"):
                 m["inline_styles"] += len(re.findall(r'\sstyle="', s))
                 for tag in CDN_RE.findall(s):
+                    # تلميحات preconnect/dns-prefetch لا تُحمّل ملفاً (ليست CDN غير مثبّت)
+                    if 'rel="preconnect"' in tag or 'rel="dns-prefetch"' in tag:
+                        continue
                     if not PINNED_RE.search(tag):
                         m["unpinned_cdn"] += 1
                         examples["unpinned_cdn"].append(f"{f}: {tag[:90]}")

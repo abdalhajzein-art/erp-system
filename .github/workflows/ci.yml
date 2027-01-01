@@ -54,6 +54,11 @@ jobs:
           SECRET_KEY: ci-test-secret-key-not-for-prod
         run: pytest -q tests/
 
+      - name: Design system budget gate (UIE 2.0 — ratchet ceiling in scripts/design_baseline.json)
+        # كل مؤشر سقف لا يرتفع (انظر docs/DESIGN_SYSTEM.md §7). كان هذا الفحص معطلاً
+        # من CI فانزلقت كل الإضافات بعد 2026-12-30 خارج نظام التصميم.
+        run: python scripts/design_lint.py
+
   postgres-integration:
     runs-on: ubuntu-latest
     services:
