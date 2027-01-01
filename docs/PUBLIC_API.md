@@ -136,3 +136,23 @@ Deliveries are persisted before dispatch. The UI and `scripts/deliver_webhooks.p
 can retry pending, retrying, or failed deliveries. A successful HTTP `2xx`
 response marks the delivery delivered; non-2xx responses and transport errors
 use 60-second, 5-minute, and 15-minute retry delays before final failure.
+
+## Idempotency
+
+Mutating requests (`POST`, `PATCH`, `PUT`, and `DELETE`) may send an
+`Idempotency-Key` from 8 to 128 characters. Reusing the key with the same raw
+JSON body returns the original response with `Idempotency-Replayed: true`.
+Reusing it with different JSON returns `409 idempotency_key_reused`.
+
+## Python SDK
+
+The repository includes a minimal Python client at `sdk/dna_erp.py`:
+
+```python
+from sdk.dna_erp import DnaErpClient
+
+erp = DnaErpClient("https://erp.example.com", "erp_live_<secret>")
+customers = erp.create_customer("Acme", email="billing@example.com")
+```
+
+The SDK attaches unique idempotency keys to mutating requests.

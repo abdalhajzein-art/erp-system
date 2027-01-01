@@ -31,6 +31,14 @@ def test_public_api_requires_a_bearer_key(client, db):
     assert response.headers["WWW-Authenticate"].startswith("Bearer ")
 
 
+def test_pwa_manifest_is_available(client, db):
+    response = client.get("/static/manifest.json")
+
+    assert response.status_code == 200
+    assert response.json["name"] == "DNA ERP"
+    assert response.json["display"] == "standalone"
+
+
 def test_public_api_scopes_data_to_key_tenant_and_tracks_use(client, db):
     tenant_a = make_tenant(db, name="API Tenant A")
     tenant_b = make_tenant(db, name="API Tenant B")
@@ -323,6 +331,44 @@ def test_public_api_updates_and_archives_contacts_without_cross_tenant_access(
         "/api/v1/suppliers",
         headers={"Authorization": f"Bearer {supplier_token}"},
     ).json["pagination"]["total"] == 0
+
+
+def test_public_api_idempotency_replays_mutation(client, db):
+    tenant = make_tenant(db, name="Idempotent API tenant")
+    _, token = _create_key(db, tenant.id, ["customers:write"])
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Idempotency-Key": "customer-create-001",
+    }
+
+    first = client.post(
+        "/api/v1/customers",
+        headers=headers,
+        json={"name": "Exactly Once"},
+    )
+    replay = client.post(
+        "/api/v1/customers",
+        headers=headers,
+        json={"name": "Exactly Once"},
+    )
+    conflict = client.post(
+        "/api/v1/customers",
+        headers=headers,
+        json={"name": "Different Payload"},
+    )
+
+    assert first.status_code == 201
+    assert replay.status_code == 201
+    assert replay.headers["Idempotency-Replayed"] == "true"
+    assert replay.json == first.json
+    assert conflict.status_code == 409
+    assert conflict.json["error"] == "idempotency_key_reused"
+
+    from modules.customers.models.customers_model import Customer
+    assert Customer.query.filter_by(
+        tenant_id=tenant.id,
+        name="Exactly Once",
+    ).count() == 1
 
 
 def test_webhook_endpoint_creation_rejects_private_url(client, db, monkeypatch):

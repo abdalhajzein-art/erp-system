@@ -83,6 +83,21 @@ class ApiMonthlyUsage(db.Model):
     request_count = db.Column(db.BigInteger, nullable=False, default=0)
 
 
+class ApiIdempotencyKey(db.Model):
+    __tablename__ = "api_idempotency_keys"
+
+    tenant_id = db.Column(
+        db.Integer,
+        db.ForeignKey("tenants.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    key = db.Column(db.String(128), primary_key=True)
+    payload_hash = db.Column(db.String(64), nullable=False)
+    status_code = db.Column(db.Integer, nullable=False)
+    response_body = db.Column(db.Text, nullable=True)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+
 def issue_api_key(tenant_id, name, scopes, created_by=None, expires_at=None):
     token = f"erp_live_{secrets.token_urlsafe(32)}"
     key = ApiKey(
@@ -211,6 +226,46 @@ def api_key_required(scope):
 
             g.current_tenant_id = key.tenant_id
             g.api_key = key
+            idempotency_record = None
+            idempotency_key = request.headers.get("Idempotency-Key", "").strip()
+            if request.method in {"POST", "PATCH", "PUT", "DELETE"} and idempotency_key:
+                if len(idempotency_key) < 8 or len(idempotency_key) > 128:
+                    return jsonify(
+                        error="invalid_idempotency_key",
+                        message="Idempotency-Key must contain 8 to 128 characters",
+                    ), 400
+                payload_hash = hashlib.sha256(request.get_data(cache=True)).hexdigest()
+                idempotency_record = db.session.get(
+                    ApiIdempotencyKey,
+                    (key.tenant_id, idempotency_key),
+                )
+                if idempotency_record:
+                    if idempotency_record.payload_hash != payload_hash:
+                        return jsonify(
+                            error="idempotency_key_reused",
+                            message="The Idempotency-Key was already used with different data",
+                        ), 409
+                    if idempotency_record.status_code:
+                        response = current_app.make_response((
+                            idempotency_record.response_body or "",
+                            idempotency_record.status_code,
+                            {"Content-Type": "application/json", "Idempotency-Replayed": "true"},
+                        ))
+                        return response
+                    return jsonify(
+                        error="idempotency_request_in_progress",
+                        message="The original request is still being processed",
+                    ), 409
+                else:
+                    idempotency_record = ApiIdempotencyKey(
+                        tenant_id=key.tenant_id,
+                        key=idempotency_key,
+                        payload_hash=payload_hash,
+                        status_code=0,
+                        response_body=None,
+                    )
+                    db.session.add(idempotency_record)
+                    db.session.commit()
             now = datetime.utcnow()
             if key.last_used_at is None or (now - key.last_used_at).total_seconds() >= 60:
                 key.last_used_at = now
@@ -268,6 +323,10 @@ def api_key_required(scope):
             response.headers["X-API-Quota-Limit"] = str(monthly_limit)
             response.headers["X-API-Quota-Remaining"] = str(monthly_remaining)
             response.headers["X-API-Quota-Reset"] = str(monthly_reset_timestamp)
+            if idempotency_record and response.status_code not in {429, 400, 401, 403}:
+                idempotency_record.status_code = response.status_code
+                idempotency_record.response_body = response.get_data(as_text=True)
+                db.session.commit()
             return response
 
         return wrapped
