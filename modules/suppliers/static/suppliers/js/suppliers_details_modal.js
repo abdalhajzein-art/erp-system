@@ -27,18 +27,26 @@ const SupplierDetailsModal = {
             class: ""
         });
 
-        // تحميل قالب HTML
-        const tplRes = await fetch("/suppliers/details-modal-template");
-        const tplHtml = await tplRes.text();
+        try {
+            const tplRes = await fetch("/suppliers/details-modal-template");
+            if (!tplRes.ok) throw new Error(`Details template request failed (${tplRes.status})`);
+            const body = document.querySelector("#uie-modal-body");
+            if (!body) throw new Error("Supplier details modal body is missing");
+            body.innerHTML = await tplRes.text();
 
-        const body = document.querySelector("#uie-modal-body");
-        if (body) {
-            body.innerHTML = tplHtml;
-            await new Promise(r => setTimeout(r, 0)); // بناء DOM
+            await this.loadUIProfile();
+            await this.loadAll(id);
+        } catch (error) {
+            console.error("Supplier details modal failed to open:", error);
+            const body = document.querySelector("#uie-modal-body");
+            if (body) {
+                body.innerHTML = `
+                    <div class="supplier-details-modal">
+                        <div class="sdm-empty">تعذّر تحميل تفاصيل المورد. أعد المحاولة.</div>
+                    </div>
+                `;
+            }
         }
-
-        await this.loadUIProfile();
-        this.loadAll(id);
     },
 
     /* ============================================================
@@ -85,20 +93,29 @@ const SupplierDetailsModal = {
     ============================================================ */
     async loadAll(id) {
         try {
-            const [detailsRes, filesRes] = await Promise.all([
-                fetch(`/suppliers/api/details/${id}`),
-                fetch(`/api/files/supplier/${id}`)
-            ]);
-
+            const detailsRes = await fetch(`/suppliers/api/details/${id}`);
+            if (!detailsRes.ok) throw new Error(`Supplier details request failed (${detailsRes.status})`);
             const details = await detailsRes.json();
-            const filesJson = await filesRes.json();
+            if (!details.ok) throw new Error(details.msg || "Supplier details were unavailable");
 
             const supplier = details.supplier || details;
-            const files = filesJson.files || [];
+            let files = [];
+            let filesError = false;
+            try {
+                const filesRes = await fetch(`/api/files/supplier/${id}`);
+                if (!filesRes.ok) throw new Error(`Supplier files request failed (${filesRes.status})`);
+                const filesJson = await filesRes.json();
+                if (!filesJson.ok) throw new Error(filesJson.error || "Supplier files were unavailable");
+                files = filesJson.files || [];
+            } catch (error) {
+                filesError = true;
+                console.error("Supplier attachments failed to load:", error);
+            }
 
-            this.render(supplier, files);
+            this.render(supplier, files, filesError);
 
         } catch (e) {
+            console.error("Supplier details failed to load:", e);
             const body = document.querySelector("#uie-modal-body");
             if (body) {
                 body.innerHTML = `
@@ -110,12 +127,12 @@ const SupplierDetailsModal = {
         }
     },
 
-    render(supplier, files) {
+    render(supplier, files, filesError = false) {
         const body = document.querySelector("#uie-modal-body");
         if (!body) return;
 
         body.querySelector('[data-pane="basic"]').innerHTML   = this.renderBasicTab(supplier);
-        body.querySelector('[data-pane="files"]').innerHTML   = this.renderFilesTab(files);
+        body.querySelector('[data-pane="files"]').innerHTML   = this.renderFilesTab(files, filesError);
         body.querySelector('[data-pane="actions"]').innerHTML = this.renderActionsTab(supplier);
 
         // تبويب الحقول الإضافية — النسخة الذكية
@@ -198,8 +215,10 @@ const SupplierDetailsModal = {
     /* ============================================================
        FILES TAB
     ============================================================ */
-    renderFilesTab(files) {
-        const list = files.length
+    renderFilesTab(files, filesError = false) {
+        const list = filesError
+            ? `<div class="sdm-empty">تعذّر تحميل الملفات؛ قد لا تتوفر لك صلاحية عرض المرفقات.</div>`
+            : files.length
             ? files.map(f => `
                 <div class="sdm-file-item">
                     <div class="sdm-file-main">

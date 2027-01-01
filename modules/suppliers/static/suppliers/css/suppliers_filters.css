@@ -3,6 +3,63 @@
    متوافق 100% مع theme.css بدون !important
 ============================================================ */
 
+.uie-page-suppliers .uie-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.uie-page-suppliers .uie-filter-bar .filter-btn,
+.uie-page-suppliers .uie-filter-bar .filter-clear-all {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg-soft);
+    color: var(--text);
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.uie-page-suppliers .uie-filter-bar .filter-btn:hover,
+.uie-page-suppliers .uie-filter-bar .filter-btn.has-value {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.uie-page-suppliers #filter_panels_container .dynamic-filter-panel {
+    display: none;
+    padding: 14px;
+    margin: 0 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+}
+
+.uie-page-suppliers #filter_panels_container .dynamic-filter-panel.open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 10px;
+}
+
+.uie-page-suppliers #filter_panels_container .dynamic-filter-panel label {
+    grid-column: 1 / -1;
+    color: var(--text-soft);
+}
+
+.uie-page-suppliers #filter_panels_container .dynamic-filter-panel input,
+.uie-page-suppliers #filter_panels_container .dynamic-filter-panel select {
+    min-width: 0;
+    width: 100%;
+}
+
+.supplier-filter-note {
+    align-self: center;
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
 /* ✅ إغلاق كل البانلز افتراضياً */
 .filter-panel {
     display: none;

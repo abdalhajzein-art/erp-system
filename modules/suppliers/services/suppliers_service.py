@@ -82,10 +82,12 @@ def list_suppliers(filters=None):
         query = query.filter(Supplier.grade == grade)
 
     if date_from:
-        query = query.filter(Supplier.created_at >= date_from)
+        date_from_value = datetime.strptime(date_from, "%Y-%m-%d")
+        query = query.filter(Supplier.created_at >= date_from_value)
 
     if date_to:
-        query = query.filter(Supplier.created_at <= date_to)
+        date_to_exclusive = datetime.strptime(date_to, "%Y-%m-%d") + timedelta(days=1)
+        query = query.filter(Supplier.created_at < date_to_exclusive)
 
     # ============================================================
     # 🔥 FILTERS: الفلاتر الديناميكية

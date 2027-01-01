@@ -169,6 +169,10 @@ const suppliersListing = {
         /* البحث النصي */
         if (!this._showAll && q !== "") params.append("q", q);
 
+        Object.entries(this.filters.fixed || {}).forEach(([key, value]) => {
+            if (value) params.append(key, value);
+        });
+
         /* الفلاتر الديناميكية */
         Object.entries(this.filters.dynamic).forEach(([key, value]) => {
             if (value && value !== "") {
@@ -310,7 +314,7 @@ const suppliersListing = {
                 <td>${phone}</td>
                 <td><span class="dna-badge" style="background:rgba(99,102,241,0.16);color:#a5b4fc;">فئة ${grade}</span></td>
                 <td><span class="dna-badge" style="${badgeStyle}">${st === "active" ? "نشط" : st}</span></td>
-                <td><button type="button" class="dna-qa-btn" style="padding:4px 10px;font-size:12px;" onclick="if(window.SuppliersDetailsModal && SuppliersDetailsModal.open) SuppliersDetailsModal.open(${s.id});">عرض</button></td>
+                <td><button type="button" class="dna-qa-btn supplier-view-button" data-supplier-id="${s.id}" style="padding:4px 10px;font-size:12px;">عرض</button></td>
             </tr>`;
         }).join("");
 
@@ -335,6 +339,11 @@ const suppliersListing = {
     renderOverview() {
         const stats = this.computeOverviewStats();
         this.overviewBox.innerHTML = this.getOverviewHTML(stats);
+        this.overviewBox.querySelectorAll(".supplier-view-button").forEach(button => {
+            button.addEventListener("click", () => {
+                SupplierDetailsModal.open(Number(button.dataset.supplierId));
+            });
+        });
 
         requestAnimationFrame(() => {
             if (document.getElementById("suppliersLineChart")) this.drawLineChart(stats);

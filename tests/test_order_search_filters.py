@@ -149,3 +149,43 @@ def test_customer_dynamic_filter_applies_without_search_term(db):
     result = list_customers({"dynamic": {"industry": "retail"}})
 
     assert [row["id"] for row in result] == [matching.id]
+
+
+def test_supplier_fixed_and_dynamic_filters_cover_end_of_date(db, app):
+    from flask import session
+
+    from modules.suppliers.models.suppliers_model import Supplier
+    from modules.suppliers.services.suppliers_service import list_suppliers
+
+    tenant = make_tenant(db, "فلاتر الموردين")
+    tenant.sector = "logistics"
+    matching = Supplier(
+        name="مورد مطابق",
+        tenant_id=tenant.id,
+        status="active",
+        grade="a",
+        created_at=datetime(2026, 6, 30, 23, 59, 59),
+        dynamic_fields={"currency": "USD"},
+    )
+    excluded = Supplier(
+        name="مورد مستبعد",
+        tenant_id=tenant.id,
+        status="inactive",
+        grade="c",
+        created_at=datetime(2026, 7, 1),
+        dynamic_fields={"currency": "SYP"},
+    )
+    db.session.add_all([matching, excluded])
+    db.session.commit()
+
+    with app.test_request_context():
+        session["current_tenant_id"] = tenant.id
+        result = list_suppliers({
+            "status": "active",
+            "grade": "a",
+            "date_from": "2026-06-01",
+            "date_to": "2026-06-30",
+            "dyn_currency": "USD",
+        })
+
+    assert [row["id"] for row in result] == [matching.id]
