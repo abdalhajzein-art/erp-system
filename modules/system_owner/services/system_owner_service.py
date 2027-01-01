@@ -326,7 +326,7 @@ from rbac.models.userroles import UserRole
 from sqlalchemy.ext.mutable import MutableDict
 
 # محمّل KG الموحّد: لم يعد لهذا الملف محمّل خاص به (كان ثالث ثلاثة محمّلات لذات الملفات)
-from core.dna.context import build_dna_record
+from core.dna.context import build_dna_record, scrub_credentials
 from core.dna.sector_profile import get_sector_profile, load_sector_index
 
 
@@ -652,7 +652,9 @@ def company_builder_finalize(state):
         terminology=terminology or None,
 
         settings_json={
-            "dna": state,
+            # حالة المعالج متوافقة مع الشاشات القديمة — لكن بلا أي بيانات اعتماد:
+            # كانت كلمة مرور المالك تُخزَّن هنا نصاً خاماً (owner_password).
+            "dna": scrub_credentials(state),
             "active_modules": active_modules,
             "terminology": terminology,
             "llm_analysis": "pending"

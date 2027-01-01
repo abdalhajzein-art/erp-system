@@ -111,3 +111,16 @@ with app.app_context():
         except Exception:
             pass
         print(f"⚠ تخطي ترميم أعمدة الـ DNA: {e}")
+
+    # تنظيف بيانات الاعتماد من settings_json["dna"] للشركات القائمة (idempotent)
+    try:
+        from core.dna.context import scrub_dna_state_credentials
+        scrubbed = scrub_dna_state_credentials()
+        if scrubbed:
+            print(f"🔒 تنظيف بيانات الاعتماد: نُظّفت حالة الـ DNA لـ {scrubbed} شركة قائمة")
+    except Exception as e:
+        try:
+            db.session.rollback()
+        except Exception:
+            pass
+        print(f"⚠ تخطي تنظيف بيانات الاعتماد: {e}")
