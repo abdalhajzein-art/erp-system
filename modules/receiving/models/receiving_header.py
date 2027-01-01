@@ -1,11 +1,18 @@
 from datetime import datetime
 from extensions import db
+from sqlalchemy import event, select
 
 
 class ReceivingHeader(db.Model):
     __tablename__ = "receiving_headers"
 
     id = db.Column(db.Integer, primary_key=True)
+
+    # --------------------------------------------------------
+    #   SaaS — نطاق المستأجر (يخضع لفلتر العزل العام في app.py).
+    #   يُشتق من أمر الشراء تلقائياً عند الإدراج (انظر الحدث أسفل النموذج).
+    # --------------------------------------------------------
+    tenant_id = db.Column(db.Integer, index=True)
 
     # رقم مستند الاستلام (GRN)
     grn_number = db.Column(db.String(50), nullable=True, unique=False)
@@ -117,3 +124,33 @@ class ReceivingHeader(db.Model):
 
     def total_items(self):
         return len(self.lines or [])
+
+
+# ============================================================
+#   اشتقاق المستأجر عند الإدراج — يعمل في أي سياق (طلب / خلفية):
+#   من أمر الشراء أولاً (po_id)، ثم المورد، ثم المستودع. خطاب before_flush
+#   في app.py يملأ tenant_id داخل طلب المستأجر فقط؛ هذا الاشتقاق يضمن ألا
+#   يبقى مستند استلام بلا مستأجر فيختفي عن شركته بفلتر العزل.
+# ============================================================
+@event.listens_for(ReceivingHeader, "before_insert")
+def _derive_receiving_header_tenant(mapper, connection, target):
+    if target.tenant_id is not None:
+        return
+    metadata = db.metadata
+    for column_name, table_name in (
+        ("po_id", "purchase_orders"),
+        ("supplier_id", "suppliers"),
+        ("warehouse_id", "warehouses"),
+    ):
+        parent_id = getattr(target, column_name, None)
+        if parent_id is None:
+            continue
+        parent = metadata.tables.get(table_name)
+        if parent is None or "tenant_id" not in parent.c:
+            continue
+        tenant_id = connection.execute(
+            select(parent.c.tenant_id).where(parent.c.id == parent_id)
+        ).scalar()
+        if tenant_id is not None:
+            target.tenant_id = tenant_id
+            return

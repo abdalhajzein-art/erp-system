@@ -18,6 +18,19 @@ from modules.notifications.services.notifications_service import notify_item
 
 
 # ============================================================
+# UI PROFILE — حقول قطاع الصنف الديناميكية (ذكاء القطاع، PR #4)
+# ============================================================
+@bp.get("/ui-profile")
+@permission_required("items.view")
+def api_item_ui_profile():
+    """حقول الصنف الديناميكية الخاصة بقطاع الشركة الحالية + HTML جاهز.
+    قطاع بلا حقول تخص الأصناف يعيد count=0 وhtml فارغاً — لا إغراق للنموذج."""
+    from core.dna.sector_fields import entity_form_payload
+
+    return _success(entity_form_payload("item"))
+
+
+# ============================================================
 # Helpers
 # ============================================================
 
@@ -88,6 +101,10 @@ def api_create_item_fast():
 
         # 🔥 إشعار: إنشاء صنف
         item = Item.query.get(new_id)
+        # المسار السريع (SQL خام) لا يمرّ على عمود الحقول الديناميكية — تُحفظ منظّفةً هنا
+        if data.get("dynamic_fields"):
+            item.dynamic_fields = items_service._clean_dynamic_fields({}, data.get("dynamic_fields"))
+            db.session.commit()
         notify_item("created", item)
 
         return _success({"item": new_id, "mode": "turbo"})

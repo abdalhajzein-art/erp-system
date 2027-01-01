@@ -1,11 +1,18 @@
 from datetime import datetime
 from extensions import db
+from sqlalchemy import event, select
 
 
 class ReceivingLine(db.Model):
     __tablename__ = "receiving_lines"
 
     id = db.Column(db.Integer, primary_key=True)
+
+    # --------------------------------------------------------
+    #   SaaS — نطاق المستأجر (يخضع لفلتر العزل العام في app.py).
+    #   يُشتق من مستند الاستلام (الرأس) تلقائياً عند الإدراج.
+    # --------------------------------------------------------
+    tenant_id = db.Column(db.Integer, index=True)
 
     # الربط مع مستند الاستلام (ReceivingHeader)
     header_id = db.Column(
@@ -82,3 +89,31 @@ class ReceivingLine(db.Model):
 
     def __repr__(self):
         return f"<ReceivingLine #{self.id} item={self.item_id} qty={self.received_qty}>"
+
+
+# ============================================================
+#   اشتقاق المستأجر عند الإدراج — من رأس المستند أولاً ثم من الصنف.
+#   السطور تُدرج مع الرأس بترتيب واحد (cascade) فرأس المستند يكون قد حصل
+#   على مستأجره في الـ flush نفسه قبل سطوره.
+# ============================================================
+@event.listens_for(ReceivingLine, "before_insert")
+def _derive_receiving_line_tenant(mapper, connection, target):
+    if target.tenant_id is not None:
+        return
+    metadata = db.metadata
+    for column_name, table_name in (
+        ("header_id", "receiving_headers"),
+        ("item_id", "items"),
+    ):
+        parent_id = getattr(target, column_name, None)
+        if parent_id is None:
+            continue
+        parent = metadata.tables.get(table_name)
+        if parent is None or "tenant_id" not in parent.c:
+            continue
+        tenant_id = connection.execute(
+            select(parent.c.tenant_id).where(parent.c.id == parent_id)
+        ).scalar()
+        if tenant_id is not None:
+            target.tenant_id = tenant_id
+            return

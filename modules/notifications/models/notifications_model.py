@@ -1,5 +1,6 @@
 from datetime import datetime
 from extensions import db
+from sqlalchemy import event, select
 
 
 class Notification(db.Model):
@@ -10,6 +11,12 @@ class Notification(db.Model):
     # لمن هذا الإشعار؟
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), index=True, nullable=False)
     user = db.relationship("User", backref="notifications")
+
+    # ------------------------------------------------------------
+    #   SaaS — نطاق المستأجر (يخضع لفلتر العزل العام في app.py).
+    #   يُشتق من المستلم تلقائياً عند الإدراج (أنظر الحدث أسفل النموذج).
+    # ------------------------------------------------------------
+    tenant_id = db.Column(db.Integer, index=True)
 
     # المحتوى
     title = db.Column(db.String(255), nullable=False)
@@ -48,3 +55,19 @@ class Notification(db.Model):
 
     def __repr__(self):
         return f"<Notification {self.id} user={self.user_id} {self.title}>"
+
+
+# ============================================================
+#   اشتقاق المستأجر عند الإدراج — يعمل في أي سياق
+#   (طلب عادي، منطقة مالك النظام، مهام خلفية): خطاف before_flush في app.py
+#   يملأ tenant_id داخل طلب المستأجر فقط، فأُضيف هذا الاشتقاق من المستلم
+#   حتى لا يبقى إشعار بلا مستأجر (فتخفيه فلتر العزل عن صاحبه).
+# ============================================================
+@event.listens_for(Notification, "before_insert")
+def _derive_notification_tenant(mapper, connection, target):
+    if target.tenant_id is None and target.user_id is not None:
+        from rbac.models.users import User
+
+        target.tenant_id = connection.execute(
+            select(User.__table__.c.tenant_id).where(User.__table__.c.id == target.user_id)
+        ).scalar()

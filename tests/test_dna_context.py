@@ -228,8 +228,17 @@ class TestFullProfileRegression:
         assert ui.status_code == 200 and ui.get_json()["sector"] == "restaurant"
         sup = client.get("/suppliers/api/ui-profile")
         assert sup.status_code == 200
-        assert sup.get_json()["sector"] == "restaurant"
-        assert len(sup.get_json()["fields"]) == 28   # KG مورد المطاعم
+        sup_body = sup.get_json()
+        assert sup_body["sector"] == "restaurant"
+        # PR #4 (المرحلة 3): بروفايل المورد = قسم supplier_fields الصريح في KG
+        # المطاعم فقط (كان يعيد كل حقول الـ KG الـ 28 فيغرق نموذج المورد بحقول
+        # الطلب والمطبخ). التكرار المكرر لعمود الاسم يُستبعد.
+        from core.knowledge_engine.loader import load_sector_kg
+        kg = load_sector_kg("restaurant") or {}
+        expected = {f["name"] for f in kg.get("supplier_fields", []) if isinstance(f, dict) and f.get("name")}
+        expected.discard("supplier_name")
+        assert {f["name"] for f in sup_body["fields"]} == expected
+        assert expected and len(expected) < len(kg.get("fields", []))
 
     def test_full_profile_without_tenant_is_graceful(self, app, db, client):
         """مستخدم بلا مستأجر: كان tenant.sector ينهار (AttributeError) — الآن DNA فارغ."""

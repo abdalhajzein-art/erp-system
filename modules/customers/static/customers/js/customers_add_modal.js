@@ -1,11 +1,18 @@
 /* ============================================================
-   ADD MODAL — STATIC CRM VERSION (NO DYNAMIC FIELDS)
+   ADD MODAL — CRM + SECTOR DYNAMIC FIELDS (PR #4)
+   ------------------------------------------------------------
+   الحقول الأساسية ثابتة، وحقول قطاع الشركة (التي يقررها SectorContext)
+   يرسمها الخادم عبر /customers/api/ui-profile وتُجمع بـ UIEDynamicFields.
+   قطاع بلا حقول تخص العملاء لا يعرض أي قسم إضافي.
 ============================================================ */
 window.CustomerAddModal = {
 
-    open() {
+    sectorProfile: null,
+
+    async open() {
+        await this.loadSectorProfile();
         UIEModal.open({
-            title: "➕ عميل جديد",
+            title: "عميل جديد",
             size: "xl",
             closeOnBg: false,
             body: this.renderStaticModal(),
@@ -15,9 +22,33 @@ window.CustomerAddModal = {
     },
 
     /* ============================================================
-       STATIC MODAL ONLY — NO DYNAMIC FIELDS
-    ============================================================ */
+       SECTOR PROFILE — يُحمَّل مرة واحدة لكل صفحة
+       ============================================================ */
+    async loadSectorProfile() {
+        if (this.sectorProfile) return this.sectorProfile;
+        try {
+            const res = await fetch("/customers/api/ui-profile");
+            this.sectorProfile = (res && res.ok) ? await res.json() : { count: 0, html: "" };
+        } catch (e) {
+            this.sectorProfile = { count: 0, html: "" };
+        }
+        return this.sectorProfile;
+    },
+
+    /* ============================================================
+       MODAL BODY
+       ============================================================ */
     renderStaticModal() {
+        const profile = this.sectorProfile || { count: 0, html: "" };
+        const dynamicHtml = profile.count > 0 && profile.html
+            ? `
+                <div class="uie-customer-column">
+                    <div class="uie-section-title">بيانات خاصة بالنشاط</div>
+                    <div id="customer-dynamic-fields">${profile.html}</div>
+                </div>
+            `
+            : "";
+
         return `
             <div class="uie-customer-grid">
 
@@ -46,13 +77,15 @@ window.CustomerAddModal = {
                     </div>
                 </div>
 
+                ${dynamicHtml}
+
             </div>
         `;
     },
 
     /* ============================================================
        FIELD RENDERERS
-    ============================================================ */
+       ============================================================ */
     input(id, label, placeholder) {
         return `
             <div class="uie-field">
@@ -63,15 +96,16 @@ window.CustomerAddModal = {
     },
 
     /* ============================================================
-       COLLECT DATA (NO DYNAMIC FIELDS)
-    ============================================================ */
+       COLLECT DATA
+       ============================================================ */
     collectDynamic() {
-        return {}; // لا يوجد حقول ديناميكية
+        const root = document.getElementById("uie-modal-body") || document;
+        return window.UIEDynamicFields ? UIEDynamicFields.collect(root) : {};
     },
 
     /* ============================================================
        SAVE CUSTOMER
-    ============================================================ */
+       ============================================================ */
     save() {
         const payload = {
             name: document.getElementById("add_name").value.trim(),
@@ -80,7 +114,7 @@ window.CustomerAddModal = {
             email: document.getElementById("add_email").value.trim(),
             status: document.getElementById("add_status").value,
             tags: document.getElementById("add_tags").value.trim(),
-            dynamic: {} // ثابت
+            dynamic_fields: this.collectDynamic()
         };
 
         if (!payload.name) {
@@ -100,14 +134,14 @@ window.CustomerAddModal = {
                 UIEModal.close();
                 if (window.listing) listing.load();
             } else {
-                UIE.toast.error("حدث خطأ أثناء الحفظ");
+                UIE.toast.error(res && res.error ? res.error : "حدث خطأ أثناء الحفظ");
             }
         });
     },
 
     /* ============================================================
        FOOTER
-    ============================================================ */
+       ============================================================ */
     renderFooter() {
         return [
             { label: "إلغاء", type: "light", action: "close" },

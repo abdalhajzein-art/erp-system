@@ -162,15 +162,12 @@ def create_customer(data):
 
     type_key = (data.get("type") or "").strip() or "individual"
 
-    # 🔥 استقبال dynamic_fields من الفرونت
-    dynamic_data = data.get("dynamic_fields") or data.get("dynamic") or {}
+    # الحقول الديناميكية لقطاع الشركة: تخزين نظيف (مفاتيح حقول العميل في قطاعه
+    # فقط، بقيم غير فارغة) — انظر core/dna/sector_fields.py
+    from core.dna.sector_fields import allowed_names_for, merge_dynamic_fields
 
-    # 🔥 إذا جاي كنص JSON → نفكّه
-    if isinstance(dynamic_data, str):
-        try:
-            dynamic_data = json.loads(dynamic_data)
-        except Exception:
-            dynamic_data = {}
+    dynamic_data = merge_dynamic_fields({}, data.get("dynamic_fields") or data.get("dynamic"),
+                                        allowed_names_for("customer"))
 
     new_customer = Customer(
         name=name,
@@ -205,16 +202,6 @@ def update_customer(customer_id, data):
 
     type_key = (data.get("type") or "").strip() or "individual"
 
-    # 🔥 استقبال dynamic_fields من الفرونت
-    dynamic_data = data.get("dynamic_fields") or data.get("dynamic") or {}
-
-    # 🔥 إذا جاي كنص JSON → نفكّه
-    if isinstance(dynamic_data, str):
-        try:
-            dynamic_data = json.loads(dynamic_data)
-        except Exception:
-            dynamic_data = {}
-
     customer.name = name
     customer.phone = (data.get("phone") or "").strip()
     customer.address = (data.get("address") or "").strip()
@@ -223,8 +210,15 @@ def update_customer(customer_id, data):
     customer.status = (data.get("status") or "").strip() or "active"
     customer.tags = (data.get("tags") or "").strip()
 
-    # 🔥 تخزين JSON الحقيقي بدون double encoding
-    customer.dynamic_fields = json.dumps(dynamic_data, ensure_ascii=False)
+    # الحقول الديناميكية: دمج فوق المخزّن (الحقل المرسل الفارغ يُحذف، وما لم يُرسَل
+    # يبقى) بمفاتيح حقول العميل في قطاع الشركة فقط — تخزين نظيف بلا فقدان.
+    from core.dna.sector_fields import allowed_names_for, merge_dynamic_fields
+
+    customer.dynamic_fields = json.dumps(
+        merge_dynamic_fields(customer.dynamic_fields, data.get("dynamic_fields") or data.get("dynamic"),
+                             allowed_names_for("customer")),
+        ensure_ascii=False,
+    )
 
     db.session.commit()
 

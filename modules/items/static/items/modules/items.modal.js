@@ -69,8 +69,39 @@ window.ItemsModal = {
         });
 
         this.initEvents();
+        this.loadSectorProfile(item);
 
         if (item) this.fill(item);
+    },
+
+    /* ============================================================
+       SECTOR DYNAMIC FIELDS (PR #4) — يرسمها الخادم حسب قطاع الشركة
+       ============================================================ */
+    sectorProfile: null,
+
+    async loadSectorProfile(item) {
+        if (!this.sectorProfile) {
+            try {
+                const res = await fetch("/items/api/ui-profile");
+                const json = await res.json();
+                const payload = json && json.data ? json.data : json;
+                this.sectorProfile = (json && json.ok && payload) ? payload : { count: 0, html: "" };
+            } catch (e) {
+                this.sectorProfile = { count: 0, html: "" };
+            }
+        }
+        const profile = this.sectorProfile || { count: 0, html: "" };
+        const root = document.getElementById("item-dynamic-fields");
+        const tabBtn = document.getElementById("tab-btn-dynamic");
+        if (!root) return;
+        root.innerHTML = profile.count > 0 ? (profile.html || "") : "";
+        if (tabBtn) tabBtn.hidden = !(profile.count > 0);
+        if (item && window.UIEDynamicFields) UIEDynamicFields.fill(root, item.dynamic_fields || {});
+    },
+
+    collectDynamic() {
+        const root = document.getElementById("uie-modal-body") || document;
+        return window.UIEDynamicFields ? UIEDynamicFields.collect(root) : {};
     },
 
     close() {
@@ -388,7 +419,9 @@ window.ItemsModal = {
 
             length: parseFloat(get("#item-length")?.value || 0) || null,
             width: parseFloat(get("#item-width")?.value || 0) || null,
-            height: parseFloat(get("#item-height")?.value || 0) || null
+            height: parseFloat(get("#item-height")?.value || 0) || null,
+
+            dynamic_fields: this.collectDynamic()
         };
     },
 

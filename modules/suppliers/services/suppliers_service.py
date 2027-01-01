@@ -216,13 +216,12 @@ def create_supplier(data):
 
     type_key = (data.get("type") or "").strip() or "company"
 
-    dynamic_data = data.get("dynamic_fields") or data.get("dynamic") or {}
+    # الحقول الديناميكية لقطاع الشركة: تخزين نظيف (مفاتيح حقول المورد في قطاعه
+    # فقط، بقيم غير فارغة) — انظر core/dna/sector_fields.py
+    from core.dna.sector_fields import allowed_names_for, merge_dynamic_fields
 
-    if isinstance(dynamic_data, str):
-        try:
-            dynamic_data = json.loads(dynamic_data)
-        except Exception:
-            dynamic_data = {}
+    dynamic_data = merge_dynamic_fields({}, data.get("dynamic_fields") or data.get("dynamic"),
+                                        allowed_names_for("supplier"))
 
     supplier = Supplier(
         name=name,
@@ -267,13 +266,12 @@ def update_supplier(supplier_id, data):
 
     type_key = (data.get("type") or "").strip() or "company"
 
-    dynamic_data = data.get("dynamic_fields") or data.get("dynamic") or {}
+    # الحقول الديناميكية: دمج فوق المخزّن (الفارغ يُحذف، وما لم يُرسَل يبقى) بمفاتيح
+    # حقول المورد في قطاع الشركة فقط — تخزين نظيف بلا فقدان.
+    from core.dna.sector_fields import allowed_names_for, merge_dynamic_fields
 
-    if isinstance(dynamic_data, str):
-        try:
-            dynamic_data = json.loads(dynamic_data)
-        except Exception:
-            dynamic_data = {}
+    dynamic_data = merge_dynamic_fields(supplier.dynamic_fields, data.get("dynamic_fields") or data.get("dynamic"),
+                                        allowed_names_for("supplier"))
 
     supplier.name = name
     supplier.phone = (data.get("phone") or "").strip()

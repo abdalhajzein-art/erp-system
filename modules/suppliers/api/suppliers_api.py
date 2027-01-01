@@ -68,74 +68,29 @@ def api_list():
     return {"ok": True, "items": items}
 
 # ============================================================
-# UI PROFILE (DYNAMIC) — SUPPLIERS (FINAL VERSION)
+# UI PROFILE (DYNAMIC) — SUPPLIERS (PR #4: حقول القطاع الموجَّهة)
 # ============================================================
 @bp.get("/ui-profile")
 @permission_required("suppliers.view")
 def api_supplier_ui_profile():
-    from core.dna.context import get_sector_context
-    from core.knowledge_engine.loader import load_sector_kg
-    from modules.tenants.models.tenant_model import Tenant
+    """حقول المورد الديناميكية الخاصة بقطاع الشركة من المصدر الموحّد SectorContext.
 
-    tenant = Tenant.get_current()
-    if not tenant:
-        return jsonify({
-            "ok": True,
-            "sector": None,
-            "supplier_ui_profile": {"order": [], "groups": {}},
-            "fields": []
-        })
+    القاعدة (core/dna/sector_fields.py): قسم supplier_fields الصريح في الـ KG هو
+    المصدر، ولا تُعرض حقول موضوع القطاع (المنتج/الزيارة/الرحلة…) في نموذج المورد.
+    يُحافظ على شكل الرد الذي تقرؤه نافذتا الإضافة والتعديل
+    (supplier_ui_profile.order/groups + fields) مع إضافة html جاهز ومجموعات."""
+    from core.dna.sector_fields import entity_form_payload
 
-    # القطاع من المصدر الموحّد SectorContext (dna_json → settings_json → الأعمدة)
-    ctx = get_sector_context(tenant)
-    sector = ctx.code if ctx.is_resolved else None
-
-    if not sector:
-        return jsonify({
-            "ok": True,
-            "sector": None,
-            "supplier_ui_profile": {"order": [], "groups": {}},
-            "fields": []
-        })
-
-    # 1) حمّل KG الموردين مباشرة
-    kg = load_sector_kg(sector, mode="supplier") or {}
-
-    # 2) ui_profile الحقيقي
-    ui = kg.get("ui", {})
-
-    # 3) الحقول الحقيقية
-    fields = kg.get("fields", [])
-
-    # 4) refs من الـ KG
-    refs = {
-        "sub_sectors": kg.get("sub_sectors", []),
-        "service_categories": kg.get("service_categories", []),
-        "transport_modes": kg.get("transport_modes", []),
-        "vehicle_types": kg.get("vehicle_types", [])
-    }
-
-    # 5) حلّ options_ref في الحقول العادية
-    for f in fields:
-        if "group" not in f:
-            f["group"] = "general"
-
-        ref = f.get("options_ref")
-        if ref and ref in refs:
-            f["options"] = refs[ref]
-
-        # حلّ options_ref داخل أعمدة الجدول
-        if f.get("type") == "table":
-            for col in f.get("columns", []):
-                col_ref = col.get("options_ref")
-                if col_ref and col_ref in refs:
-                    col["options"] = refs[col_ref]
-
+    payload = entity_form_payload("supplier")
+    groups = {g["group"]: g["label"] for g in payload["groups"]}
     return jsonify({
         "ok": True,
-        "sector": sector,
-        "supplier_ui_profile": ui,
-        "fields": fields
+        "sector": payload["sector"] if payload["count"] else None,
+        "supplier_ui_profile": {"order": list(groups), "groups": groups},
+        "fields": payload["fields"],
+        "groups": payload["groups"],
+        "html": payload["html"],
+        "count": payload["count"],
     })
     
 # ============================================================

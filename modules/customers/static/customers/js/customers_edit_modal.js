@@ -1,9 +1,14 @@
 /* ============================================================
-   EDIT MODAL — STATIC CRM VERSION (NO DYNAMIC FIELDS)
+   EDIT MODAL — CRM + SECTOR DYNAMIC FIELDS (PR #4)
+   ------------------------------------------------------------
+   يعرض حقول قطاع الشركة (core/dna/sector_fields.py) بجانب الحقول الأساسية
+   ويعبّئها من customer.dynamic_fields ثم يجمعها بـ UIEDynamicFields.
 ============================================================ */
 window.CustomerEditModal = {
 
     id: null,
+
+    sectorProfile: null,
 
     /* ============================================================
        1) OPEN BY ID
@@ -12,15 +17,17 @@ window.CustomerEditModal = {
         this.id = id;
 
         UIEModal.open({
-            title: "✏️ تعديل العميل",
+            title: "تعديل العميل",
             size: "xl",
             closeOnBg: false,
             body: `<div class="uie-customer-modal"><p>جاري تحميل البيانات…</p></div>`
         });
 
-        fetch(`/customers/api/details/${id}`)
-            .then(r => r.json())
-            .then(res => {
+        Promise.all([
+            fetch(`/customers/api/details/${id}`).then(r => r.json()),
+            this.loadSectorProfile()
+        ])
+            .then(([res]) => {
                 if (!res.ok) {
                     UIE.toast.error("تعذّر تحميل بيانات العميل");
                     return;
@@ -30,23 +37,52 @@ window.CustomerEditModal = {
     },
 
     /* ============================================================
-       2) OPEN WITH CUSTOMER DATA (STATIC ONLY)
-    ============================================================ */
+       SECTOR PROFILE — يُحمَّل مرة واحدة لكل صفحة
+       ============================================================ */
+    async loadSectorProfile() {
+        if (this.sectorProfile) return this.sectorProfile;
+        try {
+            const res = await fetch("/customers/api/ui-profile");
+            this.sectorProfile = (res && res.ok) ? await res.json() : { count: 0, html: "" };
+        } catch (e) {
+            this.sectorProfile = { count: 0, html: "" };
+        }
+        return this.sectorProfile;
+    },
+
+    /* ============================================================
+       2) OPEN WITH CUSTOMER DATA
+       ============================================================ */
     open(c) {
         UIEModal.open({
-            title: "✏️ تعديل العميل",
+            title: "تعديل العميل",
             size: "xl",
             closeOnBg: false,
             body: this.renderStaticModal(c),
             footer: this.renderFooter(),
             onSubmit: () => CustomerEditModal.save()
         });
+
+        const root = document.getElementById("customer-dynamic-fields");
+        if (root && window.UIEDynamicFields) {
+            UIEDynamicFields.fill(root, c.dynamic_fields || {});
+        }
     },
 
     /* ============================================================
-       STATIC MODAL ONLY — NO DYNAMIC FIELDS
-    ============================================================ */
+       MODAL BODY
+       ============================================================ */
     renderStaticModal(c) {
+        const profile = this.sectorProfile || { count: 0, html: "" };
+        const dynamicHtml = profile.count > 0 && profile.html
+            ? `
+                <div class="uie-customer-column">
+                    <div class="uie-section-title">بيانات خاصة بالنشاط</div>
+                    <div id="customer-dynamic-fields">${profile.html}</div>
+                </div>
+            `
+            : "";
+
         return `
             <div class="uie-customer-grid">
 
@@ -75,13 +111,15 @@ window.CustomerEditModal = {
                     </div>
                 </div>
 
+                ${dynamicHtml}
+
             </div>
         `;
     },
 
     /* ============================================================
        FIELD RENDERER
-    ============================================================ */
+       ============================================================ */
     input(id, label, value) {
         return `
             <div class="uie-field">
@@ -92,15 +130,16 @@ window.CustomerEditModal = {
     },
 
     /* ============================================================
-       NO DYNAMIC FIELDS
-    ============================================================ */
+       COLLECT DYNAMIC FIELDS
+       ============================================================ */
     collectDynamic() {
-        return {}; // لا يوجد ديناميكية
+        const root = document.getElementById("uie-modal-body") || document;
+        return window.UIEDynamicFields ? UIEDynamicFields.collect(root) : {};
     },
 
     /* ============================================================
        SAVE (UPDATE)
-    ============================================================ */
+       ============================================================ */
     save() {
         const payload = {
             name: document.getElementById("edit_name").value.trim(),
@@ -109,7 +148,7 @@ window.CustomerEditModal = {
             email: document.getElementById("edit_email").value.trim(),
             status: document.getElementById("edit_status").value,
             tags: document.getElementById("edit_tags").value.trim(),
-            dynamic: {} // ثابت
+            dynamic_fields: this.collectDynamic()
         };
 
         if (!payload.name) {
@@ -131,7 +170,7 @@ window.CustomerEditModal = {
                 if (window.listing) listing.load();
                 if (window.customerView?.reload) customerView.reload();
             } else {
-                UIE.toast.error("حدث خطأ أثناء الحفظ");
+                UIE.toast.error(res && res.error ? res.error : "حدث خطأ أثناء الحفظ");
             }
         });
     },

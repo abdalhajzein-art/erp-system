@@ -8,6 +8,7 @@
         <button class="uie-tab" data-tab="weight">الوزن والحجم</button>
         <button class="uie-tab" data-tab="pricing">التسعير</button>
         <button class="uie-tab" data-tab="attributes">الخصائص</button>
+        <button class="uie-tab" data-tab="dynamic" id="tab-btn-dynamic" hidden>بيانات النشاط</button>
     </div>
 
     <!-- ============================================================
@@ -178,6 +179,17 @@
             <div id="attributes-list"></div>
             <button class="uie-btn light" id="btn-add-attribute" style="padding:6px 10px;font-size:13px;">➕ إضافة خاصية</button>
         </div>
+
+    </section>
+
+    <!-- ============================================================
+         SECTION: SECTOR DYNAMIC FIELDS (PR #4) — يرسمها الخادم حسب قطاع الشركة
+         ============================================================ -->
+    <section class="uie-tab-section" id="tab-dynamic">
+
+        <div class="uie-section-title">بيانات خاصة بنشاط الشركة</div>
+
+        <div id="item-dynamic-fields" class="uie-field full"></div>
 
     </section>
 
