@@ -50,12 +50,52 @@
         </a>
         {% endif %}
 
+        {% if can("users.view") or can("roles.view") or can("permissions.view") or can("userroles.view") or can("rolepermissions.view") or (can("customers.view") and tenant_has_module("customers")) or (can("suppliers.view") and tenant_has_module("suppliers")) %}
+        <div class="nav-section-label" aria-hidden="true">
+            <span>{{ t('nav.admin_relations', 'الإدارة والعلاقات') }}</span>
+        </div>
+        {% endif %}
+
         <!-- 2) Users / Customers / Suppliers -->
         {% if can("users.view") %}
         <a href="/users" class="menu-parent">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
             <span>{{ t('nav.users', 'إدارة المستخدمين') }}</span>
         </a>
+        {% endif %}
+
+        {% if can("roles.view") or can("permissions.view") or can("userroles.view") or can("rolepermissions.view") %}
+        <div class="menu-parent has-sub" data-target="submenuRbac" role="button" tabindex="0" aria-expanded="false">
+            <span class="icon uie-icon" data-icon="shield-check"></span>
+            <span>{{ t('nav.rbac', 'الأدوار والصلاحيات') }}</span>
+            <span class="menu-arrow">▸</span>
+        </div>
+        <div class="submenu" id="submenuRbac">
+            {% if can("roles.view") %}
+            <a href="/roles/" class="submenu-item">
+                <span class="icon uie-icon" data-icon="shield"></span>
+                <span>{{ t('nav.roles', 'الأدوار') }}</span>
+            </a>
+            {% endif %}
+            {% if can("permissions.view") %}
+            <a href="/permissions/" class="submenu-item">
+                <span class="icon uie-icon" data-icon="key"></span>
+                <span>{{ t('nav.permissions', 'قائمة الصلاحيات') }}</span>
+            </a>
+            {% endif %}
+            {% if can("userroles.view") %}
+            <a href="/userroles/" class="submenu-item">
+                <span class="icon uie-icon" data-icon="user-cog"></span>
+                <span>{{ t('nav.userroles', 'أدوار المستخدمين') }}</span>
+            </a>
+            {% endif %}
+            {% if can("rolepermissions.view") %}
+            <a href="/rolepermissions/" class="submenu-item">
+                <span class="icon uie-icon" data-icon="settings"></span>
+                <span>{{ t('nav.rolepermissions', 'صلاحيات الأدوار') }}</span>
+            </a>
+            {% endif %}
+        </div>
         {% endif %}
 
         {% if can("customers.view") and tenant_has_module("customers") %}
@@ -70,6 +110,12 @@
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M2 20h20V8l-6 4V8l-6 4V4H2z"/></svg></span>
             <span>{{ t('nav.suppliers', 'الموردون') }}</span>
         </a>
+        {% endif %}
+
+        {% if (can("items.view") and tenant_has_module("items")) or tenant_has_module("pos") or can("sales_orders.view") or can("sales_orders.ship") or can("sales_orders.manage_delivery") or can("sales_orders.close") or can("purchase_orders.view") or can("purchase_orders.receive") or tenant_has_module("shipments") or ((can("inventory.view") or can("stock.view")) and tenant_has_module("inventory")) or can("notifications.view") or (can("expenses.view") and tenant_has_module("expenses")) %}
+        <div class="nav-section-label" aria-hidden="true">
+            <span>{{ t('nav.sales_operations', 'المبيعات والتشغيل') }}</span>
+        </div>
         {% endif %}
 
         <!-- 3) Items -->
@@ -150,6 +196,12 @@
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
             <span>{{ t('nav.expenses', 'المصاريف') }}</span>
         </a>
+        {% endif %}
+
+        {% if (can("accounting.view") and tenant_has_module("accounting")) or can("hr.view") or can("settings.view") %}
+        <div class="nav-section-label" aria-hidden="true">
+            <span>{{ t('nav.finance_hr', 'المالية والموارد البشرية') }}</span>
+        </div>
         {% endif %}
 
         <!-- 8.5) المحاسبة -->

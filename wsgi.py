@@ -66,10 +66,11 @@ with app.app_context():
             pass
         print(f"⚠ تخطي منح صلاحيات admin: {e}")
 
-    # تهيئة بيانات العرض التجريبية إذا لم يوجد أي مستخدم
+    # تهيئة بيانات العرض فقط عند طلبها صراحةً؛ لا حسابات افتراضية في الإقلاع
     try:
-        from scripts.bootstrap_demo import bootstrap_if_empty
-        bootstrap_if_empty()
+        from scripts.bootstrap_demo import bootstrap_if_empty, demo_bootstrap_enabled
+        if demo_bootstrap_enabled():
+            bootstrap_if_empty()
     except Exception as e:
         print(f"⚠ تخطي التهيئة التجريبية: {e}")
 

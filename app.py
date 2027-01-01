@@ -772,7 +772,7 @@ app = create_app()
 #   تهيئة قاعدة البيانات عند الإقلاع (مطابقة لسلوك wsgi.py)
 #   python app.py و flask run هما مدخلا التطوير الموثقان في README —
 #   من دونهما تُنشأ قاعدة فارغة بلا جداول ويتكسر أي إدخال (500).
-#   العمليات الثلاث idempotent: آمنة للتكرار مع wsgi.py.
+#   إنشاء بيانات العرض منفصل ومغلق افتراضياً عبر DEMO_BOOTSTRAP=1.
 # ============================================================
 with app.app_context():
     try:
@@ -785,8 +785,9 @@ with app.app_context():
     except Exception as e:
         print(f"⚠ تخطي مزامنة الصلاحيات: {e}")
     try:
-        from scripts.bootstrap_demo import bootstrap_if_empty
-        bootstrap_if_empty()
+        from scripts.bootstrap_demo import bootstrap_if_empty, demo_bootstrap_enabled
+        if demo_bootstrap_enabled():
+            bootstrap_if_empty()
     except Exception as e:
         print(f"⚠ تخطي التهيئة التجريبية: {e}")
 

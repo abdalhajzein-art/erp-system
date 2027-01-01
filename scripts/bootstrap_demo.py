@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
 تهيئة أولية تجريبية (Demo Bootstrap)
-تُنفَّذ تلقائياً عند أول تشغيل إذا كانت قاعدة البيانات فارغة —
+لا تُنفَّذ عند الإقلاع إلا مع ضبط DEMO_BOOTSTRAP=1 صراحةً —
 تجهّز النظام كاملاً ببيانات عرض قابلة للاستكشاف:
 
   - صلاحيات النظام الكاملة (من PERMISSION_MAP)
-  - مالك نظام: owner@demo.local / Demo#12345
-  - شركة تجريبية + مدير: admin@demo.local / Demo#12345
+  - حساب مالك نظام تجريبي
+  - شركة تجريبية + مدير
   - مستودع + أصناف + عميل + مورد + رصيد افتتاحي
 
 البيانات تُنشأ مرة واحدة فقط (idempotent).
@@ -31,7 +31,12 @@ from rbac.utils.permission_map import PERMISSION_MAP
 
 DEMO_OWNER_EMAIL = os.getenv("DEMO_OWNER_EMAIL", "owner@demo.local")
 DEMO_ADMIN_EMAIL = os.getenv("DEMO_ADMIN_EMAIL", "admin@demo.local")
-DEMO_PASSWORD = os.getenv("DEMO_PASSWORD", "Demo#12345")
+DEMO_PASSWORD = os.getenv("DEMO_PASSWORD", "")
+
+
+def demo_bootstrap_enabled():
+    """Demo accounts are created on startup only with an explicit opt-in."""
+    return os.getenv("DEMO_BOOTSTRAP", "").strip().lower() in {"1", "true", "yes", "on"}
 
 
 def _seed_permissions():
@@ -233,6 +238,8 @@ def bootstrap_if_empty():
     """تنفيذ التهيئة فقط إذا لم يوجد أي مستخدم (قاعدة جديدة)"""
     if User.query.count() > 0:
         return False
+    if len(DEMO_PASSWORD) < 12:
+        raise ValueError("DEMO_PASSWORD must be set to at least 12 characters for demo bootstrap")
 
     print("🚀 تهيئة أولية لقاعدة بيانات فارغة (وضع العرض التجريبي)...")
     _seed_permissions()
@@ -240,9 +247,10 @@ def bootstrap_if_empty():
     _make_tenant_world()
     db.session.commit()
     print(f"""
-✅ التهيئة اكتملت — بيانات الدخول للعرض:
-   مالك النظام : {DEMO_OWNER_EMAIL} / {DEMO_PASSWORD}
-   مدير الشركة : {DEMO_ADMIN_EMAIL} / {DEMO_PASSWORD}
+✅ التهيئة اكتملت — أُنشئت حسابات العرض للبريدين:
+   مالك النظام : {DEMO_OWNER_EMAIL}
+   مدير الشركة : {DEMO_ADMIN_EMAIL}
+   لم تُطبع كلمات المرور في السجل.
 """)
     return True
 

@@ -11,6 +11,9 @@ TRANSLATIONS = {
         # Navigation & Sidebar
         "nav.logout": "Sign Out",
         "nav.switch_lang": "العربية",
+        "nav.admin_relations": "Administration & Relationships",
+        "nav.sales_operations": "Sales & Operations",
+        "nav.finance_hr": "Finance & Human Resources",
         "nav.owner_zone": "System Owner Zone",
         "nav.owner_dashboard": "Owner Dashboard",
         "nav.manage_companies": "Companies",

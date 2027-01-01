@@ -121,6 +121,12 @@ class TestCompanyRbacPages:
         assert resp.status_code == 200
         assert "الأدوار والصلاحيات".encode() in resp.data
 
+        client.get("/lang/en")
+        english_resp = client.get("/users/")
+        assert english_resp.status_code == 200
+        assert b"Roles &amp; Permissions" in english_resp.data
+        assert b'<html lang="en" dir="ltr">' in english_resp.data
+
     def test_rbac_pages_hidden_without_permission(self, app, db, client):
         t = make_tenant(db)
         make_user(db, t.id, username="salesrep", role_name="Sales Officer",
