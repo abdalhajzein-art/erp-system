@@ -1,5 +1,16 @@
 from extensions import db
 from rbac.models.permissions import Permission
+from rbac.utils.permission_map import ARABIC_MAP
+
+
+def _arabic_permission_name(code, arabic_name=None, name=None):
+    if code in ARABIC_MAP:
+        return ARABIC_MAP[code]
+    if arabic_name:
+        return arabic_name
+    if name:
+        return name
+    return code.replace(".", " - ").replace("_", " ")
 
 
 # ============================================================
@@ -24,7 +35,7 @@ def list_permissions():
             "id": p.id,
             "code": p.code,
             "name": p.name,
-            "arabic_name": p.arabic_name,
+            "arabic_name": _arabic_permission_name(p.code, p.arabic_name, p.name),
             "description": p.description,
             "intent": p.intent,
             "impact": p.impact,
@@ -51,7 +62,7 @@ def get_permission(permission_id):
         "id": p.id,
         "code": p.code,
         "name": p.name,
-        "arabic_name": p.arabic_name,
+        "arabic_name": _arabic_permission_name(p.code, p.arabic_name, p.name),
         "description": p.description,
         "intent": p.intent,
         "impact": p.impact,

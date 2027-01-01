@@ -791,3 +791,139 @@ select {
     .table-wrapper table:has(td[data-label]) td input[type="checkbox"],
     .table-wrapper table:has(td[data-label]) td input[type="radio"] { width: 22px; height: 22px; margin: 0; }
 }
+
+/* =====================================================================
+   21) COMPACT MOBILE RECORD GRIDS
+   Employee and permission records become touch-first 2-column cards.
+===================================================================== */
+@media (max-width: 767px) {
+    html body .uie-grid-2,
+    html body .uie-grid-3,
+    html body .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px;
+    }
+
+    html body .hr-employees-table {
+        display: block;
+        width: 100%;
+    }
+    html body .hr-employees-table tbody {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px;
+    }
+    html body .hr-employees-table tr {
+        min-width: 0;
+        height: 100%;
+        padding: 10px !important;
+    }
+    html body .hr-employees-table td {
+        min-width: 0;
+        padding: 5px 0 !important;
+        gap: 6px;
+    }
+    html body .hr-employees-table td[data-label="الرمز"],
+    html body .hr-employees-table td[data-label="القسم"],
+    html body .hr-employees-table td[data-label="الراتب الأساسي"],
+    html body .hr-employees-table td[data-label="الهاتف"],
+    html body .hr-employees-table td[data-label="المسمى الوظيفي"] {
+        display: none;
+    }
+    html body .hr-employees-table td[data-label="الاسم"] {
+        min-height: 42px;
+        align-items: center;
+        font-weight: 700;
+    }
+    html body .hr-employees-table td[data-label="الاسم"]::before,
+    html body .hr-employees-table td[data-label="الحالة"]::before {
+        display: none;
+    }
+    html body .hr-employees-table td[data-label="الحالة"] {
+        justify-content: flex-start;
+    }
+    html body .hr-employees-table td[data-label="إجراءات"] {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border: 0;
+    }
+    html body .hr-employees-table td[data-label="إجراءات"]::before {
+        display: none;
+    }
+    html body .hr-employees-table td[data-label="إجراءات"] .uie-btn {
+        width: 100%;
+        min-width: 0;
+        padding-inline: 4px;
+    }
+
+    html body .permissions-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    html body .permission-card {
+        min-width: 0;
+        min-height: 184px;
+        display: flex;
+        flex-direction: column;
+        padding: 12px;
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-md);
+        background: var(--surface-card);
+        box-shadow: var(--shadow-sm);
+    }
+    html body .permission-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        color: var(--text-muted);
+        font-size: 10px;
+    }
+    html body .permission-card h3 {
+        margin: 10px 0 6px;
+        min-height: 42px;
+        font-size: 13px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+    html body .permission-code {
+        display: block;
+        min-width: 0;
+        color: var(--brand-400);
+        font-size: 10.5px;
+        overflow-wrap: anywhere;
+    }
+    html body .permission-description {
+        display: none;
+    }
+    html body .permission-actions {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        padding-top: 10px;
+    }
+    html body .permission-actions form {
+        display: block;
+    }
+    html body .permission-actions .uie-btn,
+    html body .permission-actions button {
+        width: 100%;
+        min-width: 0;
+        padding-inline: 4px;
+    }
+
+    html body .mobile-form-actions,
+    html body .employee-detail-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    html body .mobile-form-actions .uie-btn,
+    html body .employee-detail-actions .uie-btn,
+    html body .employee-detail-actions form,
+    html body .employee-detail-actions form button {
+        width: 100%;
+    }
+}

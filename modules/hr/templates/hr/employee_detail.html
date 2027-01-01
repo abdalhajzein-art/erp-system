@@ -32,7 +32,7 @@
 </div>
 
 <div class="card space-md">
-    <div class="card-content" style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <div class="card-content employee-detail-actions">
         {% if can("hr.edit") %}
         <a href="{{ url_for('hr.employee_edit', employee_id=employee.id) }}" class="uie-btn primary">تعديل البيانات</a>
         {% endif %}

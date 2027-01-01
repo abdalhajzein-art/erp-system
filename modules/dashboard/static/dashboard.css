@@ -250,6 +250,55 @@
 }
 
 @media (max-width: 767px) {
+    html body .dashboard-page .dna-quick-actions {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        gap: 6px;
+    }
+    html body .dashboard-page .dna-quick-actions .dna-qa-btn {
+        min-width: 0;
+        width: 100%;
+        padding-inline: 4px;
+        text-align: center;
+        white-space: normal;
+    }
+    html body .dashboard-page .dna-flow-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    html body .dashboard-page .dna-flow-step {
+        min-height: 92px;
+        padding: 10px;
+    }
+    html body .dashboard-page .dna-flow-title {
+        min-height: 36px;
+        font-size: 12.5px;
+    }
+    html body .dashboard-page .dna-exec-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px;
+    }
+    html body .dashboard-page .dna-exec-kpi {
+        min-height: 116px;
+        padding: 11px;
+    }
+    html body .dashboard-page .dna-exec-kpi-lbl,
+    html body .dashboard-page .dna-exec-kpi-sub {
+        overflow-wrap: anywhere;
+    }
+    html body .dashboard-page .dna-exec-charts {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px;
+    }
+    html body .dashboard-page .dna-chart-box {
+        height: 180px;
+        min-height: 180px;
+        padding: 6px;
+    }
+}
+
+@media (max-width: 767px) {
     .dashboard-page #behavior-section td[data-label="الحالة"] {
         justify-content: center;
         text-align: center;

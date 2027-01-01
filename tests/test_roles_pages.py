@@ -65,6 +65,14 @@ class TestRolesPages:
         assert r.status_code == 200
         assert "مدير عام" in r.get_data(as_text=True)
 
+    def test_permissions_page_uses_arabic_card_names(self, app, client, admin_with_roles):
+        login(client, app, "roles_admin")
+        r = client.get("/permissions/")
+        assert r.status_code == 200
+        html = r.get_data(as_text=True)
+        assert "permissions-grid" in html
+        assert "عرض الأدوار" in html
+
     def test_edit_owner_role_is_rejected_by_name(self, app, client, admin_with_roles, db):
         login(client, app, "roles_admin")
         owner = Role(name=Role.OWNER_ROLE_NAME, tenant_id=admin_with_roles[0].tenant_id)

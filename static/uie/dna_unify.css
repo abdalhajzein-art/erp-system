@@ -353,3 +353,75 @@ html body .dna-filter-bar, html body .dna-filter-pills { gap: 8px !important; }
     html body .dna-chart-box { height: 220px !important; }
     html body .uie-modal-body { padding: 16px; }
 }
+
+/* Permission cards — desktop grid, compact mobile grid */
+html body .permissions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+html body .permission-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    padding: 16px;
+    border: 1px solid var(--dna-border);
+    border-radius: 14px;
+    background: var(--dna-surface);
+}
+html body .permission-card-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color: var(--dna-text-muted);
+    font-size:11px;
+}
+html body .permission-card h3 {
+    margin:10px 0 6px;
+    font-size:15px;
+    line-height:1.35;
+    overflow-wrap:anywhere;
+}
+html body .permission-code {
+    color:var(--dna-neon-blue);
+    font-size:11.5px;
+    overflow-wrap:anywhere;
+}
+html body .permission-description {
+    margin:8px 0 0;
+    color:var(--dna-text-muted);
+    font-size:12px;
+}
+html body .permission-actions {
+    margin-top:auto;
+    display:flex;
+    gap:8px;
+    padding-top:12px;
+}
+
+@media (max-width: 767px) {
+    html body .permissions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px;
+    }
+    html body .dashboard-page .dna-chart-box {
+        height: 180px !important;
+        min-height: 180px !important;
+    }
+    html body .permission-card {
+        min-height: 184px;
+        padding: 12px;
+    }
+    html body .permission-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+    html body .permission-actions .uie-btn,
+    html body .permission-actions button {
+        width: 100%;
+        min-width: 0;
+        padding-inline: 4px;
+    }
+}

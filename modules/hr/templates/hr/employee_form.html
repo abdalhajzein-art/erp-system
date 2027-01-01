@@ -125,7 +125,7 @@
                 <textarea name="notes">{{ employee.notes if employee and employee.notes else '' }}</textarea>
             </div>
 
-            <div style="display: flex; gap: 10px;">
+            <div class="form-actions mobile-form-actions">
                 <button class="uie-btn primary">حفظ الموظف</button>
                 <a href="{{ url_for('hr.employees') }}" class="uie-btn light">إلغاء</a>
             </div>
