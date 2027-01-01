@@ -35,6 +35,28 @@ with app.app_context():
     except Exception as e:
         print(f"⚠ تعذر إنشاء الجداول: {e}")
 
+    # ترقية نطاق المستأجر للجداول المتبقية (idempotent — مطابق لما في app.py):
+    # tenant_id + فهرسه لـ receiving_headers/receiving_lines/notifications/transactions
+    # مع نسب الصفوف القائمة إلى شركاتها، قبل أي استعلام ORM عليها.
+    try:
+        from modules.tenants.tenant_isolation_upgrade import upgrade_tenant_isolation_schema
+
+        scope = upgrade_tenant_isolation_schema()
+        if scope["columns_added"]:
+            print(f"🧱 عزل المستأجرين: أُضيف عمود tenant_id إلى: {', '.join(scope['columns_added'])}")
+        if scope["backfilled"]:
+            repaired = ", ".join(f"{t}={n}" for t, n in scope["backfilled"].items())
+            print(f"🧱 عزل المستأجرين: نُسبت صفوف قائمة إلى شركاتها: {repaired}")
+        if scope["unresolved"]:
+            left = ", ".join(f"{t}={n}" for t, n in scope["unresolved"].items())
+            print(f"⚠ عزل المستأجرين: صفوف بلا شركة بعد الترميم (مراجعة يدوية): {left}")
+    except Exception as e:
+        try:
+            db.session.rollback()
+        except Exception:
+            pass
+        print(f"⚠ تخطي ترقية نطاق المستأجر: {e}")
+
     # مزامنة الصلاحيات (idempotent — يضيف صلاحيات الوحدات الجديدة للقواعد القائمة)
     try:
         from rbac.utils.permission_map import sync_permissions_to_db

@@ -932,6 +932,29 @@ with app.app_context():
         db.create_all()
     except Exception as e:
         print(f"⚠ تعذر إنشاء الجداول: {e}")
+
+    # ============================================================
+    # 🧱 ترقية نطاق المستأجر للجداول المتبقية (idempotent، SQLite/PostgreSQL)
+    # مباشرة بعد create_all وقبل أي استعلام ORM عليها: receiving_headers و
+    # receiving_lines وnotifications وtransactions تُضاف لها خانة tenant_id
+    # وفهرسها وتُملأ صفوفها القائمة من سجلها الأبوي، فتخضع لفلتر العزل العام.
+    # لا تُحذف بيانات؛ ما لا يمكن اشتقاقه يُبلَّغ عنه بالعدد فقط.
+    # ============================================================
+    try:
+        from modules.tenants.tenant_isolation_upgrade import upgrade_tenant_isolation_schema
+
+        scope = upgrade_tenant_isolation_schema()
+        if scope["columns_added"]:
+            print(f"🧱 عزل المستأجرين: أُضيف عمود tenant_id إلى: {', '.join(scope['columns_added'])}")
+        if scope["backfilled"]:
+            repaired = ", ".join(f"{t}={n}" for t, n in scope["backfilled"].items())
+            print(f"🧱 عزل المستأجرين: نُسبت صفوف قائمة إلى شركاتها: {repaired}")
+        if scope["unresolved"]:
+            left = ", ".join(f"{t}={n}" for t, n in scope["unresolved"].items())
+            print(f"⚠ عزل المستأجرين: صفوف بلا شركة بعد الترميم (مراجعة يدوية): {left}")
+    except Exception as e:
+        db.session.rollback()
+        print(f"⚠ تخطي ترقية نطاق المستأجر: {e}")
     try:
         from rbac.utils.permission_map import sync_permissions_to_db
         sync_permissions_to_db()

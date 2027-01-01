@@ -77,6 +77,11 @@ def _request_as(app, user, path, with_tenant_key=True, session_state=None):
             session["current_tenant_id"] = user.tenant_id
         for key, value in (session_state or {}).items():
             session[key] = value
+        # سياق التطبيق مشترك بين طلبات الاختبار الواحد: نحاكي طلباً جديداً تماماً
+        # بإفراغ كاش المستخدم (flask-login) وأعلام العزل من الطلب السابق
+        g.pop("_login_user", None)
+        g.pop("is_system_owner", None)
+        g.pop("tenant_context_missing", None)
         app.preprocess_request()
         yield g
 
