@@ -39,6 +39,7 @@
                     <th>المبلغ</th>
                     <th>الحالة</th>
                     <th>التاريخ</th>
+                    <th>الدفع</th>
                 </tr>
             </thead>
             <tbody>
@@ -49,6 +50,18 @@
                     <td class="money">{{ "{:,.2f}".format(i.amount) }} {{ i.currency }}</td>
                     <td>{{ {'paid':'مدفوعة','pending':'بانتظار الدفع','overdue':'متأخرة','cancelled':'ملغية'}.get(i.status, i.status) }}</td>
                     <td>{{ i.created_at.strftime('%Y-%m-%d') if i.created_at else '' }}</td>
+                    {% if i.status != 'paid' %}
+                    <td>
+                        <form method="POST" action="{{ url_for('billing.create_payment_intent', inv_id=i.id) }}" style="display:flex;gap:6px;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <select name="provider">
+                                <option value="manual">تأكيد يدوي</option>
+                                <option value="bank_transfer">تحويل بنكي</option>
+                            </select>
+                            <button type="submit" class="uie-btn primary">إنشاء نية دفع</button>
+                        </form>
+                    </td>
+                    {% endif %}
                 </tr>
                 {% endfor %}
             </tbody>

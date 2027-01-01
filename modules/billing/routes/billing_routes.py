@@ -13,7 +13,11 @@ from flask_login import current_user, login_required
 
 from extensions import db
 from modules.billing.entitlements import apply_plan
-from modules.billing.models.billing_model import PLAN_PRICES, SubscriptionInvoice
+from modules.billing.models.billing_model import (
+    PLAN_PRICES,
+    PaymentIntent,
+    SubscriptionInvoice,
+)
 from modules.tenants.models.tenant_model import Tenant
 from modules.system_owner.routes.system_owner_routes import system_owner_required
 
@@ -116,6 +120,45 @@ def suspend_tenant(tenant_id):
     db.session.commit()
     flash(f"تم إيقاف «{tenant.display_name or tenant.legal_name}» مؤقتاً.", "success")
     return redirect(url_for("billing.index"))
+
+
+@billing_bp.route("/payment-intent/<int:inv_id>", methods=["POST"])
+@login_required
+def create_payment_intent(inv_id):
+    tid = getattr(g, "current_tenant_id", None) or getattr(
+        current_user,
+        "tenant_id",
+        None,
+    )
+    invoice = SubscriptionInvoice.query.filter_by(
+        id=inv_id,
+        tenant_id=int(tid),
+    ).first_or_404()
+    provider = (request.form.get("provider") or "manual").strip().lower()
+    if provider not in {"manual", "bank_transfer"}:
+        provider = "manual"
+    existing = PaymentIntent.query.filter_by(
+        tenant_id=invoice.tenant_id,
+        invoice_id=invoice.id,
+        status="pending",
+    ).first()
+    if existing:
+        flash("يوجد نية دفع معلّقة لهذه الفاتورة.", "success")
+        return redirect(url_for("billing.my_plan"))
+    intent = PaymentIntent(
+        tenant_id=invoice.tenant_id,
+        invoice_id=invoice.id,
+        provider=provider,
+        reference=f"PAY-{invoice.invoice_no}-{datetime.utcnow().strftime('%H%M%S')}",
+        amount=invoice.amount,
+        currency=invoice.currency,
+        status="pending",
+        payload={"invoice_no": invoice.invoice_no, "provider": provider},
+    )
+    db.session.add(intent)
+    db.session.commit()
+    flash("تم إنشاء نية الدفع بانتظار التأكيد.", "success")
+    return redirect(url_for("billing.my_plan"))
 
 
 @billing_bp.route("/my-plan")
