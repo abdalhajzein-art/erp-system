@@ -17,14 +17,14 @@
 
     <!-- HEADER -->
     <div class="uie-header">
-        <h1 class="uie-title"><span class="uie-icon" data-icon="truck"></span> الموردون</h1>
+        <h1 class="uie-title"><span class="uie-icon" data-icon="truck"></span> {{ t('nav.suppliers', 'الموردون') }}</h1>
         <p class="uie-subtitle">سجل الموردين وأرصدتهم والتزاماتهم التعاقدية في مكان واحد.</p>
     </div>
 
     <nav class="dna-module-nav" aria-label="دورة المشتريات والإمداد">
-        <a href="/suppliers" class="is-current">الموردون</a>
-        <a href="/purchase-orders/">أوامر الشراء</a>
-        <a href="/inventory-hub">لوحة المخزون</a>
+        <a href="/suppliers" class="is-current">{{ t('nav.suppliers', 'الموردون') }}</a>
+        <a href="/purchase-orders/">{{ t('nav.purchase_orders', 'أوامر الشراء') }}</a>
+        <a href="/inventory-hub">{{ t('nav.inventory_hub', 'لوحة المخزون') }}</a>
         <a href="/accounting/vouchers/">سند قبض / صرف</a>
     </nav>
 
@@ -51,18 +51,18 @@
         </a>
     </section>
 
-    <section id="supp-kpi-row" class="dna-exec-kpis" style="grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); margin-bottom:14px;">
-        <div class="dna-exec-kpi" style="--kpi-accent:#22d3ee;"><div class="dna-exec-kpi-lbl">إجمالي الموردين</div><div class="dna-exec-kpi-val">{{ supp_kpis.total if supp_kpis else 0 }}</div></div>
-        <div class="dna-exec-kpi" style="--kpi-accent:#10b981;"><div class="dna-exec-kpi-lbl">الموردون النشطون</div><div class="dna-exec-kpi-val">{{ supp_kpis.active if supp_kpis else 0 }}</div></div>
-        <div class="dna-exec-kpi" style="--kpi-accent:#f59e0b;"><div class="dna-exec-kpi-lbl">المؤرشفون</div><div class="dna-exec-kpi-val">{{ supp_kpis.archived if supp_kpis else 0 }}</div></div>
-        <div class="dna-exec-kpi" style="--kpi-accent:#6366f1;"><div class="dna-exec-kpi-lbl">أوامر الشراء المرتبطة</div><div class="dna-exec-kpi-val">{{ supp_kpis.orders if supp_kpis else 0 }}</div></div>
+    <section id="supp-kpi-row" class="dna-exec-kpis uie-kpi-row">
+        <div class="dna-exec-kpi uie-accent-info"><div class="dna-exec-kpi-lbl">إجمالي {{ t('nav.suppliers', 'الموردون') }}</div><div class="dna-exec-kpi-val">{{ supp_kpis.total if supp_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi uie-accent-success"><div class="dna-exec-kpi-lbl">الموردون النشطون</div><div class="dna-exec-kpi-val">{{ supp_kpis.active if supp_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi uie-accent-warning"><div class="dna-exec-kpi-lbl">المؤرشفون</div><div class="dna-exec-kpi-val">{{ supp_kpis.archived if supp_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi uie-accent-brand"><div class="dna-exec-kpi-lbl">أوامر الشراء المرتبطة</div><div class="dna-exec-kpi-val">{{ supp_kpis.orders if supp_kpis else 0 }}</div></div>
     </section>
 
     <!-- SEARCH + ACTIONS -->
-    <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
-        <input id="supplier_search" type="text" class="uie-input uie-search" placeholder="ابحث عن مورد…" style="flex:1;">
+    <div class="uie-flex-between uie-toolbar">
+        <input id="supplier_search" type="text" class="uie-input uie-search uie-grow" placeholder="ابحث عن مورد…">
         <button class="dna-btn-neon add-supplier-small" onclick="SupplierAddModal.open()"><span class="uie-icon uie-icon-sm" data-icon="plus"></span> مورد جديد</button>
-        <button type="button" class="dna-qa-btn" onclick="if(window.DNACustomizer) DNACustomizer.open('suppliers');">⚙️ تخصيص الحقول</button>
+        <button type="button" class="dna-qa-btn" onclick="if(window.DNACustomizer) DNACustomizer.open('suppliers');"><span class="uie-icon uie-icon-sm" data-icon="settings"></span> تخصيص الحقول</button>
     </div>
 
     <!-- ACTION ICONS BAR -->

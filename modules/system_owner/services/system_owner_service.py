@@ -505,41 +505,18 @@ def _derive_dna_profile(state):
 
     # الأساس المالي المشترك لكل شركة
     modules = {"expenses", "accounting"}
-    terminology = {}
 
-    # قوالب القطاعات (تطابق أكواد sector_index.json)
+    # قوالب الوحدات (تطابق أكواد sector_index.json)
+    # التسميات (terminology) لم تعد تُكتب هنا: مصدرها الواحد
+    # sector_index.json → "terminology" لكل قطاع (الـ 35 كلها).
     if sector == "restaurant":
         modules.update({"pos", "items", "inventory", "customers", "suppliers"})
-        terminology = {
-            "nav.items": "الأطباق والوجبات",
-            "nav.pos": "كاشير الطلبات",
-            "nav.customers": "الزبائن",
-            "nav.inventory_hub": "مخزون المطبخ",
-        }
     elif sector in {"retail", "pharmacy", "beauty", "hospitality"}:
         modules.update({"pos", "items", "inventory", "customers", "suppliers"})
-        if sector == "pharmacy":
-            terminology = {
-                "nav.items": "الأدوية والمستحضرات",
-                "nav.pos": "كاشير الصيدلية",
-                "nav.customers": "المرضى والعملاء",
-            }
-        elif sector == "hospitality":
-            terminology = {
-                "nav.customers": "النزلاء",
-                "nav.items": "الخدمات والغرف",
-            }
     elif sector in {"healthcare", "medical"}:
         modules.update({"customers", "pos", "items", "inventory", "hr"})
-        terminology = {
-            "nav.customers": "المرضى",
-            "nav.items": "الخدمات والمواد الطبية",
-            "nav.pos": "الاستقبال والفوترة",
-        }
     elif sector in {"services", "professional", "tech", "media", "education", "finance", "insurance", "nonprofit"}:
         modules.update({"customers", "sales_orders", "hr"})
-        if sector == "education":
-            terminology = {"nav.customers": "الطلاب وأولياء الأمور"}
     elif sector in {"trade", "wholesale", "electronics", "automotive", "manufacturing", "agriculture", "cold_storage", "water_filters", "construction", "logistics"}:
         modules.update({"customers", "suppliers", "items", "inventory", "sales_orders", "purchase_orders", "shipments"})
         if sector in {"trade", "electronics", "automotive"}:
@@ -574,6 +551,13 @@ def _derive_dna_profile(state):
         modules.add("shipments")
     if "hr" in caps:
         modules.add("hr")
+
+    # تسميات القطاع من البيانات (sector_index.json) — قطاع بلا تسميات يبقى بقاموس فارغ
+    sector_terms = (load_sector_index().get(sector) or {}).get("terminology") or {}
+    terminology = {
+        str(k): str(v) for k, v in sector_terms.items()
+        if isinstance(k, str) and k.startswith("nav.") and isinstance(v, str) and v.strip()
+    }
 
     return sorted(modules), terminology
 

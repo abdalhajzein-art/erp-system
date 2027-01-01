@@ -7,6 +7,15 @@
     "name_en": "Agriculture",
     "icon": "wheat",
     "color": "#558b2f",
+    "terminology": {
+      "nav.customers": "زبائن المزرعة",
+      "nav.items": "المحاصيل والمنتجات الزراعية",
+      "nav.pos": "كاشير المبيعات",
+      "nav.inventory_hub": "مخزون المحاصيل والمستلزمات",
+      "nav.sales_orders": "طلبات التوريد",
+      "nav.purchase_orders": "أوامر شراء المستلزمات",
+      "nav.suppliers": "موردو المدخلات الزراعية"
+    },
     "enabled": true
   },
 
@@ -18,6 +27,15 @@
     "name_en": "Automotive",
     "icon": "car",
     "color": "#1565c0",
+    "terminology": {
+      "nav.customers": "أصحاب المركبات",
+      "nav.items": "قطع الغيار والخدمات",
+      "nav.pos": "كاشير الاستقبال",
+      "nav.inventory_hub": "مخزون قطع الغيار",
+      "nav.sales_orders": "أوامر الصيانة والمبيعات",
+      "nav.purchase_orders": "أوامر شراء القطع",
+      "nav.suppliers": "موردو قطع الغيار"
+    },
     "enabled": true
   },
 
@@ -29,6 +47,15 @@
     "name_en": "Beauty",
     "icon": "spa",
     "color": "#d81b60",
+    "terminology": {
+      "nav.customers": "الزبائن",
+      "nav.items": "الخدمات والمنتجات التجميلية",
+      "nav.pos": "كاشير الصالون",
+      "nav.inventory_hub": "مخزون المنتجات",
+      "nav.sales_orders": "طلبات الزبائن",
+      "nav.purchase_orders": "أوامر شراء المستلزمات",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -40,6 +67,15 @@
     "name_en": "Cold Storage",
     "icon": "ac_unit",
     "color": "#00acc1",
+    "terminology": {
+      "nav.customers": "عملاء التخزين",
+      "nav.items": "المنتجات المبرّدة",
+      "nav.pos": "كاشير الخدمات",
+      "nav.inventory_hub": "سجلّ التخزين المبرّد",
+      "nav.sales_orders": "طلبات الإيداع والسحب",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -51,6 +87,15 @@
     "name_en": "Community",
     "icon": "groups",
     "color": "#8e24aa",
+    "terminology": {
+      "nav.customers": "أفراد الجمعية",
+      "nav.items": "الخدمات والأنشطة",
+      "nav.pos": "كاشير الاشتراكات",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "طلبات الخدمات",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -62,6 +107,15 @@
     "name_en": "Construction",
     "icon": "construction",
     "color": "#6d4c41",
+    "terminology": {
+      "nav.customers": "العملاء والمشاريع",
+      "nav.items": "المواد والمعدات",
+      "nav.pos": "كاشير المبيعات",
+      "nav.inventory_hub": "مخزون المواد والمعدات",
+      "nav.sales_orders": "عقود وأوامر التنفيذ",
+      "nav.purchase_orders": "أوامر شراء المواد",
+      "nav.suppliers": "موردو المواد والمقاولون"
+    },
     "enabled": true
   },
 
@@ -73,6 +127,15 @@
     "name_en": "Education",
     "icon": "school",
     "color": "#283593",
+    "terminology": {
+      "nav.customers": "الطلاب وأولياء الأمور",
+      "nav.items": "الدورات والكتب",
+      "nav.pos": "كاشير الرسوم",
+      "nav.inventory_hub": "مخزون الكتب والقرطاسية",
+      "nav.sales_orders": "التسجيلات والرسوم",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -84,6 +147,15 @@
     "name_en": "Electronics",
     "icon": "memory",
     "color": "#3949ab",
+    "terminology": {
+      "nav.customers": "العملاء",
+      "nav.items": "الأجهزة والإكسسوارات",
+      "nav.pos": "كاشير المبيعات",
+      "nav.inventory_hub": "مخزون الأجهزة",
+      "nav.sales_orders": "أوامر البيع والإصلاح",
+      "nav.purchase_orders": "أوامر شراء الأجهزة",
+      "nav.suppliers": "الموردون والوكلاء"
+    },
     "enabled": true
   },
 
@@ -95,6 +167,15 @@
     "name_en": "Energy",
     "icon": "bolt",
     "color": "#fbc02d",
+    "terminology": {
+      "nav.customers": "المشتركون",
+      "nav.items": "الخدمات ومعدات الطاقة",
+      "nav.pos": "كاشير الفوترة",
+      "nav.inventory_hub": "مخزون المعدات",
+      "nav.sales_orders": "اشتراكات وفواتير الطاقة",
+      "nav.purchase_orders": "أوامر شراء المعدات",
+      "nav.suppliers": "موردو المعدات"
+    },
     "enabled": true
   },
 
@@ -106,6 +187,15 @@
     "name_en": "Entertainment",
     "icon": "celebration",
     "color": "#8e24aa",
+    "terminology": {
+      "nav.customers": "الجمهور والعملاء",
+      "nav.items": "الفعاليات والخدمات",
+      "nav.pos": "كاشير التذاكر",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "حجوزات الفعاليات",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -117,6 +207,15 @@
     "name_en": "Finance",
     "icon": "account_balance",
     "color": "#1e88e5",
+    "terminology": {
+      "nav.customers": "العملاء",
+      "nav.items": "المنتجات المالية",
+      "nav.pos": "كاشير الخدمات",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "طلبات العملاء",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -128,6 +227,15 @@
     "name_en": "Government",
     "icon": "gavel",
     "color": "#5d4037",
+    "terminology": {
+      "nav.customers": "المواطنون والمراجعون",
+      "nav.items": "الخدمات والنماذج",
+      "nav.pos": "كاشير الرسوم",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "طلبات الخدمة",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -139,6 +247,15 @@
     "name_en": "Healthcare",
     "icon": "stethoscope",
     "color": "#00838f",
+    "terminology": {
+      "nav.customers": "المرضى",
+      "nav.items": "الخدمات والمستلزمات الطبية",
+      "nav.pos": "الاستقبال والفوترة",
+      "nav.inventory_hub": "مخزون المستلزمات الطبية",
+      "nav.sales_orders": "الفواتير الطبية",
+      "nav.purchase_orders": "أوامر شراء المستلزمات",
+      "nav.suppliers": "موردو المستلزمات الطبية"
+    },
     "enabled": true
   },
 
@@ -150,6 +267,15 @@
     "name_en": "Hospitality",
     "icon": "hotel",
     "color": "#6a1b9a",
+    "terminology": {
+      "nav.customers": "النزلاء",
+      "nav.items": "الخدمات والغرف",
+      "nav.pos": "كاشير الخدمات الفندقية",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "الحجوزات والخدمات",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -161,6 +287,15 @@
     "name_en": "Insurance",
     "icon": "shield",
     "color": "#00897b",
+    "terminology": {
+      "nav.customers": "المؤمَّنون",
+      "nav.items": "وثائق وخدمات التأمين",
+      "nav.pos": "كاشير الأقساط",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "وثائق التأمين",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -172,6 +307,15 @@
     "name_en": "Logistics",
     "icon": "local_shipping",
     "color": "#5e35b1",
+    "terminology": {
+      "nav.customers": "عملاء الشحن",
+      "nav.items": "خدمات الشحن والتغليف",
+      "nav.pos": "كاشير الشحن",
+      "nav.inventory_hub": "مخزون الشحن والتغليف",
+      "nav.sales_orders": "بوالص الشحن",
+      "nav.purchase_orders": "أوامر شراء المستلزمات",
+      "nav.suppliers": "موردو النقل والتغليف"
+    },
     "enabled": true
   },
 
@@ -183,6 +327,15 @@
     "name_en": "Manufacturing",
     "icon": "factory",
     "color": "#424242",
+    "terminology": {
+      "nav.customers": "العملاء الصناعيون",
+      "nav.items": "المواد الخام والمنتجات",
+      "nav.pos": "كاشير المبيعات",
+      "nav.inventory_hub": "مخزون الإنتاج",
+      "nav.sales_orders": "أوامر البيع والتوريد",
+      "nav.purchase_orders": "أوامر شراء المواد الخام",
+      "nav.suppliers": "موردو المواد الخام"
+    },
     "enabled": true
   },
 
@@ -194,6 +347,15 @@
     "name_en": "Media",
     "icon": "mic",
     "color": "#c62828",
+    "terminology": {
+      "nav.customers": "العملاء والمعلنون",
+      "nav.items": "المحتوى والخدمات",
+      "nav.pos": "كاشير الخدمات",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "طلبات المحتوى",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -205,6 +367,15 @@
     "name_en": "Medical",
     "icon": "healing",
     "color": "#0097a7",
+    "terminology": {
+      "nav.customers": "المرضى والمراجعون",
+      "nav.items": "الخدمات والمواد الطبية",
+      "nav.pos": "الاستقبال والفوترة",
+      "nav.inventory_hub": "مخزون المواد الطبية",
+      "nav.sales_orders": "طلبات الخدمات الطبية",
+      "nav.purchase_orders": "أوامر شراء المواد",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -216,6 +387,15 @@
     "name_en": "Mining",
     "icon": "terrain",
     "color": "#5d4037",
+    "terminology": {
+      "nav.customers": "العملاء",
+      "nav.items": "المعادن والمستلزمات",
+      "nav.pos": "كاشير المبيعات",
+      "nav.inventory_hub": "مخزون المعادن والمستلزمات",
+      "nav.sales_orders": "طلبات التوريد",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -227,6 +407,15 @@
     "name_en": "Nonprofit",
     "icon": "volunteer_activism",
     "color": "#8e24aa",
+    "terminology": {
+      "nav.customers": "المستفيدون والمانحون",
+      "nav.items": "البرامج والخدمات",
+      "nav.pos": "كاشير التبرعات",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "طلبات البرامج",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -238,6 +427,15 @@
     "name_en": "Pharmacy",
     "icon": "medication",
     "color": "#00acc1",
+    "terminology": {
+      "nav.customers": "المرضى والعملاء",
+      "nav.items": "الأدوية والمستحضرات",
+      "nav.pos": "كاشير الصيدلية",
+      "nav.inventory_hub": "مخزون الأدوية",
+      "nav.sales_orders": "الوصفات ومبيعات الصيدلية",
+      "nav.purchase_orders": "أوامر شراء الأدوية",
+      "nav.suppliers": "موردو الأدوية"
+    },
     "enabled": true
   },
 
@@ -249,6 +447,15 @@
     "name_en": "Professional Services",
     "icon": "work",
     "color": "#6d4c41",
+    "terminology": {
+      "nav.customers": "العملاء والموكلون",
+      "nav.items": "الخدمات الاستشارية",
+      "nav.pos": "كاشير الخدمات",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "طلبات الخدمة",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -260,6 +467,15 @@
     "name_en": "Real Estate",
     "icon": "home",
     "color": "#8d6e63",
+    "terminology": {
+      "nav.customers": "العملاء والمستأجرون",
+      "nav.items": "العقارات والوحدات",
+      "nav.pos": "كاشير الخدمات",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "عقود الإيجار والبيع",
+      "nav.purchase_orders": "أوامر الصيانة",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -271,6 +487,15 @@
     "name_en": "Restaurant",
     "icon": "restaurant",
     "color": "#d84315",
+    "terminology": {
+      "nav.customers": "الزبائن",
+      "nav.items": "الأطباق والوجبات",
+      "nav.pos": "كاشير الطلبات",
+      "nav.inventory_hub": "مخزون المطبخ",
+      "nav.sales_orders": "طلبات المطعم والتوصيل",
+      "nav.purchase_orders": "أوامر شراء المواد الغذائية",
+      "nav.suppliers": "موردو المواد الغذائية"
+    },
     "enabled": true
   },
 
@@ -282,6 +507,15 @@
     "name_en": "Retail",
     "icon": "store",
     "color": "#ef6c00",
+    "terminology": {
+      "nav.customers": "العملاء والمتسوقون",
+      "nav.items": "المنتجات",
+      "nav.pos": "كاشير المتجر",
+      "nav.inventory_hub": "مخزون المتجر",
+      "nav.sales_orders": "فواتير البيع",
+      "nav.purchase_orders": "أوامر شراء البضائع",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -293,6 +527,15 @@
     "name_en": "Services",
     "icon": "handyman",
     "color": "#7cb342",
+    "terminology": {
+      "nav.customers": "العملاء",
+      "nav.items": "الخدمات",
+      "nav.pos": "كاشير الخدمات",
+      "nav.inventory_hub": "مخزون المستلزمات",
+      "nav.sales_orders": "طلبات الخدمة",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -304,6 +547,15 @@
     "name_en": "Sports",
     "icon": "sports_soccer",
     "color": "#2e7d32",
+    "terminology": {
+      "nav.customers": "الأعضاء والمشتركون",
+      "nav.items": "الاشتراكات والخدمات",
+      "nav.pos": "كاشير الاشتراكات",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "اشتراكات الأعضاء",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -315,6 +567,15 @@
     "name_en": "Technology",
     "icon": "computer",
     "color": "#1976d2",
+    "terminology": {
+      "nav.customers": "العملاء",
+      "nav.items": "الخدمات والتراخيص",
+      "nav.pos": "كاشير الخدمات",
+      "nav.inventory_hub": "مخزون المعدات",
+      "nav.sales_orders": "طلبات المشاريع",
+      "nav.purchase_orders": "أوامر شراء المعدات",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -326,6 +587,15 @@
     "name_en": "Telecommunications",
     "icon": "wifi",
     "color": "#0288d1",
+    "terminology": {
+      "nav.customers": "المشتركون",
+      "nav.items": "الباقات والخدمات",
+      "nav.pos": "كاشير الخدمات",
+      "nav.inventory_hub": "مخزون المعدات",
+      "nav.sales_orders": "اشتراكات وطلبات الخدمة",
+      "nav.purchase_orders": "أوامر شراء المعدات",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -337,6 +607,15 @@
     "name_en": "Tourism",
     "icon": "flight",
     "color": "#00897b",
+    "terminology": {
+      "nav.customers": "المسافرون والعملاء",
+      "nav.items": "البرامج والرحلات",
+      "nav.pos": "كاشير الحجوزات",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "حجوزات الرحلات",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
 
@@ -348,6 +627,15 @@
     "name_en": "Trade",
     "icon": "shopping_cart",
     "color": "#6d4c41",
+    "terminology": {
+      "nav.customers": "العملاء والتجار",
+      "nav.items": "المنتجات والبضائع",
+      "nav.pos": "كاشير المبيعات",
+      "nav.inventory_hub": "مخزون البضائع",
+      "nav.sales_orders": "أوامر البيع والتصدير",
+      "nav.purchase_orders": "أوامر الشراء والاستيراد",
+      "nav.suppliers": "الموردون والوكلاء"
+    },
     "enabled": true
   },
 
@@ -359,6 +647,15 @@
     "name_en": "Public Transport",
     "icon": "directions_bus",
     "color": "#455a64",
+    "terminology": {
+      "nav.customers": "الركاب والعملاء",
+      "nav.items": "الخدمات والتذاكر",
+      "nav.pos": "كاشير التذاكر",
+      "nav.inventory_hub": "مخزون التجهيزات",
+      "nav.sales_orders": "طلبات النقل",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   },
   
@@ -370,6 +667,15 @@
     "name_en": "Water Filters",
     "icon": "water_drop",
     "color": "#2196f3",
+    "terminology": {
+      "nav.customers": "العملاء والمشتركون",
+      "nav.items": "الفلاتر والشمعات",
+      "nav.pos": "كاشير المبيعات",
+      "nav.inventory_hub": "مخزون الفلاتر والشمعات",
+      "nav.sales_orders": "طلبات التركيب والصيانة",
+      "nav.purchase_orders": "أوامر شراء الفلاتر والشمعات",
+      "nav.suppliers": "موردو الفلاتر والشمعات"
+    },
     "enabled": true
   },
 
@@ -381,6 +687,15 @@
     "name_en": "Wholesale",
     "icon": "warehouse",
     "color": "#8d6e63",
+    "terminology": {
+      "nav.customers": "التجار والعملاء",
+      "nav.items": "أصناف الجملة",
+      "nav.pos": "كاشير الجملة",
+      "nav.inventory_hub": "مخزون الجملة",
+      "nav.sales_orders": "طلبيات الجملة",
+      "nav.purchase_orders": "أوامر الشراء",
+      "nav.suppliers": "الموردون"
+    },
     "enabled": true
   }
 }

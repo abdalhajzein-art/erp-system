@@ -585,13 +585,26 @@ def create_app():
         return dict(ROLE_ARABIC_MAP=ROLE_ARABIC_MAP)
 
     # ============================================================
-    #   Bilingual i18n (Arabic RTL / English LTR)
+    #   Bilingual i18n (Arabic RTL / English LTR) + تسميات القطاع
     # ============================================================
-    from core.i18n import get_lang, get_dir, t as _i18n_t, SUPPORTED_LANGS
+    from core.i18n import get_lang, get_dir, t as _i18n_t, SUPPORTED_LANGS, TRANSLATIONS
+    from core.dna.context import get_sector_context
 
     @app.context_processor
     def inject_i18n():
-        return dict(t=_i18n_t, current_lang=get_lang(), current_dir=get_dir())
+        def t(key, default=""):
+            """تسمية واجهة واحدة لكل قالب.
+
+            العربية: تسمية القطاع إن وُجدت (nav.items → «الأطباق والوجبات» لمطعم)
+            ثم النص الافتراضي. الإنجليزية: ترجمة i18n العامة إن وُجدت، وإلا
+            تسمية القطاع. تسميات القطاع كانت تُخزَّن ولا تُعرض أبداً قبل هذا التغيير.
+            """
+            label = _i18n_t(key, default or key)
+            if get_lang() != "ar" and key in TRANSLATIONS.get("en", {}):
+                return label
+            return get_sector_context().term(key) or label
+
+        return dict(t=t, current_lang=get_lang(), current_dir=get_dir())
 
     @app.route("/lang/<lang_code>")
     def switch_language(lang_code):
@@ -607,7 +620,7 @@ def create_app():
         return redirect("/")
 
     # ============================================================
-    #   Adaptive Tenant Helpers (active_modules & terminology)
+    #   Adaptive Tenant Helpers (active_modules & terminology) + SectorContext
     # ============================================================
     @app.context_processor
     def inject_tenant_helpers():
@@ -620,16 +633,23 @@ def create_app():
                 except Exception:
                     db.session.rollback()
 
+        # بيانات القطاع متاحة في كل قالب باسم dna_ctx (SectorContext) — كاش واحد
+        # لكل طلب داخل get_sector_context (flask.g) فلا تُكرَّر الاستعلامات.
+        # tenant=None → المستأجر الحالي من الجلسة (يشمل الانتحال) أو السياق الافتراضي.
+        dna_ctx = get_sector_context(tenant)
+
         def tenant_has_module(name):
             return tenant.has_module(name) if tenant else True
 
         def tenant_term(key, default=""):
-            return tenant.term(key, default) if tenant else default
+            # تسمية المستأجر الخاصة ثم تسمية قطاعه من sector_index.json
+            return dna_ctx.term(key, default)
 
         return dict(
             current_tenant=tenant,
             tenant_has_module=tenant_has_module,
             tenant_term=tenant_term,
+            dna_ctx=dna_ctx,
         )
 
     # ============================================================

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='customers/css/transfers_log_modal.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='customers/css/service_modal.css') }}">
 
-<!-- 🔥 لازم يكون آخر واحد لحتى يكسر كل الملفات اللي قبله -->
+<!-- لازم يكون آخر واحد حتى يكسر كل الملفات التي قبله -->
 <link rel="stylesheet" href="{{ url_for('static', filename='customers/css/details_modal.css') }}">
 {% endblock %}
 
@@ -20,14 +20,14 @@
 
     <!-- HEADER -->
     <div class="uie-header">
-        <h1 class="uie-title"><span class="uie-icon" data-icon="users"></span> العملاء</h1>
+        <h1 class="uie-title"><span class="uie-icon" data-icon="users"></span> {{ t('nav.customers', 'العملاء') }}</h1>
         <p class="uie-subtitle">سجل العملاء وأرصدتهم وحدودهم الائتمانية وتاريخ تعاملاتهم.</p>
     </div>
 
     <nav class="dna-module-nav" aria-label="دورة الإيرادات">
-        <a href="/customers" class="is-current">العملاء</a>
-        <a href="/sales-orders/">أوامر البيع</a>
-        <a href="/pos/">نقطة البيع (POS)</a>
+        <a href="/customers" class="is-current">{{ t('nav.customers', 'العملاء') }}</a>
+        <a href="/sales-orders/">{{ t('nav.sales_orders', 'أوامر البيع') }}</a>
+        <a href="/pos/">{{ t('nav.pos', 'نقطة البيع (POS)') }}</a>
         <a href="/accounting/vouchers/">سند قبض / صرف</a>
     </nav>
 
@@ -54,31 +54,29 @@
         </a>
     </section>
 
-    <section id="cust-kpi-row" class="dna-exec-kpis" style="grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); margin-bottom:14px;">
-        <div class="dna-exec-kpi" style="--kpi-accent:#22d3ee;"><div class="dna-exec-kpi-lbl">إجمالي العملاء</div><div class="dna-exec-kpi-val">{{ cust_kpis.total if cust_kpis else 0 }}</div></div>
-        <div class="dna-exec-kpi" style="--kpi-accent:#10b981;"><div class="dna-exec-kpi-lbl">العملاء النشطون</div><div class="dna-exec-kpi-val">{{ cust_kpis.active if cust_kpis else 0 }}</div></div>
-        <div class="dna-exec-kpi" style="--kpi-accent:#f59e0b;"><div class="dna-exec-kpi-lbl">المؤرشفون</div><div class="dna-exec-kpi-val">{{ cust_kpis.archived if cust_kpis else 0 }}</div></div>
-        <div class="dna-exec-kpi" style="--kpi-accent:#6366f1;"><div class="dna-exec-kpi-lbl">أوامر البيع المرتبطة</div><div class="dna-exec-kpi-val">{{ cust_kpis.orders if cust_kpis else 0 }}</div></div>
+    <section id="cust-kpi-row" class="dna-exec-kpis uie-kpi-row">
+        <div class="dna-exec-kpi uie-accent-info"><div class="dna-exec-kpi-lbl">إجمالي {{ t('nav.customers', 'العملاء') }}</div><div class="dna-exec-kpi-val">{{ cust_kpis.total if cust_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi uie-accent-success"><div class="dna-exec-kpi-lbl">العملاء النشطون</div><div class="dna-exec-kpi-val">{{ cust_kpis.active if cust_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi uie-accent-warning"><div class="dna-exec-kpi-lbl">المؤرشفون</div><div class="dna-exec-kpi-val">{{ cust_kpis.archived if cust_kpis else 0 }}</div></div>
+        <div class="dna-exec-kpi uie-accent-brand"><div class="dna-exec-kpi-lbl">أوامر البيع المرتبطة</div><div class="dna-exec-kpi-val">{{ cust_kpis.orders if cust_kpis else 0 }}</div></div>
     </section>
 
     <!-- SEARCH + ACTIONS -->
-   <!-- SEARCH + ACTIONS -->
-<div class="uie-flex-between customer-toolbar" style="gap:10px; margin-bottom:12px;">
+<div class="uie-flex-between uie-toolbar customer-toolbar">
 
     <!-- مربع البحث -->
-    <input 
+    <input
         id="customer_search"
         type="text"
-        class="uie-input uie-search"
+        class="uie-input uie-search uie-grow"
         placeholder="ابحث عن عميل…"
-        style="flex:1;"
     >
 
     <!-- زر إضافة عميل -->
     <button class="dna-btn-neon add-customer-small" onclick="CustomerAddModal.open()">
         <span class="uie-icon" data-icon="plus"></span> عميل جديد
     </button>
-    <button type="button" class="dna-qa-btn" onclick="if(window.DNACustomizer) DNACustomizer.open('customers');">⚙️ تخصيص الحقول</button>
+    <button type="button" class="dna-qa-btn" onclick="if(window.DNACustomizer) DNACustomizer.open('customers');"><span class="uie-icon uie-icon-sm" data-icon="settings"></span> تخصيص الحقول</button>
 
 </div>
 
@@ -131,14 +129,14 @@
     <!-- نوع العميل -->
     <div class="filter-panel" id="panel_type">
         <div class="filter-panel-row">
-            <div style="min-width:220px;">
+            <div class="uie-minw-220">
                 <label>نوع العميل</label>
                 <div id="filter_type_box"></div>
             </div>
         </div>
 
         <div class="filter-panel-row">
-            <div style="width:100%;">
+            <div class="uie-w-full">
                 <label>فلاتر ديناميكية حسب النوع</label>
                 <div id="dynamic_filters" class="uie-dynamic-filters"></div>
             </div>
@@ -172,7 +170,7 @@
         <div class="filter-panel-row">
             <div>
                 <label>الحالة</label>
-                <select id="filter_status" class="uie-input filter-inline-input" style="padding-top:4px;">
+                <select id="filter_status" class="uie-input filter-inline-input uie-pt-1">
                     <option value="">الكل</option>
                     <option value="active">نشط</option>
                     <option value="inactive">غير نشط</option>
@@ -220,7 +218,7 @@
         <div class="filter-panel-row">
             <div>
                 <label>آخر تواصل</label>
-                <select id="filter_last_contact" class="uie-input filter-inline-input" style="padding-top:4px;">
+                <select id="filter_last_contact" class="uie-input filter-inline-input uie-pt-1">
                     <option value="">الكل</option>
                     <option value="7">خلال 7 أيام</option>
                     <option value="30">خلال 30 يوم</option>
@@ -239,7 +237,7 @@
         <div class="filter-panel-row">
             <div>
                 <label>الملفات</label>
-                <select id="filter_has_files" class="uie-input filter-inline-input" style="padding-top:4px;">
+                <select id="filter_has_files" class="uie-input filter-inline-input uie-pt-1">
                     <option value="">الكل</option>
                     <option value="yes">لديه ملفات</option>
                     <option value="no">لا يملك ملفات</option>
@@ -295,7 +293,7 @@
     <!-- المودالات -->
     <script src="{{ url_for('static', filename='customers/js/customers_add_modal.js') }}"></script>
 
-    <!-- 🔥 بعده -->
+    <!-- بعده -->
     <script src="{{ url_for('static', filename='customers/js/customers_edit_modal.js') }}"></script>
 
     <script src="{{ url_for('static', filename='customers/js/customers_delete_modal.js') }}"></script>

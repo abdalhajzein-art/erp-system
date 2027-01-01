@@ -77,8 +77,29 @@ def _clean(value: Any) -> str:
 # ============================================================
 #   حلّ الهوية — المكان الوحيد الذي يُقرَّر فيه قطاع المستأجر
 # ============================================================
+def _tenant_terminology(tenant) -> Dict[str, str]:
+    """تسميات خاصة بالمستأجر تتجاوز تسميات قطاعه الافتراضية.
+
+    أول مصدر غير فارغ يفوز: عمود terminology (ما ضبطه المعالج أو المالك) ثم
+    السجل المطبّع ثم settings_json. دالة نقية تقرأ من الكائن فقط.
+    """
+    dna_json = getattr(tenant, "dna_json", None)
+    settings = getattr(tenant, "settings_json", None)
+    candidates = (
+        getattr(tenant, "terminology", None),
+        dna_json.get("terminology") if isinstance(dna_json, dict) else None,
+        settings.get("terminology") if isinstance(settings, dict) else None,
+    )
+    for cand in candidates:
+        if isinstance(cand, dict) and cand:
+            return {str(k): str(v) for k, v in cand.items()
+                    if isinstance(k, str) and v not in (None, "")}
+    return {}
+
+
 def resolve_dna_identity(tenant) -> Dict[str, Any]:
-    """يُرجع قاموس الهوية: sector, sub_sector, business_model, capabilities, source.
+    """يُرجع قاموس الهوية: sector, sub_sector, business_model, capabilities,
+    terminology, source.
 
     دالة نقية بلا Flask: تقرأ من كائن المستأجر فقط، بلا استعلامات.
     """
@@ -87,10 +108,14 @@ def resolve_dna_identity(tenant) -> Dict[str, Any]:
         "sub_sector": "",
         "business_model": "",
         "capabilities": (),
+        "terminology": {},
         "source": SOURCE_DEFAULT,
     }
     if tenant is None:
         return identity
+
+    # تسميات المستأجر تتجاوز تسميات القطاع مهما كان مصدر الهوية
+    identity["terminology"] = _tenant_terminology(tenant)
 
     # 1) السجل المطبّع
     dna_json = getattr(tenant, "dna_json", None)
@@ -169,11 +194,16 @@ class SectorContext:
     profile_fields: Dict[str, Any]             # حقول تعريفية (للعميل/المورد) — قراءة فقط
     operational_fields: Dict[str, Any]          # حقول تشغيلية (أمر البيع/الشراء) — قراءة فقط
     kg: Dict[str, Any]                          # KG القطاع الأصلي — قراءة فقط
+    terminology: Dict[str, str]                 # تسميات الواجهة (nav.*): قطاع + تجاوزات المستأجر
 
     @property
     def is_resolved(self) -> bool:
         """True إذا وُجد قطاع فعلي (سجل أو حالة أو عمود) لا مجرد الافتراضي."""
         return bool(self.code) and self.source != SOURCE_DEFAULT
+
+    def term(self, key: str, default: str = "") -> str:
+        """تسمية مفتاح واجهة لهذا القطاع (nav.items → «الأطباق والوجبات») أو default."""
+        return self.terminology.get(key) or default
 
     @property
     def rules(self) -> Dict[str, Any]:
@@ -200,9 +230,21 @@ class SectorContext:
             "capabilities": list(self.capabilities),
             "source": self.source,
             "is_known": self.is_known,
+            "terminology": dict(self.terminology),
             "profile_fields_count": len(self.profile_fields),
             "operational_fields_count": len(self.operational_fields),
         }
+
+
+# ============================================================
+#   التسميات الافتراضية للقطاع — بيانات في sector_index.json (terminology)
+# ============================================================
+@lru_cache(maxsize=64)
+def _index_terminology(code: str) -> Dict[str, str]:
+    meta = load_sector_index().get(code) or {}
+    terms = meta.get("terminology") if isinstance(meta.get("terminology"), dict) else {}
+    return {str(k): str(v).strip() for k, v in terms.items()
+            if isinstance(k, str) and isinstance(v, str) and v.strip()}
 
 
 def _sub_sector_label(kg: Dict[str, Any], sub_sector: str) -> str:
@@ -225,6 +267,8 @@ def _build_context(identity: Dict[str, Any]) -> SectorContext:
         or ("عام" if code == DEFAULT_SECTOR else code)
     )
     profile, operational = _routed_fields(code)
+    # تسميات القطاع من البيانات + تجاوزات المستأجر الخاصة (تفوز)
+    terminology = {**_index_terminology(code), **(identity.get("terminology") or {})}
     # نسخة خاصة بكل سياق: تعديل مستهلك لا يلوّث الكاش المشترك
     return SectorContext(
         code=code,
@@ -238,10 +282,14 @@ def _build_context(identity: Dict[str, Any]) -> SectorContext:
         profile_fields={k: dict(v) for k, v in profile.items()},
         operational_fields={k: dict(v) for k, v in operational.items()},
         kg=deepcopy(kg) if known else {},
+        terminology=terminology,
     )
 
 
-_DEFAULT_CONTEXT = _build_context({"sector": "", "sub_sector": "", "business_model": "", "capabilities": (), "source": SOURCE_DEFAULT})
+_DEFAULT_CONTEXT = _build_context({
+    "sector": "", "sub_sector": "", "business_model": "", "capabilities": (),
+    "terminology": {}, "source": SOURCE_DEFAULT,
+})
 
 
 def get_sector_context(tenant=None) -> SectorContext:
@@ -272,6 +320,7 @@ def get_sector_context(tenant=None) -> SectorContext:
             identity["sub_sector"],
             identity["business_model"],
             identity["capabilities"],
+            tuple(sorted(identity["terminology"].items())),
             identity["source"],
         )
         cached = cache.get(key)

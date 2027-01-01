@@ -12,10 +12,20 @@
         </a>
     </div>
 
+    <!-- شارة القطاع: النظام يتشكل حول نشاط المستأجر (المطاعم، الصيدلة…) — تُخفى للقطاع العام -->
+    {% if dna_ctx.is_known %}
+    <div class="sidebar-sector">
+        <span class="uie-badge uie-badge-primary">
+            <span class="uie-icon uie-icon-sm" data-icon="tag"></span>
+            {{ dna_ctx.name_ar }}
+        </span>
+    </div>
+    {% endif %}
+
     <!-- Menu -->
     <nav class="sidebar-menu">
 
-        <!-- ★★ منطقة مالك النظام (is_owner) — تظهر لمالك النظام الحقيقي فقط ★★ -->
+        <!-- منطقة مالك النظام (is_owner) — تظهر لمالك النظام الحقيقي فقط -->
         {% if current_user.is_owner and not session.get('impersonate_original_user_id') %}
         <div class="menu-parent so-menu-label so-zone-label">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M2 17l3-9 5 4 2-6 2 6 5-4 3 9z"/><path d="M4 21h16"/></svg></span>

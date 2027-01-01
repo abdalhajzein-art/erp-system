@@ -22,14 +22,14 @@
 <div class="uie-page uie-page-sales-orders{% if not orders %} dna-has-empty-state{% endif %}">
 
     <div class="uie-header">
-        <h1 class="uie-title"><span class="uie-icon" data-icon="shopping-cart"></span> أوامر البيع</h1>
+        <h1 class="uie-title"><span class="uie-icon" data-icon="shopping-cart"></span> {{ t('nav.sales_orders', 'أوامر البيع') }}</h1>
         <p class="uie-subtitle">دورة أمر البيع من الإنشاء حتى التسليم وتحصيل المستحقات.</p>
     </div>
 
     <nav class="dna-module-nav" aria-label="دورة الإيرادات">
-        <a href="/customers">العملاء</a>
-        <a href="{{ url_for('sales_orders.index') }}" class="is-current">أوامر البيع</a>
-        <a href="/pos/">نقطة البيع (POS)</a>
+        <a href="/customers">{{ t('nav.customers', 'العملاء') }}</a>
+        <a href="{{ url_for('sales_orders.index') }}" class="is-current">{{ t('nav.sales_orders', 'أوامر البيع') }}</a>
+        <a href="/pos/">{{ t('nav.pos', 'نقطة البيع (POS)') }}</a>
         <a href="/shipments/">الشحن والتسليم</a>
         <a href="/accounting/vouchers/">سند قبض / صرف</a>
     </nav>
@@ -58,30 +58,30 @@
     </section>
 
 
-    <section id="so-kpi-row" class="dna-exec-kpis" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom:14px;">
-        <div class="dna-exec-kpi" style="--kpi-accent:#22d3ee;">
-            <div class="dna-exec-kpi-lbl">إجمالي أوامر البيع</div>
+    <section id="so-kpi-row" class="dna-exec-kpis uie-kpi-row">
+        <div class="dna-exec-kpi uie-accent-info">
+            <div class="dna-exec-kpi-lbl">إجمالي {{ t('nav.sales_orders', 'أوامر البيع') }}</div>
             <div class="dna-exec-kpi-val">{{ so_stats.total if so_stats else 0 }}</div>
             <div class="dna-exec-kpi-sub">جميع السجلات النشطة</div>
         </div>
-        <div class="dna-exec-kpi" style="--kpi-accent:#f59e0b;">
+        <div class="dna-exec-kpi uie-accent-warning">
             <div class="dna-exec-kpi-lbl">مسودة / قيد الإجراء</div>
             <div class="dna-exec-kpi-val">{{ so_stats.draft if so_stats else 0 }}</div>
             <div class="dna-exec-kpi-sub">تحتاج مراجعة أو اعتماد</div>
         </div>
-        <div class="dna-exec-kpi" style="--kpi-accent:#10b981;">
+        <div class="dna-exec-kpi uie-accent-success">
             <div class="dna-exec-kpi-lbl">أوامر معتمدة / مشحونة</div>
             <div class="dna-exec-kpi-val">{{ (so_stats.approved + so_stats.shipped) if so_stats else 0 }}</div>
             <div class="dna-exec-kpi-sub">معتمد: {{ so_stats.approved if so_stats else 0 }} • مشحون: {{ so_stats.shipped if so_stats else 0 }}</div>
         </div>
-        <div class="dna-exec-kpi" style="--kpi-accent:#6366f1;">
+        <div class="dna-exec-kpi uie-accent-brand">
             <div class="dna-exec-kpi-lbl">إجمالي قيمة المبيعات</div>
             <div class="dna-exec-kpi-val">{{ "{:,.0f}".format(so_stats.value if so_stats else 0) }}</div>
             <div class="dna-exec-kpi-sub">مجموع قيم الأوامر الحالية</div>
         </div>
     </section>
 
-    <div class="uie-flex-between" style="gap:10px; margin-bottom:12px;">
+    <div class="uie-flex-between uie-toolbar">
         <input 
             id="so_search"
             type="text"
@@ -108,9 +108,9 @@
     <div id="so_list" class="uie-list"></div>
 
     {% if orders %}
-    <section class="dna-panel" style="margin-top:16px;" id="so-live-overview">
+    <section class="dna-panel uie-mt-4" id="so-live-overview">
         <div class="dna-panel-head">
-            <h3>أحدث أوامر البيع ({{ orders|length }})</h3>
+            <h3>أحدث {{ t('nav.sales_orders', 'أوامر البيع') }} ({{ orders|length }})</h3>
             <span class="dna-chip">مباشر من قاعدة البيانات</span>
         </div>
         <div class="table-wrapper">
@@ -133,16 +133,16 @@
                         <td>
                             {% set st = (o.status or 'draft')|lower %}
                             {% if st == 'approved' or st == 'shipped' %}
-                                <span class="dna-badge" style="background:rgba(16,185,129,0.16);color:#6ee7b7;">{{ st }}</span>
+                                <span class="uie-badge uie-badge-success">{{ st }}</span>
                             {% elif st == 'cancelled' %}
-                                <span class="dna-badge" style="background:rgba(244,63,94,0.16);color:#fda4af;">{{ st }}</span>
+                                <span class="uie-badge uie-badge-danger">{{ st }}</span>
                             {% else %}
-                                <span class="dna-badge" style="background:rgba(245,158,11,0.16);color:#fcd34d;">{{ st }}</span>
+                                <span class="uie-badge uie-badge-warning">{{ st }}</span>
                             {% endif %}
                         </td>
                         <td><strong>{{ "{:,.2f}".format(o.total_amount or 0) }}</strong></td>
                         <td>{{ o.order_date.strftime('%Y-%m-%d') if o.order_date else '—' }}</td>
-                        <td><button type="button" class="dna-qa-btn" style="padding:5px 10px;font-size:12px;" onclick="if(window.FullView) FullView.open('so', {{ o.id }});">عرض / اعتماد</button></td>
+                        <td><button type="button" class="dna-qa-btn uie-btn-compact" onclick="if(window.FullView) FullView.open('so', {{ o.id }});">عرض / اعتماد</button></td>
                     </tr>
                     {% endfor %}
                 </tbody>
