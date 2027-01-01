@@ -897,6 +897,10 @@ with app.app_context():
             ("prev_hash", "VARCHAR(64)"),
             ("doc_hash", "VARCHAR(64)"),
         ])
+        _ensure_columns("users", [
+            ("totp_secret", "VARCHAR(32)"),
+            ("totp_enabled", "BOOLEAN DEFAULT FALSE"),
+        ])
     except Exception as e:
         print(f"⚠ تخطي الترقية التلقائية للأعمدة: {e}")
 
