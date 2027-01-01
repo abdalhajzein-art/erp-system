@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block page_title %}{{ t('work.title', 'صندوق العمل') }} — DNA ERP{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-page workbench-page">
+    <header class="workbench-header">
+        <div>
+            <p class="workbench-eyebrow">{{ t('work.eyebrow', 'مساحة العمل') }}</p>
+            <h1>{{ t('work.title', 'صندوق العمل') }}</h1>
+            <p>{{ t('work.subtitle', 'الاعتمادات والقرارات التشغيلية التي تتطلب إجراءك، في قائمة واحدة.') }}</p>
+        </div>
+        <div class="workbench-total" aria-label="{{ t('work.open_items', 'عناصر بانتظار إجراء') }}">
+            <strong>{{ total }}</strong>
+            <span>{{ t('work.open_items', 'عناصر بانتظار إجراء') }}</span>
+        </div>
+    </header>
+
+    <section class="workbench-summary" aria-label="{{ t('work.summary', 'ملخص المهام') }}">
+        <a href="{{ url_for('dashboard.work', kind='all') }}"
+           class="workbench-stat {{ 'is-active' if selected_kind == 'all' else '' }}">
+            <span>{{ t('work.all', 'كل المهام') }}</span>
+            <strong>{{ total }}</strong>
+        </a>
+        <a href="{{ url_for('dashboard.work', kind='sales') }}"
+           class="workbench-stat sales {{ 'is-active' if selected_kind == 'sales' else '' }}">
+            <span>{{ t('work.sales', 'المبيعات') }}</span>
+            <strong>{{ summary.sales }}</strong>
+        </a>
+        <a href="{{ url_for('dashboard.work', kind='purchase') }}"
+           class="workbench-stat purchase {{ 'is-active' if selected_kind == 'purchase' else '' }}">
+            <span>{{ t('work.purchases', 'المشتريات') }}</span>
+            <strong>{{ summary.purchase }}</strong>
+        </a>
+        <a href="{{ url_for('dashboard.work', kind='leave') }}"
+           class="workbench-stat people {{ 'is-active' if selected_kind == 'leave' else '' }}">
+            <span>{{ t('work.people', 'الموارد البشرية') }}</span>
+            <strong>{{ summary.leave }}</strong>
+        </a>
+    </section>
+
+    <section class="workbench-list" aria-label="{{ t('work.items', 'المهام') }}">
+        {% if tasks %}
+            {% for task in tasks %}
+            <a class="workbench-task {{ task.kind }}" href="{{ task.href }}">
+                <span class="workbench-task-icon uie-icon" data-icon="{{ 'shopping-cart' if task.kind == 'sales' else 'package' if task.kind == 'purchase' else 'calendar' }}"></span>
+                <span class="workbench-task-main">
+                    <span class="workbench-task-meta">
+                        <span class="workbench-badge">{{ task.kind_label }}</span>
+                        <span class="workbench-reference">{{ task.reference }}</span>
+                    </span>
+                    <strong>{{ task.title }}</strong>
+                    <span class="workbench-task-description">{{ task.description }}</span>
+                </span>
+                <span class="workbench-task-date">
+                    {% if task.created_at %}
+                    <time datetime="{{ task.created_at.isoformat() }}">{{ task.created_at.strftime('%Y-%m-%d') }}</time>
+                    {% endif %}
+                    <span class="workbench-open">{{ t('work.open', 'فتح المهمة') }}</span>
+                </span>
+                <span class="uie-icon workbench-chevron" data-icon="chevron-left" aria-hidden="true"></span>
+            </a>
+            {% endfor %}
+            <p class="workbench-limit-note">{{ t('work.limit_note', 'تعرض القائمة أقدم 200 مهمة مفتوحة من كل نوع.') }}</p>
+        {% elif total %}
+            <div class="workbench-empty">
+                <span class="uie-icon" data-icon="check-circle"></span>
+                <strong>{{ t('work.filter_empty', 'لا توجد مهام ضمن هذا التصنيف.') }}</strong>
+            </div>
+        {% else %}
+            <div class="workbench-empty">
+                <span class="uie-icon" data-icon="check-circle"></span>
+                <strong>{{ t('work.empty_title', 'أنت على اطلاع كامل.') }}</strong>
+                <span>{{ t('work.empty', 'لا توجد اعتمادات تنتظر إجراءك حالياً.') }}</span>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

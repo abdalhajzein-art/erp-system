@@ -1,6 +1,8 @@
-from flask import Blueprint, render_template, Response, stream_with_context, g, session, current_app
+from datetime import datetime
+from flask import Blueprint, render_template, Response, stream_with_context, g, session, current_app, request
 from flask_login import current_user
 from extensions import db
+from sqlalchemy import and_, func
 
 from modules.customers.models.customers_model import Customer
 from modules.suppliers.models.suppliers_model import Supplier
@@ -108,6 +110,184 @@ def index():
         recent_transactions=recent_transactions,
         session_info=session_info,
         sector_ctx=sector_ctx,
+    )
+
+
+@bp.route("/work")
+@permission_required("dashboard.view")
+def work():
+    """Unified, tenant-scoped queue for approvals the current user can act on."""
+    from core.i18n import t
+    from modules.sales_orders.models.sales_orders_model import SalesOrder
+    from modules.sales_orders.models.sales_order_approval_model import SalesOrderApproval
+    from modules.purchase_orders.models.purchase_order_model import PurchaseOrder
+    from modules.purchase_orders.models.purchase_order_approval_model import PurchaseOrderApproval
+    from modules.hr.models.hr_models import LeaveRequest
+    from sqlalchemy.orm import joinedload
+
+    tenant_id = _resolve_tid()
+    tasks = []
+
+    if tenant_id is not None:
+        if current_user.can("sales_orders.view") and current_user.can("sales_orders.approve"):
+            current_step = (
+                db.session.query(
+                    SalesOrderApproval.sales_order_id.label("order_id"),
+                    func.min(SalesOrderApproval.step_number).label("step_number"),
+                )
+                .filter(
+                    SalesOrderApproval.tenant_id == tenant_id,
+                    SalesOrderApproval.status == "pending",
+                )
+                .group_by(SalesOrderApproval.sales_order_id)
+                .subquery()
+            )
+            sales_rows = (
+                db.session.query(SalesOrderApproval, SalesOrder)
+                .join(
+                    current_step,
+                    and_(
+                        SalesOrderApproval.sales_order_id == current_step.c.order_id,
+                        SalesOrderApproval.step_number == current_step.c.step_number,
+                    ),
+                )
+                .join(SalesOrder, SalesOrder.id == SalesOrderApproval.sales_order_id)
+                .filter(
+                    SalesOrderApproval.tenant_id == tenant_id,
+                    SalesOrderApproval.status == "pending",
+                    SalesOrder.tenant_id == tenant_id,
+                )
+                .order_by(SalesOrderApproval.created_at.asc(), SalesOrderApproval.id.asc())
+                .limit(200)
+                .all()
+            )
+            for approval, order in sales_rows:
+                customer = order.customer
+                customer_name = (
+                    customer.name
+                    if customer and customer.tenant_id == tenant_id
+                    else t("work.customer", "عميل")
+                )
+                tasks.append({
+                    "kind": "sales",
+                    "kind_label": t("work.sales", "مبيعات"),
+                    "title": t("work.sales_approval", "اعتماد أمر بيع"),
+                    "reference": f"SO-{order.id}",
+                    "description": f"{customer_name} · {approval.role_required}",
+                    "created_at": approval.created_at or order.submitted_at,
+                    "href": f"/sales-orders/{order.id}",
+                })
+
+        if current_user.can("purchase_orders.view") and current_user.can("purchase_orders.approve"):
+            roles = {role.name for role in current_user.roles}
+            is_admin = "Admin" in roles
+            current_step = (
+                db.session.query(
+                    PurchaseOrderApproval.purchase_order_id.label("order_id"),
+                    func.min(PurchaseOrderApproval.step_number).label("step_number"),
+                )
+                .filter(
+                    PurchaseOrderApproval.tenant_id == tenant_id,
+                    PurchaseOrderApproval.status == "pending",
+                )
+                .group_by(PurchaseOrderApproval.purchase_order_id)
+                .subquery()
+            )
+            purchase_rows = (
+                db.session.query(PurchaseOrderApproval, PurchaseOrder)
+                .join(
+                    current_step,
+                    and_(
+                        PurchaseOrderApproval.purchase_order_id == current_step.c.order_id,
+                        PurchaseOrderApproval.step_number == current_step.c.step_number,
+                    ),
+                )
+                .join(
+                    PurchaseOrder,
+                    PurchaseOrder.id == PurchaseOrderApproval.purchase_order_id,
+                )
+                .filter(
+                    PurchaseOrderApproval.tenant_id == tenant_id,
+                    PurchaseOrderApproval.status == "pending",
+                    PurchaseOrder.tenant_id == tenant_id,
+                )
+            )
+            if not is_admin and roles:
+                purchase_rows = purchase_rows.filter(
+                    PurchaseOrderApproval.role_required.in_(roles)
+                )
+            elif not is_admin:
+                purchase_rows = []
+            if is_admin or roles:
+                purchase_rows = (
+                    purchase_rows.order_by(
+                        PurchaseOrderApproval.created_at.asc(),
+                        PurchaseOrderApproval.id.asc(),
+                    )
+                    .limit(200)
+                    .all()
+                )
+            for approval, order in purchase_rows:
+                supplier = order.supplier
+                supplier_name = (
+                    supplier.name
+                    if supplier and supplier.tenant_id == tenant_id
+                    else t("work.supplier", "مورد")
+                )
+                tasks.append({
+                    "kind": "purchase",
+                    "kind_label": t("work.purchases", "مشتريات"),
+                    "title": t("work.purchase_approval", "اعتماد أمر شراء"),
+                    "reference": order.po_number,
+                    "description": f"{supplier_name} · {approval.role_required}",
+                    "created_at": approval.created_at or order.submitted_at,
+                    "href": f"/purchase-orders/{order.id}",
+                })
+
+        if current_user.can("hr.leaves.view") and current_user.can("hr.leaves.approve"):
+            leaves = (
+                LeaveRequest.query.options(joinedload(LeaveRequest.employee))
+                .filter_by(tenant_id=tenant_id, status="pending")
+                .order_by(LeaveRequest.created_at.asc(), LeaveRequest.id.asc())
+                .limit(200)
+                .all()
+            )
+            for leave in leaves:
+                employee = leave.employee
+                if not employee or employee.tenant_id != tenant_id:
+                    continue
+                tasks.append({
+                    "kind": "leave",
+                    "kind_label": t("work.people", "الموارد البشرية"),
+                    "title": t("work.leave_approval", "مراجعة طلب إجازة"),
+                    "reference": f"LV-{leave.id}",
+                    "description": (
+                        f"{employee.full_name} · {leave.start_date} – {leave.end_date}"
+                    ),
+                    "created_at": leave.created_at,
+                    "href": "/hr/leaves",
+                })
+
+    tasks.sort(
+        key=lambda task: task["created_at"] or datetime.min,
+    )
+    summary = {
+        kind: sum(1 for task in tasks if task["kind"] == kind)
+        for kind in ("sales", "purchase", "leave")
+    }
+    selected_kind = request.args.get("kind", "all")
+    if selected_kind not in {"all", "sales", "purchase", "leave"}:
+        selected_kind = "all"
+    visible_tasks = (
+        tasks if selected_kind == "all"
+        else [task for task in tasks if task["kind"] == selected_kind]
+    )
+    return render_template(
+        "dashboard/work.html",
+        tasks=visible_tasks,
+        summary=summary,
+        total=len(tasks),
+        selected_kind=selected_kind,
     )
 
 

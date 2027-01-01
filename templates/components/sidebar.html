@@ -48,6 +48,10 @@
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span>
             <span>{{ t('nav.dashboard', 'لوحة التحكم') }}</span>
         </a>
+        <a href="/dashboard/work" class="menu-parent">
+            <span class="icon uie-icon" data-icon="briefcase"></span>
+            <span>{{ t('nav.work', 'صندوق العمل') }}</span>
+        </a>
         {% endif %}
 
         {% if can("users.view") or can("roles.view") or can("permissions.view") or can("userroles.view") or can("rolepermissions.view") or (can("customers.view") and tenant_has_module("customers")) or (can("suppliers.view") and tenant_has_module("suppliers")) %}
