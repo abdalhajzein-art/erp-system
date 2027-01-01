@@ -1,5 +1,6 @@
-from flask import Blueprint, render_template, g, session, request, redirect, url_for, flash, session
-from flask_login import login_required
+from datetime import datetime, timedelta
+from flask import Blueprint, abort, render_template, g, session, request, redirect, url_for, flash
+from flask_login import current_user, login_required
 from rbac.middleware.access_control import permission_required
 
 # إعدادات النظام العامة
@@ -35,6 +36,86 @@ def update_company_profile_secure(tenant, form):
     # ⛔ [ملاحظة أمنية]: تم استئصال وإلغاء استقبال حقول (العملة، الدولة، نوع الكيان، نموذج العمل، وحالات المخازن)
     # من هذه الدالة لضمان عدم تمرير قيم خبيثة أو عشوائية تضرب ثبات الجداول بعد التأسيس.
     db.session.commit()
+
+
+@bp.route("/api-keys", methods=["GET", "POST"])
+@login_required
+@permission_required("settings.edit")
+def api_keys():
+    from modules.api_access.models.api_key_model import (
+        API_KEY_SCOPES,
+        ApiKey,
+        issue_api_key,
+    )
+
+    tenant_id = getattr(g, "current_tenant_id", None) or getattr(current_user, "tenant_id", None)
+    if tenant_id is None:
+        abort(403)
+    tenant_id = int(tenant_id)
+
+    new_token = None
+    form_error = None
+    if request.method == "POST":
+        name = (request.form.get("name") or "").strip()
+        selected_scopes = list(dict.fromkeys(
+            scope for scope in request.form.getlist("scopes")
+            if scope in API_KEY_SCOPES
+        ))
+        expiry_choice = request.form.get("expires_in_days", "90")
+        expiry_days = {"30": 30, "90": 90, "365": 365, "never": None}.get(expiry_choice)
+
+        if not 2 <= len(name) <= 80:
+            form_error = "اسم المفتاح يجب أن يكون بين حرفين و80 حرفاً."
+        elif not selected_scopes:
+            form_error = "اختر صلاحية واحدة على الأقل."
+        elif expiry_choice not in {"30", "90", "365", "never"}:
+            form_error = "مدة الصلاحية غير صالحة."
+        else:
+            expires_at = (
+                datetime.utcnow() + timedelta(days=expiry_days)
+                if expiry_days is not None
+                else None
+            )
+            api_key, new_token = issue_api_key(
+                tenant_id=tenant_id,
+                name=name,
+                scopes=selected_scopes,
+                created_by=current_user.id,
+                expires_at=expires_at,
+            )
+            db.session.add(api_key)
+            db.session.commit()
+
+    keys = (
+        ApiKey.query.filter_by(tenant_id=tenant_id)
+        .order_by(ApiKey.created_at.desc(), ApiKey.id.desc())
+        .all()
+    )
+    return render_template(
+        "settings/api_keys.html",
+        keys=keys,
+        scopes=API_KEY_SCOPES,
+        new_token=new_token,
+        form_error=form_error,
+    ), 400 if form_error else 200
+
+
+@bp.post("/api-keys/<int:key_id>/revoke")
+@login_required
+@permission_required("settings.edit")
+def revoke_api_key(key_id):
+    from modules.api_access.models.api_key_model import ApiKey
+
+    tenant_id = getattr(g, "current_tenant_id", None) or getattr(current_user, "tenant_id", None)
+    if tenant_id is None:
+        abort(403)
+
+    api_key = ApiKey.query.filter_by(id=key_id, tenant_id=int(tenant_id)).first_or_404()
+    if api_key.revoked_at is None:
+        api_key.revoked_at = datetime.utcnow()
+        db.session.commit()
+        flash("تم إلغاء مفتاح API.", "success")
+    return redirect(url_for("settings.api_keys"))
 
 
 # ------------------------------------------------------------

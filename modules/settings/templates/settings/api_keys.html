@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block page_title %}مفاتيح API — إعدادات الشركة{% endblock %}
+
+{% block content %}
+<div class="page-title space-md">مفاتيح API والتكاملات</div>
+
+<div class="card space-md" style="padding:16px;">
+    <p>أنشئ مفتاحاً مستقلاً لكل تكامل، واختر أقل صلاحيات لازمة. لا تشارك المفتاح في الشيفرة أو السجلات.</p>
+    {% if new_token %}
+    <div class="card space-sm" style="padding:14px;border:1px solid #16a34a;">
+        <strong>انسخ المفتاح الآن؛ لن يُعرض كاملاً مرة أخرى.</strong>
+        <code dir="ltr" style="display:block;overflow-wrap:anywhere;margin-top:8px;">{{ new_token }}</code>
+    </div>
+    {% endif %}
+    {% if form_error %}
+    <div class="alert alert-danger" role="alert">{{ form_error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('settings.api_keys') }}" style="display:grid;gap:12px;max-width:680px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>
+            اسم التكامل
+            <input name="name" maxlength="80" minlength="2" required placeholder="مثال: مزامنة المتجر">
+        </label>
+        <fieldset style="border:1px solid var(--border-color,#d1d5db);border-radius:8px;padding:12px;">
+            <legend>الصلاحيات</legend>
+            {% for scope, label in scopes.items() %}
+            <label style="display:block;margin:6px 0;">
+                <input type="checkbox" name="scopes" value="{{ scope }}"> {{ label }} <code dir="ltr">{{ scope }}</code>
+            </label>
+            {% endfor %}
+        </fieldset>
+        <label>
+            تنتهي صلاحية المفتاح بعد
+            <select name="expires_in_days">
+                <option value="90" selected>90 يوماً</option>
+                <option value="30">30 يوماً</option>
+                <option value="365">سنة</option>
+                <option value="never">دون انتهاء (غير موصى به)</option>
+            </select>
+        </label>
+        <button type="submit" class="uie-btn primary" style="width:max-content;">إنشاء مفتاح</button>
+    </form>
+</div>
+
+<div class="card" style="padding:16px;">
+    <h2 style="margin-top:0;">المفاتيح الحالية</h2>
+    {% if keys %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>الاسم</th>
+                    <th>المعرّف</th>
+                    <th>الصلاحيات</th>
+                    <th>الانتهاء</th>
+                    <th>آخر استخدام</th>
+                    <th>الحالة</th>
+                    <th>إجراء</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for key in keys %}
+                <tr>
+                    <td>{{ key.name }}</td>
+                    <td><code dir="ltr">{{ key.key_prefix }}…</code></td>
+                    <td>{{ key.scopes | join(', ') }}</td>
+                    <td>{{ key.expires_at.strftime('%Y-%m-%d') if key.expires_at else 'دون انتهاء' }}</td>
+                    <td>{{ key.last_used_at.strftime('%Y-%m-%d %H:%M') if key.last_used_at else 'لم يُستخدم' }}</td>
+                    <td>{{ 'ملغى' if key.revoked_at else ('فعّال' if key.is_active else 'منتهي') }}</td>
+                    <td>
+                        {% if not key.revoked_at %}
+                        <form method="POST" action="{{ url_for('settings.revoke_api_key', key_id=key.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="uie-btn light">إلغاء</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>لا توجد مفاتيح API بعد.</p>
+    {% endif %}
+</div>
+{% endblock %}

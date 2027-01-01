@@ -1,5 +1,6 @@
 from app import _repair_company_owner_flags
 from conftest import make_item, make_tenant, make_user, make_warehouse
+from modules.api_access.models.api_key_model import ApiKey, issue_api_key
 from modules.items.models.items_model import Item
 from modules.items.services.core.items_service import ItemsService
 from modules.shipments.models.shipments_model import ShipmentHeader, ShipmentLine
@@ -47,11 +48,15 @@ def test_company_cleanup_preserves_other_tenant_shipments(db):
     line_a = ShipmentLine(header_id=shipment_a.id, item_id=item_a.id, quantity=1)
     line_b = ShipmentLine(header_id=shipment_b.id, item_id=item_b.id, quantity=2)
     db.session.add_all([line_a, line_b])
+    api_key, _ = issue_api_key(tenant_a.id, "cleanup test", ["items:read"])
+    db.session.add(api_key)
     db.session.commit()
+    api_key_id = api_key.id
 
     full_cleanup_for_tenant(tenant_a.id)
 
     assert db.session.get(Tenant, tenant_a.id) is None
+    assert db.session.get(ApiKey, api_key_id) is None
     assert db.session.get(Tenant, tenant_b.id) is not None
     assert db.session.get(ShipmentHeader, shipment_b.id) is not None
     assert db.session.get(ShipmentLine, line_b.id) is not None

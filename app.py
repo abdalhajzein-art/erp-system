@@ -366,6 +366,7 @@ def create_app():
     # ============================================================
     from modules.accounting.api.accounting_api import bp as accounting_api_bp
     from modules.hr.api.hr_api import bp as hr_api_bp
+    from modules.api_access.routes.public_api import bp as public_api_bp
 
 
     api_blueprints = [
@@ -382,6 +383,7 @@ def create_app():
         dynamic_api_bp,
         accounting_api_bp,
         hr_api_bp,
+        public_api_bp,
     ]
 
     for bp in api_blueprints:

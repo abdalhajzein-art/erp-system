@@ -121,6 +121,8 @@ python scripts/migrate_sqlite_to_postgres.py \
 
 ## سكربتات الصيانة
 
+توثيق واجهة التكامل الخارجية وإدارة مفاتيحها: [docs/PUBLIC_API.md](docs/PUBLIC_API.md).
+
 | الأمر | الوظيفة |
 |---|---|
 | `python scripts/seed_permissions.py` | تحميل الصلاحيات القياسية |
