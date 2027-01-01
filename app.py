@@ -434,6 +434,7 @@ def create_app():
     from modules.accounting.routes.voucher_routes import voucher_bp
     from modules.pos.routes.pos_routes import pos_bp
     from modules.shipments.routes.shipments_pages import bp as shipments_pages_bp
+    from modules.shipments.api.shipments_api import shipment_api
     from modules.billing.routes.billing_routes import billing_bp
     from modules.tax_compliance.routes.compliance_routes import compliance_bp
     from modules.import_center.routes.import_routes import import_bp
@@ -467,6 +468,8 @@ def create_app():
 
     for bp in html_blueprints:
         app.register_blueprint(bp)
+
+    app.register_blueprint(shipment_api)
 
     # ============================================================
     #   Tenant Context Middleware

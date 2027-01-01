@@ -130,6 +130,7 @@ def create_delivery(sales_order_id: int, shipment_lines: list[dict]):
         shipment_header = ShipmentService.create_shipment(
             customer_id=order.customer_id,
             warehouse_id=order.warehouse_id,
+            tenant_id=order.tenant_id,
             note=f"Delivery for SO #{order.id}",
         )
     except Exception as e:

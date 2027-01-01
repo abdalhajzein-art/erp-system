@@ -6,12 +6,24 @@ from modules.inventory.services.core.operations_coordinator import OperationsCoo
 
 
 class ShipmentService:
+    @staticmethod
+    def _get_header(shipment_id: int, tenant_id: int = None) -> ShipmentHeader:
+        q = ShipmentHeader.query.filter_by(id=shipment_id)
+        if tenant_id is not None:
+            q = q.filter_by(tenant_id=tenant_id)
+        return q.first()
 
     # ============================================================
     #   إنشاء مستند شحن جديد
     # ============================================================
     @staticmethod
     def create_shipment(customer_id: int, warehouse_id: int, tenant_id: int, note: str = None) -> ShipmentHeader:
+        from modules.warehouses.models.warehouses_model import Warehouse
+
+        warehouse = Warehouse.query.filter_by(id=warehouse_id, tenant_id=tenant_id).first()
+        if not warehouse:
+            raise ValueError("المستودع غير موجود أو خارج نطاق الشركة")
+
         header = ShipmentHeader(
             customer_id=customer_id,
             warehouse_id=warehouse_id,
@@ -29,8 +41,8 @@ class ShipmentService:
     #   إضافة سطور الشحن
     # ============================================================
     @staticmethod
-    def add_lines(shipment_id: int, lines_data: list[dict]) -> ShipmentHeader:
-        header = ShipmentHeader.query.get(shipment_id)
+    def add_lines(shipment_id: int, lines_data: list[dict], tenant_id: int = None) -> ShipmentHeader:
+        header = ShipmentService._get_header(shipment_id, tenant_id)
         if not header:
             raise ValueError("❌ مستند الشحن غير موجود")
 
@@ -78,8 +90,8 @@ class ShipmentService:
     #   تأكيد الشحن (OUT — من المحجوز والمخصص للشحن)
     # ============================================================
     @staticmethod
-    def confirm_shipment(shipment_id: int) -> ShipmentHeader:
-        header = ShipmentHeader.query.get(shipment_id)
+    def confirm_shipment(shipment_id: int, tenant_id: int = None) -> ShipmentHeader:
+        header = ShipmentService._get_header(shipment_id, tenant_id)
         if not header:
             raise ValueError("❌ مستند الشحن غير موجود")
 
@@ -110,8 +122,8 @@ class ShipmentService:
     #   إلغاء الشحن
     # ============================================================
     @staticmethod
-    def cancel_shipment(shipment_id: int) -> ShipmentHeader:
-        header = ShipmentHeader.query.get(shipment_id)
+    def cancel_shipment(shipment_id: int, tenant_id: int = None) -> ShipmentHeader:
+        header = ShipmentService._get_header(shipment_id, tenant_id)
         if not header:
             raise ValueError("❌ مستند الشحن غير موجود")
 
@@ -126,5 +138,5 @@ class ShipmentService:
     #   جلب مستند شحن
     # ============================================================
     @staticmethod
-    def get_shipment(shipment_id: int) -> ShipmentHeader:
-        return ShipmentHeader.query.get(shipment_id)
+    def get_shipment(shipment_id: int, tenant_id: int = None) -> ShipmentHeader:
+        return ShipmentService._get_header(shipment_id, tenant_id)
