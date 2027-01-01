@@ -1,6 +1,12 @@
+from datetime import datetime
+
 from app import _repair_company_owner_flags
 from conftest import make_item, make_tenant, make_user, make_warehouse
-from modules.api_access.models.api_key_model import ApiKey, issue_api_key
+from modules.api_access.models.api_key_model import (
+    ApiKey,
+    ApiRateLimitWindow,
+    issue_api_key,
+)
 from modules.items.models.items_model import Item
 from modules.items.services.core.items_service import ItemsService
 from modules.shipments.models.shipments_model import ShipmentHeader, ShipmentLine
@@ -50,6 +56,14 @@ def test_company_cleanup_preserves_other_tenant_shipments(db):
     db.session.add_all([line_a, line_b])
     api_key, _ = issue_api_key(tenant_a.id, "cleanup test", ["items:read"])
     db.session.add(api_key)
+    db.session.flush()
+    db.session.add(
+        ApiRateLimitWindow(
+            api_key_id=api_key.id,
+            window_started_at=datetime.utcnow(),
+            request_count=1,
+        )
+    )
     db.session.commit()
     api_key_id = api_key.id
 

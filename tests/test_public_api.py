@@ -1,7 +1,11 @@
 from datetime import datetime, timedelta
 
 from conftest import make_item, make_tenant, make_user
-from modules.api_access.models.api_key_model import ApiKey, issue_api_key
+from modules.api_access.models.api_key_model import (
+    API_RATE_LIMITS_PER_MINUTE,
+    ApiKey,
+    issue_api_key,
+)
 
 
 def _create_key(db, tenant_id, scopes, expires_at=None):
@@ -84,6 +88,39 @@ def test_public_api_rejects_suspended_tenant_and_bad_pagination(client, db):
     tenant.status = "suspended"
     db.session.commit()
     assert client.get("/api/v1/items", headers=headers).status_code == 403
+
+
+def test_public_api_enforces_per_key_plan_rate_limit(client, db, monkeypatch):
+    tenant = make_tenant(db, name="Rate-limited API tenant")
+    _, token = _create_key(db, tenant.id, ["items:read"])
+    monkeypatch.setitem(API_RATE_LIMITS_PER_MINUTE, "starter", 2)
+    headers = {"Authorization": f"Bearer {token}"}
+
+    first = client.get("/api/v1/items", headers=headers)
+    second = client.get("/api/v1/items", headers=headers)
+    limited = client.get("/api/v1/items", headers=headers)
+
+    assert first.status_code == 200
+    assert first.headers["X-RateLimit-Limit"] == "2"
+    assert first.headers["X-RateLimit-Remaining"] == "1"
+    assert second.headers["X-RateLimit-Remaining"] == "0"
+    assert limited.status_code == 429
+    assert int(limited.headers["Retry-After"]) > 0
+
+
+def test_public_api_rate_limit_uses_tenant_plan(client, db):
+    tenant = make_tenant(db, name="Growth API tenant")
+    tenant.plan = "growth"
+    db.session.commit()
+    _, token = _create_key(db, tenant.id, ["items:read"])
+
+    response = client.get(
+        "/api/v1/items",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+
+    assert response.status_code == 200
+    assert response.headers["X-RateLimit-Limit"] == "300"
 
 
 def test_api_key_management_is_tenant_scoped_and_shows_secret_once(client, db):

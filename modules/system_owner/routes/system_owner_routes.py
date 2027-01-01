@@ -400,7 +400,7 @@ def full_cleanup_for_tenant(tenant_id):
 
     # Tenant
     from modules.tenants.models.tenant_model import Tenant
-    from modules.api_access.models.api_key_model import ApiKey
+    from modules.api_access.models.api_key_model import ApiKey, ApiRateLimitWindow
 
     try:
         sqlite_backend = db.engine.dialect.name == "sqlite"
@@ -452,6 +452,10 @@ def full_cleanup_for_tenant(tenant_id):
         Warehouse.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
         Customer.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
         Supplier.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
+        tenant_api_key_ids = db.session.query(ApiKey.id).filter_by(tenant_id=tenant_id)
+        ApiRateLimitWindow.query.filter(
+            ApiRateLimitWindow.api_key_id.in_(tenant_api_key_ids)
+        ).delete(synchronize_session=False)
         ApiKey.query.filter_by(tenant_id=tenant_id).delete(synchronize_session=False)
 
         if user_ids:

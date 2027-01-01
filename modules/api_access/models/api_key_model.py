@@ -1,10 +1,13 @@
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from functools import wraps
 import hashlib
 import hmac
 import secrets
 
-from flask import g, jsonify, request
+from flask import current_app, g, jsonify, request
+from sqlalchemy import select, case
+from sqlalchemy.dialects.postgresql import insert as postgresql_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
 from extensions import db
 from modules.tenants.models.tenant_model import Tenant
@@ -16,6 +19,11 @@ API_KEY_SCOPES = {
     "suppliers:read": "قراءة الموردين",
 }
 API_KEY_PREFIX_LENGTH = 20
+API_RATE_LIMITS_PER_MINUTE = {
+    "starter": 60,
+    "growth": 300,
+    "enterprise": 1000,
+}
 
 
 class ApiKey(db.Model):
@@ -45,6 +53,18 @@ class ApiKey(db.Model):
         )
 
 
+class ApiRateLimitWindow(db.Model):
+    __tablename__ = "api_rate_limit_windows"
+
+    api_key_id = db.Column(
+        db.Integer,
+        db.ForeignKey("api_keys.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    window_started_at = db.Column(db.DateTime, nullable=False)
+    request_count = db.Column(db.Integer, nullable=False, default=0)
+
+
 def issue_api_key(tenant_id, name, scopes, created_by=None, expires_at=None):
     token = f"erp_live_{secrets.token_urlsafe(32)}"
     key = ApiKey(
@@ -57,6 +77,43 @@ def issue_api_key(tenant_id, name, scopes, created_by=None, expires_at=None):
         expires_at=expires_at,
     )
     return key, token
+
+
+def _consume_rate_limit(api_key_id, limit, now):
+    cutoff = now - timedelta(seconds=60)
+    model = ApiRateLimitWindow
+    if db.engine.dialect.name == "sqlite":
+        insert_statement = sqlite_insert(model)
+    elif db.engine.dialect.name == "postgresql":
+        insert_statement = postgresql_insert(model)
+    else:
+        raise RuntimeError("API rate limiting requires SQLite or PostgreSQL")
+
+    window_expired = model.window_started_at <= cutoff
+    statement = insert_statement.values(
+        api_key_id=api_key_id,
+        window_started_at=now,
+        request_count=1,
+    ).on_conflict_do_update(
+        index_elements=[model.api_key_id],
+        set_={
+            "window_started_at": case(
+                (window_expired, now),
+                else_=model.window_started_at,
+            ),
+            "request_count": case(
+                (window_expired, 1),
+                else_=model.request_count + 1,
+            ),
+        },
+    )
+    db.session.execute(statement)
+    request_count, window_started_at = db.session.execute(
+        select(model.request_count, model.window_started_at).where(
+            model.api_key_id == api_key_id
+        )
+    ).one()
+    return request_count, window_started_at + timedelta(seconds=60)
 
 
 def api_key_required(scope):
@@ -88,8 +145,31 @@ def api_key_required(scope):
             now = datetime.utcnow()
             if key.last_used_at is None or (now - key.last_used_at).total_seconds() >= 60:
                 key.last_used_at = now
-                db.session.commit()
-            return view(*args, **kwargs)
+            plan = (tenant.plan or "starter").lower()
+            limit = API_RATE_LIMITS_PER_MINUTE.get(
+                plan,
+                API_RATE_LIMITS_PER_MINUTE["starter"],
+            )
+            request_count, resets_at = _consume_rate_limit(key.id, limit, now)
+            db.session.commit()
+
+            remaining = max(limit - request_count, 0)
+            reset_timestamp = int(resets_at.replace(tzinfo=timezone.utc).timestamp())
+            if request_count > limit:
+                retry_after = max(1, int((resets_at - now).total_seconds()))
+                response = jsonify(
+                    error="rate_limit_exceeded",
+                    message="API request limit exceeded",
+                )
+                response.status_code = 429
+                response.headers["Retry-After"] = str(retry_after)
+            else:
+                response = current_app.make_response(view(*args, **kwargs))
+
+            response.headers["X-RateLimit-Limit"] = str(limit)
+            response.headers["X-RateLimit-Remaining"] = str(remaining)
+            response.headers["X-RateLimit-Reset"] = str(reset_timestamp)
+            return response
 
         return wrapped
 

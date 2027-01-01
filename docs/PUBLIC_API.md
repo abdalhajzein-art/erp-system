@@ -21,6 +21,11 @@ Available scopes:
 | `customers:read` | List and read customers |
 | `suppliers:read` | List and read suppliers |
 
+Per-key request limits are enforced per fixed 60-second window using the
+tenant's plan: Starter `60`, Growth `300`, and Enterprise `1000` requests per
+minute. Responses include `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and
+`X-RateLimit-Reset`; a limited request returns `429` and `Retry-After`.
+
 ## Endpoints
 
 All responses use JSON. List endpoints accept `page` (default `1`) and
@@ -52,9 +57,10 @@ An ID outside the key's tenant returns `404`.
 - `401`: missing, invalid, expired, or revoked key.
 - `403`: missing scope or inactive tenant.
 - `400`: invalid pagination.
+- `429`: per-key plan rate limit exceeded; retry after `Retry-After`.
 - `404`: record not found in the key's tenant.
 
 This first version intentionally exposes read-only endpoints. Write scopes,
-webhooks, SDKs, and automated billing/payment processing are not implemented yet.
-Rate limiting and per-plan API quotas must be added before broad third-party
+webhooks, SDKs, monthly usage quotas, and automated billing/payment processing
+are not implemented yet. Review usage and limits before broad third-party
 distribution.
