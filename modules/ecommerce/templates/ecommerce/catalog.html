@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ tenant.display_name or tenant.legal_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+    <style>
+        body { margin: 0; background: #0f172a; color: #e5e7eb; font-family: sans-serif; }
+        .store { max-width: 1100px; margin: 0 auto; padding: 24px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 14px; }
+        .product { background: #111827; border: 1px solid #263449; border-radius: 14px; padding: 16px; }
+        .product h3 { margin: 0 0 8px; }
+        .price { color: #22d3ee; font-weight: 700; }
+        .cart { position: sticky; bottom: 12px; margin-top: 18px; background: #111827; border-radius: 14px; padding: 14px; }
+        button { border: 0; border-radius: 9px; padding: 10px 14px; cursor: pointer; }
+        .add { background: #2563eb; color: white; }
+        .checkout { background: #16a34a; color: white; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<main class="store">
+    <h1>{{ tenant.display_name or tenant.legal_name }}</h1>
+    <div class="grid">
+        {% for item in items %}
+        <article class="product">
+            <h3>{{ item.name }}</h3>
+            <div>{{ item.code }}</div>
+            <div class="price">{{ "{:,.2f}".format(item.base_price or 0) }}</div>
+            <button class="add" type="button" onclick="addItem({{ item.id }}, '{{ item.name|e }}')">إضافة للسلة</button>
+        </article>
+        {% endfor %}
+    </div>
+    <div class="cart">
+        <div id="cart-lines">السلة فارغة</div>
+        <button class="checkout" type="button" onclick="checkoutStore()">إتمام الطلب عند الاستلام</button>
+    </div>
+</main>
+<script>
+const cart = {};
+function addItem(id, name) {
+    cart[id] = cart[id] || {id, name, qty: 0};
+    cart[id].qty += 1;
+    document.getElementById("cart-lines").textContent =
+        Object.values(cart).map(x => x.name + " × " + x.qty).join(" • ");
+}
+async function checkoutStore() {
+    const items = Object.values(cart).map(x => ({id: x.id, qty: x.qty}));
+    if (!items.length) return;
+    const response = await fetch("{{ url_for('ecommerce.checkout', tenant_id=tenant.id) }}", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({items, payment_method: "cash"})
+    });
+    const data = await response.json();
+    if (response.ok) {
+        alert("تم إنشاء الطلب: " + data.receipt_no);
+        Object.keys(cart).forEach(k => delete cart[k]);
+        document.getElementById("cart-lines").textContent = "السلة فارغة";
+    } else {
+        alert(data.error || "تعذر إنشاء الطلب");
+    }
+}
+</script>
+</body>
+</html>

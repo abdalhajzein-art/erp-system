@@ -138,6 +138,13 @@
         </a>
         {% endif %}
 
+        {% if tenant_has_module("manufacturing") or tenant_has_module("pos") %}
+        <a href="/manufacturing/" class="menu-parent">
+            <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8M10 13v8M14 13v8"/></svg></span>
+            <span>التصنيع وأوامر العمل</span>
+        </a>
+        {% endif %}
+
         <!-- 4) Sales Orders -->
         {% if can("sales_orders.view") 
            or can("sales_orders.ship") 

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block page_title %}التصنيع وقوائم المواد — DNA ERP{% endblock %}
+{% block content %}
+<div class="page-title space-md">التصنيع وأوامر العمل</div>
+
+<div class="card space-md" style="padding:16px;">
+    <h2 style="margin-top:0;">قائمة مواد جديدة</h2>
+    <form method="POST" action="{{ url_for('manufacturing.create_bom') }}" style="display:grid;gap:10px;max-width:760px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>المنتج النهائي
+            <select name="product_item_id" required>
+                {% for item in items %}<option value="{{ item.id }}">{{ item.code }} — {{ item.name }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>اسم قائمة المواد
+            <input name="name" required maxlength="150" placeholder="مثال: تجميع الجهاز الكامل">
+        </label>
+        <label>كمية المنتج لكل دفعة
+            <input name="quantity" type="number" min="0.001" step="0.001" value="1" required>
+        </label>
+        <div id="bom-lines" style="display:grid;gap:8px;">
+            <div style="display:grid;grid-template-columns:1fr 120px 40px;gap:8px;">
+                <select name="component_item_id" required>
+                    {% for item in items %}<option value="{{ item.id }}">{{ item.code }} — {{ item.name }}</option>{% endfor %}
+                </select>
+                <input name="component_quantity" type="number" min="0.001" step="0.001" value="1" required>
+            </div>
+        </div>
+        <button type="submit" class="uie-btn primary" style="width:max-content;">حفظ قائمة المواد</button>
+    </form>
+</div>
+
+<div class="card space-md" style="padding:16px;">
+    <h2 style="margin-top:0;">أمر إنتاج جديد</h2>
+    <form method="POST" action="{{ url_for('manufacturing.create_work_order') }}" style="display:grid;gap:10px;max-width:760px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>قائمة المواد
+            <select name="bom_id" required>
+                {% for bom in boms %}<option value="{{ bom.id }}">{{ bom.name }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>المستودع
+            <select name="warehouse_id" required>
+                {% for warehouse in warehouses %}<option value="{{ warehouse.id }}">{{ warehouse.name }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>الكمية المطلوبة
+            <input name="quantity" type="number" min="0.001" step="0.001" required>
+        </label>
+        <label>ملاحظات
+            <textarea name="notes"></textarea>
+        </label>
+        <button type="submit" class="uie-btn primary" style="width:max-content;">إنشاء أمر العمل</button>
+    </form>
+</div>
+
+<div class="card" style="padding:16px;">
+    <h2 style="margin-top:0;">أوامر العمل</h2>
+    {% if work_orders %}
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>المرجع</th><th>الكمية</th><th>الحالة</th><th>التاريخ</th><th>إجراء</th></tr></thead>
+            <tbody>
+                {% for order in work_orders %}
+                <tr>
+                    <td><strong>{{ order.reference }}</strong></td>
+                    <td class="money">{{ "{:,.3f}".format(order.quantity) }}</td>
+                    <td>{{ {'draft':'مسودة','completed':'مكتمل','cancelled':'ملغى'}.get(order.status, order.status) }}</td>
+                    <td>{{ order.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td>
+                        {% if order.status != 'completed' %}
+                        <form method="POST" action="{{ url_for('manufacturing.complete_work_order', order_id=order.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="uie-btn primary">إكمال وصرف المخزون</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>لا توجد أوامر إنتاج بعد.</p>
+    {% endif %}
+</div>
+{% endblock %}

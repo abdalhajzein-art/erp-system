@@ -435,6 +435,8 @@ def create_app():
     from modules.accounting.routes.accounting_routes import bp as accounting_bp
     from modules.accounting.routes.voucher_routes import voucher_bp
     from modules.pos.routes.pos_routes import pos_bp
+    from modules.manufacturing.routes.manufacturing_routes import manufacturing_bp
+    from modules.ecommerce.routes.ecommerce_routes import ecommerce_bp
     from modules.shipments.routes.shipments_pages import bp as shipments_pages_bp
     from modules.shipments.api.shipments_api import shipment_api
     from modules.billing.routes.billing_routes import billing_bp
@@ -458,6 +460,8 @@ def create_app():
         accounting_bp,
         voucher_bp,
         pos_bp,
+        manufacturing_bp,
+        ecommerce_bp,
         shipments_pages_bp,
         billing_bp,
         compliance_bp,
