@@ -4,6 +4,7 @@ from app import _repair_company_owner_flags
 from conftest import make_item, make_tenant, make_user, make_warehouse
 from modules.api_access.models.api_key_model import (
     ApiKey,
+    ApiMonthlyUsage,
     ApiRateLimitWindow,
     issue_api_key,
 )
@@ -57,10 +58,18 @@ def test_company_cleanup_preserves_other_tenant_shipments(db):
     api_key, _ = issue_api_key(tenant_a.id, "cleanup test", ["items:read"])
     db.session.add(api_key)
     db.session.flush()
+    now = datetime.utcnow()
     db.session.add(
         ApiRateLimitWindow(
             api_key_id=api_key.id,
-            window_started_at=datetime.utcnow(),
+            window_started_at=now,
+            request_count=1,
+        )
+    )
+    db.session.add(
+        ApiMonthlyUsage(
+            tenant_id=tenant_a.id,
+            month_start=datetime(now.year, now.month, 1),
             request_count=1,
         )
     )
@@ -71,6 +80,7 @@ def test_company_cleanup_preserves_other_tenant_shipments(db):
 
     assert db.session.get(Tenant, tenant_a.id) is None
     assert db.session.get(ApiKey, api_key_id) is None
+    assert ApiMonthlyUsage.query.filter_by(tenant_id=tenant_a.id).count() == 0
     assert db.session.get(Tenant, tenant_b.id) is not None
     assert db.session.get(ShipmentHeader, shipment_b.id) is not None
     assert db.session.get(ShipmentLine, line_b.id) is not None

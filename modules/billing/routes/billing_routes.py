@@ -123,6 +123,12 @@ def suspend_tenant(tenant_id):
 def my_plan():
     tid = getattr(g, "current_tenant_id", None) or getattr(current_user, "tenant_id", None)
     tenant = db.session.get(Tenant, int(tid)) if tid else None
+    from modules.api_access.models.api_key_model import (
+        API_MONTHLY_LIMITS,
+        current_month_api_usage,
+    )
+
+    plan = (tenant.plan or "starter").lower() if tenant else "starter"
     invoices = (
         SubscriptionInvoice.query.filter_by(tenant_id=int(tid))
         .order_by(SubscriptionInvoice.id.desc())
@@ -130,4 +136,14 @@ def my_plan():
         if tid
         else []
     )
-    return render_template("billing/my_plan.html", tenant=tenant, invoices=invoices, plan_prices=PLAN_PRICES)
+    return render_template(
+        "billing/my_plan.html",
+        tenant=tenant,
+        invoices=invoices,
+        plan_prices=PLAN_PRICES,
+        api_monthly_usage=current_month_api_usage(int(tid)) if tid else 0,
+        api_monthly_limit=API_MONTHLY_LIMITS.get(
+            plan,
+            API_MONTHLY_LIMITS["starter"],
+        ),
+    )

@@ -26,6 +26,12 @@ tenant's plan: Starter `60`, Growth `300`, and Enterprise `1000` requests per
 minute. Responses include `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and
 `X-RateLimit-Reset`; a limited request returns `429` and `Retry-After`.
 
+The tenant also has a shared monthly quota across all its API keys: Starter
+`10,000`, Growth `100,000`, and Enterprise `1,000,000` requests per UTC month.
+Requests that pass authentication, scope, tenant-status, and per-minute checks
+count toward this quota. Responses include `X-API-Quota-Limit`,
+`X-API-Quota-Remaining`, and `X-API-Quota-Reset`.
+
 ## Endpoints
 
 All responses use JSON. List endpoints accept `page` (default `1`) and
@@ -58,6 +64,7 @@ An ID outside the key's tenant returns `404`.
 - `403`: missing scope or inactive tenant.
 - `400`: invalid pagination.
 - `429`: per-key plan rate limit exceeded; retry after `Retry-After`.
+- `429` with `monthly_quota_exceeded`: tenant monthly API quota exceeded.
 - `404`: record not found in the key's tenant.
 
 This first version intentionally exposes read-only endpoints. Write scopes,

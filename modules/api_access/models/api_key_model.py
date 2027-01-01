@@ -24,6 +24,10 @@ API_RATE_LIMITS_PER_MINUTE = {
     plan: entitlements["api_requests_per_minute"]
     for plan, entitlements in PLAN_ENTITLEMENTS.items()
 }
+API_MONTHLY_LIMITS = {
+    plan: entitlements["api_requests_per_month"]
+    for plan, entitlements in PLAN_ENTITLEMENTS.items()
+}
 
 
 class ApiKey(db.Model):
@@ -63,6 +67,18 @@ class ApiRateLimitWindow(db.Model):
     )
     window_started_at = db.Column(db.DateTime, nullable=False)
     request_count = db.Column(db.Integer, nullable=False, default=0)
+
+
+class ApiMonthlyUsage(db.Model):
+    __tablename__ = "api_monthly_usage"
+
+    tenant_id = db.Column(
+        db.Integer,
+        db.ForeignKey("tenants.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    month_start = db.Column(db.DateTime, primary_key=True)
+    request_count = db.Column(db.BigInteger, nullable=False, default=0)
 
 
 def issue_api_key(tenant_id, name, scopes, created_by=None, expires_at=None):
@@ -116,6 +132,57 @@ def _consume_rate_limit(api_key_id, limit, now):
     return request_count, window_started_at + timedelta(seconds=60)
 
 
+def _month_start(now):
+    return datetime(now.year, now.month, 1)
+
+
+def _next_month_start(now):
+    if now.month == 12:
+        return datetime(now.year + 1, 1, 1)
+    return datetime(now.year, now.month + 1, 1)
+
+
+def _consume_monthly_quota(tenant_id, limit, now):
+    model = ApiMonthlyUsage
+    if db.engine.dialect.name == "sqlite":
+        insert_statement = sqlite_insert(model)
+    elif db.engine.dialect.name == "postgresql":
+        insert_statement = postgresql_insert(model)
+    else:
+        raise RuntimeError("API monthly quotas require SQLite or PostgreSQL")
+
+    statement = insert_statement.values(
+        tenant_id=tenant_id,
+        month_start=_month_start(now),
+        request_count=1,
+    ).on_conflict_do_update(
+        index_elements=[model.tenant_id, model.month_start],
+        set_={"request_count": model.request_count + 1},
+        where=model.request_count < limit,
+    ).returning(model.request_count)
+    result = db.session.execute(statement)
+    consumed_count = result.scalar_one_or_none()
+    if consumed_count is not None:
+        return consumed_count, _next_month_start(now), True
+
+    request_count = db.session.execute(
+        select(model.request_count).where(
+            model.tenant_id == tenant_id,
+            model.month_start == _month_start(now),
+        )
+    ).scalar_one()
+    return request_count, _next_month_start(now), False
+
+
+def current_month_api_usage(tenant_id, now=None):
+    now = now or datetime.utcnow()
+    usage = db.session.get(
+        ApiMonthlyUsage,
+        (tenant_id, _month_start(now)),
+    )
+    return usage.request_count if usage else 0
+
+
 def api_key_required(scope):
     def decorator(view):
         @wraps(view)
@@ -151,15 +218,42 @@ def api_key_required(scope):
                 API_RATE_LIMITS_PER_MINUTE["starter"],
             )
             request_count, resets_at = _consume_rate_limit(key.id, limit, now)
-            db.session.commit()
-
             remaining = max(limit - request_count, 0)
             reset_timestamp = int(resets_at.replace(tzinfo=timezone.utc).timestamp())
             if request_count > limit:
+                db.session.commit()
                 retry_after = max(1, int((resets_at - now).total_seconds()))
                 response = jsonify(
                     error="rate_limit_exceeded",
                     message="API request limit exceeded",
+                )
+                response.status_code = 429
+                response.headers["Retry-After"] = str(retry_after)
+                response.headers["X-RateLimit-Limit"] = str(limit)
+                response.headers["X-RateLimit-Remaining"] = str(remaining)
+                response.headers["X-RateLimit-Reset"] = str(reset_timestamp)
+                return response
+
+            monthly_limit = API_MONTHLY_LIMITS.get(
+                plan,
+                API_MONTHLY_LIMITS["starter"],
+            )
+            monthly_count, monthly_resets_at, quota_consumed = _consume_monthly_quota(
+                tenant.id,
+                monthly_limit,
+                now,
+            )
+            db.session.commit()
+
+            monthly_remaining = max(monthly_limit - monthly_count, 0)
+            monthly_reset_timestamp = int(
+                monthly_resets_at.replace(tzinfo=timezone.utc).timestamp()
+            )
+            if not quota_consumed:
+                retry_after = max(1, int((monthly_resets_at - now).total_seconds()))
+                response = jsonify(
+                    error="monthly_quota_exceeded",
+                    message="Monthly API request quota exceeded",
                 )
                 response.status_code = 429
                 response.headers["Retry-After"] = str(retry_after)
@@ -169,6 +263,9 @@ def api_key_required(scope):
             response.headers["X-RateLimit-Limit"] = str(limit)
             response.headers["X-RateLimit-Remaining"] = str(remaining)
             response.headers["X-RateLimit-Reset"] = str(reset_timestamp)
+            response.headers["X-API-Quota-Limit"] = str(monthly_limit)
+            response.headers["X-API-Quota-Remaining"] = str(monthly_remaining)
+            response.headers["X-API-Quota-Reset"] = str(monthly_reset_timestamp)
             return response
 
         return wrapped

@@ -6,9 +6,21 @@ from rbac.models.users import User
 
 
 PLAN_ENTITLEMENTS = {
-    "starter": {"max_users": 10, "api_requests_per_minute": 60},
-    "growth": {"max_users": 50, "api_requests_per_minute": 300},
-    "enterprise": {"max_users": 200, "api_requests_per_minute": 1000},
+    "starter": {
+        "max_users": 10,
+        "api_requests_per_minute": 60,
+        "api_requests_per_month": 10_000,
+    },
+    "growth": {
+        "max_users": 50,
+        "api_requests_per_minute": 300,
+        "api_requests_per_month": 100_000,
+    },
+    "enterprise": {
+        "max_users": 200,
+        "api_requests_per_minute": 1000,
+        "api_requests_per_month": 1_000_000,
+    },
 }
 
 

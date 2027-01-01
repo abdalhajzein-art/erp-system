@@ -20,6 +20,10 @@
         <span class="kpi-label">الحد الأقصى للمستخدمين</span>
         <strong class="kpi-value money">{{ tenant.max_users or 10 }}</strong>
     </div>
+    <div class="kpi-card">
+        <span class="kpi-label">طلبات API هذا الشهر</span>
+        <strong class="kpi-value money">{{ "{:,}".format(api_monthly_usage) }} / {{ "{:,}".format(api_monthly_limit) }}</strong>
+    </div>
 </div>
 {% endif %}
 

@@ -2,8 +2,11 @@ from datetime import datetime, timedelta
 
 from conftest import make_item, make_tenant, make_user
 from modules.api_access.models.api_key_model import (
+    API_MONTHLY_LIMITS,
     API_RATE_LIMITS_PER_MINUTE,
     ApiKey,
+    ApiMonthlyUsage,
+    current_month_api_usage,
     issue_api_key,
 )
 
@@ -121,6 +124,75 @@ def test_public_api_rate_limit_uses_tenant_plan(client, db):
 
     assert response.status_code == 200
     assert response.headers["X-RateLimit-Limit"] == "300"
+
+
+def test_public_api_monthly_quota_is_shared_by_tenant_keys(client, db, monkeypatch):
+    tenant_a = make_tenant(db, name="Monthly API quota tenant")
+    tenant_b = make_tenant(db, name="Independent monthly API tenant")
+    _, first_key = _create_key(db, tenant_a.id, ["items:read"])
+    _, second_key = _create_key(db, tenant_a.id, ["items:read"])
+    _, other_tenant_key = _create_key(db, tenant_b.id, ["items:read"])
+    monkeypatch.setitem(API_MONTHLY_LIMITS, "starter", 1)
+
+    def request_items(token):
+        return client.get(
+            "/api/v1/items",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+
+    first = request_items(first_key)
+    over_quota = request_items(second_key)
+    other_tenant = request_items(other_tenant_key)
+
+    assert first.status_code == 200
+    assert first.headers["X-API-Quota-Limit"] == "1"
+    assert first.headers["X-API-Quota-Remaining"] == "0"
+    assert int(first.headers["X-API-Quota-Reset"]) > int(
+        datetime.utcnow().timestamp()
+    )
+    assert over_quota.status_code == 429
+    assert over_quota.json["error"] == "monthly_quota_exceeded"
+    assert int(over_quota.headers["Retry-After"]) > 0
+    assert current_month_api_usage(tenant_a.id) == 1
+    assert other_tenant.status_code == 200
+
+
+def test_public_api_monthly_quota_uses_tenant_plan(client, db):
+    tenant = make_tenant(db, name="Growth monthly quota")
+    tenant.plan = "growth"
+    db.session.commit()
+    _, token = _create_key(db, tenant.id, ["items:read"])
+
+    response = client.get(
+        "/api/v1/items",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+
+    assert response.status_code == 200
+    assert response.headers["X-API-Quota-Limit"] == "100000"
+
+
+def test_my_plan_displays_monthly_api_usage(client, db):
+    tenant = make_tenant(db, name="Plan API usage display")
+    user = make_user(db, tenant.id, username="plan-usage-viewer")
+    now = datetime.utcnow()
+    db.session.add(
+        ApiMonthlyUsage(
+            tenant_id=tenant.id,
+            month_start=datetime(now.year, now.month, 1),
+            request_count=7,
+        )
+    )
+    db.session.commit()
+    client.post(
+        "/auth/login",
+        data={"identifier": user.email, "password": "Test#12345"},
+    )
+
+    response = client.get("/billing/my-plan")
+
+    assert response.status_code == 200
+    assert "7 / 10,000" in response.get_data(as_text=True)
 
 
 def test_api_key_management_is_tenant_scoped_and_shows_secret_once(client, db):
