@@ -318,36 +318,16 @@ def create_company(form):
 # COMPANY BUILDER — NEW STRATEGY (FIXED + FINAL VERSION)
 # ============================================================
 
-from flask import jsonify, current_app, session
+from flask import jsonify, session
 from extensions import db
 from modules.tenants.models.tenant_model import Tenant
 from rbac.models.users import User
 from rbac.models.userroles import UserRole
 from sqlalchemy.ext.mutable import MutableDict
 
-import json
-import os
-
-
-# ------------------------------------------------------------
-# تحميل sector_index + KG (مسارات صحيحة)
-# ------------------------------------------------------------
-def get_kg_base_path():
-    return os.path.join(current_app.root_path, "core", "knowledge_engine")
-
-
-def load_sector_index():
-    base = get_kg_base_path()
-    path = os.path.join(base, "sector_index.json")
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)   # dict وليس list
-
-
-def load_sector_kg(sector_code):
-    base = get_kg_base_path()
-    path = os.path.join(base, "sectors", f"{sector_code}.kg.json")
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+# محمّل KG الموحّد: لم يعد لهذا الملف محمّل خاص به (كان ثالث ثلاثة محمّلات لذات الملفات)
+from core.dna.context import build_dna_record
+from core.dna.sector_profile import get_sector_profile, load_sector_index
 
 
 # ------------------------------------------------------------
@@ -398,8 +378,9 @@ def company_builder_step(payload):
     if step == "sector":
         state["sector"] = value
 
-        kg = load_sector_kg(value)
-        sub_sectors = kg.get("sub_sectors", [])
+        # KG عبر المحمّل الموحّد (المخزّن مؤقتاً)؛ قطاع غير معروف يُرجع قائمة فارغة بدل 500
+        kg = get_sector_profile(value)
+        sub_sectors = kg.get("sub_sectors", []) or []
 
         options = []
         for ss in sub_sectors:
@@ -627,6 +608,25 @@ def company_builder_finalize(state):
     active_modules, terminology = _derive_dna_profile(state)
     caps = set(state.get("capabilities") or [])
 
+    # ------------------------------------------------------------
+    # 🧬 حقيقة الـ DNA تُكتب هنا مرة واحدة عند التأسيس:
+    #   sector / sub_sector  → الأعمدة (كانت لا تُكتب بأي مسار)
+    #   dna_json             → السجل المطبّع (الهوية فقط؛ الحقول تُشتق من KG عند القراءة)
+    # شركة بلا قطاع مختار تبقى أعمدتها NULL — لا يُختلق لها قطاع "عام".
+    # ------------------------------------------------------------
+    sector_code = str(state.get("sector") or "").strip().lower()
+    sub_sector_code = str(state.get("sub_sector") or "").strip().lower()
+    dna_record = None
+    if sector_code:
+        dna_record = build_dna_record(
+            sector=sector_code,
+            sub_sector=sub_sector_code,
+            business_model=state.get("business_model"),
+            capabilities=caps,
+            active_modules=active_modules,
+            terminology=terminology,
+        )
+
     tenant = Tenant(
         legal_name=state.get("legal_name") or company_name,
         display_name=company_name,
@@ -638,6 +638,9 @@ def company_builder_finalize(state):
         business_description=state.get("business_description"),
         business_path=state.get("sector"),
         business_model=state.get("business_model") or "غير محدد",
+        sector=sector_code or None,
+        sub_sector=(sub_sector_code or None) if sector_code else None,
+        dna_json=dna_record,
 
         has_inventory="inventory" in active_modules,
         has_services=(state.get("business_model") == "services"),

@@ -33,6 +33,7 @@ from modules.suppliers.models.suppliers_model import Supplier
 from modules.purchase_orders.models.purchase_order_model import PurchaseOrder
 from core.profiles.ui_profile import build_supplier_ui_profile
 from core.knowledge_engine.loader import load_sector_kg
+from core.dna.context import get_sector_context
 
 def list_suppliers(filters=None):
     if filters is None:
@@ -106,8 +107,10 @@ def list_suppliers(filters=None):
     suppliers = query.order_by(desc(Supplier.id)).all()
 
     # تحميل KG للموردين وبناء UI Profile
+    # القطاع من المصدر الموحّد: كان يقرأ tenant.sector وحده (عمود لم يكن يُكتب
+    # بأي مسار تأسيس) فكانت القائمة دائماً بلا ميتا حقول للقطاع.
     tenant = Tenant.get_current()
-    sector = tenant.sector  # أو tenant.settings_json["dna"]["sector"] إذا كنت تستخدمها
+    sector = get_sector_context(tenant).code
     kg = load_sector_kg(sector, mode="supplier")
     ui_profile = build_supplier_ui_profile({}, {"kg": kg})
 
@@ -534,9 +537,10 @@ def get_supplier_report_data(supplier_id):
     # ============================================================
 
     tenant = Tenant.get_current()
-    settings = tenant.get_settings()
 
-    sector = settings.get("dna", {}).get("sector") or "logistics_suppliers"
+    # القطاع من المصدر الموحّد — كان fallback "logistics_suppliers" وهي ليست
+    # قطاعاً معرّفاً في sector_index.json، فيُحمَّل KG فارغ بصمت.
+    sector = get_sector_context(tenant).code
 
     kg = load_sector_kg(sector, mode="supplier") or {}
 

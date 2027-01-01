@@ -385,6 +385,7 @@ def api_transfer(customer_id):
 # ============================================================
 from flask_login import login_required
 from modules.tenants.models.tenant_model import Tenant
+from core.dna.context import get_sector_context
 from core.knowledge_engine.loader import load_sector_kg
 from core.knowledge_engine.expander import KnowledgeExpander
 from core.dna.dna_builder import build_dna
@@ -405,13 +406,14 @@ def api_customer_operations_profile(customer_id):
         return {"ok": False, "fields": []}, 404
 
     # ------------------------------------------------------------
-    # 1) جلب القطاع + sub_sector
+    # 1) جلب القطاع + sub_sector — من المصدر الموحّد SectorContext
+    #    (dna_json → settings_json → الأعمدة) بدل التخمين في كل واجهة
     # ------------------------------------------------------------
     tenant = Tenant.get_current()
-    t_settings = (tenant.get_settings() if tenant else {}) or {}
-    dna_cfg = t_settings.get("dna") if isinstance(t_settings.get("dna"), dict) else {}
-    sector = (tenant.sector if tenant else None) or dna_cfg.get("sector") or ""
-    sub_sector = (tenant.sub_sector if tenant else None) or dna_cfg.get("sub_sector") or ""
+    ctx = get_sector_context(tenant)
+    # قطاع غير محدد → سلسلة فارغة (نفس العقد السابق) حتى يُحمَّل KG فارغ
+    sector = ctx.code if ctx.is_resolved else ""
+    sub_sector = ctx.sub_sector
     sub_sectors = [sub_sector] if sub_sector else []
 
     # ------------------------------------------------------------
@@ -501,11 +503,14 @@ def api_customer_full_profile(customer_id):
         return jsonify({"ok": False, "error": "not_found"}), 404
 
     # ------------------------------------------------------------
-    # 2) جلب القطاع + sub_sector
+    # 2) جلب القطاع + sub_sector — من المصدر الموحّد SectorContext
+    #    (كان يقرأ tenant.sector وحده: عمود لم يكن يُكتب أبداً → DNA فارغ
+    #    لكل شركة حقيقية. انظر tests/test_dna_context.py)
     # ------------------------------------------------------------
     tenant = Tenant.get_current()
-    sector = tenant.sector
-    sub_sector = tenant.sub_sector
+    ctx = get_sector_context(tenant)
+    sector = ctx.code if ctx.is_resolved else ""
+    sub_sector = ctx.sub_sector
     sub_sectors = [sub_sector] if sub_sector else []
 
     # ------------------------------------------------------------
@@ -685,8 +690,9 @@ def api_customer_ui_profile():
     if not tenant:
         return jsonify({"ok": True, "sector": None, "customer_ui_profile": [], "fields": []})
 
-    settings = tenant.get_settings() or {}
-    sector = (settings.get("dna") or {}).get("sector") or getattr(tenant, "sector", None)
+    # القطاع من المصدر الموحّد (dna_json → settings_json → الأعمدة)
+    ctx = get_sector_context(tenant)
+    sector = ctx.code if ctx.is_resolved else None
     if not sector:
         return jsonify({"ok": True, "sector": None, "customer_ui_profile": [], "fields": []})
 

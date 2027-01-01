@@ -73,6 +73,7 @@ def api_list():
 @bp.get("/ui-profile")
 @permission_required("suppliers.view")
 def api_supplier_ui_profile():
+    from core.dna.context import get_sector_context
     from core.knowledge_engine.loader import load_sector_kg
     from modules.tenants.models.tenant_model import Tenant
 
@@ -85,8 +86,9 @@ def api_supplier_ui_profile():
             "fields": []
         })
 
-    settings = tenant.get_settings() or {}
-    sector = (settings.get("dna") or {}).get("sector") or getattr(tenant, "sector", None)
+    # القطاع من المصدر الموحّد SectorContext (dna_json → settings_json → الأعمدة)
+    ctx = get_sector_context(tenant)
+    sector = ctx.code if ctx.is_resolved else None
 
     if not sector:
         return jsonify({
