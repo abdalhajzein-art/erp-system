@@ -20,7 +20,7 @@ POListing.renderSupplierCard = async function (id) {
         <div class="po-details-inner po-smart-card">
 
             <div class="po-card-header">
-                <div class="po-card-title">👤 ${supplier.name}</div>
+                <div class="po-card-title"><span class="uie-icon uie-icon-sm" data-icon="user"></span> ${supplier.name}</div>
                 <div class="po-card-subtitle">${supplier.company || ""}</div>
             </div>
 
@@ -42,8 +42,8 @@ POListing.renderSupplierCard = async function (id) {
             </div>
 
             <div class="po-mode-buttons" data-context="supplier" data-id="${id}">
-                <button type="button" data-mode="overview">📌 نظرة عامة</button>
-                <button type="button" data-mode="pos">🧾 أوامر الشراء</button>
+                <button type="button" data-mode="overview"><span class="uie-icon uie-icon-sm" data-icon="pin"></span> نظرة عامة</button>
+                <button type="button" data-mode="pos"><span class="uie-icon uie-icon-sm" data-icon="receipt"></span> أوامر الشراء</button>
             </div>
 
             <div class="po-mode-content" id="po_mode_supplier_${id}">

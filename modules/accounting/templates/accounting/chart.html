@@ -82,7 +82,7 @@
                     <span class="acc-code" style="margin-right: {{ depth * 14 }}px;">{{ node.account.code }}</span>
                 </td>
                 <td data-label="اسم الحساب">
-                    {% if node.account.is_group %}📁{% else %}—{% endif %}
+                    {% if node.account.is_group %}<span class="uie-icon uie-icon-sm" data-icon="folder"></span>{% else %}—{% endif %}
                     {{ node.account.name }}
                     {% if not node.account.is_active %}<span class="badge badge-muted">غير مفعّل</span>{% endif %}
                 </td>

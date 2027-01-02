@@ -16,7 +16,7 @@
 .so-row:hover {
     background: var(--bg-card);
     border-color: var(--accent);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / 0.12);
 }
 
 .so-row-main {
@@ -89,27 +89,27 @@
 
 /* مسودة */
 .so-status.draft {
-    color: #555;
+    color: var(--text-disabled);
 }
 
 /* معتمد */
 .so-status.approved {
-    color: #007bff;
+    color: var(--accent);
 }
 
 /* شحن جزئي */
 .so-status.partial_shipping {
-    color: #ff9800;
+    color: var(--warning-fg);
 }
 
 /* مشحون بالكامل */
 .so-status.shipped_full {
-    color: #4caf50;
+    color: var(--success-fg);
 }
 
 /* ملغى */
 .so-status.cancelled {
-    color: #e91e63;
+    color: var(--danger-fg);
 }
 
 /* الفواصل لم نعد نحتاجها */
@@ -261,12 +261,12 @@
 
 /* زر الحذف */
 .fv-btn-danger.fv-btn-dark {
-    background: #3a0f0f;
-    border-color: #5a1a1a;
+    background: var(--surface-card);
+    border-color: var(--danger-fg);
 }
 
 .fv-btn-danger.fv-btn-dark:hover {
-    background: #5a1a1a;
+    background: var(--danger-fg);
 }
 
 /* ============================================================
@@ -330,11 +330,11 @@
 }
 
 .fv-returned {
-    color: #ff6b6b;
+    color: var(--danger-fg);
 }
 
 .fv-net {
-    color: #4caf50;
+    color: var(--success-fg);
 }
 
 /* ============================================================
@@ -362,20 +362,20 @@
 
 /* الحالات */
 .fv-approval-step.pending {
-    border-color: #6b7280; /* رمادي ناعم */
+    border-color: var(--border-strong); /* رمادي ناعم */
 }
 
 .fv-approval-step.approved {
-    border-color: #22c55e; /* أخضر مات */
+    border-color: var(--success-fg); /* أخضر مات */
 }
 
 .fv-approval-step.rejected {
-    border-color: #ef4444; /* أحمر مات */
+    border-color: var(--danger-fg); /* أحمر مات */
 }
 
 .fv-approval-step.skipped {
     border-style: dashed;
-    border-color: #475569;
+    border-color: var(--border-strong);
 }
 
 /* رأس الخطوة */
@@ -448,30 +448,30 @@
 }
 
 .fv-btn-success {
-    background: #16a34a;
-    border-color: #16a34a;
+    background: var(--success-fg);
+    border-color: var(--success-fg);
     color: white;
 }
 .fv-btn-success:hover {
-    background: #22c55e;
+    background: var(--success-fg);
 }
 
 .fv-btn-danger {
-    background: #dc2626;
-    border-color: #dc2626;
+    background: var(--danger-fg);
+    border-color: var(--danger-fg);
     color: white;
 }
 .fv-btn-danger:hover {
-    background: #ef4444;
+    background: var(--danger-fg);
 }
 
 .fv-btn-warning {
-    background: #f97316;
-    border-color: #f97316;
+    background: var(--warning-fg);
+    border-color: var(--warning-fg);
     color: white;
 }
 .fv-btn-warning:hover {
-    background: #fb923c;
+    background: var(--warning-fg);
 }
 
 /* ============================================================

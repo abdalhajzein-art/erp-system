@@ -9,25 +9,14 @@
 -------------------------------------------- */
 
 :root {
-    --bg: #1b1b1b;
-    --bg-soft: #222222;
-    --bg-card: #262626;
-
-    --text: #e6e6e6;
-    --text-soft: #bfbfbf;
-
-    --accent: #3A6EA5;
-    --accent-soft: rgba(58, 110, 165, 0.25);
-
-    --border: #333333;
 
     --radius-sm: 8px;
     --radius-md: 10px;
     --radius-lg: 14px;
 
-    --shadow-sm: 0 4px 12px rgba(0,0,0,0.25);
-    --shadow-md: 0 8px 24px rgba(0,0,0,0.28);
-    --shadow-lg: 0 12px 32px rgba(0,0,0,0.35);
+    --shadow-sm: 0 4px 12px rgb(var(--shadow-rgb) / 0.25);
+    --shadow-md: 0 8px 24px rgb(var(--shadow-rgb) / 0.28);
+    --shadow-lg: 0 12px 32px rgb(var(--shadow-rgb) / 0.35);
 }
 
 /* --------------------------------------------
@@ -74,21 +63,21 @@ body {
 .uie-btn.primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--text-on-brand);
 }
 
 .uie-btn.primary:hover {
-    background: #2f5a87;
+    background: var(--accent);
 }
 
 .uie-btn.danger {
-    background: #b84a4a;
-    border-color: #b84a4a;
-    color: #fff;
+    background: var(--danger-fg);
+    border-color: var(--danger-fg);
+    color: var(--text-on-brand);
 }
 
 .uie-btn.danger:hover {
-    background: #9e3f3f;
+    background: var(--danger-fg);
 }
 
 .uie-btn.ghost {
@@ -248,7 +237,7 @@ body {
 -------------------------------------------- */
 
 .uie-modal-overlay {
-    background: rgba(0,0,0,0.35);
+    background: color-mix(in srgb, var(--scrim) 58%, transparent);
     backdrop-filter: blur(4px);
 }
 

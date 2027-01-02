@@ -19,7 +19,7 @@ SOListing.renderWarehouseCard = async function (id) {
         if (!raw.ok) {
             box.innerHTML = `
                 <div class="so-details-inner so-smart-card">
-                    <div class="uie-error-box">⚠️ تعذر تحميل بيانات المستودع</div>
+                    <div class="uie-error-box"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> تعذر تحميل بيانات المستودع</div>
                 </div>
             `;
             return;
@@ -44,7 +44,7 @@ SOListing.renderWarehouseCard = async function (id) {
             <div class="so-details-inner so-smart-card">
 
                 <div class="so-card-header">
-                    <div class="so-card-title">🏬 ${warehouse.name}</div>
+                    <div class="so-card-title"><span class="uie-icon uie-icon-sm" data-icon="store"></span> ${warehouse.name}</div>
                     <div class="so-card-subtitle">${warehouse.location || "-"}</div>
                 </div>
 
@@ -64,8 +64,8 @@ SOListing.renderWarehouseCard = async function (id) {
                 </div>
 
                 <div class="so-mode-buttons" data-context="warehouse" data-id="${id}">
-                    <button type="button" data-mode="overview">📌 نظرة عامة</button>
-                    <button type="button" data-mode="sos">🧾 أوامر البيع</button>
+                    <button type="button" data-mode="overview"><span class="uie-icon uie-icon-sm" data-icon="pin"></span> نظرة عامة</button>
+                    <button type="button" data-mode="sos"><span class="uie-icon uie-icon-sm" data-icon="receipt"></span> أوامر البيع</button>
                 </div>
 
                 <div class="so-mode-content" id="so_mode_warehouse_${id}">
@@ -86,7 +86,7 @@ SOListing.renderWarehouseCard = async function (id) {
         console.error(err);
         box.innerHTML = `
             <div class="so-details-inner so-smart-card">
-                <div class="uie-error-box">⚠️ لم يتم الاتصال بالخادم</div>
+                <div class="uie-error-box"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> لم يتم الاتصال بالخادم</div>
             </div>
         `;
     }

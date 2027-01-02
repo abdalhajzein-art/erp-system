@@ -192,7 +192,7 @@
 }
 
 .dynamic-array-table::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.15);
+    background: color-mix(in srgb, var(--text-primary) 15%, transparent);
     border-radius: 4px;
 }
 /* ============================================================

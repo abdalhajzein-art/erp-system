@@ -63,7 +63,7 @@ const UIETypeSearchPopup = {
 
         } catch (err) {
             console.error("Search error:", err);
-            this.list.innerHTML = `<div class="uie-error-box">⚠️ خطأ في الاتصال</div>`;
+            this.list.innerHTML = `<div class="uie-error-box"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> خطأ في الاتصال</div>`;
         }
     },
 
@@ -87,7 +87,7 @@ const UIETypeSearchPopup = {
 
             div.innerHTML = `
                 <div class="uie-list-title">${item.name}</div>
-                ${item.company ? `<div class="uie-list-sub">🏢 ${item.company}</div>` : ""}
+                ${item.company ? `<div class="uie-list-sub"><span class="uie-icon uie-icon-sm" data-icon="building"></span> ${item.company}</div>` : ""}
             `;
 
             div.onclick = () => {

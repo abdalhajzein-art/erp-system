@@ -4,64 +4,8 @@
    elevation, spacing, and core primitives across ALL 35 modules.
 ============================================================================ */
 
-:root {
-    /* Core Dark Surfaces */
-    --dna-bg:           #070a10;
-    --dna-bg-elevated:  #0c111b;
-    --dna-surface:      #101624;
-    --dna-surface-alt:  #141c2e;
-    --dna-surface-hover:#192338;
-
-    /* Crisp Hairline Borders */
-    --dna-border:       rgba(148, 163, 184, 0.14);
-    --dna-border-strong:rgba(148, 163, 184, 0.28);
-
-    /* High-Contrast Typography */
-    --dna-text:         #f1f5f9;
-    --dna-text-soft:    #cbd5e1;
-    --dna-text-muted:   #8694ab;
-
-    /* Modern Controlled Neon Accents */
-    --dna-neon-cyan:    #22d3ee;
-    --dna-neon-blue:    #38bdf8;
-    --dna-neon-indigo:  #6366f1;
-    --dna-neon-glow:    0 0 0 1px rgba(56, 189, 248, 0.45), 0 0 18px rgba(34, 211, 238, 0.16);
-    --dna-indigo-glow:  0 0 0 1px rgba(99, 102, 241, 0.5), 0 0 20px rgba(99, 102, 241, 0.2);
-
-    /* Semantic Status Colors */
-    --dna-success:      #10b981;
-    --dna-success-bg:   rgba(16, 185, 129, 0.14);
-    --dna-success-brd:  rgba(16, 185, 129, 0.36);
-
-    --dna-warning:      #f59e0b;
-    --dna-warning-bg:   rgba(245, 158, 11, 0.14);
-    --dna-warning-brd:  rgba(245, 158, 11, 0.36);
-
-    --dna-danger:       #f43f5e;
-    --dna-danger-bg:    rgba(244, 63, 94, 0.14);
-    --dna-danger-brd:   rgba(244, 63, 94, 0.36);
-
-    --dna-info:         #38bdf8;
-    --dna-info-bg:      rgba(56, 189, 248, 0.14);
-    --dna-info-brd:     rgba(56, 189, 248, 0.36);
-
-    /* Radii & Spacing */
-    --dna-r-sm:         8px;
-    --dna-r-md:         12px;
-    --dna-r-lg:         16px;
-    --dna-r-xl:         20px;
-
-    /* Bridge legacy variables to the single Phase 1 palette */
-    --bg:               var(--dna-bg);
-    --bg-soft:          var(--dna-bg-elevated);
-    --bg-card:          var(--dna-surface);
-    --bg-hover:         var(--dna-surface-hover);
-    --border:           var(--dna-border);
-    --text:             var(--dna-text);
-    --text-soft:        var(--dna-text-soft);
-    --accent:           var(--dna-neon-blue);
-    --accent-soft:      rgba(56, 189, 248, 0.14);
-}
+/* الرموز (--dna-* والأسطح والنصوص والحدود والحالات) تُعرَّف في مكان واحد:
+   static/uie/tokens.css (القسم 13: أسماء التوافق الخلفي). لا تُعِد تعريفها هنا. */
 
 /* Base Canvas */
 html, body {
@@ -71,7 +15,7 @@ html, body {
 
 /* Unified Subtle Neon Sidebar */
 .sidebar, aside#sidebar {
-    background: linear-gradient(180deg, #0b101a 0%, #070a10 100%) !important;
+    background: linear-gradient(180deg, var(--surface-raised) 0%, var(--surface-base) 100%) !important;
     border-inline-start: 1px solid var(--dna-border) !important;
 }
 
@@ -86,15 +30,15 @@ html, body {
 .sidebar-menu .submenu-item:hover {
     background: var(--dna-surface-hover) !important;
     border-color: var(--dna-border) !important;
-    color: #ffffff !important;
+    color: var(--text-primary) !important;
 }
 
 .sidebar-menu .menu-parent.is-active,
 .sidebar-menu .submenu-item.is-active {
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.14)) !important;
-    border-color: rgba(56, 189, 248, 0.45) !important;
-    color: #ffffff !important;
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.14);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent) 14%, transparent));
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--text-primary);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 /* Unified Standard Components (usable across every module) */
@@ -160,13 +104,13 @@ html, body {
     min-height: 42px;
     padding: 0 18px;
     border-radius: var(--dna-r-md);
-    border: 1px solid rgba(56, 189, 248, 0.5);
-    background: linear-gradient(135deg, #0284c7, #4f46e5);
-    color: #ffffff;
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    background: linear-gradient(135deg, var(--accent), var(--accent));
+    color: var(--text-on-brand);
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 22%, transparent);
     transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
 }
 
@@ -188,17 +132,17 @@ html, body {
     background: var(--dna-surface-alt);
     color: var(--dna-text-soft);
 }
-.dna-badge.success { background: var(--dna-success-bg); border-color: var(--dna-success-brd); color: #34d399; }
-.dna-badge.warning { background: var(--dna-warning-bg); border-color: var(--dna-warning-brd); color: #fbbf24; }
-.dna-badge.danger  { background: var(--dna-danger-bg);  border-color: var(--dna-danger-brd);  color: #fb7185; }
-.dna-badge.info    { background: var(--dna-info-bg);    border-color: var(--dna-info-brd);    color: #38bdf8; }
+.dna-badge.success { background: var(--dna-success-bg); border-color: var(--dna-success-brd); color: var(--success-fg); }
+.dna-badge.warning { background: var(--dna-warning-bg); border-color: var(--dna-warning-brd); color: var(--warning-fg); }
+.dna-badge.danger  { background: var(--dna-danger-bg);  border-color: var(--dna-danger-brd);  color: var(--danger-fg); }
+.dna-badge.info    { background: var(--dna-info-bg);    border-color: var(--dna-info-brd);    color: var(--accent); }
 
 /* Focus Glow on Inputs */
 input:not([type="checkbox"]):not([type="radio"]):focus,
 select:focus,
 textarea:focus {
     border-color: var(--dna-neon-blue) !important;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent) !important;
 }
 
 /* Reusable Cross-Module Workflow Strip */
@@ -227,13 +171,13 @@ textarea:focus {
 }
 .dna-module-nav a:hover {
     background: var(--dna-surface-hover);
-    color: #fff;
+    color: var(--text-primary);
 }
 .dna-module-nav a.is-current {
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.16));
-    border-color: rgba(56, 189, 248, 0.45);
-    color: #ffffff;
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent) 16%, transparent));
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--text-primary);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 /* ============================================================================
@@ -244,35 +188,35 @@ textarea:focus {
 @media (min-width: 900px) {
     aside#sidebar,
     .sidebar {
-        position: fixed !important;
-        inset-block: 0 !important;
-        inset-inline-start: 0 !important;
-        right: 0 !important;
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        right: 0;
         left: auto !important;
-        width: 260px !important;
-        transform: none !important;
+        width: 260px;
+        transform: none;
         z-index: 900 !important;
     }
     main.main-content,
     .main-content {
-        margin-inline-start: 260px !important;
-        margin-right: 260px !important;
-        width: calc(100% - 260px) !important;
-        max-width: calc(100% - 260px) !important;
-        box-sizing: border-box !important;
-        padding-inline: 24px !important;
-        padding-top: 20px !important;
+        margin-inline-start: 260px;
+        margin-right: 260px;
+        width: calc(100% - 260px);
+        max-width: calc(100% - 260px);
+        box-sizing: border-box;
+        padding-inline: 24px;
+        padding-top: 20px;
     }
     .uie-topbar,
     .sidebar-toggle {
-        display: none !important;
+        display: none;
     }
     .system-brand-corner {
-        position: relative !important;
+        position: relative;
         inset: auto !important;
-        display: flex !important;
-        justify-content: flex-end !important;
-        margin-bottom: 10px !important;
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 10px;
     }
 }
 
@@ -299,9 +243,9 @@ textarea:focus {
 .so-step-content,
 .po-step-content,
 .uie-modal-body {
-    max-width: 100% !important;
-    overflow-x: auto !important;
-    box-sizing: border-box !important;
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
 }
 
 /* =====================================================================
@@ -325,35 +269,35 @@ textarea:focus {
     gap: 3px;
     padding: 12px 14px;
     border-radius: 12px;
-    background: linear-gradient(180deg, rgba(21, 29, 48, 0.92), rgba(16, 22, 36, 0.92));
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface-card) 92%, transparent), color-mix(in srgb, var(--surface-raised) 92%, transparent));
+    border: 1px solid color-mix(in srgb, var(--text-muted) 16%, transparent);
     text-decoration: none;
-    color: var(--dna-text, #e2e8f0);
+    color: var(--dna-text);
     transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 .dna-flow-step:hover {
-    border-color: rgba(34, 211, 238, 0.55);
+    border-color: color-mix(in srgb, var(--accent-cyan) 55%, transparent);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(34, 211, 238, 0.10);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-cyan) 10%, transparent);
 }
 .dna-flow-step.is-active {
-    border-color: rgba(34, 211, 238, 0.65);
-    background: linear-gradient(180deg, rgba(34, 211, 238, 0.12), rgba(16, 22, 36, 0.95));
+    border-color: color-mix(in srgb, var(--accent-cyan) 65%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent-cyan) 12%, transparent), color-mix(in srgb, var(--surface-raised) 95%, transparent));
 }
 .dna-flow-num {
     font-size: 11px;
     font-weight: 700;
-    color: #22d3ee;
+    color: var(--accent-cyan);
     letter-spacing: 0.2px;
 }
 .dna-flow-title {
     font-size: 13.5px;
     font-weight: 700;
-    color: #f1f5f9;
+    color: var(--accent);
 }
 .dna-flow-desc {
     font-size: 11.5px;
-    color: #94a3b8;
+    color: var(--text-primary);
 }
 
 @media (min-width: 900px) {
@@ -364,8 +308,8 @@ textarea:focus {
     }
     html[dir="ltr"] main.main-content,
     html[dir="ltr"] .main-content {
-        margin-right: 0 !important;
-        margin-left: 260px !important;
+        margin-right: 0;
+        margin-left: 260px;
     }
 }
 
@@ -387,7 +331,7 @@ textarea:focus {
 }
 
 .account-tree table {
-    width: 100% !important;
+    width: 100%;
     min-width: 680px !important;
     border-collapse: collapse;
 }
@@ -409,7 +353,7 @@ textarea:focus {
         gap: 12px !important;
     }
     .dashboard-page .box-row {
-        min-width: 0 !important;
+        min-width: 0;
     }
     .dashboard-page .behavior-panel .behavior-grid,
     .dashboard-page .behavior-grid {
@@ -434,8 +378,8 @@ textarea:focus {
     gap: 10px;
     margin-bottom: 14px;
     padding: 10px 12px;
-    background: rgba(16, 22, 36, 0.9);
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: color-mix(in srgb, var(--surface-raised) 90%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 16%, transparent);
     border-radius: 12px;
 }
 .dna-filter-pills {
@@ -449,20 +393,20 @@ textarea:focus {
     font-weight: 600;
     padding: 6px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    background: rgba(15, 23, 42, 0.8);
-    color: #cbd5e1;
+    border: 1px solid color-mix(in srgb, var(--text-muted) 22%, transparent);
+    background: color-mix(in srgb, var(--surface-raised) 80%, transparent);
+    color: var(--text-primary);
     cursor: pointer;
     transition: 0.15s ease;
 }
 .dna-pill-btn:hover {
-    border-color: rgba(34, 211, 238, 0.5);
-    color: #fff;
+    border-color: color-mix(in srgb, var(--accent-cyan) 50%, transparent);
+    color: var(--text-primary);
 }
 .dna-pill-btn.is-active {
-    background: rgba(34, 211, 238, 0.16);
-    border-color: #22d3ee;
-    color: #22d3ee;
+    background: color-mix(in srgb, var(--accent-cyan) 16%, transparent);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
 }
 .dna-search-compact {
     min-width: 200px;
@@ -470,15 +414,15 @@ textarea:focus {
     flex: 1 1 200px;
     padding: 7px 12px;
     border-radius: 9px;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    background: #070a10;
-    color: #e2e8f0;
+    border: 1px solid color-mix(in srgb, var(--text-muted) 22%, transparent);
+    background: var(--surface-base);
+    color: var(--text-primary);
     font-family: inherit;
     font-size: 13px;
 }
 .dna-search-compact:focus {
     outline: none;
-    border-color: #22d3ee;
+    border-color: var(--accent-cyan);
 }
 
 /* ============================================================================
@@ -487,21 +431,21 @@ textarea:focus {
 .dna-exec-head {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 14px; padding: 18px 20px; margin-bottom: 16px;
-    background: linear-gradient(135deg, rgba(16, 22, 36, 0.96), rgba(15, 23, 42, 0.9));
-    border: 1px solid rgba(34, 211, 238, 0.22); border-radius: 14px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--surface-raised) 96%, transparent), color-mix(in srgb, var(--surface-raised) 90%, transparent));
+    border: 1px solid color-mix(in srgb, var(--accent-cyan) 22%, transparent); border-radius: 14px;
 }
-.dna-exec-head h1 { font-size: 20px; font-weight: 800; color: #f8fafc; margin: 0 0 3px 0; }
-.dna-exec-head p { font-size: 12.5px; color: #94a3b8; margin: 0; }
+.dna-exec-head h1 { font-size: 20px; font-weight: 800; color: var(--accent); margin: 0 0 3px 0; }
+.dna-exec-head p { font-size: 12.5px; color: var(--text-primary); margin: 0; }
 .dna-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .dna-qa-btn {
     display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
     border-radius: 10px; font-size: 12.5px; font-weight: 700; text-decoration: none;
-    background: rgba(30, 41, 59, 0.85); color: #e2e8f0;
-    border: 1px solid rgba(148, 163, 184, 0.2); transition: 0.16s ease;
+    background: color-mix(in srgb, var(--text-muted) 85%, transparent); color: var(--text-primary);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 20%, transparent); transition: 0.16s ease;
 }
-.dna-qa-btn:hover { border-color: #22d3ee; color: #22d3ee; transform: translateY(-1px); }
+.dna-qa-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); transform: translateY(-1px); }
 .dna-qa-btn.primary {
-    background: linear-gradient(135deg, #22d3ee, #6366f1); color: #050b14; border: none;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent)); color: var(--text-on-accent); border: none;
 }
 .dna-exec-kpis {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -510,34 +454,34 @@ textarea:focus {
 @media (max-width: 1080px) { .dna-exec-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .dna-exec-kpis { grid-template-columns: 1fr; } }
 .dna-exec-kpi {
-    background: #101624; border: 1px solid rgba(148, 163, 184, 0.14);
+    background: var(--surface-raised); border: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
     border-radius: 14px; padding: 15px 17px; position: relative; overflow: hidden;
     text-decoration: none; color: inherit; display: block; transition: 0.16s ease;
 }
-.dna-exec-kpi:hover { border-color: rgba(34, 211, 238, 0.45); transform: translateY(-1px); }
+.dna-exec-kpi:hover { border-color: color-mix(in srgb, var(--accent-cyan) 45%, transparent); transform: translateY(-1px); }
 .dna-exec-kpi::before {
     content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 3px;
-    background: var(--kpi-accent, #22d3ee);
+    background: var(--kpi-accent);
 }
-.dna-exec-kpi-lbl { font-size: 12px; color: #94a3b8; margin-bottom: 6px; }
-.dna-exec-kpi-val { font-size: 24px; font-weight: 800; color: #f8fafc; line-height: 1.2; }
-.dna-exec-kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 5px; }
+.dna-exec-kpi-lbl { font-size: 12px; color: var(--text-primary); margin-bottom: 6px; }
+.dna-exec-kpi-val { font-size: 24px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+.dna-exec-kpi-sub { font-size: 11.5px; color: var(--text-primary); margin-top: 5px; }
 .dna-exec-charts {
     display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-bottom: 16px;
 }
 @media (max-width: 960px) { .dna-exec-charts { grid-template-columns: 1fr; } }
 .dna-panel {
-    background: #101624; border: 1px solid rgba(148, 163, 184, 0.14);
+    background: var(--surface-raised); border: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
     border-radius: 14px; padding: 16px 18px; min-width: 0;
 }
 .dna-panel-head {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     margin-bottom: 12px; flex-wrap: wrap;
 }
-.dna-panel-head h3 { font-size: 14.5px; font-weight: 700; color: #f1f5f9; margin: 0; }
+.dna-panel-head h3 { font-size: 14.5px; font-weight: 700; color: var(--accent); margin: 0; }
 .dna-chip {
     font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    background: rgba(34, 211, 238, 0.12); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.28);
+    background: color-mix(in srgb, var(--accent-cyan) 12%, transparent); color: var(--accent-cyan); border: 1px solid color-mix(in srgb, var(--accent-cyan) 28%, transparent);
 }
 .dna-chart-box { position: relative; height: 220px; width: 100%; }
 
@@ -554,23 +498,23 @@ html {
     overflow: visible !important;
 }
 body {
-    height: auto !important;
-    min-height: 100vh !important;
-    max-width: 100% !important;
-    overflow-x: clip !important;
-    overflow-y: visible !important;
-    overscroll-behavior-y: auto !important;
+    height: auto;
+    min-height: 100vh;
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-y: visible;
+    overscroll-behavior-y: auto;
 }
 .fv-tabs {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    overflow-x: auto !important;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow-x: auto;
     gap: 6px !important;
     padding: 8px 12px !important;
-    height: auto !important;
-    max-height: 56px !important;
+    height: auto;
+    max-height: 56px;
     -webkit-overflow-scrolling: touch;
 }
 .fv-tabs > *,
@@ -585,9 +529,9 @@ body {
 }
 .dna-panel .table-wrapper,
 .card .table-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: auto !important;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 /* ============================================================================
@@ -605,21 +549,21 @@ body {
     gap: 10px;
     padding: 36px 20px;
     margin-top: 16px;
-    background: linear-gradient(180deg, rgba(16, 22, 36, 0.96), rgba(10, 15, 26, 0.96));
-    border: 1px dashed rgba(34, 211, 238, 0.35);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface-raised) 96%, transparent), color-mix(in srgb, var(--surface-raised) 96%, transparent));
+    border: 1px dashed color-mix(in srgb, var(--accent-cyan) 35%, transparent);
     border-radius: 16px;
 }
 .dna-empty-state h3 {
     margin: 0;
     font-size: 16px;
     font-weight: 800;
-    color: #f1f5f9;
+    color: var(--accent);
 }
 .dna-empty-state p {
     margin: 0;
     max-width: 440px;
     font-size: 13px;
-    color: #94a3b8;
+    color: var(--text-primary);
 }
 
 /* Dark native select polish */
@@ -627,13 +571,13 @@ select,
 select.uie-input,
 select.form-control {
     color-scheme: dark;
-    background-color: #0b1120 !important;
-    color: #f1f5f9 !important;
-    border-color: rgba(148, 163, 184, 0.25) !important;
+    background-color: var(--surface-raised) !important;
+    color: var(--accent) !important;
+    border-color: color-mix(in srgb, var(--text-muted) 25%, transparent) !important;
 }
 select option {
-    background-color: #0f172a;
-    color: #f1f5f9;
+    background-color: var(--surface-raised);
+    color: var(--accent);
     padding: 8px;
 }
 
@@ -681,24 +625,24 @@ select option {
 @media (min-width: 900px) {
     html[dir="rtl"] body > aside#sidebar,
     html[dir="rtl"] body > .sidebar {
-        position: fixed !important;
-        top: 0 !important;
-        bottom: 0 !important;
-        right: 0 !important;
-        left: auto !important;
-        width: 260px !important;
-        transform: none !important;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: auto;
+        width: 260px;
+        transform: none;
         z-index: 950 !important;
     }
     html[dir="ltr"] body > aside#sidebar,
     html[dir="ltr"] body > .sidebar {
-        position: fixed !important;
-        top: 0 !important;
-        bottom: 0 !important;
+        position: fixed;
+        top: 0;
+        bottom: 0;
         left: 0 !important;
         right: auto !important;
-        width: 260px !important;
-        transform: none !important;
+        width: 260px;
+        transform: none;
         z-index: 950 !important;
     }
 }
@@ -710,7 +654,7 @@ select option {
 }
 .main-content .uie-btn.small {
     padding: 5px 9px !important;
-    font-size: 11.5px !important;
+    font-size: 11.5px;
 }
 /* Ensure KPI grids on all pages wrap nicely in 2x2 or 4-col */
 .dna-exec-kpis {

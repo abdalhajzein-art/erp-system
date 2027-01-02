@@ -3,15 +3,7 @@
 ============================================================ */
 
 .system-owner-page {
-    --bg: #0f1115;
-    --bg-card: #181a1f;
-    --bg-hover: #1f2228;
-    --border: #2a2d33;
-    --border-light: #3a3d44;
-    --text: #e5e7eb;
-    --text-soft: #b5b8bd;
-    --accent: #205BBB;
-    --radius: 14px;
+    --border-light: var(--border-strong);
 
     padding: 26px; /* أكبر شوي */
     color: var(--text);
@@ -60,39 +52,39 @@
 
 /* Colors */
 .btn-so-primary {
-    background: #205BBB;
-    border-color: #1c4f9f;
-    color: #eaf2ff;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent);
 }
-.btn-so-primary:hover { background: #2a6cd6; }
+.btn-so-primary:hover { background: var(--accent); }
 
 .btn-so-success {
-    background: #1f8f4d;
-    border-color: #1a7a42;
-    color: #e9fcef;
+    background: var(--success-fg);
+    border-color: var(--success-fg);
+    color: var(--success-fg);
 }
-.btn-so-success:hover { background: #26a85c; }
+.btn-so-success:hover { background: var(--success-fg); }
 
 .btn-so-info {
-    background: #1e6bb8;
-    border-color: #195c9c;
-    color: #e8f2ff;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent);
 }
-.btn-so-info:hover { background: #2378cf; }
+.btn-so-info:hover { background: var(--accent); }
 
 .btn-so-warning {
-    background: #bba21f;
-    border-color: #9c891a;
-    color: #fff9d9;
+    background: var(--warning-fg);
+    border-color: var(--warning-fg);
+    color: var(--warning-fg);
 }
-.btn-so-warning:hover { background: #d1b824; }
+.btn-so-warning:hover { background: var(--warning-fg); }
 
 .btn-so-danger {
-    background: #b83232;
-    border-color: #9c2b2b;
-    color: #ffecec;
+    background: var(--danger-fg);
+    border-color: var(--danger-fg);
+    color: var(--danger-fg);
 }
-.btn-so-danger:hover { background: #cf3939; }
+.btn-so-danger:hover { background: var(--danger-fg); }
 
 /* ============================================================
    COMPANIES LIST — EXPANDABLE CARDS
@@ -186,7 +178,7 @@
 }
 
 .company-actions::-webkit-scrollbar-thumb {
-    background: #444;
+    background: var(--surface-hover);
     border-radius: 4px;
 }
 
@@ -200,7 +192,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.6);
+    background: color-mix(in srgb, var(--scrim) 100%, transparent);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -208,14 +200,14 @@
 }
 
 .modal-box {
-    background: #1a1d23;
+    background: var(--surface-raised);
     padding: 26px;
     border-radius: 16px;
     width: 460px; /* أكبر */
     max-width: 95%;
     max-height: 80vh;
     overflow-y: auto;
-    border: 1px solid #333;
+    border: 1px solid var(--border-default);
 }
 
 .modal-title {
@@ -234,7 +226,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 10px 0; /* أكبر */
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
 
 .user-row:last-child {
@@ -248,7 +240,7 @@
 
 .user-role {
     font-size: 13px; /* أكبر */
-    color: #9ca3af;
+    color: var(--text-primary);
 }
 
 /* ============================================================
@@ -259,8 +251,8 @@
     position: fixed;
     bottom: 26px;
     right: 26px;
-    background: #1f8f4d;
-    color: #e9fcef;
+    background: var(--success-fg);
+    color: var(--success-fg);
     padding: 14px 20px;
     border-radius: 12px;
     font-size: 15px;
@@ -320,7 +312,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 12px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
 
 .box-row:last-child {
@@ -333,8 +325,8 @@
 }
 
 .box-badge {
-    background: #205BBB;
-    color: #eaf2ff;
+    background: var(--accent);
+    color: var(--accent);
     padding: 6px 14px;
     border-radius: 8px;
     font-size: 14px;

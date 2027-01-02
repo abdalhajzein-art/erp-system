@@ -57,18 +57,18 @@ document.addEventListener("DOMContentLoaded", () => {
         let lines = [];
         
         if (state.display_name) {
-            lines.push(`<div class="preview-item info"><strong>🏢 المنشأة:</strong> ${state.display_name} (${state.entity_type === 'company' ? 'شركة' : 'مؤسسة'})</div>`);
+            lines.push(`<div class="preview-item info"><strong><span class="uie-icon uie-icon-sm" data-icon="building"></span> المنشأة:</strong> ${state.display_name} (${state.entity_type === 'company' ? 'شركة' : 'مؤسسة'})</div>`);
         }
         if (state.sector) {
-            lines.push(`<div class="preview-item sector"><strong>🌐 النطاق الحيوي:</strong> ${state.sector}</div>`);
+            lines.push(`<div class="preview-item sector"><strong><span class="uie-icon uie-icon-sm" data-icon="globe"></span> النطاق الحيوي:</strong> ${state.sector}</div>`);
         }
         if (state.sub_sector) {
-            lines.push(`<div class="preview-item sub-sector"><strong>🎯 النشاط التخصصي:</strong> ${state.sub_sector}</div>`);
+            lines.push(`<div class="preview-item sub-sector"><strong><span class="uie-icon uie-icon-sm" data-icon="target"></span> النشاط التخصصي:</strong> ${state.sub_sector}</div>`);
         }
 
         if (state.business_model) {
             const bm = { "products": "بيع منتجات", "services": "خدمات", "projects": "مشاريع", "hybrid": "نموذج هجين متكامل" };
-            lines.push(`<div class="preview-item model"><strong>⚙️ استراتيجية التشغيل:</strong> ${bm[state.business_model] || state.business_model}</div>`);
+            lines.push(`<div class="preview-item model"><strong><span class="uie-icon uie-icon-sm" data-icon="settings"></span> استراتيجية التشغيل:</strong> ${bm[state.business_model] || state.business_model}</div>`);
         }
 
         if (state.capabilities?.length > 0) {
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "suppliers": "🧑‍💼 لوحة الموردين وحسابات المشتريات"
             };
             let translated = state.capabilities.map(c => `<span class="cap-pill">${capsMap[c] || c}</span>`).join("");
-            lines.push(`<div class="preview-item caps"><strong>⚡ القدرات والترابط المالي المعماري:</strong><div class="caps-flex">${translated}</div></div>`);
+            lines.push(`<div class="preview-item caps"><strong><span class="uie-icon uie-icon-sm" data-icon="zap"></span> القدرات والترابط المالي المعماري:</strong><div class="caps-flex">${translated}</div></div>`);
         }
 
         return lines.length > 0 ? lines.join("") : "في انتظار توليد خارطة هيكلة البيانات...";
@@ -292,7 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
         
         stepsContainer.innerHTML = `
             <div class="finalize-wrapper-premium">
-                <div class="success-blueprint-icon">🎯</div>
+                <div class="success-blueprint-icon"><span class="uie-icon uie-icon-sm" data-icon="target"></span></div>
                 <h3>ميثاق الـ DNA للمنشأة جاهز تماماً</h3>
                 <p>النظام قام بهيكلة كافة الجداول والصلاحيات والموديلات المتوافقة مع الرؤية المحددة للشركة.</p>
                 <div style="display:flex; gap:15px; width:100%; max-width:400px; margin:0 auto;">

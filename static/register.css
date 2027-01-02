@@ -1,5 +1,5 @@
 body {
-    background: #0d1117;
+    background: var(--surface-raised);
     font-family: sans-serif;
     display: flex;
     justify-content: center;
@@ -11,7 +11,7 @@ body {
     width: 380px;
     padding: 25px;
     border-radius: 12px;
-    background: rgba(255,255,255,0.05);
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent);
     backdrop-filter: blur(10px);
     color: white;
 }
@@ -30,7 +30,7 @@ input {
     padding: 10px;
     border-radius: 8px;
     border: none;
-    background: rgba(255,255,255,0.1);
+    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
     color: white;
 }
 
@@ -39,14 +39,14 @@ input {
     padding: 10px;
     border-radius: 8px;
     border: none;
-    background: #238636;
+    background: var(--success-fg);
     color: white;
     font-size: 16px;
     cursor: pointer;
 }
 
 .btn-register:hover {
-    background: #2ea043;
+    background: var(--success-fg);
 }
 
 .links {
@@ -55,6 +55,6 @@ input {
 }
 
 .links a {
-    color: #58a6ff;
+    color: var(--accent);
     text-decoration: none;
 }

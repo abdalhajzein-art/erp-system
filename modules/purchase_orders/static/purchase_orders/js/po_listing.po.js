@@ -19,7 +19,7 @@ POListing.renderPOCard = async function(id) {
         if (!raw?.ok) {
             box.innerHTML = `
                 <div class="po-details-inner po-smart-card">
-                    <div class="uie-error-box">⚠️ تعذر تحميل تفاصيل أمر الشراء</div>
+                    <div class="uie-error-box"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> تعذر تحميل تفاصيل أمر الشراء</div>
                 </div>
             `;
             return;
@@ -38,7 +38,7 @@ POListing.renderPOCard = async function(id) {
 
                 <!-- HEADER -->
                 <div class="po-card-header">
-                    <div class="po-card-title">🧾 أمر شراء ${o.po_number}</div>
+                    <div class="po-card-title"><span class="uie-icon uie-icon-sm" data-icon="receipt"></span> أمر شراء ${o.po_number}</div>
                     <div class="po-card-subtitle">${o.supplier?.name || "-"}</div>
                 </div>
 
@@ -62,10 +62,10 @@ POListing.renderPOCard = async function(id) {
 
                 <!-- MODE BUTTONS -->
                 <div class="po-mode-buttons" data-context="po" data-id="${id}">
-                    <button type="button" data-mode="overview">📌 نظرة عامة</button>
-                    <button type="button" data-mode="items">📦 الأصناف</button>
-                    <button type="button" data-mode="files">📁 الملفات</button>
-                    <button type="button" data-mode="timeline">🕒 النشاط</button>
+                    <button type="button" data-mode="overview"><span class="uie-icon uie-icon-sm" data-icon="pin"></span> نظرة عامة</button>
+                    <button type="button" data-mode="items"><span class="uie-icon uie-icon-sm" data-icon="box"></span> الأصناف</button>
+                    <button type="button" data-mode="files"><span class="uie-icon uie-icon-sm" data-icon="folder"></span> الملفات</button>
+                    <button type="button" data-mode="timeline"><span class="uie-icon uie-icon-sm" data-icon="history"></span> النشاط</button>
                 </div>
 
                 <!-- MODE CONTENT -->
@@ -96,7 +96,7 @@ POListing.renderPOCard = async function(id) {
         console.error(err);
         box.innerHTML = `
             <div class="po-details-inner po-smart-card">
-                <div class="uie-error-box">⚠️ لم يتم الاتصال بالخادم</div>
+                <div class="uie-error-box"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> لم يتم الاتصال بالخادم</div>
             </div>
         `;
     }
@@ -116,11 +116,11 @@ POListing.renderPOModeContent = function(o, items, files, timeline, mode) {
             <div class="po-mode-section">
                 <div class="po-details-title">ملخص أمر الشراء</div>
 
-                <div class="po-summary-line">👤 المورد: ${o.supplier?.name || "-"}</div>
-                <div class="po-summary-line">🏬 المستودع: ${o.warehouse?.name || "-"}</div>
-                <div class="po-summary-line">📅 التاريخ: ${formatArabicDate(o.order_date)}</div>
-                <div class="po-summary-line">💰 الإجمالي: ${o.total_amount || 0}</div>
-                <div class="po-summary-line">📝 ملاحظات: ${o.notes || "-"}</div>
+                <div class="po-summary-line"><span class="uie-icon uie-icon-sm" data-icon="user"></span> المورد: ${o.supplier?.name || "-"}</div>
+                <div class="po-summary-line"><span class="uie-icon uie-icon-sm" data-icon="store"></span> المستودع: ${o.warehouse?.name || "-"}</div>
+                <div class="po-summary-line"><span class="uie-icon uie-icon-sm" data-icon="calendar"></span> التاريخ: ${formatArabicDate(o.order_date)}</div>
+                <div class="po-summary-line"><span class="uie-icon uie-icon-sm" data-icon="banknote"></span> الإجمالي: ${o.total_amount || 0}</div>
+                <div class="po-summary-line"><span class="uie-icon uie-icon-sm" data-icon="file-text"></span> ملاحظات: ${o.notes || "-"}</div>
             </div>
         `;
     }

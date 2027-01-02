@@ -5,7 +5,7 @@
 #overview-modal-content {
     direction: rtl;
     font-family: "Tajawal", sans-serif;
-    color: #f2f2f2;
+    color: var(--text-primary);
     padding-bottom: 40px;
 }
 
@@ -21,10 +21,10 @@
 }
 
 .ov-kpi-card {
-    background: #1f1f1f;
+    background: var(--surface-card);
     padding: 14px;
     border-radius: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
 }
 
 .kpi-title {
@@ -36,7 +36,7 @@
     font-size: 20px;
     font-weight: bold;
     margin-top: 6px;
-    color: #4fc3f7;
+    color: var(--accent);
 }
 
 /* ============================================================
@@ -51,16 +51,16 @@
 }
 
 .ov-snap-card {
-    background: #1f1f1f;
+    background: var(--surface-card);
     padding: 16px;
     border-radius: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
 }
 
 .snap-title {
     font-size: 14px;
     margin-bottom: 10px;
-    color: #e0e0e0;
+    color: var(--text-secondary);
 }
 
 /* ============================================================
@@ -75,21 +75,21 @@
 }
 
 .ov-insight-card {
-    background: #1f1f1f;
+    background: var(--surface-card);
     padding: 18px;
     border-radius: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
 }
 
 .insight-title {
     font-size: 15px;
     margin-bottom: 8px;
-    color: #e0e0e0;
+    color: var(--text-secondary);
 }
 
 .insight-text {
     font-size: 14px;
-    color: #bdbdbd;
+    color: var(--text-secondary);
     line-height: 1.6;
 }
 
@@ -105,23 +105,23 @@
 }
 
 .ov-top-card {
-    background: #1f1f1f;
+    background: var(--surface-card);
     padding: 16px;
     border-radius: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
 }
 
 .top-title {
     font-size: 14px;
     margin-bottom: 10px;
-    color: #e0e0e0;
+    color: var(--text-secondary);
 }
 
 .ov-mini-table td {
     padding: 6px 0;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
     font-size: 13px;
-    color: #b5b5b5;
+    color: var(--text-secondary);
 }
 
 /* ============================================================
@@ -129,16 +129,16 @@
 ============================================================ */
 
 .ov-trend-card {
-    background: #1f1f1f;
+    background: var(--surface-card);
     padding: 20px;
     border-radius: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    border: 1px solid color-mix(in srgb, var(--text-muted) 14%, transparent);
 }
 
 .trend-title {
     font-size: 15px;
     margin-bottom: 12px;
-    color: #e0e0e0;
+    color: var(--text-secondary);
 }
 
 /* ============================================================
@@ -161,13 +161,13 @@
 .ov-warehouse-label {
     margin-left: 8px;
     font-size: 14px;
-    color: #444;
+    color: var(--text-disabled);
 }
 
 .ov-warehouse-select {
     padding: 6px 10px;
     border-radius: 6px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-default);
     font-size: 14px;
-    background: rgba(56, 189, 248, 0.08);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
 }

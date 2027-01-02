@@ -102,7 +102,7 @@
 .po-row:hover {
     background: var(--bg-card);
     border-color: var(--accent);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / 0.12);
 }
 
 .po-row-main {
@@ -159,7 +159,7 @@
 
 .po-row-line-flex .po-status {
     font-weight: 600;
-    color: #d17;
+    color: var(--danger-fg);
 }
 
 /* الفواصل لم نعد نحتاجها */
@@ -176,8 +176,7 @@
     opacity: 0;
     transform: translateY(-6px);
     height: 0;
-    transition:
-        opacity 0.25s ease,
+    transition: opacity 0.25s ease,
         transform 0.25s ease,
         height 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
 }

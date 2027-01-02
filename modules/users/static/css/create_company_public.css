@@ -6,7 +6,7 @@
 /* غلاف الصفحة الكامل لكسر أي خلفيات بيضاء أو رمادية قديمة */
 .onboarding-wrapper {
     min-height: 100vh;
-    background-color: #121212 !important;
+    background-color: var(--surface-raised) !important;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -19,11 +19,11 @@
 .onboarding-card {
     width: 100%;
     max-width: 580px;
-    background: #1a1a1a;
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: var(--surface-raised);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 4%, transparent);
     border-radius: 16px;
     padding: 32px 24px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 12px 40px rgb(var(--shadow-rgb) / 0.5);
     box-sizing: border-box;
 }
 
@@ -36,14 +36,14 @@
 .brand-title {
     font-size: 24px;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-primary);
     margin: 0 0 10px 0;
     letter-spacing: -0.5px;
 }
 
 .brand-subtitle {
     font-size: 14px;
-    color: #8a8a8f;
+    color: var(--text-muted);
     line-height: 1.6;
     margin: 0 auto;
     max-width: 480px;
@@ -52,8 +52,8 @@
 /* أقسام الفورم المنظمة (Sections) */
 .form-section {
     position: relative;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.03);
+    background: color-mix(in srgb, var(--text-primary) 2%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 3%, transparent);
     border-radius: 12px;
     padding: 24px 20px;
     margin-bottom: 25px;
@@ -64,22 +64,22 @@
     position: absolute;
     top: -10px;
     left: 20px;
-    background: #d4af37; /* لمسة ذهبية ملكية خفيفة */
-    color: #121212;
+    background: var(--warning-fg); /* لمسة ذهبية ملكية خفيفة */
+    color: var(--text-disabled);
     font-size: 11px;
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 20px;
-    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--warning-fg) 30%, transparent);
 }
 
 .section-title {
     font-size: 15px;
     font-weight: 600;
-    color: #e5e5ea;
+    color: var(--text-primary);
     margin: 0 0 20px 0;
     padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 5%, transparent);
 }
 
 /* مجموعات الإدخال والحقول الحاضنة */
@@ -106,7 +106,7 @@
 label {
     font-size: 13px;
     font-weight: 500;
-    color: #aeaeae;
+    color: var(--text-secondary);
     margin-bottom: 8px;
     text-align: right;
 }
@@ -116,10 +116,10 @@ label {
 .matte-select,
 .matte-textarea {
     width: 100%;
-    background: #242424 !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: var(--surface-card) !important;
+    border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent) !important;
     border-radius: 8px !important;
-    color: #ffffff !important;
+    color: var(--text-primary) !important;
     padding: 12px 14px !important;
     font-size: 14px !important;
     outline: none !important;
@@ -131,9 +131,9 @@ label {
 .matte-input:focus,
 .matte-select:focus,
 .matte-textarea:focus {
-    border-color: #d4af37 !important; /* الهالة الذهبية الخفيفة للجيل الجديد */
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15) !important;
-    background: #282828 !important;
+    border-color: var(--warning-fg) !important; /* الهالة الذهبية الخفيفة للجيل الجديد */
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--warning-fg) 15%, transparent) !important;
+    background: var(--surface-card) !important;
 }
 
 /* تخصيص الـ Textarea لمنع التمدد المشوه للواجهة */
@@ -146,7 +146,7 @@ label {
 /* بليس هولدر خافت واحترافي */
 .matte-input::placeholder,
 .matte-textarea::placeholder {
-    color: #555555;
+    color: var(--text-disabled);
     font-size: 13px;
 }
 
@@ -157,9 +157,9 @@ label {
 
 .matte-btn-submit {
     width: 100%;
-    background: linear-gradient(135deg, #2c2c2c, #1f1f1f);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #ffffff;
+    background: linear-gradient(135deg, var(--surface-card), var(--surface-card));
+    border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+    color: var(--text-primary);
     font-size: 15px;
     font-weight: 600;
     padding: 15px;
@@ -169,21 +169,21 @@ label {
     justify-content: center;
     align-items: center;
     gap: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 15px rgb(var(--shadow-rgb) / 0.3);
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* حركات تحويم الماوس والضغط للزر الفاخر */
 .matte-btn-submit:hover {
-    background: linear-gradient(135deg, #383838, #262626);
-    border-color: rgba(212, 175, 55, 0.4);
+    background: linear-gradient(135deg, var(--surface-hover), var(--surface-card));
+    border-color: color-mix(in srgb, var(--warning-fg) 40%, transparent);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 6px 20px rgb(var(--shadow-rgb) / 0.4);
 }
 
 .matte-btn-submit:active {
     transform: translateY(0);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 10px rgb(var(--shadow-rgb) / 0.3);
 }
 
 /* استعلامات الوسائط لتحسين تجربة الهواتف المحمولة والـ Viewports الصغيرة */

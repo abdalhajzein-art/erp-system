@@ -24,24 +24,24 @@
 .uie-btn-primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--text-on-brand);
 }
 
 .uie-btn.primary:hover,
 .uie-btn-primary:hover {
-    background: #4f84bd;
+    background: var(--accent);
 }
 
 .uie-btn.primary:active,
 .uie-btn-primary:active {
-    background: #2f5a87;
+    background: var(--accent);
 }
 
 /* الخطر */
 .uie-btn-danger {
-    background: #d9534f;
-    color: #fff;
-    border-color: #d9534f;
+    background: var(--danger-fg);
+    color: var(--text-on-brand);
+    border-color: var(--danger-fg);
 }
 
 .uie-btn-danger:hover {

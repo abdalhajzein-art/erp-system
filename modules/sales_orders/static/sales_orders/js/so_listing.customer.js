@@ -20,7 +20,7 @@ SOListing.renderCustomerCard = async function (id) {
         <div class="so-details-inner so-smart-card">
 
             <div class="so-card-header">
-                <div class="so-card-title">👤 ${customer.name}</div>
+                <div class="so-card-title"><span class="uie-icon uie-icon-sm" data-icon="user"></span> ${customer.name}</div>
                 <div class="so-card-subtitle">${customer.company || ""}</div>
             </div>
 
@@ -42,8 +42,8 @@ SOListing.renderCustomerCard = async function (id) {
             </div>
 
             <div class="so-mode-buttons" data-context="customer" data-id="${id}">
-                <button type="button" data-mode="overview">📌 نظرة عامة</button>
-                <button type="button" data-mode="sos">🧾 أوامر البيع</button>
+                <button type="button" data-mode="overview"><span class="uie-icon uie-icon-sm" data-icon="pin"></span> نظرة عامة</button>
+                <button type="button" data-mode="sos"><span class="uie-icon uie-icon-sm" data-icon="receipt"></span> أوامر البيع</button>
             </div>
 
             <div class="so-mode-content" id="so_mode_customer_${id}">

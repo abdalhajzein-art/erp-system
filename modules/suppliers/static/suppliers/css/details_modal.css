@@ -154,22 +154,22 @@
 }
 
 .sdm-btn.primary:hover {
-    background: #2f5a87;
+    background: var(--accent);
 }
 
 .sdm-btn.danger {
-    background: #b84a4a;
-    border-color: #b84a4a;
+    background: var(--danger-fg);
+    border-color: var(--danger-fg);
     color: white;
 }
 
 .sdm-btn.danger:hover {
-    background: #9e3f3f;
+    background: var(--danger-fg);
 }
 
 /* ---------------- REPORTS ---------------- */
 .sdm-report-content {
-    background: #1e1e1e;
+    background: var(--surface-raised);
     padding: 12px;
     border-radius: 10px;
 }
@@ -182,8 +182,8 @@
 }
 
 .sdm-kpi {
-    background: #262626;
-    border: 1px solid #333;
+    background: var(--surface-card);
+    border: 1px solid var(--border-default);
     border-radius: 8px;
     padding: 10px 12px;
     display: flex;
@@ -201,14 +201,14 @@
 
 .sdm-kpi-label {
     font-size: 13px;
-    color: #ccc;
+    color: var(--text-secondary);
     flex: 1;
 }
 
 .sdm-kpi-value {
     font-size: 17px;
     font-weight: 600;
-    color: #fff;
+    color: var(--text-primary);
 }
 
 /* SECTION TITLE */
@@ -216,28 +216,28 @@
     font-size: 14px;
     font-weight: bold;
     margin-bottom: 6px;
-    color: #fff;
+    color: var(--text-primary);
 }
 
 /* TABLE */
 .sdm-table {
     width: 100%;
     border-collapse: collapse;
-    background: #262626;
+    background: var(--surface-card);
     border-radius: 8px;
     overflow: hidden;
 }
 
 .sdm-table th {
-    background: #333;
+    background: var(--surface-card);
     padding: 8px;
     font-size: 12px;
-    color: #ddd;
+    color: var(--text-secondary);
 }
 
 .sdm-table td {
     padding: 8px;
-    border-top: 1px solid #3a3a3a;
+    border-top: 1px solid var(--border-strong);
     font-size: 12px;
-    color: #eee;
+    color: var(--text-primary);
 }

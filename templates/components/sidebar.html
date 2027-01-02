@@ -2,6 +2,12 @@
 
     <!-- Header -->
     <div class="sidebar-head">
+        <button type="button" class="cmdk-trigger" data-cmdk-open aria-label="{{ t('nav.quick_search', 'بحث سريع وانتقال') }}" title="Ctrl + K">
+            <span class="uie-icon" data-icon="search"></span>
+        </button>
+        <button type="button" class="cmdk-trigger" data-theme-toggle aria-label="الوضع النهاري">
+            <span class="uie-icon" data-icon="sun"></span>
+        </button>
         <a href="/auth/logout" class="logout-btn">
             <span class="icon"><svg class="nav-svg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
             <span>{{ t('nav.logout', 'تسجيل الخروج') }}</span>

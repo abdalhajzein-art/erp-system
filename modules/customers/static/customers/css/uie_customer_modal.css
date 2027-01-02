@@ -134,7 +134,7 @@
 .uie-sector-option.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--text-on-brand);
 }
 
 /* قائمة الأنواع */
@@ -170,7 +170,7 @@
 .uie-type-option.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--text-on-brand);
 }
 
 /* أيقونة النوع */

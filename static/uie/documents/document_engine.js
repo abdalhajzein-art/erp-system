@@ -109,7 +109,7 @@
                         </select>
                         <input type="number" class="uie-input uie-doc-qty" min="0.01" step="0.01" value="1" placeholder="الكمية" required>
                         <input type="number" class="uie-input uie-doc-price" min="0" step="0.01" value="0" placeholder="${escapeHtml(meta.priceLabel)}" required>
-                        <button type="button" class="uie-btn light uie-doc-remove" aria-label="حذف">✕</button>
+                        <button type="button" class="uie-btn light uie-doc-remove" aria-label="حذف"><span class="uie-icon uie-icon-sm" data-icon="x"></span></button>
                     </div>
                 `;
             }

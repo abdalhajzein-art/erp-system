@@ -52,7 +52,7 @@
     text-align: center;
     width: 90%; /* عرض مرن بالنسبة للشاشة */
     max-width: 350px; /* هنا قمت بتصغير العرض الأقصى من 460px إلى 350px ليصبح الصندوق أصغر */
-    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    box-shadow: 0 15px 30px rgb(var(--shadow-rgb) / 0.1);
 }
 
 

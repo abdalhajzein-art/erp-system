@@ -182,7 +182,7 @@ const SOListing = {
     renderEmptyState() {
         this.listEl.innerHTML = `
             <div class="uie-empty">
-                <div class="uie-empty-icon">🧾</div>
+                <div class="uie-empty-icon"><span class="uie-icon uie-icon-sm" data-icon="receipt"></span></div>
                 <div class="uie-empty-title">ابدأ بالبحث</div>
                 <div class="uie-empty-text">اكتب اسم عميل، صنف، مستودع، أو رقم أمر بيع.</div>
             </div>
@@ -205,7 +205,7 @@ const SOListing = {
     renderNoResults() {
         this.listEl.innerHTML = `
             <div class="uie-empty">
-                <div class="uie-empty-icon">🔍</div>
+                <div class="uie-empty-icon"><span class="uie-icon uie-icon-sm" data-icon="search"></span></div>
                 <div class="uie-empty-title">لا توجد نتائج</div>
                 <div class="uie-empty-text">جرّب تعديل كلمات البحث أو الفلاتر.</div>
             </div>
@@ -245,7 +245,7 @@ const SOListing = {
 
         let html = `
             <div class="group-block">
-                <div class="group-title">📦 الأصناف (${items.length})</div>
+                <div class="group-title"><span class="uie-icon uie-icon-sm" data-icon="box"></span> الأصناف (${items.length})</div>
                 <div class="group-list">
         `;
 

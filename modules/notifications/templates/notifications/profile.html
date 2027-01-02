@@ -29,7 +29,7 @@
     {% if notif.link %}
         <div class="space-md">
             <a href="{{ notif.link }}" class="uie-btn primary" style="width:100%;">
-                🔗 فتح الرابط المرتبط
+                <span class="uie-icon uie-icon-sm" data-icon="link"></span> فتح الرابط المرتبط
             </a>
         </div>
     {% endif %}
@@ -37,7 +37,7 @@
     <!-- زر الحذف -->
     <form action="{{ url_for('notifications.delete', id=notif.id) }}" method="POST" class="space-md">
         <button class="uie-btn danger" style="width:100%;" onclick="return confirm('هل أنت متأكد من الحذف؟');">
-            🗑 حذف الإشعار
+            <span class="uie-icon uie-icon-sm" data-icon="trash"></span> حذف الإشعار
         </button>
     </form>
 

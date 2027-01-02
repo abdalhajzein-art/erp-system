@@ -5,7 +5,7 @@
 #item-fullview-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.65); /* أغمق لدارك مود */
+    background: color-mix(in srgb, var(--scrim) 100%, transparent); /* أغمق لدارك مود */
     display: none;
     justify-content: center;
     align-items: center;
@@ -13,7 +13,7 @@
 }
 
 .item-fullview-content {
-    background: #1a1a1a;              /* خلفية داكنة */
+    background: var(--surface-raised);              /* خلفية داكنة */
     width: 92%;
     max-width: 950px;
     max-height: 92vh;
@@ -21,25 +21,25 @@
     border-radius: 14px;
     padding: 22px;
     position: relative;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.6); /* ظل داكن */
-    color: #e0e0e0;                   /* نص فاتح */
+    box-shadow: 0 8px 30px rgb(var(--shadow-rgb) / 0.6); /* ظل داكن */
+    color: var(--text-secondary);                   /* نص فاتح */
 }
 
 .close-fullview {
     position: absolute;
     top: 12px;
     left: 12px;
-    background: #2a2a2a;              /* زر داكن */
-    border: 1px solid #444;
+    background: var(--surface-card);              /* زر داكن */
+    border: 1px solid var(--border-strong);
     padding: 6px 10px;
     border-radius: 6px;
     cursor: pointer;
     transition: 0.2s;
-    color: #ddd;
+    color: var(--text-secondary);
 }
 
 .close-fullview:hover {
-    background: #333;
+    background: var(--surface-card);
 }
 
 /* ============================================================
@@ -56,21 +56,21 @@
 .uie-tabs-header .tab {
     padding: 8px 14px;
     border-radius: 6px;
-    background: #2a2a2a;              /* داكن */
+    background: var(--surface-card);              /* داكن */
     cursor: pointer;
-    border: 1px solid #444;
+    border: 1px solid var(--border-strong);
     transition: 0.2s;
-    color: #ddd;
+    color: var(--text-secondary);
 }
 
 .uie-tabs-header .tab:hover {
-    background: #333;
+    background: var(--surface-card);
 }
 
 .uie-tabs-header .tab.active {
-    background: #0d6efd;              /* أزرق داكن */
+    background: var(--accent);              /* أزرق داكن */
     color: white;
-    border-color: #0d6efd;
+    border-color: var(--accent);
 }
 
 .tab-content {
@@ -86,20 +86,20 @@
 ============================================================ */
 
 .uie-card {
-    background: #1f1f1f;              /* كارد داكن */
-    border: 1px solid #333;
+    background: var(--surface-card);              /* كارد داكن */
+    border: 1px solid var(--border-default);
     border-radius: 10px;
     margin-bottom: 18px;
     overflow: hidden;
-    color: #ddd;
+    color: var(--text-secondary);
 }
 
 .uie-card-header {
     padding: 12px 16px;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid var(--border-default);
     font-weight: 600;
-    background: #262626;              /* رأس داكن */
-    color: #e0e0e0;
+    background: var(--surface-card);              /* رأس داكن */
+    color: var(--text-secondary);
 }
 
 .uie-card-body {
@@ -120,7 +120,7 @@
 
 .label {
     font-weight: 600;
-    color: #ccc;
+    color: var(--text-secondary);
 }
 
 .value {
@@ -128,22 +128,22 @@
     padding: 3px 6px;
     border-radius: 4px;
     transition: 0.15s;
-    color: #eee;
+    color: var(--text-primary);
 }
 
 .value:hover {
-    background: #333;
+    background: var(--surface-card);
 }
 
 /* Inline editing */
 .value.editing input {
     width: 100%;
     padding: 4px 6px;
-    border: 1px solid #0d6efd;
+    border: 1px solid var(--accent);
     border-radius: 4px;
     outline: none;
-    background: #111;
-    color: #fff;
+    background: var(--surface-base);
+    color: var(--text-primary);
 }
 
 /* ============================================================
@@ -159,21 +159,21 @@
 .flag {
     padding: 6px 12px;
     border-radius: 20px;
-    background: #2a2a2a;
-    border: 1px solid #444;
+    background: var(--surface-card);
+    border: 1px solid var(--border-strong);
     cursor: pointer;
     transition: 0.2s;
-    color: #ddd;
+    color: var(--text-secondary);
 }
 
 .flag:hover {
-    background: #333;
+    background: var(--surface-card);
 }
 
 .flag.active {
-    background: #0d6efd;
+    background: var(--accent);
     color: white;
-    border-color: #0d6efd;
+    border-color: var(--accent);
 }
 
 /* ============================================================
@@ -186,23 +186,23 @@
     align-items: center;
     gap: 10px;
     padding: 6px 0;
-    border-bottom: 1px dashed #333;
+    border-bottom: 1px dashed var(--border-default);
 }
 
 .btn-delete-unit,
 .btn-delete-attr {
-    background: #3a0000;
-    border: 1px solid #660000;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-default);
     padding: 4px 8px;
     border-radius: 6px;
     cursor: pointer;
     transition: 0.2s;
-    color: #ffb3b3;
+    color: var(--danger-fg);
 }
 
 .btn-delete-unit:hover,
 .btn-delete-attr:hover {
-    background: #550000;
+    background: var(--surface-card);
 }
 
 /* ============================================================
@@ -213,11 +213,11 @@
     padding: 3px 6px;
     border-radius: 4px;
     cursor: pointer;
-    color: #ddd;
+    color: var(--text-secondary);
 }
 
 .dims span:hover {
-    background: #333;
+    background: var(--surface-card);
 }
 
 /* ============================================================
@@ -227,7 +227,7 @@
 .empty {
     text-align: center;
     padding: 12px;
-    color: #999;
+    color: var(--text-muted);
     font-style: italic;
 }
 
@@ -239,12 +239,12 @@
     text-align: center;
     padding: 20px;
     font-size: 1.1rem;
-    color: #ccc;
+    color: var(--text-secondary);
 }
 
 .error {
     text-align: center;
     padding: 20px;
-    color: #ff6b6b;
+    color: var(--danger-fg);
     font-weight: bold;
 }

@@ -1,0 +1,363 @@
+/* ============================================================================
+   DNA ERP — Command Palette / البحث السريع (المرحلة 5)
+   لوحة انتقال موحّدة: Ctrl/⌘ + K أو زر البحث العلوي. ألوان من الرموز فقط،
+   خصائص اتجاهية (RTL/LTR)، أهداف لمس ≥ 44px على الجوال.
+============================================================================ */
+
+.cmdk {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10vh var(--sp-4) var(--sp-4);
+}
+
+.cmdk[hidden] {
+    display: none;
+}
+
+body.cmdk-open {
+    overflow: hidden;
+}
+
+.cmdk-backdrop {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--scrim) 80%, transparent);
+    backdrop-filter: blur(2px);
+}
+
+.cmdk-panel {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg), var(--accent-glow);
+    overflow: hidden;
+    animation: cmdk-pop var(--motion-base) var(--ease-out);
+}
+
+@keyframes cmdk-pop {
+    from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---- حقل البحث ---- */
+.cmdk-input-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    border-block-end: 1px solid var(--border-subtle);
+    background: var(--surface-card);
+}
+
+.cmdk-input-row .uie-icon {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.cmdk-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: var(--fs-md);
+}
+
+.cmdk-input::placeholder {
+    color: var(--text-muted);
+}
+
+.cmdk-kbd,
+.cmdk-footer kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding-inline: 6px;
+    border: 1px solid var(--border-default);
+    border-block-end-width: 2px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-sunken);
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    line-height: 1;
+}
+
+/* ---- النتائج ---- */
+.cmdk-results {
+    list-style: none;
+    margin: 0;
+    padding: var(--sp-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1;
+}
+
+.cmdk-group-title {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin: var(--sp-2) var(--sp-2) var(--sp-1);
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.02em;
+}
+
+.cmdk-group-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-subtle);
+}
+
+.cmdk-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    width: 100%;
+    min-height: 44px;
+    padding: var(--sp-2) var(--sp-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-primary);
+    text-align: start;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cmdk-item .uie-icon {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.cmdk-item-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cmdk-item-title {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cmdk-item-title mark {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent);
+    border-radius: 3px;
+    padding-inline: 1px;
+}
+
+.cmdk-item-sub {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cmdk-item-trail {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    flex-shrink: 0;
+}
+
+.cmdk-item:hover,
+.cmdk-item.is-active {
+    background: var(--surface-hover);
+    border-color: var(--border-subtle);
+}
+
+.cmdk-item.is-active .uie-icon {
+    color: var(--accent);
+}
+
+.cmdk-item.is-active .cmdk-item-trail {
+    color: var(--accent);
+}
+
+/* ---- حالة الفراغ ---- */
+.cmdk-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-8) var(--sp-4);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.cmdk-empty .uie-icon {
+    color: var(--text-disabled);
+}
+
+.cmdk-empty-title {
+    color: var(--text-secondary);
+    font-weight: var(--fw-semibold);
+}
+
+.cmdk-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-2);
+    margin-block-start: var(--sp-2);
+}
+
+.cmdk-create {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding-inline: var(--sp-3);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-pill);
+    background: var(--surface-card);
+    color: var(--text-secondary);
+    font-size: var(--fs-sm);
+    cursor: pointer;
+}
+
+.cmdk-create:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ---- التذييل ---- */
+.cmdk-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    padding: var(--sp-2) var(--sp-4);
+    border-block-start: 1px solid var(--border-subtle);
+    background: var(--surface-card);
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+}
+
+.cmdk-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cmdk-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: cmdk-spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes cmdk-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* زر فتح اللوحة (الشريط العلوي / رأس القائمة الجانبية) */
+.cmdk-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: var(--sp-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: var(--fs-sm);
+    cursor: pointer;
+}
+
+.cmdk-trigger:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.cmdk-trigger .cmdk-kbd {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .cmdk-trigger .cmdk-kbd {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 600px) {
+    .cmdk {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .cmdk-panel {
+        max-width: none;
+        max-height: 86vh;
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        border-block-start: 1px solid var(--border-default);
+        animation: cmdk-sheet var(--motion-base) var(--ease-out);
+    }
+
+    @keyframes cmdk-sheet {
+        from { transform: translateY(24px); opacity: 0; }
+        to   { transform: none; opacity: 1; }
+    }
+
+    .cmdk-footer {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cmdk-panel,
+    .cmdk-spinner {
+        animation: none;
+    }
+}
+
+/* داخل رأس القائمة الجانبية: زر أيقوني ثابت العرض بجانب تسجيل الخروج واللغة */
+.sidebar-head .cmdk-trigger {
+    flex: 0 0 auto;
+    align-self: center;
+    border-color: var(--border-subtle);
+    background: var(--surface-card);
+}
+
+/* رأس القائمة الجانبية: أزرار البحث والوضع + تسجيل الخروج واللغة — تُلتف عند الضيق */
+html body aside#sidebar .sidebar-head,
+html body aside#sidebar .sidebar-head.so-head {
+    flex-wrap: wrap;
+}
+
+html body aside#sidebar .sidebar-head .cmdk-trigger {
+    flex: 0 0 auto;
+}
+
+html body aside#sidebar .sidebar-head .logout-btn {
+    min-width: 108px;   /* لا تنكمش تحت نصها؛ تُلتف لسطر ثانٍ مع زرَّي البحث والوضع */
+}

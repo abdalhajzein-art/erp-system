@@ -168,8 +168,8 @@ const UserSessionsModal = {
                         <div><strong>وقت الخروج:</strong> ${this.formatTime(s.logout_at)}</div>
 
                         ${s.hijack_detected ? `<div class="tag-danger">🚨 جلسة مشبوهة</div>` : ""}
-                        ${s.rotation_required ? `<div class="tag-warn">🔄 تحتاج إعادة تسجيل</div>` : ""}
-                        ${isCurrent ? `<div class="tag-current">جلستك الحالية 🔒</div>` : ""}
+                        ${s.rotation_required ? `<div class="tag-warn"><span class="uie-icon uie-icon-sm" data-icon="refresh-cw"></span> تحتاج إعادة تسجيل</div>` : ""}
+                        ${isCurrent ? `<div class="tag-current">جلستك الحالية <span class="uie-icon uie-icon-sm" data-icon="lock"></span></div>` : ""}
                     </div>
 
                     ${

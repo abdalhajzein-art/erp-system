@@ -22,11 +22,11 @@
 <div class="flashes">
     {% if data.balanced %}
     <div class="flash-msg flash-success">
-        ✔ الميزانية متوازنة: الأصول = الخصوم + حقوق الملكية = {{ "{:,.2f}".format(data.total_assets) }}
+        <span class="uie-icon uie-icon-sm" data-icon="check"></span> الميزانية متوازنة: الأصول = الخصوم + حقوق الملكية = {{ "{:,.2f}".format(data.total_assets) }}
     </div>
     {% else %}
     <div class="flash-msg flash-danger">
-        ⚠ الميزانية غير متوازنة — فرق {{ "{:,.2f}".format(data.total_assets - (data.total_liabilities + data.total_equity)) }}
+        <span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> الميزانية غير متوازنة — فرق {{ "{:,.2f}".format(data.total_assets - (data.total_liabilities + data.total_equity)) }}
     </div>
     {% endif %}
 </div>

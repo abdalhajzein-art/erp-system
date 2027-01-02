@@ -54,7 +54,9 @@ static/uie/
 
 الأسماء القديمة (`--bg`, `--bg-card`, `--accent`, `--border`, `--text-soft`…) ما زالت تعمل وتشير إلى الرموز الجديدة. **لا تستخدمها في كود جديد.**
 
-الوضع الفاتح جاهز في `[data-theme="light"]` لكنه **غير مفعَّل** حتى تُرحَّل ألوان الوحدات الثابتة (وإلا تظهر جزر داكنة).
+الوضع الفاتح **مفعَّل** منذ المرحلة 5: `static/uie/theme_toggle.js` يضبط `data-theme="light"` على `<html>`
+من `localStorage` (وزر الشمس/القمر في رأس القائمة الجانبية والشريط العلوي)، وسكربت مبكّر في `base.html`
+يمنع الوميض. صار كل CSS الوحدات يعتمد الرموز، فلا جزيرة داكنة.
 
 ## 4) الهيكل على الجوال (Mobile-first)
 
@@ -102,6 +104,11 @@ UIE.replaceEmoji(container)   // يحوّل الإيموجي المعروفة إ
 | تنبيه | `UIE.notify.success/error/info/warning(msg)` | |
 | تأكيد | `await UIE.confirm({title, message, danger: true})` → `boolean` | بديل `confirm()` الأصلي |
 | مودال | `UIEModal.open({title, size, body, footer:[{label,type,action,icon,onClick}], onClose, initialFocus})` | `size`: sm/md/lg/xl/auto |
+| لوحة الانتقال السريع | `Ctrl/⌘ + K` أو أي زر `[data-cmdk-open]` — `static/uie/cmdk.css` + `cmdk.js`، النتائج من `GET /api/quick-search?q=` | الوحدات تُقرأ من القائمة الجانبية (مفلترة بالصلاحيات) |
+| مبدّل الوضع | `[data-theme-toggle]` — `static/uie/theme_toggle.js` | القيمة في `localStorage.dna-theme` |
+| روابط عميقة | `/customers?open=<id>` · `/items?open=<id>` · `/suppliers?open=<id>` · `/sales-orders/?open=<id>` · `/purchase-orders/?open=<id>` · `?new=1` (أصناف/عملاء/موردون) | تفتح سجلًا أو نافذة إنشاء مباشرة بعد التحميل |
+| نقطة البيع | `static/uie/uie_pos.css` (`.pos-*`) | أهداف لمس ≥ 44px، سلة لاصقة، ورقة سفلية على الجوال |
+| لوحة القيادة | `modules/dashboard/static/dashboard_exec.css` (`.dx-*`) + `dashboard_charts.js` | ألوان الرسوم من الرموز وقت الرسم |
 
 ## 7) قواعد إلزامية (يراقبها `design_lint.py`)
 
@@ -115,11 +122,26 @@ UIE.replaceEmoji(container)   // يحوّل الإيموجي المعروفة إ
 7. **أهداف لمس ≥ 44px** و**حقول 16px** على الجوال.
 8. كل الخصائص **اتجاهية** (`inset-inline-start`, `margin-inline`, `padding-inline`) لتعمل مع RTL/LTR.
 
-## 8) حالة الترحيل (2026-12-30)
+## 8) حالة الترحيل (المرحلة 5 — 2027-01-02)
 
-**مُرحَّل إلى UIE 2.0:** الهيكل كاملاً (كل الصفحات تستفيد)، شريط النظام، القائمة الجانبية، لوحة التحكم، المستخدمون + مودال الصلاحيات، رأس العملاء، تأسيس الشركة (نسختاها)، المودالات، التنبيهات.
+**مُرحَّل:** الألوان بالكامل — لا قيمة hex/rgb ثابتة خارج `tokens.css` (كانت 1,472 + 519). تمّ ذلك بأداة
+`scripts/design_migrate.py` (تصنيف دلالي حسب الخاصية: نص/سطح/حد/ظل، وتطبيع القيم الاحتياطية داخل `var()`).
+`!important` من 362 إلى 252: حُذف 110 إعلانًا بعد تدقيق بالمتصفح (`important_audit` يعبر 173 صفحة على عرضي
+سطح المكتب والجوال، يزيل الأولوية ثم يتحقق أن الأنماط المحسوبة لم تتغير؛ ما بقي مطلوب فعلاً أو داخل مودالات
+غير مفتوحة أو حالات `:hover`). الإيموجي من 654 إلى 330 عبر `scripts/design_emoji_migrate.py` (استبدال محافظ
+في محتوى العناصر فقط). القوالب الأساسية (لوحة التحكم، نقطة البيع، الإيصال) بلا أي نمط مضمّن.
 
-**لم يُرحَّل بعد (الأرقام الحالية في `scripts/design_baseline.json`):** 1,386 قيمة لون ثابتة في CSS الوحدات، 669 إيموجي، 546 نمطاً مضمّناً، 7 أزواج ملفات CSS منسوخة، 44 قاعدة حجم خط < 16px في CSS الوحدات.
+**لم يُرحَّل بعد (الأرقام الحالية في `scripts/design_baseline.json`):** 330 إيموجي (معظمها في تعليقات الكود
+وسلاسل `console.error` وخارج محتوى العناصر)، 595 نمطاً مضمّناً في وحدات أخرى (أكثرها: tax_compliance،
+setup_account، billing_admin، import_center)، 252 `!important` (مطلوبة أو غير قابلة للتحقق آليًا).
+
+**طريقة الترحيل لوحدة:**
+1. شغّل `python scripts/design_lint.py` وسجّل الأرقام.
+2. الألوان: `python scripts/design_migrate.py` (تقرير) ثم `--apply path/to/module.css`.
+3. الإيموجي: `python scripts/design_emoji_migrate.py --apply path/to/template.html`.
+4. استبدل `alert()` بـ `UIE.notify`، و`confirm()` بـ `UIE.confirm` حيث يمكن.
+5. احذف نسخ CSS المكررة واستخدم مكونات `shell.css`.
+6. أعد تشغيل الفحص: يجب ألا ترتفع الأرقام (والأفضل أن تنخفض)، ثم `python scripts/design_lint.py --update` عند الانخفاض لتحديث الأساس.
 
 **طريقة الترحيل لوحدة:**
 1. شغّل `python scripts/design_lint.py` وسجّل الأرقام.

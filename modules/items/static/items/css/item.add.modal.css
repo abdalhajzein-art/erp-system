@@ -4,14 +4,14 @@
 ============================================================ */
 
 #uie-modal-body {
-    background: #1a1a1a;
-    color: #e5e5e5;
+    background: var(--surface-raised);
+    color: var(--text-secondary);
     padding: 22px;
     max-height: calc(100vh - 180px);
     overflow-y: auto;
     border-radius: 0 0 14px 14px;
     font-family: "Inter", sans-serif;
-    border-top: 1px solid #2a2a2a;
+    border-top: 1px solid var(--border-default);
 
     -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
@@ -31,12 +31,12 @@
     display: flex;
     gap: 8px;
     margin-bottom: 18px;
-    border-bottom: 1px solid #2f2f2f;
+    border-bottom: 1px solid var(--border-default);
     padding-bottom: 6px;
 
     overflow-x: auto;
     scrollbar-width: thin;
-    scrollbar-color: #444 transparent;
+    scrollbar-color: var(--text-muted) transparent;
 }
 
 #uie-modal-body .uie-tabs::-webkit-scrollbar {
@@ -44,32 +44,32 @@
 }
 
 #uie-modal-body .uie-tabs::-webkit-scrollbar-thumb {
-    background: #444;
+    background: var(--surface-hover);
     border-radius: 4px;
 }
 
 #uie-modal-body .uie-tab {
     white-space: nowrap;
     padding: 8px 14px;
-    background: #262626;
-    border: 1px solid #3a3a3a;
+    background: var(--surface-card);
+    border: 1px solid var(--border-strong);
     border-radius: 8px;
     cursor: pointer;
-    color: #ccc;
+    color: var(--text-secondary);
     font-size: 14px;
     transition: 0.18s ease;
     backdrop-filter: blur(4px);
 }
 
 #uie-modal-body .uie-tab:hover {
-    background: #303030;
+    background: var(--surface-card);
 }
 
 #uie-modal-body .uie-tab.active {
-    background: #0d6efd;
-    border-color: #0d6efd;
+    background: var(--accent);
+    border-color: var(--accent);
     color: white;
-    box-shadow: 0 0 8px rgba(13,110,253,0.4);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 /* ============================================================
@@ -93,7 +93,7 @@
     font-size: 15px;
     font-weight: 600;
     margin: 20px 0 12px;
-    color: #f0f0f0;
+    color: var(--text-primary);
 }
 
 /* ============================================================
@@ -129,26 +129,26 @@
     display: block;
     margin-bottom: 5px;
     font-size: 13px;
-    color: #bdbdbd;
+    color: var(--text-secondary);
 }
 
 #uie-modal-body input,
 #uie-modal-body select {
     width: 100%;
     padding: 10px 12px;
-    background: #222;
-    border: 1px solid #3a3a3a;
+    background: var(--surface-card);
+    border: 1px solid var(--border-strong);
     border-radius: 6px;
-    color: #eaeaea;
+    color: var(--text-secondary);
     font-size: 14px;
     transition: 0.18s ease;
 }
 
 #uie-modal-body input:focus,
 #uie-modal-body select:focus {
-    border-color: #0d6efd;
+    border-color: var(--accent);
     outline: none;
-    box-shadow: 0 0 6px rgba(13,110,253,0.4);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 /* ============================================================
@@ -162,7 +162,7 @@
 
 #uie-modal-body .uie-toggle {
     font-size: 14px;
-    color: #ddd;
+    color: var(--text-secondary);
     cursor: pointer;
 }
 
@@ -177,7 +177,7 @@
     margin-bottom: 10px;
     align-items: center;
 
-    background: rgba(255,255,255,0.03);
+    background: color-mix(in srgb, var(--text-primary) 3%, transparent);
     padding: 10px;
     border-radius: 8px;
 }
@@ -189,18 +189,18 @@
 #uie-modal-body .btn-delete-unit,
 #uie-modal-body .btn-delete-attr {
     padding: 6px 10px;
-    background: #3a1f1f;
-    border: 1px solid #5a2a2a;
+    background: var(--surface-card);
+    border: 1px solid var(--danger-fg);
     border-radius: 6px;
     cursor: pointer;
     font-size: 13px;
-    color: #ffcccc;
+    color: var(--danger-fg);
     transition: 0.18s ease;
 }
 
 #uie-modal-body .btn-delete-unit:hover,
 #uie-modal-body .btn-delete-attr:hover {
-    background: #4a2626;
+    background: var(--surface-hover);
 }
 
 /* ============================================================
@@ -212,16 +212,16 @@
     left: 0;
     right: 0;
     top: 100%;
-    background: #222;
-    border: 1px solid #3a3a3a;
+    background: var(--surface-card);
+    border: 1px solid var(--border-strong);
     border-radius: 6px;
     margin-top: 4px;
     padding: 8px;
     font-size: 13px;
     z-index: 20;
     display: none;
-    color: #ddd;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    color: var(--text-secondary);
+    box-shadow: 0 8px 20px rgb(var(--shadow-rgb) / 0.4);
 }
 
 #uie-modal-body .autocomplete-box.active,
@@ -236,13 +236,13 @@
 }
 
 #uie-modal-body .auto-item:hover {
-    background: #333;
+    background: var(--surface-card);
 }
 
 #uie-modal-body .auto-ai-suggestion {
     padding: 6px 8px;
-    background: #0d6efd22;
-    border: 1px solid #0d6efd55;
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 33%, transparent);
     border-radius: 4px;
     margin-bottom: 6px;
     cursor: pointer;
@@ -251,8 +251,8 @@
 #uie-modal-body .warn-item {
     padding: 6px 8px;
     margin: 4px 0;
-    background: #402020;
-    border: 1px solid #703030;
+    background: var(--surface-hover);
+    border: 1px solid var(--danger-fg);
     border-radius: 4px;
 }
 
@@ -268,23 +268,23 @@
 }
 
 #uie-modal-body .uie-btn.light {
-    background: #2a2a2a;
-    border: 1px solid #444;
-    color: #ddd;
+    background: var(--surface-card);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
 }
 
 #uie-modal-body .uie-btn.light:hover {
-    background: #333;
+    background: var(--surface-card);
 }
 
 #uie-modal-body .uie-btn.primary {
-    background: #0d6efd;
-    border: 1px solid #0d6efd;
+    background: var(--accent);
+    border: 1px solid var(--accent);
     color: white;
 }
 
 #uie-modal-body .uie-btn.primary:hover {
-    background: #0b5ed7;
+    background: var(--accent);
 }
 
 /* ============================================================
@@ -294,14 +294,14 @@
 #uie-modal-body input,
 #uie-modal-body select,
 #uie-modal-body textarea {
-    background: #222 !important;
-    color: #eaeaea !important;
-    border: 1px solid #3a3a3a !important;
+    background: var(--surface-card) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border-strong) !important;
 }
 
 #uie-modal-body input::placeholder,
 #uie-modal-body textarea::placeholder {
-    color: #888 !important;
+    color: var(--text-muted) !important;
 }
 /* ============================================================
    RESPONSIVE — MOBILE

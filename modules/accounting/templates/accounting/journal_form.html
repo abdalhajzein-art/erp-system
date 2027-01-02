@@ -57,7 +57,7 @@
                                 <td><input type="number" step="0.01" min="0" name="line_debit[]" class="line-debit" value="{{ l.debit if l.debit else '' }}"></td>
                                 <td><input type="number" step="0.01" min="0" name="line_credit[]" class="line-credit" value="{{ l.credit if l.credit else '' }}"></td>
                                 <td><input type="text" name="line_desc[]" value="{{ l.description or '' }}"></td>
-                                <td><button type="button" class="uie-btn small danger" onclick="removeLine(this)">✕</button></td>
+                                <td><button type="button" class="uie-btn small danger" onclick="removeLine(this)"><span class="uie-icon uie-icon-sm" data-icon="x"></span></button></td>
                             </tr>
                             {% endfor %}
                         {% else %}
@@ -73,7 +73,7 @@
                                 <td><input type="number" step="0.01" min="0" name="line_debit[]" class="line-debit"></td>
                                 <td><input type="number" step="0.01" min="0" name="line_credit[]" class="line-credit"></td>
                                 <td><input type="text" name="line_desc[]"></td>
-                                <td><button type="button" class="uie-btn small danger" onclick="removeLine(this)">✕</button></td>
+                                <td><button type="button" class="uie-btn small danger" onclick="removeLine(this)"><span class="uie-icon uie-icon-sm" data-icon="x"></span></button></td>
                             </tr>
                             <tr class="line-row">
                                 <td>
@@ -87,7 +87,7 @@
                                 <td><input type="number" step="0.01" min="0" name="line_debit[]" class="line-debit"></td>
                                 <td><input type="number" step="0.01" min="0" name="line_credit[]" class="line-credit"></td>
                                 <td><input type="text" name="line_desc[]"></td>
-                                <td><button type="button" class="uie-btn small danger" onclick="removeLine(this)">✕</button></td>
+                                <td><button type="button" class="uie-btn small danger" onclick="removeLine(this)"><span class="uie-icon uie-icon-sm" data-icon="x"></span></button></td>
                             </tr>
                         {% endif %}
                     </tbody>
@@ -101,7 +101,7 @@
             <!-- شريط التوازن الحي -->
             <div class="journal-balance-bar unbalanced" id="balance-bar">
                 <span>إجمالي مدين: <span id="total-debit">0.00</span></span>
-                <span id="balance-state">⚠ غير متوازن</span>
+                <span id="balance-state"><span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> غير متوازن</span>
                 <span>إجمالي دائن: <span id="total-credit">0.00</span></span>
             </div>
 

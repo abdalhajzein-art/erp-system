@@ -29,6 +29,33 @@ def _resolve_tid():
     return int(tid) if tid is not None else None
 
 
+def sector_accent_name(color):
+    """يحوّل لون القطاع (hex) إلى صنف تمييز من رموز النظام — بلا قيم لون في القالب."""
+    try:
+        color = (color or "").lstrip("#")
+        if len(color) == 3:
+            color = "".join(ch * 2 for ch in color)
+        r, g, b = (int(color[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    except (ValueError, TypeError):
+        return "cyan"
+    import colorsys
+    hue, light, sat = colorsys.rgb_to_hls(r, g, b)
+    hue *= 360
+    if hue < 15 or hue >= 340:
+        return "rose"
+    if hue < 55:
+        return "amber"
+    if hue < 165:
+        return "green"
+    if hue < 200:
+        return "cyan"
+    if hue < 230:
+        return "blue"
+    if hue < 275:
+        return "indigo"
+    return "violet"
+
+
 def _safe_order_stats(tenant_id):
     stats = {
         "sales_orders": 0,
@@ -113,6 +140,7 @@ def index():
         recent_transactions=recent_transactions,
         session_info=session_info,
         sector_ctx=sector_ctx,
+        sector_accent=sector_accent_name((sector_ctx or {}).get("color")) if sector_ctx else "cyan",
     )
 
 

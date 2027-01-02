@@ -28,8 +28,11 @@ TOKEN_FILES = {"static/uie/tokens.css"}
 VENDOR_DIRS = ("static/libs/", "node_modules/", ".venv/", "static/vendor/")
 IGNORED_EXT = (".min.js", ".min.css")
 
+# قيمة لون ثابتة = ما يقع في قيمة إعلان (بعد `:` وقبل `;`/`}`)، لا أسماء معرّفات مثل #abc
+DECL_VALUE_RE = re.compile(r":\s*((?!nth-|not\(|is\(|where\(|has\()[^;{}]*)")
 HEX_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b")
-RGB_RE = re.compile(r"\brgba?\(")
+# rgb()/rgba() بخلفية ثابتة فقط؛ rgb(var(--x) / a) صيغة رموز مشروعة
+RGB_RE = re.compile(r"\brgba?\((?!\s*var\()")
 EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]")
 CDN_RE = re.compile(r'<(?:script|link)[^>]+(?:src|href)="https?://[^"]+"[^>]*>', re.I)
 PINNED_RE = re.compile(r"@\d+\.\d+|@\d+/|/v?\d+\.\d+", re.I)
@@ -60,7 +63,7 @@ def collect():
         if f.endswith(".css") and f not in TOKEN_FILES:
             s = read(f)
             s_nc = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
-            m["hex_colors"] += len(HEX_RE.findall(s_nc))
+            m["hex_colors"] += sum(len(HEX_RE.findall(vm.group(1))) for vm in DECL_VALUE_RE.finditer(s_nc))
             m["rgb_colors"] += len(RGB_RE.findall(s_nc))
             m["important"] += s_nc.count("!important")
             m["small_input_fonts"] += len(INPUT_FONT_RE.findall(s_nc))

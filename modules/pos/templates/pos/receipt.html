@@ -1,48 +1,19 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>إيصال {{ sale.receipt_no }}</title>
-    <style>
-        body {
-            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-            background: #f3f4f6;
-            color: #111;
-            margin: 0;
-            padding: 16px;
-        }
-        .receipt {
-            width: 80mm;
-            max-width: 100%;
-            margin: 0 auto;
-            background: #fff;
-            padding: 14px;
-            border: 1px dashed #9ca3af;
-            box-sizing: border-box;
-        }
-        .center { text-align: center; }
-        .row { display: flex; justify-content: space-between; font-size: 12px; margin: 4px 0; }
-        hr { border: none; border-top: 1px dashed #9ca3af; margin: 8px 0; }
-        table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        th, td { padding: 4px 2px; text-align: right; border-bottom: 1px dotted #e5e7eb; }
-        .total { font-size: 16px; font-weight: 700; }
-        .actions { text-align: center; margin-top: 14px; }
-        button { padding: 8px 18px; cursor: pointer; }
-        @media print {
-            body { background: #fff; padding: 0; }
-            .receipt { border: none; width: 80mm; margin: 0; }
-            .actions { display: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/pos_receipt.css', v='stage5') }}">
+    <script src="{{ url_for('static', filename='uie/icons.js') }}" defer></script>
 </head>
-<body>
+<body class="receipt-page">
     <div class="receipt">
         <div class="center">
-            <h3 style="margin:0;">{{ tenant.display_name if tenant else 'DNA ERP' }}</h3>
-            {% if tenant and tenant.tax_id %}<div style="font-size:11px;">الرقم الضريبي: {{ tenant.tax_id }}</div>{% endif %}
-            <div style="font-size:11px;margin-top:4px;">إيصال بيع — {{ sale.receipt_no }}</div>
-            <div style="font-size:11px;">{{ sale.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+            <h3>{{ tenant.display_name if tenant else 'DNA ERP' }}</h3>
+            {% if tenant and tenant.tax_id %}<div class="receipt-meta">الرقم الضريبي: {{ tenant.tax_id }}</div>{% endif %}
+            <div class="receipt-meta is-spaced">إيصال بيع — {{ sale.receipt_no }}</div>
+            <div class="receipt-meta">{{ sale.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
         </div>
         <hr>
         <table>
@@ -72,25 +43,28 @@
         <div class="row"><span>الباقي</span><span>{{ "{:,.2f}".format(sale.change_due) }}</span></div>
         <hr>
         {% if zatca_qr_svg %}
-        <div class="center" style="margin-bottom:6px;">
+        <div class="center receipt-qr">
             {{ zatca_qr_svg | safe }}
         </div>
         {% elif zatca_tlv %}
-        <div class="center" style="font-size:9px;word-break:break-all;background:#f9fafb;padding:6px;border:1px solid #e5e7eb;margin-bottom:6px;direction:ltr;" title="مكتبة qrcode غير مثبتة — يُعرض النص بديلاً عن QR"><strong>ZATCA TLV:</strong> {{ zatca_tlv }}</div>
+        <div class="center receipt-tlv" title="مكتبة qrcode غير مثبتة — يُعرض النص بديلاً عن QR"><strong>ZATCA TLV:</strong> {{ zatca_tlv }}</div>
         {% endif %}
         {% if sale.invoice_uuid %}
-        <div class="center" style="font-size:9px;color:#374151;direction:ltr;margin-top:6px;">
-            UUID: {{ sale.invoice_uuid }}
-        </div>
-        <div class="center" style="font-size:8px;color:#6b7280;direction:ltr;word-break:break-all;margin:3px 0 10px;">
-            {% if chain_ok %}✓ ختم رقمي سليم{% else %}⚠ التحقق من الختم{% endif %} • {{ sale.doc_hash[:16] if sale.doc_hash else '—' }}
+        <div class="center receipt-uuid">UUID: {{ sale.invoice_uuid }}</div>
+        <div class="center receipt-stamp{% if not chain_ok %} is-broken{% endif %}">
+            {% if chain_ok %}
+            <span class="uie-icon uie-icon-sm" data-icon="check-circle"></span> ختم رقمي سليم
+            {% else %}
+            <span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> التحقق من الختم
+            {% endif %}
+            • {{ sale.doc_hash[:16] if sale.doc_hash else '—' }}
         </div>
         {% endif %}
-        <div class="center" style="font-size:11px;">شكراً لتعاملكم معنا • DNA ERP</div>
+        <div class="center receipt-meta receipt-thanks">شكرًا لتعاملكم معنا • DNA ERP</div>
     </div>
-    <div class="actions">
-        <button onclick="window.print()">طباعة الإيصال (80mm)</button>
-        <button onclick="window.close()">إغلاق</button>
+    <div class="receipt-actions">
+        <button type="button" class="is-primary" onclick="window.print()">طباعة الإيصال (80mm)</button>
+        <button type="button" onclick="window.close()">إغلاق</button>
     </div>
 </body>
 </html>

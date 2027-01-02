@@ -507,7 +507,7 @@ window.POAddModal = {
                 <td><input class="uie-input discount" data-field="discount" value="${it.discount}"></td>
                 <td><input class="uie-input tax" data-field="tax_rate" value="${it.tax_rate}"></td>
                 <td>${this.calcLineTotal(it)}</td>
-                <td><button class="po-remove-item">🗑</button></td>
+                <td><button class="po-remove-item"><span class="uie-icon uie-icon-sm" data-icon="trash"></span></button></td>
             </tr>
         `).join("");
     },

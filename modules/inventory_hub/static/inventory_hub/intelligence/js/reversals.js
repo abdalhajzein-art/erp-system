@@ -252,7 +252,7 @@ function renderReversalTable(items) {
 
             <td>${r.status || ""}</td>
             <td class="rev-action" style="text-align:center;">
-                <span class="mv-locked" title="هذه حركة عكس، لا يمكن عكسها">🔒</span>
+                <span class="mv-locked" title="هذه حركة عكس، لا يمكن عكسها"><span class="uie-icon uie-icon-sm" data-icon="lock"></span></span>
             </td>
         `;
 

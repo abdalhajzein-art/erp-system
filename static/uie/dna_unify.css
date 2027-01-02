@@ -15,10 +15,10 @@ html body .uie-modal-body, html body .uie-modal-window {
 }
 html body { font-size: 14px; line-height: 1.6; }
 :root { color-scheme: dark; }
-html body * { scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.28) transparent; }
+html body * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text-muted) 28%, transparent) transparent; }
 html body ::-webkit-scrollbar { width: 8px; height: 8px; }
-html body ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
-html body ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+html body ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text-muted) 28%, transparent); border-radius: 999px; }
+html body ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--text-muted) 45%, transparent); }
 html body ::-webkit-scrollbar-track { background: transparent; }
 
 /* الظهور على الشاشة: حركات قصيرة فقط (لا تطاير بطاقات عند فتح الصفحة) */
@@ -55,38 +55,38 @@ html body .uie-btn:hover, html body .btn:hover,
 html body button:not([class]):hover {
     background: var(--dna-surface-hover);
     border-color: var(--dna-border-strong);
-    color: #fff;
+    color: var(--text-primary);
     transform: none;
 }
 /* أساسي: نيون سماوي بتدرّج هادئ ونص داكن لتباين عالٍ */
 html body .uie-btn.primary, html body .btn-primary, html body .btn-neon,
 html body .dna-btn-neon {
-    background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent) 100%);
     border-color: transparent;
-    color: #04121f;
+    color: var(--text-on-accent);
     font-weight: 700;
-    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 6px 18px rgba(34, 211, 238, 0.18);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-cyan) 35%, transparent), 0 6px 18px color-mix(in srgb, var(--accent-cyan) 18%, transparent);
 }
 html body .uie-btn.primary:hover, html body .btn-primary:hover, html body .btn-neon:hover {
-    background: linear-gradient(135deg, #3de0f5 0%, #5cc9fb 100%);
-    color: #04121f;
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent) 100%);
+    color: var(--text-on-accent);
     transform: translateY(-1px);
-    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.55), 0 10px 24px rgba(34, 211, 238, 0.26);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-cyan) 55%, transparent), 0 10px 24px color-mix(in srgb, var(--accent-cyan) 26%, transparent);
 }
 /* نجاح: أخضر دلالي (لا يُدمج مع الأساسي) */
 html body .btn-success, html body .uie-btn.success {
-    background: var(--dna-success); border-color: transparent; color: #04140e; font-weight: 700;
-    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    background: var(--dna-success); border-color: transparent; color: var(--text-primary); font-weight: 700;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--success-fg) 35%, transparent);
 }
-html body .btn-success:hover { background: #10c98a; color: #04140e; transform: translateY(-1px); }
+html body .btn-success:hover { background: var(--success-fg); color: var(--text-on-accent); transform: translateY(-1px); }
 /* خطر */
 html body .uie-btn.danger, html body .uie-btn-danger, html body .btn-danger {
     background: var(--dna-danger);
     border-color: transparent;
-    color: #fff;
-    box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.35), 0 6px 18px rgba(244, 63, 94, 0.16);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--danger-fg) 35%, transparent), 0 6px 18px color-mix(in srgb, var(--danger-fg) 16%, transparent);
 }
-html body .uie-btn.danger:hover, html body .btn-danger:hover { background: #f8607b; color: #fff; transform: translateY(-1px); }
+html body .uie-btn.danger:hover, html body .btn-danger:hover { background: var(--danger-fg); color: var(--text-on-brand); transform: translateY(-1px); }
 /* ثانوي / فاتح */
 html body .uie-btn.light, html body .uie-btn.secondary, html body .btn-light, html body .btn-secondary, html body .btn-warning {
     background: var(--dna-surface-alt);
@@ -94,14 +94,14 @@ html body .uie-btn.light, html body .uie-btn.secondary, html body .btn-light, ht
     border-color: var(--dna-border);
     box-shadow: none;
 }
-html body .uie-btn.light:hover, html body .uie-btn.secondary:hover { color: #fff; border-color: var(--dna-border-strong); }
+html body .uie-btn.light:hover, html body .uie-btn.secondary:hover { color: var(--text-primary); border-color: var(--dna-border-strong); }
 /* محيطي */
 html body .uie-btn.outline, html body .btn-outline-primary, html body .btn-outline {
     background: transparent;
-    border-color: rgba(56, 189, 248, 0.55);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
     color: var(--dna-neon-blue);
 }
-html body .uie-btn.outline:hover { background: rgba(56, 189, 248, 0.12); color: #fff; border-color: var(--dna-neon-blue); }
+html body .uie-btn.outline:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--text-primary); border-color: var(--dna-neon-blue); }
 /* أحجام */
 html body .uie-btn.small, html body .btn-sm, html body .btn-small {
     min-height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 8px;
@@ -114,7 +114,7 @@ html body table .btn, html body table .uie-btn, html body table button:not([clas
 html body table .btn-danger, html body table .uie-btn.danger {
     background: transparent; color: var(--dna-danger); border-color: var(--dna-danger-brd); box-shadow: none;
 }
-html body table .btn-danger:hover { background: var(--dna-danger-bg); color: #fff; }
+html body table .btn-danger:hover { background: var(--dna-danger-bg); color: var(--text-primary); }
 
 /* ---------- 2) الحقول: ارتفاع وحدود وتوهّج تركيز موحّد ---------- */
 html body input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="range"]):not([type="color"]),
@@ -136,7 +136,7 @@ html body input::placeholder, html body textarea::placeholder { color: var(--dna
 html body input:focus, html body select:focus, html body textarea:focus,
 html body .uie-input:focus, html body .form-control:focus {
     border-color: var(--dna-neon-blue);
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
     background: var(--dna-surface);
     outline: none;
 }
@@ -172,7 +172,7 @@ html body .main-content table th, html body .uie-modal-body table th, html body 
     font-weight: 700;
     letter-spacing: 0.1px;
     color: var(--dna-text-soft);
-    background: rgba(148, 163, 184, 0.06);
+    background: color-mix(in srgb, var(--text-muted) 6%, transparent);
     border-bottom: 1px solid var(--dna-border-strong);
     text-align: start;
     white-space: nowrap;
@@ -184,7 +184,7 @@ html body .main-content table td, html body .uie-modal-body table td, html body 
     color: var(--dna-text);
     vertical-align: middle;
 }
-html body .main-content table tbody tr:hover td, html body .uie-modal-body table tbody tr:hover td { background: rgba(56, 189, 248, 0.05); }
+html body .main-content table tbody tr:hover td, html body .uie-modal-body table tbody tr:hover td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
 html body .main-content table tbody tr:last-child td { border-bottom: none; }
 
 /* ---------- 4) البطاقات والعناوين: صفحة واحدة = رأس واحد ---------- */
@@ -192,7 +192,7 @@ html body .card {
     background: var(--dna-surface);
     border: 1px solid var(--dna-border);
     border-radius: 16px;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset;
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--text-primary) 2%, transparent) inset;
 }
 html body .card:hover { background: var(--dna-surface); }
 html body .card-title, html body .card-content > .card-title:first-child {
@@ -218,8 +218,8 @@ html body .uie-subtitle, html body .dna-exec-head p, html body .page-subtitle {
 html body .uie-header { margin-bottom: 14px; }
 html body .section-title { font-size: 17px; font-weight: 700; color: var(--dna-text); margin: 18px 0 10px; }
 html body .settings-info-box {
-    background: rgba(56, 189, 248, 0.07);
-    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
     border-radius: 12px;
     padding: 12px 16px;
     margin-bottom: 18px;
@@ -231,12 +231,12 @@ html body .settings-info-box li { margin: 4px 0; }
 html body .settings-save-btn {
     min-height: 44px; width: 100%; margin-top: 6px;
     border: none; border-radius: 12px; cursor: pointer;
-    background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
-    color: #04121f; font-family: inherit; font-size: 15px; font-weight: 700;
-    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 6px 18px rgba(34, 211, 238, 0.18);
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent) 100%);
+    color: var(--text-on-accent); font-family: inherit; font-size: 15px; font-weight: 700;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-cyan) 35%, transparent), 0 6px 18px color-mix(in srgb, var(--accent-cyan) 18%, transparent);
     transition: box-shadow 0.18s ease, transform 0.12s ease;
 }
-html body .settings-save-btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.55), 0 10px 24px rgba(34, 211, 238, 0.26); }
+html body .settings-save-btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-cyan) 55%, transparent), 0 10px 24px color-mix(in srgb, var(--accent-cyan) 26%, transparent); }
 
 /* الشارات والتنبيهات بلغة دلالية واحدة */
 html body .badge-success, html body .dna-badge.success { background: var(--dna-success-bg); color: var(--dna-success); border: 1px solid var(--dna-success-brd); }
@@ -258,18 +258,18 @@ html body .dna-exec-kpis { grid-template-columns: repeat(auto-fit, minmax(240px,
 @media (max-width: 1100px) { html body .dna-exec-kpis { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important; } }
 @media (max-width: 760px)  { html body .dna-exec-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 @media (max-width: 480px)  { html body .dna-exec-kpis { grid-template-columns: 1fr !important; } }
-html body .dna-exec-kpi { animation: none !important; }
-html body .dna-exec-charts { align-items: stretch !important; }
+html body .dna-exec-kpi { animation: none; }
+html body .dna-exec-charts { align-items: stretch; }
 html body .dna-exec-charts > * { height: 100%; }
 html body .dna-chart-box { height: 260px !important; }
 
 /* ---------- 6) المودالات: روح واحدة لكل ما يُفتح ---------- */
 /* تراتب آمن: طبقة الخلفية دائماً تحت نافذة المودال (تُضبط inline من المحرك) */
 html body .uie-modal-window {
-    background: linear-gradient(180deg, #0f1626 0%, #0b111d 100%);
+    background: linear-gradient(180deg, var(--surface-raised) 0%, var(--surface-raised) 100%);
     border: 1px solid var(--dna-border-strong);
     border-radius: 18px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.08), 0 0 40px rgba(56, 189, 248, 0.06);
+    box-shadow: 0 30px 80px rgb(var(--shadow-rgb) / 0.6), 0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent), 0 0 40px color-mix(in srgb, var(--accent) 6%, transparent);
     color: var(--dna-text);
 }
 html body .uie-modal-header { border-bottom: 1px solid var(--dna-border); padding: 16px 22px; }
@@ -311,14 +311,14 @@ html body .int-tab-btn {
     font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
     transition: all 0.18s ease;
 }
-html body .int-tab-btn:hover { background: var(--dna-surface-hover); color: #fff; }
+html body .int-tab-btn:hover { background: var(--dna-surface-hover); color: var(--text-primary); }
 html body .int-tab-btn.active {
-    background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.5); color: var(--dna-neon-cyan);
-    box-shadow: 0 0 12px rgba(34, 211, 238, 0.15);
+    background: color-mix(in srgb, var(--accent-cyan) 14%, transparent); border-color: color-mix(in srgb, var(--accent-cyan) 50%, transparent); color: var(--dna-neon-cyan);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent-cyan) 15%, transparent);
 }
 /* مودالات بأسلوب بوتستراب قديم في بعض الوحدات → نفس الروح */
 html body .modal-content, html body .report-modal .modal-content, html body .fv-modal-content {
-    background: linear-gradient(180deg, #0f1626 0%, #0b111d 100%);
+    background: linear-gradient(180deg, var(--surface-raised) 0%, var(--surface-raised) 100%);
     border: 1px solid var(--dna-border-strong); border-radius: 18px; color: var(--dna-text);
 }
 html body .modal-header, html body .report-modal .modal-header { border-bottom: 1px solid var(--dna-border); }
@@ -333,19 +333,19 @@ html body .sidebar-head .logout-btn {
     min-height: 36px; padding: 0 8px; font-size: 12.5px; font-weight: 600;
     background: var(--dna-surface-alt); border: 1px solid var(--dna-border); color: var(--dna-text-soft); border-radius: 10px;
 }
-html body .sidebar-head .logout-btn:hover { background: var(--dna-surface-hover); color: #fff; border-color: var(--dna-border-strong); }
+html body .sidebar-head .logout-btn:hover { background: var(--dna-surface-hover); color: var(--text-primary); border-color: var(--dna-border-strong); }
 html body .sidebar-head .so-lang, html body .sidebar-head .so-lang:hover {
-    background: transparent; border-color: rgba(56, 189, 248, 0.4); color: var(--dna-neon-blue);
+    background: transparent; border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--dna-neon-blue);
 }
-html body .sidebar-head .so-lang:hover { background: rgba(56, 189, 248, 0.1); }
+html body .sidebar-head .so-lang:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 html body .sidebar-head .logout-btn .icon { width: 16px; height: 16px; }
 
 /* ---------- 8) حالات الفراغ والتنقّل بين الوحدات ---------- */
 html body .dna-module-nav { margin-bottom: 16px !important; }
 html body .dna-empty-state, html body .uie-empty, html body .empty-state {
-    border-radius: 16px !important; border: 1px dashed var(--dna-border-strong) !important; background: rgba(16, 22, 36, 0.6) !important;
+    border-radius: 16px; border: 1px dashed var(--dna-border-strong); background: color-mix(in srgb, var(--surface-raised) 60%, transparent);
 }
-html body .dna-filter-bar, html body .dna-filter-pills { gap: 8px !important; }
+html body .dna-filter-bar, html body .dna-filter-pills { gap: 8px; }
 
 /* ---------- 9) استجابة أمينة: التصميم نفسه يتقلّص بلا ارتباك ---------- */
 @media (max-width: 900px) {
@@ -371,43 +371,43 @@ html body .permission-card {
     background: var(--dna-surface);
 }
 html body .permission-card-head {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     color: var(--dna-text-muted);
-    font-size:11px;
+    font-size: 11px;
 }
 html body .permission-card h3 {
-    margin:10px 0 6px;
-    font-size:15px;
-    line-height:1.35;
-    overflow-wrap:anywhere;
+    margin: 10px 0 6px;
+    font-size: 15px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
 }
 html body .permission-code {
-    color:var(--dna-neon-blue);
-    font-size:11.5px;
-    overflow-wrap:anywhere;
+    color: var(--dna-neon-blue);
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
 }
 html body .permission-description {
-    margin:8px 0 0;
-    color:var(--dna-text-muted);
-    font-size:12px;
+    margin: 8px 0 0;
+    color: var(--dna-text-muted);
+    font-size: 12px;
 }
 html body .permission-actions {
-    margin-top:auto;
-    display:flex;
-    gap:8px;
-    padding-top:12px;
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    padding-top: 12px;
 }
 
 @media (max-width: 767px) {
     html body .permissions-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
     }
     html body .dashboard-page .dna-chart-box {
         height: 180px !important;
-        min-height: 180px !important;
+        min-height: 180px;
     }
     html body .permission-card {
         min-height: 184px;
@@ -435,9 +435,9 @@ html body .permission-actions {
     html body .dna-filter-bar,
     html body .dna-filter-pills,
     html body .uie-btn-group {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px !important;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
         width: 100%;
     }
 
@@ -446,21 +446,21 @@ html body .permission-actions {
     html body .dna-filter-pills > *,
     html body .uie-btn-group .uie-btn,
     html body .uie-btn-group button {
-        min-width: 0 !important;
-        width: 100% !important;
+        min-width: 0;
+        width: 100%;
         justify-content: center;
         white-space: normal;
         text-align: center;
     }
 
     html body .dna-flow-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
     }
     html body .dna-flow-step {
         min-width: 0;
         min-height: 104px;
-        padding: 10px !important;
+        padding: 10px;
     }
     html body .dna-flow-title,
     html body .dna-flow-desc {
@@ -490,25 +490,24 @@ html body .permission-actions {
     html body .sdm-kpi {
         min-width: 0;
         min-height: 112px;
-        padding: 10px !important;
+        padding: 10px;
         overflow-wrap: anywhere;
     }
 
     html body .smart-line-list {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px !important;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
     }
     html body .smart-line {
         min-width: 0;
         min-height: 96px;
-        display: grid !important;
+        display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas:
-            "title number"
+        grid-template-areas: "title number"
             "note note";
         gap: 6px;
-        padding: 10px !important;
+        padding: 10px;
         border-radius: var(--radius-md);
         border: 1px solid var(--border-default);
         background: var(--surface-card);
@@ -563,13 +562,13 @@ html body .permission-actions {
 
     html body .dna-exec-charts,
     html body .dashboard-page .dna-exec-charts {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
     }
     html body .dna-chart-box,
     html body .dashboard-page .dna-chart-box {
         height: 180px !important;
-        min-height: 180px !important;
-        padding: 6px !important;
+        min-height: 180px;
+        padding: 6px;
     }
 }

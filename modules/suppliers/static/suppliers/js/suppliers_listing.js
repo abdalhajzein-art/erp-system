@@ -395,7 +395,7 @@ const suppliersListing = {
         if (!this.items.length) {
             this.box.innerHTML = `
                 <div class="customers-empty-state">
-                    <div style="font-size:32px; margin-bottom:8px;">📭</div>
+                    <div style="font-size:32px; margin-bottom:8px;"><span class="uie-icon uie-icon-sm" data-icon="mail"></span></div>
                     <div style="font-weight:600; margin-bottom:4px;">لا توجد نتائج مطابقة</div>
                     <div style="font-size:13px; color:#aaa;">جرّب تعديل كلمات البحث</div>
                 </div>
@@ -426,7 +426,7 @@ const suppliersListing = {
 
         div.innerHTML = `
             <div class="col-name">
-                <span class="name-icon">🏭</span>
+                <span class="name-icon"><span class="uie-icon uie-icon-sm" data-icon="factory"></span></span>
                 ${name}
             </div>
 
@@ -435,7 +435,7 @@ const suppliersListing = {
             </div>
 
             <div class="col-phone">
-                <span class="phone-icon">📞</span>
+                <span class="phone-icon"><span class="uie-icon uie-icon-sm" data-icon="phone"></span></span>
                 ${phone}
             </div>
         `;
@@ -506,9 +506,9 @@ const suppliersListing = {
 
         html += `
             <div class="details-icons" style="display:flex; gap:14px; margin-top:10px;">
-                <span class="icon-btn view-btn pulse" style="color:#fff;">🔍 التفاصيل</span>
-                <span class="icon-btn edit-btn" style="color:#fff;">✏️ تعديل</span>
-                <span class="icon-btn delete-btn" style="color:#ff6b6b;">🗑️ حذف</span>
+                <span class="icon-btn view-btn pulse" style="color:#fff;"><span class="uie-icon uie-icon-sm" data-icon="search"></span> التفاصيل</span>
+                <span class="icon-btn edit-btn" style="color:#fff;"><span class="uie-icon uie-icon-sm" data-icon="pencil"></span> تعديل</span>
+                <span class="icon-btn delete-btn" style="color:#ff6b6b;"><span class="uie-icon uie-icon-sm" data-icon="trash"></span> حذف</span>
             </div>
         `;
 
@@ -541,4 +541,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (window.suppliersListing) return;
     window.suppliersListing = suppliersListing;
     suppliersListing.init();
+
+    // روابط عميقة (لوحة البحث السريع): ?open=<id> يفتح ملف المورد، ?new=1 يفتح الإنشاء
+    const params = new URLSearchParams(window.location.search);
+    const openId = Number(params.get("open"));
+    if (openId) {
+        setTimeout(() => { if (typeof SupplierDetailsModal !== "undefined") SupplierDetailsModal.open(openId); }, 200);
+    } else if (params.get("new")) {
+        setTimeout(() => window.SupplierAddModal && SupplierAddModal.open(), 200);
+    }
 });

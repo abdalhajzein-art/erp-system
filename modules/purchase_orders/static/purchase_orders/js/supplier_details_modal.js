@@ -55,7 +55,7 @@ window.SupplierDetailsModal = {
         return `
             <div class="uie-card uie-padded">
 
-                <div class="uie-section-title">👤 معلومات المورد</div>
+                <div class="uie-section-title"><span class="uie-icon uie-icon-sm" data-icon="user"></span> معلومات المورد</div>
 
                 <div class="uie-field">
                     <label>الاسم</label>
@@ -90,7 +90,7 @@ window.SupplierDetailsModal = {
                 <div class="uie-divider"></div>
 
                 <div class="uie-actions-bar" style="justify-content: flex-end;">
-                    <button id="supplier_full_profile_btn" class="uie-btn info">👤 الملف الكامل</button>
+                    <button id="supplier_full_profile_btn" class="uie-btn info"><span class="uie-icon uie-icon-sm" data-icon="user"></span> الملف الكامل</button>
                     <button id="supplier_close_btn" class="uie-btn light">إغلاق</button>
                 </div>
 

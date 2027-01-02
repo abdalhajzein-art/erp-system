@@ -27,11 +27,11 @@
 <div class="flashes">
     {% if data.balanced %}
     <div class="flash-msg flash-success">
-        ✔ الميزان متوازن: إجمالي المدين = إجمالي الدائن = {{ "{:,.2f}".format(data.total_debit) }}
+        <span class="uie-icon uie-icon-sm" data-icon="check"></span> الميزان متوازن: إجمالي المدين = إجمالي الدائن = {{ "{:,.2f}".format(data.total_debit) }}
     </div>
     {% else %}
     <div class="flash-msg flash-danger">
-        ⚠ الميزان غير متوازن — فرق {{ "{:,.2f}".format(data.total_debit - data.total_credit) }}
+        <span class="uie-icon uie-icon-sm" data-icon="alert-triangle"></span> الميزان غير متوازن — فرق {{ "{:,.2f}".format(data.total_debit - data.total_credit) }}
     </div>
     {% endif %}
 </div>

@@ -209,7 +209,7 @@ window.SupplierAddModal = {
 
                     tr.innerHTML += `
                         <td>
-                            <button type="button" class="uie-btn uie-btn-danger remove-row">✖</button>
+                            <button type="button" class="uie-btn uie-btn-danger remove-row"><span class="uie-icon uie-icon-sm" data-icon="x"></span></button>
                         </td>
                     `;
 
@@ -538,7 +538,7 @@ window.SupplierAddModal = {
                         <tbody>
                             <tr>
                                 ${firstRow}
-                                <td><button type="button" class="uie-btn uie-btn-danger remove-row">✖</button></td>
+                                <td><button type="button" class="uie-btn uie-btn-danger remove-row"><span class="uie-icon uie-icon-sm" data-icon="x"></span></button></td>
                             </tr>
                         </tbody>
                     </table>

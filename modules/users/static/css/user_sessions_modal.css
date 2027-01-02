@@ -4,15 +4,15 @@
 ============================================================ */
 
 :root {
-    --bg-dark: #1e1e1e;
-    --bg-dark-2: #252525;
-    --bg-dark-3: #2d2d2d;
-    --border-dark: #3a3a3a;
-    --text-light: #e6e6e6;
-    --text-muted: #9a9a9a;
-    --primary: #4da3ff;
-    --danger: #ff4d4d;
-    --warn: #ffb84d;
+    --bg-dark: var(--surface-raised);
+    --bg-dark-2: var(--surface-raised);
+    --bg-dark-3: var(--surface-hover);
+    --border-dark: var(--border-strong);
+    --text-light: var(--text-secondary);
+    --text-muted: var(--text-muted);
+    --primary: var(--accent);
+    --danger: var(--danger-fg);
+    --warn: var(--warning-fg);
 }
 
 /* ============================================================
@@ -22,7 +22,7 @@
 #user-sessions-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.55);
+    background: color-mix(in srgb, var(--scrim) 92%, transparent);
     display: none;
     align-items: center;
     justify-content: center;
@@ -38,7 +38,7 @@
     background: var(--bg-dark-2);
     border: 1px solid var(--border-dark);
     border-radius: 10px;
-    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    box-shadow: 0 0 25px rgb(var(--shadow-rgb) / 0.4);
     animation: fadeIn 0.2s ease;
 }
 
@@ -103,13 +103,13 @@
 }
 
 .session-row:hover {
-    background: #303030;
+    background: var(--surface-card);
 }
 
 /* الجلسة الحالية */
 .current-session {
     border-color: var(--primary);
-    background: #1f2a38;
+    background: var(--surface-card);
 }
 
 /* ============================================================
@@ -159,14 +159,14 @@
 }
 
 .session-row .uie-btn.small.disabled {
-    background: #555;
-    color: #ccc;
+    background: var(--surface-hover);
+    color: var(--text-secondary);
     cursor: not-allowed;
 }
 
 .session-row .uie-btn.small.danger {
     background: var(--danger);
-    color: #fff;
+    color: var(--text-primary);
 }
 
 /* ============================================================
@@ -190,7 +190,7 @@
 
 #user-sessions-modal .uie-btn.danger {
     background: var(--danger);
-    color: #fff;
+    color: var(--text-primary);
 }
 
 #user-sessions-modal .uie-btn:hover {
@@ -216,7 +216,7 @@
 }
 
 #user-sessions-body::-webkit-scrollbar-thumb {
-    background: #555;
+    background: var(--surface-hover);
     border-radius: 4px;
 }
 

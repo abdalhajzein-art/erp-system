@@ -479,7 +479,7 @@ const listing = {
         if (!this.items.length) {
             this.box.innerHTML = `
                 <div class="customers-empty-state">
-                    <div style="font-size:32px; margin-bottom:8px;">📭</div>
+                    <div style="font-size:32px; margin-bottom:8px;"><span class="uie-icon uie-icon-sm" data-icon="mail"></span></div>
                     <div style="font-weight:600; margin-bottom:4px;">لا توجد نتائج مطابقة</div>
                     <div style="font-size:13px; color:#aaa;">جرّب تعديل كلمات البحث أو الفلاتر</div>
                 </div>
@@ -506,7 +506,7 @@ const listing = {
 
         div.innerHTML = `
             <div class="col-name">
-                <span class="name-icon">👤</span>
+                <span class="name-icon"><span class="uie-icon uie-icon-sm" data-icon="user"></span></span>
                 <span>${c.name}</span>
             </div>
 
@@ -515,7 +515,7 @@ const listing = {
             </div>
 
             <div class="col-phone">
-                <span class="phone-icon">📞</span>
+                <span class="phone-icon"><span class="uie-icon uie-icon-sm" data-icon="phone"></span></span>
                 <span>${c.phone || "-"}</span>
             </div>
         `;
@@ -558,7 +558,7 @@ const listing = {
 
                 const icon = FieldIcons[fname]
                     ? `<span class="detail-icon">${FieldIcons[fname]}</span>`
-                    : `<span class="detail-icon">📝</span>`;
+                    : `<span class="detail-icon"><span class="uie-icon uie-icon-sm" data-icon="file-text"></span></span>`;
 
                 html += `
                     <div class="detail-item">
@@ -585,12 +585,12 @@ const listing = {
 
         html += `
             <div class="details-icons" style="display:flex; gap:14px; margin-top:10px;">
-                <span class="icon-btn view-btn pulse" style="color:#fff;">🔍 التفاصيل</span>
-                <span class="icon-btn edit-btn" style="color:#fff;">✏️ تعديل</span>
-                <span class="icon-btn delete-btn" style="color:#ff6b6b;">🗑️ حذف</span>
+                <span class="icon-btn view-btn pulse" style="color:#fff;"><span class="uie-icon uie-icon-sm" data-icon="search"></span> التفاصيل</span>
+                <span class="icon-btn edit-btn" style="color:#fff;"><span class="uie-icon uie-icon-sm" data-icon="pencil"></span> تعديل</span>
+                <span class="icon-btn delete-btn" style="color:#ff6b6b;"><span class="uie-icon uie-icon-sm" data-icon="trash"></span> حذف</span>
 
                 <!-- زر الخدمات الجديد -->
-                <span class="icon-btn service-btn" style="color:#4fc3f7;">🛠️ خدمات</span>
+                <span class="icon-btn service-btn" style="color:#4fc3f7;"><span class="uie-icon uie-icon-sm" data-icon="wrench"></span> خدمات</span>
             </div>
         `;
 
@@ -635,4 +635,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (window.listing) return;
     window.listing = listing;
     listing.init();
+
+    // روابط عميقة (لوحة البحث السريع واختصارات لوحة التحكم): ?open=<id> يفتح ملف العميل، ?new=1 يفتح الإنشاء
+    const params = new URLSearchParams(window.location.search);
+    const openId = Number(params.get("open"));
+    if (openId) {
+        setTimeout(() => window.CustomerDetailsModal && CustomerDetailsModal.open(openId), 200);
+    } else if (params.get("new")) {
+        setTimeout(() => window.CustomerAddModal && CustomerAddModal.open(), 200);
+    }
 });

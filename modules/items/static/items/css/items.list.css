@@ -10,13 +10,13 @@
 
 /* ITEM ROW */
 .item-row {
-    background: #1f1f1f;
-    border: 1px solid #333;
+    background: var(--surface-card);
+    border: 1px solid var(--border-default);
     padding: 14px 16px; /* أكبر من clamp السابق */
     border-radius: 12px;
     cursor: pointer;
     transition: 0.2s;
-    color: #e0e0e0;
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -25,7 +25,7 @@
 }
 
 .item-row:hover {
-    background: #2a2a2a;
+    background: var(--surface-card);
 }
 
 /* NAME COLUMN */
@@ -57,13 +57,13 @@
 ============================================================ */
 
 .item-details-box {
-    background: #1f1f1f;
+    background: var(--surface-card);
     border-radius: 12px;
     padding: 16px;
-    border: 1px solid #333;
+    border: 1px solid var(--border-default);
     margin-top: 10px;
     animation: fadeIn 0.2s ease;
-    color: #ddd;
+    color: var(--text-secondary);
     font-size: 14px;
     line-height: 1.6;
 }
@@ -74,7 +74,7 @@
     gap: 14px;
     margin-bottom: 10px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid var(--border-default);
 }
 
 .detail-row:last-child {

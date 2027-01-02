@@ -1,10 +1,10 @@
 {
-  "hex_colors": 1472,
-  "rgb_colors": 519,
-  "important": 362,
-  "emoji": 654,
-  "emoji_files": 138,
-  "inline_styles": 639,
+  "hex_colors": 0,
+  "rgb_colors": 0,
+  "important": 252,
+  "emoji": 330,
+  "emoji_files": 93,
+  "inline_styles": 595,
   "unpinned_cdn": 0,
-  "_note": "RATCHET CEILING (stage 3, branch feat/stage3-dynamic-forms-isolation, 2027-01-02). Lowered from the stage-2 ceiling: emoji 657->654, emoji_files 140->138 (customers add/edit modal titles and the items modal dynamic tab use text only; dynamic fields are server-rendered with UIE classes, no inline styles). hex/rgb/!important unchanged at 1472/519/362 — lower them only with a deliberate CSS migration. Every metric is a ceiling that must not rise; after a deliberate migration run `python scripts/design_lint.py --update` and re-add this note. unpinned_cdn is a hard limit of 0 regardless of this file."
+  "_note": "RATCHET CEILING (stage 5, branch feat/stage5-modern-saas-ux, 2027-01-02). Lowered from the stage-3 ceiling after the design-system migration: hex 1472->0 and rgb 519->0 (every module stylesheet now uses tokens.css; the lint also counts only declaration values and ignores rgb(var(--x) / a)), !important 362->252 (110 declarations removed after a browser audit proved them redundant across 173 pages at desktop and mobile widths; the rest are needed, hover/focus rules, or inside unopened modals), emoji 654->330 (304 replaced by data-icon through scripts/design_emoji_migrate.py), emoji_files 138->93, inline styles 639->595 (dashboard, POS and receipt templates are inline-free). Every metric is a ceiling that must not rise; hex/rgb/unpinned_cdn are hard limits of 0. After a deliberate migration run `python scripts/design_lint.py --update` and re-add this note."
 }

@@ -1,0 +1,341 @@
+/* ============================================================================
+   DNA ERP — نقطة البيع السريعة (POS) — المرحلة 5
+   تنسيق نقطة البيع منظمًا خارج القالب: شبكة اتجاهية RTL، أهداف لمس ≥ 44px،
+   سلة لاصقة على سطح المكتب وورقة سفلية على الجوال، حالات فراغ واضحة.
+   كل الألوان من static/uie/tokens.css (ليلي/نهاري).
+============================================================================ */
+
+.pos-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+    gap: var(--sp-4);
+    align-items: start;
+}
+
+.pos-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-block-end: var(--sp-3);
+}
+
+.pos-search {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 44px;
+}
+
+.pos-warehouse {
+    min-height: 44px;
+    min-width: 160px;
+}
+
+.pos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--sp-3);
+    max-height: 65dvh;
+    overflow-y: auto;
+    padding: 2px;
+    overscroll-behavior: contain;
+}
+
+.pos-item-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 96px;
+    padding: var(--sp-3);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background: var(--surface-card);
+    color: var(--text-primary);
+    text-align: start;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.pos-item-card:hover,
+.pos-item-card:focus-visible {
+    border-color: var(--accent);
+    box-shadow: var(--accent-glow);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.pos-grid .is-hidden {
+    display: none;
+}
+
+.pos-item-code {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.pos-item-name {
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    line-height: 1.3;
+}
+
+.pos-item-price {
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    color: var(--accent-cyan);
+    font-variant-numeric: tabular-nums;
+}
+
+.pos-grid-empty {
+    grid-column: 1 / -1;
+}
+
+/* ---- السلة ---- */
+.pos-cart {
+    position: sticky;
+    top: var(--sp-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background: var(--surface-card);
+}
+
+.pos-cart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+}
+
+.pos-cart-title {
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    color: var(--text-primary);
+}
+
+.pos-cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    max-height: 36dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.pos-cart-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    gap: var(--sp-2);
+    align-items: center;
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius-md);
+    background: var(--surface-hover);
+    font-size: var(--fs-sm);
+}
+
+.pos-cart-row-name {
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pos-cart-row-price {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.pos-qty-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-card);
+    color: var(--text-primary);
+    font-size: var(--fs-lg);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pos-qty-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.pos-qty-value {
+    min-width: 24px;
+    text-align: center;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.pos-summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    font-size: var(--fs-md);
+    color: var(--text-secondary);
+}
+
+.pos-summary-line.is-small {
+    font-size: var(--fs-sm);
+}
+
+.pos-total-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block-start: var(--sp-2);
+    border-block-start: 1px solid var(--border-default);
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.pos-change {
+    color: var(--success-fg);
+    font-weight: var(--fw-bold);
+    font-variant-numeric: tabular-nums;
+}
+
+.pos-money-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+}
+
+.pos-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+.pos-pay-modes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-2);
+}
+
+.pos-pay-btn {
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
+    background: var(--surface-card);
+    color: var(--text-secondary);
+    font: inherit;
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+}
+
+.pos-pay-btn:hover {
+    border-color: var(--accent);
+}
+
+.pos-pay-btn.active {
+    background: var(--accent-gradient);
+    border-color: transparent;
+    color: var(--text-on-brand);
+}
+
+.pos-checkout {
+    min-height: 48px;
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+}
+
+.pos-recent {
+    padding-block-start: var(--sp-3);
+    border-block-start: 1px solid var(--border-default);
+}
+
+.pos-recent-title {
+    margin-block-end: var(--sp-2);
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+}
+
+.pos-recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pos-recent-link {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    padding: 6px 10px;
+    border-radius: var(--radius-md);
+    background: var(--surface-hover);
+    color: var(--text-secondary);
+    font-size: var(--fs-xs);
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.pos-recent-link:hover {
+    color: var(--accent);
+}
+
+/* ---- الجوال: عمود واحد، السلة أسفل الشبكة، أزرار 44px ---- */
+@media (max-width: 1023px) {
+    .pos-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pos-cart {
+        position: static;
+    }
+
+    .pos-grid {
+        max-height: 45dvh;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pos-item-card {
+        min-height: 104px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pos-cart-row {
+        grid-template-columns: minmax(0, 1fr) auto auto auto;
+        gap: var(--sp-1);
+    }
+
+    .pos-qty-btn {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pos-item-card {
+        transition: none;
+    }
+}
+
+/* حقول الأرقام في السلة: بلا أسهم تصغير تشغل مساحة اللمس */
+.pos-field input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.pos-field input[type="number"]::-webkit-outer-spin-button,
+.pos-field input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

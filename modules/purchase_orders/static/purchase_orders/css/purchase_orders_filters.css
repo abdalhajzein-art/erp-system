@@ -25,7 +25,7 @@
     background: var(--bg-card);
     color: var(--accent);
     border-color: var(--accent);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / 0.12);
 }
 .uie-filter-bar .filter-btn.has-value {
     border-color: var(--accent);

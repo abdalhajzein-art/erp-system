@@ -5,13 +5,13 @@
 /* نطبّق الستايل فقط على مودال الحذف */
 .uie-modal-card.supplier-delete {
     max-width: 360px;
-    background: rgba(22, 22, 28, 0.92);
+    background: color-mix(in srgb, var(--text-muted) 92%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-radius: 16px;
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 6%, transparent);
     padding: 18px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.45);
+    box-shadow: 0 10px 35px rgb(var(--shadow-rgb) / 0.45);
     animation: fadeIn 0.25s ease;
 }
 
@@ -29,7 +29,7 @@
     background: none;
     border: none;
     font-size: 22px;
-    color: #fff;
+    color: var(--text-primary);
     cursor: pointer;
     opacity: 0.8;
     transition: 0.2s;

@@ -11,20 +11,20 @@
 
 /* KPI CARD */
 .kpi-card {
-    background: #1f1f1f;
-    border: 1px solid #333;
+    background: var(--surface-card);
+    border: 1px solid var(--border-default);
     padding: 15px;
     border-radius: 10px;
     text-align: center;
-    color: #e0e0e0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    color: var(--text-secondary);
+    box-shadow: 0 4px 12px rgb(var(--shadow-rgb) / 0.4);
 }
 
 /* LABEL */
 .kpi-label {
     font-size: 14px;
     opacity: 0.75;
-    color: #bbbbbb;
+    color: var(--text-secondary);
 }
 
 /* VALUE */
@@ -32,5 +32,5 @@
     font-size: 26px;
     font-weight: 700;
     margin-top: 5px;
-    color: #ffffff;
+    color: var(--text-primary);
 }

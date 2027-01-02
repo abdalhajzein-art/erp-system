@@ -14,7 +14,7 @@
     <div class="card-content">
         <div class="card-title">إدارة تهيئة المنشأة والنظام</div>
         <div class="settings-info-box">
-            🛡️ <strong>مركز التحكم الآمن:</strong> مرحباً بك في اللوحة المركزية لإدارة النظام. تم تحصين هذه الإعدادات هندسياً للفصل التام بين المدخلات الحرة والبيانات المعمارية المرتبطة بـ ميثاق الـ DNA لضمان استقرار العمليات المالية والمخزنية.
+            <span class="uie-icon uie-icon-sm" data-icon="shield"></span> <strong>مركز التحكم الآمن:</strong> مرحباً بك في اللوحة المركزية لإدارة النظام. تم تحصين هذه الإعدادات هندسياً للفصل التام بين المدخلات الحرة والبيانات المعمارية المرتبطة بـ ميثاق الـ DNA لضمان استقرار العمليات المالية والمخزنية.
         </div>
     </div>
 </div>
@@ -26,37 +26,37 @@
         <div class="settings-grid">
 
             <a href="{{ url_for('settings.general') }}" class="settings-item">
-                <div class="settings-icon">🛠️</div>
+                <div class="settings-icon"><span class="uie-icon uie-icon-sm" data-icon="wrench"></span></div>
                 <div class="settings-title">الإعدادات العامة</div>
                 <div class="settings-desc">اسم النظام، اللغة الافتراضية، وضبط النطاقات الزمنية.</div>
             </a>
 
             <a href="{{ url_for('settings.company') }}" class="settings-item">
-                <div class="settings-icon">🏢</div>
+                <div class="settings-icon"><span class="uie-icon uie-icon-sm" data-icon="building"></span></div>
                 <div class="settings-title">ملف الشركة والـ DNA</div>
                 <div class="settings-desc">الهوية القانونية، الرقم الضريبي، وميثاق الـ DNA المعماري.</div>
             </a>
 
             <a href="{{ url_for('settings.security') }}" class="settings-item">
-                <div class="settings-icon">🔐</div>
+                <div class="settings-icon"><span class="uie-icon uie-icon-sm" data-icon="lock"></span></div>
                 <div class="settings-title">الأمان وبنية الحماية</div>
                 <div class="settings-desc">سياسات كلمات المرور، صلاحية الجلسات، وحظر المحاولات.</div>
             </a>
 
             <a href="{{ url_for('settings.audit_log') }}" class="settings-item">
-                <div class="settings-icon">📋</div>
+                <div class="settings-icon"><span class="uie-icon uie-icon-sm" data-icon="clipboard-list"></span></div>
                 <div class="settings-title">سجل التدقيق والعمليات</div>
                 <div class="settings-desc">مراجعة تاريخ التعديلات والإجراءات الأمنية والتشغيلية للشركة.</div>
             </a>
 
             <a href="{{ url_for('settings.export_company_data') }}" class="settings-item">
-                <div class="settings-icon">💾</div>
+                <div class="settings-icon"><span class="uie-icon uie-icon-sm" data-icon="save"></span></div>
                 <div class="settings-title">تصدير نسخة احتياطية</div>
                 <div class="settings-desc">تنزيل بيانات الشركة كاملة بصيغة JSON (عملاء، موردون، أصناف، أوامر، وتخصيصات).</div>
             </a>
 
             <a href="{{ url_for('settings.api_keys') }}" class="settings-item">
-                <div class="settings-icon">🔑</div>
+                <div class="settings-icon"><span class="uie-icon uie-icon-sm" data-icon="key"></span></div>
                 <div class="settings-title">مفاتيح API</div>
                 <div class="settings-desc">إنشاء مفاتيح محدودة الصلاحية لتكاملاتك الخارجية.</div>
             </a>

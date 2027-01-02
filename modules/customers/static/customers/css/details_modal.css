@@ -199,17 +199,17 @@
 }
 
 .cdm-btn.primary:hover {
-    background: #2f5a87;
+    background: var(--accent);
 }
 
 .cdm-btn.danger {
-    background: #b84a4a;
-    border-color: #b84a4a;
+    background: var(--danger-fg);
+    border-color: var(--danger-fg);
     color: white;
 }
 
 .cdm-btn.danger:hover {
-    background: #9e3f3f;
+    background: var(--danger-fg);
 }
 
 /* ============================================================
@@ -218,7 +218,7 @@
 .contact-modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.55);
+    background: color-mix(in srgb, var(--scrim) 92%, transparent);
     display: none;
     justify-content: center;
     align-items: center;
@@ -238,7 +238,7 @@
     border-radius: 14px;
     padding: 20px;
     width: min(360px, 92vw);
-    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    box-shadow: 0 8px 30px rgb(var(--shadow-rgb) / 0.4);
     animation: fadeIn 0.25s ease;
 }
 
@@ -270,7 +270,7 @@
 }
 
 .contact-option-btn:hover {
-    background: #2a2a2a;
+    background: var(--surface-card);
 }
 
 .contact-modal-close {
@@ -286,14 +286,14 @@
 }
 
 .contact-modal-close:hover {
-    background: #2a2a2a;
+    background: var(--surface-card);
 }
 
 /* ============================================================
    REPORTS
 ============================================================ */
 .cdm-report-content {
-    background: #1e1e1e;
+    background: var(--surface-raised);
     padding: 12px;
     border-radius: 10px;
 }
@@ -306,8 +306,8 @@
 }
 
 .cdm-kpi {
-    background: #262626;
-    border: 1px solid #333;
+    background: var(--surface-card);
+    border: 1px solid var(--border-default);
     border-radius: 8px;
     padding: 10px 12px;
     display: flex;
@@ -323,43 +323,43 @@
 
 .cdm-kpi-label {
     font-size: 13px;
-    color: #ccc;
+    color: var(--text-secondary);
     flex: 1;
 }
 
 .cdm-kpi-value {
     font-size: 17px;
     font-weight: 600;
-    color: #fff;
+    color: var(--text-primary);
 }
 
 .cdm-section-title {
     font-size: 14px;
     font-weight: bold;
     margin-bottom: 6px;
-    color: #fff;
+    color: var(--text-primary);
 }
 
 .cdm-table {
     width: 100%;
     border-collapse: collapse;
-    background: #262626;
+    background: var(--surface-card);
     border-radius: 8px;
     overflow: hidden;
 }
 
 .cdm-table th {
-    background: #333;
+    background: var(--surface-card);
     padding: 8px;
     font-size: 12px;
-    color: #ddd;
+    color: var(--text-secondary);
 }
 
 .cdm-table td {
     padding: 8px;
-    border-top: 1px solid #3a3a3a;
+    border-top: 1px solid var(--border-strong);
     font-size: 12px;
-    color: #eee;
+    color: var(--text-primary);
 }
 
 .cdm-export-row {
@@ -526,7 +526,7 @@
 }
 
 .cdm-mini-preview-box {
-    background: #ffffff;
+    background: var(--surface-card);
     border-radius: 16px;
     padding: 5px;
 
@@ -536,9 +536,8 @@
 
     overflow: auto;               /* 🔥 يسمح للصورة الطويلة بالتمرير */
 
-    box-shadow:
-        0 18px 45px rgba(0,0,0,0.28),
-        0 2px 6px rgba(0,0,0,0.12);
+    box-shadow: 0 18px 45px rgb(var(--shadow-rgb) / 0.28),
+        0 2px 6px rgb(var(--shadow-rgb) / 0.12);
 
     position: relative;
     text-align: center;
@@ -557,8 +556,8 @@
     top: 12px;          /* 🔥 داخل الإطار */
     right: 12px;
 
-    background: #e53935;
-    color: #fff;
+    background: var(--danger-fg);
+    color: var(--text-on-brand);
     border: none;
 
     width: 30px;        /* 🔥 أكبر */
@@ -567,7 +566,7 @@
     font-size: 18px;     /* 🔥 أوضح */
 
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / 0.35);
     transition: 0.2s ease;
 }
 
@@ -578,8 +577,8 @@
     position: absolute;
     top: 8px;
     right: 8px;
-    background: #8A2825;
-    color: #fff;
+    background: var(--danger-fg);
+    color: var(--text-on-brand);
     border: none;
     padding: 8px 14px;
     border-radius: 6px;

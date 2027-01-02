@@ -102,7 +102,7 @@
 .so-row:hover {
     background: var(--bg-card);
     border-color: var(--accent);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / 0.12);
 }
 
 .so-row-main {
@@ -156,7 +156,7 @@
 
 .so-row-line-flex .so-status {
     font-weight: 600;
-    color: #d17;
+    color: var(--danger-fg);
 }
 
 .so-row-line-flex .sep {
@@ -172,8 +172,7 @@
     opacity: 0;
     transform: translateY(-6px);
     height: 0;
-    transition:
-        opacity 0.25s ease,
+    transition: opacity 0.25s ease,
         transform 0.25s ease,
         height 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
 }

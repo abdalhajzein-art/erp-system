@@ -18,7 +18,7 @@ window.ItemsRender = {
                 
                 <!-- NAME -->
                 <div class="col-name">
-                    <span class="name-icon">📦</span>
+                    <span class="name-icon"><span class="uie-icon uie-icon-sm" data-icon="box"></span></span>
                     <span>${item.name}</span>
                 </div>
 

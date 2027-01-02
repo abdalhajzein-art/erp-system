@@ -241,7 +241,7 @@ window.SupplierEditModal = {
 
                     tr.innerHTML += `
                         <td>
-                            <button type="button" class="uie-btn uie-btn-danger remove-row">✖</button>
+                            <button type="button" class="uie-btn uie-btn-danger remove-row"><span class="uie-icon uie-icon-sm" data-icon="x"></span></button>
                         </td>
                     `;
 
@@ -474,7 +474,7 @@ window.SupplierEditModal = {
                             </td>
                         `;
                     }).join("")}
-                    <td><button type="button" class="uie-btn uie-btn-danger remove-row">✖</button></td>
+                    <td><button type="button" class="uie-btn uie-btn-danger remove-row"><span class="uie-icon uie-icon-sm" data-icon="x"></span></button></td>
                 </tr>
             `;
         };
@@ -533,8 +533,8 @@ window.SupplierEditModal = {
                         <div class="d-flex align-items-center gap-2">
                             <span class="uie-badge uie-badge-success">مرفوعة</span>
                             <span class="uie-muted-text">${existing.name}</span>
-                            <button class="uie-btn uie-btn-light" onclick="window.open('${existing.url}','_blank')">👁️ عرض</button>
-                            <button class="uie-btn uie-btn-danger" onclick="SupplierEditModal.deleteFile('${existing.id}')">🗑️ حذف</button>
+                            <button class="uie-btn uie-btn-light" onclick="window.open('${existing.url}','_blank')"><span class="uie-icon uie-icon-sm" data-icon="eye"></span> عرض</button>
+                            <button class="uie-btn uie-btn-danger" onclick="SupplierEditModal.deleteFile('${existing.id}')"><span class="uie-icon uie-icon-sm" data-icon="trash"></span> حذف</button>
                         </div>
                     </div>
                 `;
@@ -561,8 +561,8 @@ window.SupplierEditModal = {
                     ${extraFiles.map(f => `
                         <li class="d-flex align-items-center gap-2">
                             <span>${f.name}</span>
-                            <button class="uie-btn uie-btn-light" onclick="window.open('${f.url}','_blank')">👁️ عرض</button>
-                            <button class="uie-btn uie-btn-danger" onclick="SupplierEditModal.deleteFile('${f.id}')">🗑️ حذف</button>
+                            <button class="uie-btn uie-btn-light" onclick="window.open('${f.url}','_blank')"><span class="uie-icon uie-icon-sm" data-icon="eye"></span> عرض</button>
+                            <button class="uie-btn uie-btn-danger" onclick="SupplierEditModal.deleteFile('${f.id}')"><span class="uie-icon uie-icon-sm" data-icon="trash"></span> حذف</button>
                         </li>
                     `).join("")}
                 </ul>
@@ -570,7 +570,7 @@ window.SupplierEditModal = {
         }
 
         html += `
-            <button class="uie-btn mt-2" onclick="document.getElementById('extra_doc_input').click()">➕ إضافة وثيقة جديدة</button>
+            <button class="uie-btn mt-2" onclick="document.getElementById('extra_doc_input').click()"><span class="uie-icon uie-icon-sm" data-icon="plus"></span> إضافة وثيقة جديدة</button>
             <input id="extra_doc_input" type="file" hidden
                  onchange="SupplierEditModal.uploadExtraDoc(this.files[0]); this.value='';">
         `;

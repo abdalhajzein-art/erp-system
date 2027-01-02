@@ -130,12 +130,12 @@ const CustomerDetailsModal = {
         return `
             <div class="cdm-actions" style="margin-bottom:15px;">
 
-                <button class="cdm-btn" data-contact="call">📞 اتصال</button>
-                <button class="cdm-btn" data-contact="whatsapp">💬 واتساب</button>
-                <button class="cdm-btn" data-contact="sms">📱 SMS</button>
-                <button class="cdm-btn" data-contact="email">✉️ بريد إلكتروني</button>
+                <button class="cdm-btn" data-contact="call"><span class="uie-icon uie-icon-sm" data-icon="phone"></span> اتصال</button>
+                <button class="cdm-btn" data-contact="whatsapp"><span class="uie-icon uie-icon-sm" data-icon="message-square"></span> واتساب</button>
+                <button class="cdm-btn" data-contact="sms"><span class="uie-icon uie-icon-sm" data-icon="scan-line"></span> SMS</button>
+                <button class="cdm-btn" data-contact="email"><span class="uie-icon uie-icon-sm" data-icon="mail"></span> بريد إلكتروني</button>
 
-                <button class="cdm-btn primary" data-contact="add">➕ إضافة تواصل جديد</button>
+                <button class="cdm-btn primary" data-contact="add"><span class="uie-icon uie-icon-sm" data-icon="plus"></span> إضافة تواصل جديد</button>
             </div>
 
             <div class="cdm-timeline-list">${timelineHtml}</div>
@@ -185,9 +185,9 @@ const CustomerDetailsModal = {
                     </div>
 
                     <div class="cdm-file-actions">
-                        <button class="cdm-btn" data-file-preview="${f.id}">👁 عرض</button>
-                        <a class="cdm-btn" href="/customers/api/files/${f.id}/download" target="_blank">⬇ تحميل</a>
-                        <button class="cdm-btn danger" data-file-delete="${f.id}">🗑 حذف</button>
+                        <button class="cdm-btn" data-file-preview="${f.id}"><span class="uie-icon uie-icon-sm" data-icon="eye"></span> عرض</button>
+                        <a class="cdm-btn" href="/customers/api/files/${f.id}/download" target="_blank"><span class="uie-icon uie-icon-sm" data-icon="download"></span> تحميل</a>
+                        <button class="cdm-btn danger" data-file-delete="${f.id}"><span class="uie-icon uie-icon-sm" data-icon="trash"></span> حذف</button>
                     </div>
                 </div>
             `).join("")
@@ -196,7 +196,7 @@ const CustomerDetailsModal = {
         return `
             <div style="margin-bottom:12px;">
                 <input type="file" id="cdm-file-upload" style="display:none;">
-                <button class="cdm-btn primary" id="cdm-upload-btn">📤 رفع ملف</button>
+                <button class="cdm-btn primary" id="cdm-upload-btn"><span class="uie-icon uie-icon-sm" data-icon="upload"></span> رفع ملف</button>
             </div>
 
             <div class="cdm-files-list">${list}</div>
@@ -285,7 +285,7 @@ const CustomerDetailsModal = {
                     box.innerHTML = `
                         <div class="cdm-mini-preview-box">
                             <img id="cdm-mini-preview-img" src="" alt="preview">
-                            <button class="cdm-mini-preview-close">✖</button>
+                            <button class="cdm-mini-preview-close"><span class="uie-icon uie-icon-sm" data-icon="x"></span></button>
                         </div>
                     `;
                     document.documentElement.appendChild(box);   // 🔥 السحر الحقيقي
