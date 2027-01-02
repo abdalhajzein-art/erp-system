@@ -426,6 +426,7 @@ def create_app():
     from modules.api_access.routes.public_api import bp as public_api_bp
     from modules.alerts.routes.alerts_routes import bp as alerts_api_bp
     from modules.quick_search.routes import bp as quick_search_api_bp
+    from modules.demo_sandbox.routes import bp as demo_sandbox_bp
 
 
     api_blueprints = [
@@ -445,10 +446,15 @@ def create_app():
         public_api_bp,
         alerts_api_bp,
         quick_search_api_bp,
+        demo_sandbox_bp,
     ]
 
     for bp in api_blueprints:
         app.register_blueprint(bp)
+
+    # المرحلة 6 — العرض التفاعلي: حارس جلسات العرض ومُعالِجات السياق (بعد تسجيل المسارات)
+    from modules.demo_sandbox.routes import init_app as init_demo_sandbox
+    init_demo_sandbox(app)
 
     # ============================================================
     #   HTML Blueprints

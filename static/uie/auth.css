@@ -1,0 +1,293 @@
+/* ============================================================================
+   DNA ERP — صفحة الدخول وحساب العرض التفاعلي (المرحلة 6)
+   بطاقة دخول نظيفة، بطاقات قطاعات العرض، وشريط جلسة العرض داخل التطبيق.
+   كل الألوان من tokens.css (ليلي/نهاري) وخصائص اتجاهية.
+============================================================================ */
+
+.auth-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 72vh;
+    padding-block: var(--sp-6);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: var(--sp-6);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xl);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-card.is-wide {
+    max-width: 860px;
+}
+
+.auth-lang {
+    display: flex;
+    justify-content: flex-end;
+    margin-block-end: var(--sp-2);
+}
+
+.auth-lang a {
+    padding: 4px 10px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-pill);
+    color: var(--accent);
+    font-size: var(--fs-xs);
+    text-decoration: none;
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-3);
+    margin-block-end: var(--sp-5);
+}
+
+.auth-brand .uie-icon {
+    width: 28px;
+    height: 28px;
+    color: var(--accent);
+}
+
+.auth-brand-text {
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    color: var(--text-primary);
+}
+
+.auth-title {
+    margin: 0 0 var(--sp-4);
+    text-align: center;
+    font-size: var(--fs-xl);
+    color: var(--text-primary);
+}
+
+.auth-error {
+    margin-block-end: var(--sp-4);
+    padding: var(--sp-3);
+    border: 1px solid var(--danger-brd);
+    border-radius: var(--radius-md);
+    background: var(--danger-bg);
+    color: var(--danger-fg);
+    font-size: var(--fs-sm);
+}
+
+.auth-submit {
+    width: 100%;
+    min-height: 44px;
+    margin-block-start: var(--sp-3);
+}
+
+.auth-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-2);
+    margin-block-start: var(--sp-4);
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-block: var(--sp-5) var(--sp-4);
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-subtle);
+}
+
+.auth-demo-title {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin: 0 0 var(--sp-1);
+    font-size: var(--fs-lg);
+    color: var(--text-primary);
+}
+
+.auth-demo-title .uie-icon {
+    color: var(--accent);
+}
+
+.auth-demo-sub {
+    margin: 0 0 var(--sp-4);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-3);
+}
+
+.demo-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    padding: var(--sp-4);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background: var(--surface-raised);
+    text-align: start;
+    transition: border-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out),
+        box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.demo-card:hover,
+.demo-card:focus-visible {
+    border-color: var(--demo-accent, var(--accent));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--demo-accent, var(--accent)) 18%, transparent);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.demo-card-icon {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--demo-accent, var(--accent)) 14%, transparent);
+    color: var(--demo-accent, var(--accent));
+}
+
+.demo-card-icon .uie-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.demo-card-title {
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary);
+}
+
+.demo-card-desc {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    line-height: 1.5;
+    min-height: 2.6em;
+}
+
+.demo-card-cta {
+    margin-block-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding-inline: var(--sp-3);
+    border-radius: var(--radius-md);
+    background: var(--demo-accent, var(--accent));
+    color: var(--text-on-accent);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.demo-card-cta .uie-icon {
+    color: currentColor;
+}
+
+.demo-amber { --demo-accent: var(--warning-fg); }
+.demo-green { --demo-accent: var(--success-fg); }
+.demo-cyan { --demo-accent: var(--accent); }
+
+.demo-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-block-start: var(--sp-3);
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+}
+
+/* ---- شريط جلسة العرض داخل التطبيق ---- */
+.sandbox-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-block-end: var(--sp-4);
+    padding: var(--sp-2) var(--sp-4);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border-default));
+    border-radius: var(--radius-lg);
+    background: var(--accent-soft);
+    color: var(--text-primary);
+    font-size: var(--fs-sm);
+}
+
+.sandbox-banner .uie-icon {
+    color: var(--accent);
+}
+
+.sandbox-banner-text {
+    flex: 1 1 240px;
+}
+
+.sandbox-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+}
+
+.sandbox-banner .uie-btn-compact {
+    min-height: 34px;
+}
+
+@media (max-width: 767px) {
+    .auth-card {
+        padding: var(--sp-4);
+    }
+
+    .demo-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .demo-card-cta {
+        min-height: 44px;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .demo-card {
+        transition: none;
+    }
+}
+
+/* تخطيط صفحة الدخول مع بطاقات العرض: عمودان على العرض الواسع وعمود على الجوال */
+.auth-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: var(--sp-6);
+    align-items: start;
+}
+
+.demo-form {
+    display: flex;
+    min-width: 0;
+}
+
+.demo-form .demo-card {
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .auth-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

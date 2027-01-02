@@ -1,69 +1,95 @@
 {% extends "base.html" %}
+{% block page_title %}تسجيل الدخول — DNA ERP{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='uie/auth.css', v='stage6') }}">
+{% endblock %}
 
 {% block content %}
-
-<div class="main-content" style="display:flex; justify-content:center; align-items:center; min-height:70vh;">
-
-    <div class="card" style="max-width:420px; width:100%; padding:26px;">
-
-        <div style="text-align:end;margin-bottom:8px;"><a href="/lang/{{ 'en' if (current_lang or 'ar') == 'ar' else 'ar' }}" style="font-size:12px;color:#60a5fa;text-decoration:none;border:1px solid rgba(96,165,250,0.35);padding:4px 10px;border-radius:999px;">{{ 'EN' if (current_lang or 'ar') == 'ar' else 'العربية' }}</a></div>
-        <div class="dna-brand" style="text-align:center; margin-bottom: 25px; display: flex; justify-content: center; align-items: center; gap: 10px;">
-            <span class="dna-icon" style="font-size: 28px;"><span class="uie-icon uie-icon-sm" data-icon="dna"></span></span>
-            <span class="brand-text" style="font-weight: bold; font-size: 1.5em; color: #2c3e50;">DNA ERP</span>
+<div class="auth-wrap">
+    <div class="auth-card {% if demo_sectors %}is-wide{% endif %}">
+        <div class="auth-lang">
+            <a href="/lang/{{ 'en' if (current_lang or 'ar') == 'ar' else 'ar' }}">{{ 'English (EN)' if (current_lang or 'ar') == 'ar' else 'العربية (AR)' }}</a>
         </div>
 
-        <h2 class="card-title" style="text-align:center; margin-bottom:20px;">
-            {{ t('auth.login_title', 'تسجيل الدخول') }}
-        </h2>
+        <div class="auth-brand">
+            <span class="uie-icon" data-icon="dna"></span>
+            <span class="auth-brand-text">DNA ERP</span>
+        </div>
 
         {% if error %}
-            <div class="alert alert-error" style="margin-bottom:16px;">
-                {{ error }}
-            </div>
+        <div class="auth-error" role="alert">
+            <span class="uie-icon uie-icon-sm" data-icon="alert-circle"></span> {{ error }}
+        </div>
+        {% endif %}
+        {% if request.args.get('demo') == 'expired' %}
+        <div class="auth-error" role="status">
+            <span class="uie-icon uie-icon-sm" data-icon="clock"></span> انتهت جلسة العرض التجريبي. يمكنك بدء عرض جديد في أي وقت.
+        </div>
         {% endif %}
 
-        <form method="POST" autocomplete="off">
+        {% if demo_sectors %}
+        <div class="auth-grid">
+            <section aria-labelledby="auth-login-title">
+                <h2 class="auth-title" id="auth-login-title">{{ t('auth.login_title', 'تسجيل الدخول') }}</h2>
+                <form method="POST" autocomplete="off">
+                    <div class="uie-field">
+                        <label class="uie-label" for="login-identifier">{{ t('auth.identifier', 'البريد الإلكتروني أو اسم المستخدم') }}</label>
+                        <input type="text" id="login-identifier" name="identifier" class="uie-input" autocomplete="username" required autofocus
+                               placeholder="example@mail.com أو اسم المستخدم">
+                    </div>
+                    <div class="uie-field">
+                        <label class="uie-label" for="login-password">{{ t('auth.password', 'كلمة المرور') }}</label>
+                        <input type="password" id="login-password" name="password" class="uie-input" autocomplete="current-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="uie-btn primary auth-submit">{{ t('auth.submit', 'دخول') }}</button>
+                </form>
+                <div class="auth-links">
+                    <a href="/auth/forgot" class="uie-btn outline small">{{ t('auth.forgot', 'نسيت كلمة المرور؟') }}</a>
+                    <a href="/register-company" class="uie-btn light small">{{ t('auth.register_company', 'إنشاء شركة جديدة') }}</a>
+                </div>
+            </section>
 
-            <div class="form-group">
-                <label>{{ t('auth.identifier', 'البريد الإلكتروني أو اسم المستخدم') }}</label>
-                <input type="text"
-                       name="identifier"
-                       class="uie-input"
-                       autocomplete="username"
-                       required
-                       autofocus
+            <section aria-labelledby="auth-demo-title" class="auth-demo">
+                <h2 class="auth-demo-title" id="auth-demo-title">
+                    <span class="uie-icon" data-icon="sparkles"></span> جرّب النظام فورًا
+                </h2>
+                <p class="auth-demo-sub">حساب عرض تفاعلي حسب القطاع — بيانات واقعية، ودخول تلقائي دون إنشاء حساب. تُحذف البيانات بعد {{ demo_ttl_hours }} ساعات.</p>
+                <div class="demo-grid">
+                    {% for s in demo_sectors %}
+                    <form method="POST" action="/auth/demo" class="demo-form">
+                        <input type="hidden" name="sector" value="{{ s.code }}">
+                        <button type="submit" class="demo-card demo-{{ s.accent }}">
+                            <span class="demo-card-icon"><span class="uie-icon" data-icon="{{ s.icon }}"></span></span>
+                            <span class="demo-card-title">{{ s.name_ar }}</span>
+                            <span class="demo-card-desc">{{ s.description }}</span>
+                            <span class="demo-card-cta"><span class="uie-icon uie-icon-sm" data-icon="arrow-left"></span> ابدأ العرض</span>
+                        </button>
+                    </form>
+                    {% endfor %}
+                </div>
+                <div class="demo-note"><span class="uie-icon uie-icon-sm" data-icon="info"></span> شركة معزولة خاصة بجلستك، ويمكنك إعادة ضبط بياناتها من الشريط العلوي داخل النظام.</div>
+            </section>
+        </div>
+        {% else %}
+        <h2 class="auth-title">{{ t('auth.login_title', 'تسجيل الدخول') }}</h2>
+        <form method="POST" autocomplete="off">
+            <div class="uie-field">
+                <label class="uie-label" for="login-identifier">{{ t('auth.identifier', 'البريد الإلكتروني أو اسم المستخدم') }}</label>
+                <input type="text" id="login-identifier" name="identifier" class="uie-input" autocomplete="username" required autofocus
                        placeholder="example@mail.com أو اسم المستخدم">
             </div>
-
-            <div class="form-group">
-                <label>{{ t('auth.password', 'كلمة المرور') }}</label>
-                <input type="password"
-                       name="password"
-                       class="uie-input"
-                       autocomplete="current-password"
-                       required
-                       placeholder="••••••••">
+            <div class="uie-field">
+                <label class="uie-label" for="login-password">{{ t('auth.password', 'كلمة المرور') }}</label>
+                <input type="password" id="login-password" name="password" class="uie-input" autocomplete="current-password" required placeholder="••••••••">
             </div>
-
-            <button type="submit" class="uie-btn primary" style="width:100%; margin-top:10px;">
-                {{ t('auth.submit', 'دخول') }}
-            </button>
+            <button type="submit" class="uie-btn primary auth-submit">{{ t('auth.submit', 'دخول') }}</button>
         </form>
-
-        <div style="margin-top:20px; text-align:center; display:flex; flex-direction:column; gap:12px;">
-
-            <a href="/auth/forgot" class="uie-btn outline small">
-                {{ t('auth.forgot', 'نسيت كلمة المرور؟') }}
-            </a>
-
-            <a href="/register-company" class="uie-btn light small">
-                {{ t('auth.register_company', 'إنشاء شركة جديدة') }}
-            </a>
-
+        <div class="auth-links">
+            <a href="/auth/forgot" class="uie-btn outline small">{{ t('auth.forgot', 'نسيت كلمة المرور؟') }}</a>
+            <a href="/register-company" class="uie-btn light small">{{ t('auth.register_company', 'إنشاء شركة جديدة') }}</a>
         </div>
-
+        {% endif %}
     </div>
-
 </div>
-
 {% endblock %}

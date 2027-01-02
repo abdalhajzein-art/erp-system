@@ -8,7 +8,7 @@
 # ============================================================
 
 from datetime import datetime, date
-from flask import Blueprint, g, jsonify, render_template, request, url_for
+from flask import Blueprint, current_app, g, jsonify, render_template, request, url_for
 from flask_login import current_user, login_required
 
 from extensions import db
@@ -189,40 +189,25 @@ def checkout():
     from modules.tax_compliance.services.fiscal_chain import seal_sale, last_sealed_hash
     seal_sale(sale, last_sealed_hash(tenant_id))
 
-    # 1) خصم المخزون وتوثيق حركة OUT في دفتر المخزون المركزي
+    # 1) خصم المخزون عبر محرك المخزون المركزي (المرحلة 6): حركة OUT موثّقة بالتكلفة
+    #    (المتوسط المتحرك) وبالرصيد قبل/بعد — كان الخصم اليدوي يكتب الحركة بلا تكلفة
+    #    فيظهر اختلاف دفتر لكل بيع نقطة بيع.
     stock_deducted = False
     if warehouse_id:
+        from modules.inventory.services.core.operations_coordinator import OperationsCoordinator
+
         for vl in verified_lines:
-            inv = InventoryItem.query.filter_by(
-                tenant_id=tenant_id,
-                item_id=vl["id"],
-                warehouse_id=warehouse_id,
-            ).first()
-            before_qty = float(inv.on_hand or 0) if inv else 0.0
-            after_qty = before_qty - vl["qty"]
-            if inv:
-                inv.on_hand = after_qty
-            else:
-                inv = InventoryItem(
-                    tenant_id=tenant_id,
-                    item_id=vl["id"],
-                    warehouse_id=warehouse_id,
-                    on_hand=after_qty,
+            try:
+                OperationsCoordinator.apply_out(
+                    item_id=vl["id"], warehouse_id=warehouse_id, qty=vl["qty"],
+                    ref_type="pos_sale", ref_id=sale.id, tenant_id=tenant_id,
+                    note=f"صرف تلقائي نقطة البيع {sale.receipt_no}",
                 )
-                db.session.add(inv)
-            db.session.add(StockMovement(
-                tenant_id=tenant_id,
-                item_id=vl["id"],
-                warehouse_id=warehouse_id,
-                movement_type="OUT",
-                quantity=vl["qty"],
-                reference_type="pos_sale",
-                reference_id=sale.id,
-                note=f"صرف تلقائي نقطة البيع {sale.receipt_no}",
-                on_hand_before=before_qty,
-                on_hand_after=after_qty,
-            ))
-            stock_deducted = True
+                stock_deducted = True
+            except Exception as exc:
+                db.session.rollback()
+                current_app.logger.warning(f"[pos] stock deduction skipped for sale {sale.id}: {exc}")
+                return jsonify({"ok": False, "error": "الكمية المطلوبة غير متوفرة في المستودع"}), 400
 
     # 2) ترحيل قيد يومية مزدوج تلقائي إن توفّرت الحسابات في الدليل
     accounting_posted = False

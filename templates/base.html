@@ -87,6 +87,8 @@
         </div>
         {% endif %}
 
+        {% include "components/sandbox_banner.html" %}
+
         {% if session.get("impersonate_original_user_id") %}
         <div class="impersonation-banner" role="status">
             <span class="uie-icon uie-icon-sm" data-icon="crown"></span>
