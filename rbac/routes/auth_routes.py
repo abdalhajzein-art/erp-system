@@ -25,7 +25,7 @@ def login():
     session.pop("impersonate_original_user_id", None)
 
     if current_user.is_authenticated:
-        return redirect("/welcome")
+        return redirect("/welcome/")
 
     if request.method == "POST":
         # قبول identifier أو email (توافق أوسع مع مديري كلمات السر
@@ -115,7 +115,10 @@ def _complete_login(user):
         # منطق التوجيه الذكي (السيستم أونر إلى الشركات، البقية إلى الترحيب)
         # ------------------------------------------------------------
         is_owner = bool(user.is_owner)
-        target_url = "/system-owner/companies" if is_owner else "/welcome"
+        # المرحلة 6: المسار المقصود مباشرةً بالشرطة المقطعية — إعادة التوجيه إلى /welcome بلا
+        # شرطة تُضيف قفزة 308 بعد قفزة الدخول، وقد أظهر التحقق الحي أن المتصفح يرسل في
+        # القفزة الثانية ملف تعريف الجلسة القديم (الضيف) فيُطرد المستخدم بعد الدخول مباشرة.
+        target_url = "/system-owner/companies" if is_owner else "/welcome/"
         
         # المرحلة 6: لم يعد يُضبط ملف تعريف منفصل X-SESSION-ID — الخوادم خلف وكلاء
         # PythonAnywhere تحتفظ بآخر ترويسة Cookie فقط، والمتصفح (HTTP/2) يرسل ملفات

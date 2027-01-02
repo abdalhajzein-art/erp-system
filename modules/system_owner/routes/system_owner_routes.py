@@ -562,7 +562,7 @@ def enter_company_as_user(tenant_id, user_id):
     if user.has_role("HR"):
         return redirect("/users")
 
-    return redirect("/welcome")
+    return redirect("/welcome/")
 
 
 # ============================================================
