@@ -247,6 +247,9 @@ class TestLifecycle:
         _start(client, "pharmacy")
         with client.session_transaction() as sess:
             second = sess[SESSION_KEY]["tenant_id"]
+        # البذر يعمل في كل حساب عرض (ترقيم أوامر الشراء فريد عالميًا — المرحلة 6)
+        purchases = client.get("/api/purchase-orders/report").get_json()
+        assert isinstance(purchases["report"], list) and len(purchases["report"]) == 2
         client.get("/auth/logout")
         assert len(_sandbox_tenants()) == 2
 
@@ -256,3 +259,4 @@ class TestLifecycle:
         assert third in (first, second)
         assert len(_sandbox_tenants()) == 2
         assert db.session.get(Tenant, third).sector == "retail"
+

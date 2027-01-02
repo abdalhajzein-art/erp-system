@@ -452,6 +452,10 @@ def create_app():
     for bp in api_blueprints:
         app.register_blueprint(bp)
 
+    # المرحلة 6 — مستندات الطباعة النظيفة (/print/…)
+    from modules.print_documents.routes import bp as print_docs_bp
+    app.register_blueprint(print_docs_bp)
+
     # المرحلة 6 — العرض التفاعلي: حارس جلسات العرض ومُعالِجات السياق (بعد تسجيل المسارات)
     from modules.demo_sandbox.routes import init_app as init_demo_sandbox
     init_demo_sandbox(app)
@@ -1017,6 +1021,15 @@ with app.app_context():
     except Exception as e:
         db.session.rollback()
         print(f"⚠ تخطي ترقية أعمدة التكلفة: {e}")
+    try:
+        from modules.inventory.schema_upgrade import ensure_hot_indexes
+
+        hot = ensure_hot_indexes()
+        if hot["created"]:
+            print(f"⚡ الأداء: أُنشئت الفهارس: {', '.join(hot['created'])}")
+    except Exception as e:
+        db.session.rollback()
+        print(f"⚠ تخطي إنشاء فهارس الأداء: {e}")
     try:
         from rbac.utils.permission_map import sync_permissions_to_db
         sync_permissions_to_db()

@@ -1,0 +1,54 @@
+{% extends "print/base_print.html" %}
+{% import "print/_macros.html" as m %}
+{% block document %}
+<div class="print-parties">
+    {{ m.party("المورد", [header.supplier.name if header.supplier else "—", header.supplier.phone if header.supplier else None]) }}
+    {{ m.party("المستودع", [header.warehouse.name if header.warehouse else "—"]) }}
+    {{ m.party("أمر الشراء", [po.po_number if po else "—"]) }}
+    {{ m.party("حالة المستند", [m.status_badge(header.status, labels), "تاريخ الاستلام: " ~ header.received_at.strftime("%Y-%m-%d %H:%M") if header.received_at else None]) }}
+</div>
+
+<table class="print-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>الصنف</th>
+            <th>الوحدة</th>
+            <th class="num">المستلم</th>
+            <th class="num">المقبول</th>
+            <th class="num">المرفوض</th>
+            <th class="num">التالف</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for line in header.lines %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ line.item.name if line.item else "—" }}</td>
+            <td>{{ line.unit or "—" }}</td>
+            <td class="num">{{ m.qty(line.received_qty) }}</td>
+            <td class="num">{{ m.qty(line.accepted_qty if line.accepted_qty is not none else line.received_qty) }}</td>
+            <td class="num">{{ m.qty(line.rejected_qty) }}</td>
+            <td class="num">{{ m.qty(line.damaged_qty) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7"><div class="print-empty">لا توجد سطور في هذا المستند</div></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if header.total_received_value %}
+<div class="print-totals">
+    <table>
+        <tr class="is-grand"><td>قيمة المستلم</td><td>{{ m.money(header.total_received_value) }}</td></tr>
+    </table>
+</div>
+{% endif %}
+
+{% if header.notes or header.inspection_notes %}
+<div class="print-notes">
+    {% if header.notes %}<strong>ملاحظات:</strong> {{ header.notes }}{% endif %}
+    {% if header.inspection_notes %}<br><strong>الفحص:</strong> {{ header.inspection_notes }}{% endif %}
+</div>
+{% endif %}
+{% endblock %}

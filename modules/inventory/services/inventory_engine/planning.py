@@ -239,3 +239,95 @@ class PlanningEngine:
             "days_of_supply": cls.days_of_supply(available, daily_usage),
             "status": cls.classify(available, daily_usage, lead_time, safety, rop),
         }
+
+    # ---------------------------------------------------------
+    # 9) خطط مجموعة أرصدة في استعلام واحد (المرحلة 6 — تنبيهات اللوحة)
+    # ---------------------------------------------------------
+    @staticmethod
+    def usage_totals_many(records, days=DEFAULT_USAGE_WINDOW_DAYS, end: date = None, tenant_id=None):
+        """مثل usage_totals لكن لكل أرصدة الصفحة دفعة واحدة: استعلام مجمّع واحد
+        يُرجع {(item_id, warehouse_id): {date: كمية}}."""
+        days = _positive_int(days, DEFAULT_USAGE_WINDOW_DAYS)
+        end = end or datetime.utcnow().date()
+        since = datetime.combine(end - timedelta(days=days - 1), datetime.min.time())
+        until = datetime.combine(end, datetime.max.time())
+
+        item_ids = sorted({int(r.item_id) for r in records})
+        warehouse_ids = sorted({int(r.warehouse_id) for r in records if r.warehouse_id is not None})
+        if not item_ids or not warehouse_ids:
+            return {}
+
+        signed = func.sum(
+            case(
+                (StockMovement.movement_type.in_(CONSUMPTION_TYPES), func.abs(StockMovement.quantity)),
+                (StockMovement.movement_type.in_(CONSUMPTION_REVERSAL_TYPES), -func.abs(StockMovement.quantity)),
+                else_=0.0,
+            )
+        )
+        query = (
+            StockMovement.query
+            .filter(
+                StockMovement.item_id.in_(item_ids),
+                StockMovement.warehouse_id.in_(warehouse_ids),
+                StockMovement.created_at >= since,
+                StockMovement.created_at <= until,
+                StockMovement.movement_type.in_(CONSUMPTION_TYPES + CONSUMPTION_REVERSAL_TYPES),
+            )
+            .with_entities(
+                StockMovement.item_id.label("item_id"),
+                StockMovement.warehouse_id.label("warehouse_id"),
+                func.date(StockMovement.created_at).label("day"),
+                signed.label("qty"),
+            )
+            .group_by(StockMovement.item_id, StockMovement.warehouse_id, func.date(StockMovement.created_at))
+        )
+        if tenant_id is not None:
+            query = query.filter(StockMovement.tenant_id == tenant_id)
+
+        grouped = {}
+        for row in query.all():
+            day = row.day if isinstance(row.day, date) else datetime.strptime(str(row.day), "%Y-%m-%d").date()
+            grouped.setdefault((row.item_id, row.warehouse_id), {})[day] = float(row.qty or 0)
+        return grouped
+
+    @classmethod
+    def plan_many(cls, records, days=DEFAULT_USAGE_WINDOW_DAYS, lead_time_days=None,
+                  service_level=DEFAULT_SERVICE_LEVEL, tenant_id=None, end: date = None) -> dict:
+        """خطة لكل رصيد في السجلات المعطاة (بدون استعلام لكل رصيد):
+        يُرجع {(item_id, warehouse_id): plan} بنفس حقول plan()."""
+        days = _positive_int(days, DEFAULT_USAGE_WINDOW_DAYS)
+        lead_time = _positive_int(lead_time_days, DEFAULT_LEAD_TIME_DAYS)
+        usage = cls.usage_totals_many(records, days=days, end=end, tenant_id=tenant_id)
+
+        plans = {}
+        for record in records:
+            totals = usage.get((record.item_id, record.warehouse_id), {})
+            series = cls.daily_series(totals, days, end=end)
+            on_hand, reserved, incoming = float(record.on_hand or 0), float(record.reserved or 0), float(record.incoming or 0)
+            daily_usage = cls.mean(series)
+            std_daily = cls.std_daily(series)
+            safety = cls.safety_stock(std_daily, lead_time, service_level)
+            rop = cls.reorder_point(daily_usage, lead_time, safety)
+            forecasted = cls.forecast(daily_usage, days)
+            available = on_hand - reserved
+            plans[(record.item_id, record.warehouse_id)] = {
+                "item_id": record.item_id,
+                "warehouse_id": record.warehouse_id,
+                "on_hand": on_hand,
+                "reserved": reserved,
+                "incoming": incoming,
+                "available": round(available, 6),
+                "days": days,
+                "lead_time_days": lead_time,
+                "service_level": service_level,
+                "usage_total": round(sum(max(v, 0) for v in totals.values()), 6),
+                "daily_usage": daily_usage,
+                "std_daily_usage": round(std_daily, 6),
+                "safety_stock": safety,
+                "reorder_point": rop,
+                "forecast": forecasted,
+                "purchase_qty": cls.purchase_qty(forecasted, safety, on_hand, reserved, incoming),
+                "days_of_supply": cls.days_of_supply(available, daily_usage),
+                "status": cls.classify(available, daily_usage, lead_time, safety, rop),
+            }
+        return plans

@@ -881,11 +881,11 @@ FullView.reopenSO = async function (id) {
    EXPORTS — SALES ORDERS (SO)
 ============================================================ */
 FullView.exportSOPDF = function (id) {
-    window.open(`/sales-orders/${id}/export/pdf`, "_blank");
+    window.open(`/print/sales-order/${id}`, "_blank");
 };
 
 FullView.exportSOExcel = function (id) {
-    window.open(`/sales-orders/static/sales_orders/export_single_so_excel.js?id=${id}`, "_blank");
+    window.open(`/sales-orders/${id}/export/excel`, "_blank");
 };
 
 /* ============================================================

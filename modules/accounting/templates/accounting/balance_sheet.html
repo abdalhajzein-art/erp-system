@@ -8,12 +8,14 @@
 <!-- الفلاتر -->
 <div class="card space-md">
     <div class="card-content">
-        <form method="get" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+        <form method="get" class="uie-filter-bar">
             <div class="form-group">
                 <label>حتى تاريخ</label>
                 <input type="date" name="as_of" value="{{ as_of or '' }}">
             </div>
             <button class="uie-btn light">تطبيق</button>
+            <button type="button" class="uie-btn light" data-print-url="/print/accounting/balance-sheet">طباعة / PDF</button>
+            <button type="button" class="uie-btn light" data-export-url="/accounting/balance-sheet/export/excel">تصدير Excel</button>
             <a href="{{ url_for('accounting.report_balance_sheet') }}" class="uie-btn light">حتى اليوم</a>
         </form>
     </div>

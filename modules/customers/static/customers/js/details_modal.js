@@ -374,7 +374,7 @@ const CustomerDetailsModal = {
             const btnPdf   = body.querySelector("#cdm-export-pdf");
             const btnExcel = body.querySelector("#cdm-export-excel");
 
-            if (btnPdf) btnPdf.onclick = () => exportCustomerPDF(customerId);
+            if (btnPdf) btnPdf.onclick = () => window.open(`/print/customer-statement/${customerId}`, "_blank");
             if (btnExcel) btnExcel.onclick = () => exportCustomerExcel(customerId);
         }, 120);
     },

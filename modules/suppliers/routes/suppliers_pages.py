@@ -186,3 +186,13 @@ def suppliers_report_page():
         selected_company=company,
         selected_phone=phone,
     )
+
+
+@bp.get("/report-data")
+@login_required
+@permission_required("suppliers.view")
+def suppliers_report_data():
+    """المرحلة 6: بيانات تقرير الموردين JSON (كان الملف يطلب مسارًا غير موجود)."""
+    term = request.args.get("name") or request.args.get("company") or request.args.get("phone") or request.args.get("q")
+    report = get_suppliers_report({"q": term} if term else {})
+    return {"ok": True, "report": report}

@@ -378,3 +378,22 @@ def api_search():
     
     results = list_purchase_orders(filters)
     return {"ok": True, "items": results}
+
+# ============================================================
+#   تصدير أمر شراء مفرد Excel (المرحلة 6)
+# ============================================================
+
+@bp.route("/<int:order_id>/export/excel")
+@login_required
+@permission_required("purchase_orders.view")
+def export_order_excel(order_id):
+    from modules.purchase_orders.services.report_service import export_purchase_order_excel
+    from modules.reports.services.excel_export import workbook_bytes
+
+    wb = export_purchase_order_excel(order_id)
+    return send_file(
+        workbook_bytes(wb),
+        as_attachment=True,
+        download_name=f"purchase_order_{order_id}.xlsx",
+        mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )

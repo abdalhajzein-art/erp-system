@@ -29,11 +29,11 @@ async function exportSuppliersExcel(filters) {
         const rows = report.map(s => [
             s.id,
             s.name,
-            s.company,
+            s.company_name,
             s.phone,
             s.email,
             s.address,
-            s.tax_number
+            s.registration
         ]);
 
         row = ReportEngine.buildTableRows(sheet, row, rows);

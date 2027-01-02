@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify, Response
+from flask_login import login_required
 from rbac.middleware.access_control import permission_required
 from modules.inventory.services.core.operations_coordinator import OperationsCoordinator
 
@@ -99,62 +100,13 @@ def api_inventory_excel():
 # EXPORT PDF
 # ============================================================
 @bp.get("/report/pdf")
+@login_required
 @permission_required("inventory.view")
 def api_inventory_pdf():
+    """المرحلة 6: يوجّه إلى نسخة الطباعة النظيفة بدل محرك PDF غير المثبّت."""
+    from flask import redirect, url_for
 
-    from rbac.utils.pdf_engine import ReportPDF
-
-    filters = {
-        "warehouse_id": request.args.get("warehouse_id") or None,
-        "item_id": request.args.get("item_id") or None,
-        "date_from": request.args.get("date_from") or None,
-        "date_to": request.args.get("date_to") or None,
-    }
-
-    report, total_value = get_inventory_report(filters)
-
-    pdf = ReportPDF(
-        title="تقرير المخزون",
-        subtitle="تقرير صادر عن قسم المخزون"
-    )
-
-    summary_rows = [
-        ("عدد الأصناف", len(report)),
-        ("إجمالي قيمة المخزون", total_value),
-    ]
-
-    headers = ["الصنف", "المستودع", "الكمية", "القيمة", "التاريخ"]
-    widths = [45, 40, 25, 30, 40]
-
-    rows = []
-    for r in report:
-
-        if r.get("date"):
-            date_str = r["date"].strftime("%d.%m.%Y")
-            time_str = r["date"].strftime("%H:%M")
-            full_date = f"{date_str} . {time_str}"
-        else:
-            full_date = "-"
-
-        rows.append([
-            r["item_name"],
-            r["warehouse_name"],
-            r["quantity"],
-            f"{float(r['value']):.2f}",
-            full_date,
-        ])
-
-    pdf.add_page()
-    pdf.add_summary(summary_rows, datetime.now())
-    pdf.add_table(headers, widths, rows)
-
-    pdf_bytes = bytes(pdf.output(dest="S"))
-
-    return Response(
-        pdf_bytes,
-        mimetype="application/pdf",
-        headers={"Content-Disposition": "attachment; filename=inventory_report.pdf"}
-    )
+    return redirect(url_for("print_docs.inventory", **request.args))
 
 
 # ============================================================
@@ -462,19 +414,24 @@ def api_inventory_movements():
 
     movements = q.limit(limit).all()
 
+    # المرحلة 6: فحص الحركات المعكوسة لكل الصفحة في استعلام واحد بدل استعلام لكل صف
+    movement_ids = [mv.id for mv, _, _ in movements]
+    reversed_ids = set()
+    if movement_ids:
+        reversed_ids = {
+            row[0] for row in db.session.query(StockMovement.reference_id)
+            .filter(StockMovement.reference_type == "REV", StockMovement.reference_id.in_(movement_ids))
+            .all()
+        }
+
+    ALLOWED = {"IN", "OUT", "TR_IN", "TR_OUT"}
     items = []
     for mv, wh_name, item_name in movements:
 
         # ============================
         # حساب قابلية العكس
         # ============================
-        existing_rev = StockMovement.query.filter_by(
-            reference_type="REV",
-            reference_id=mv.id,
-            tenant_id=mv.tenant_id
-        ).first()
-
-        ALLOWED = {"IN", "OUT", "TR_IN", "TR_OUT"}
+        existing_rev = mv.id in reversed_ids
 
         can_reverse = (
             mv.movement_type in ALLOWED

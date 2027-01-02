@@ -75,6 +75,15 @@ with app.app_context():
         except Exception:
             pass
         print(f"⚠ تخطي ترقية أعمدة التكلفة: {e}")
+    try:
+        from modules.inventory.schema_upgrade import ensure_hot_indexes
+
+        hot = ensure_hot_indexes()
+        if hot["created"]:
+            print(f"⚡ الأداء: أُنشئت الفهارس: {', '.join(hot['created'])}")
+    except Exception as e:
+        db.session.rollback()
+        print(f"⚠ تخطي إنشاء فهارس الأداء: {e}")
 
     # مزامنة الصلاحيات (idempotent — يضيف صلاحيات الوحدات الجديدة للقواعد القائمة)
     try:

@@ -153,10 +153,14 @@ def list_expenses_report(start_date=None, end_date=None, category=None, supplier
     if supplier_id:
         filters.append(Expense.supplier_id == supplier_id)
 
+    from sqlalchemy.orm import joinedload
+
+    # المرحلة 6: تحميل المورد مسبقًا بدل استعلام لكل مصروف (N+1)
     expenses = (
         Expense.query
+        .options(joinedload(Expense.supplier))
         .filter(*filters)
-        .order_by(Expense.date.desc())
+        .order_by(Expense.date.desc(), Expense.id.desc())
         .all()
     )
 

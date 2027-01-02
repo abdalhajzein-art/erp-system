@@ -74,3 +74,76 @@ def upgrade_inventory_costing_schema(bind=None) -> dict:
     else:
         _run(bind)
     return report
+
+
+# ============================================================
+#   المرحلة 6 — فهارس الجداول الأكثر استعلامًا (أداء آلاف الفواتير)
+# ============================================================
+# فهارس مركّبة تبدأ بالمستأجر لأن كل استعلام في النظام مفلتر على tenant_id،
+# وتنتهي بالعمود المستخدم في التجميع/الفرجحة/النطاق. CREATE INDEX IF NOT EXISTS
+# يعمل على SQLite وPostgreSQL، ووجود الفهرس يُفحص أولًا فلا يُنفَّذ DDL بلا داعٍ.
+# الترحيل المكافئ: h3c8e2f1a5b6 (migrations/versions) يستورد القائمة نفسها.
+
+HOT_INDEXES = (
+    ("stock_movements", "ix_sm_tenant_item_wh_created", ("tenant_id", "item_id", "warehouse_id", "created_at")),
+    ("stock_movements", "ix_sm_tenant_wh_created", ("tenant_id", "warehouse_id", "created_at")),
+    ("stock_movements", "ix_sm_tenant_created", ("tenant_id", "created_at")),
+    ("stock_movements", "ix_sm_reference", ("reference_type", "reference_id")),
+    ("purchase_order_items", "ix_poi_item", ("item_id",)),
+    ("sales_order_items", "ix_soi_order_item", ("sales_order_id", "item_id")),
+    ("sales_order_items", "ix_soi_item", ("item_id",)),
+    ("financial_transactions", "ix_financial_transactions_tenant_id", ("tenant_id",)),
+    ("items", "ix_items_tenant_status_name", ("tenant_id", "status", "name")),
+    ("sales_orders", "ix_sales_orders_tenant_status", ("tenant_id", "status")),
+    ("sales_orders", "ix_sales_orders_tenant_customer", ("tenant_id", "customer_id")),
+    ("sales_orders", "ix_sales_orders_tenant_order_date", ("tenant_id", "order_date")),
+    ("inventory", "ix_inventory_tenant_wh", ("tenant_id", "warehouse_id")),
+    ("customers", "ix_customers_tenant_name", ("tenant_id", "name")),
+    ("suppliers", "ix_suppliers_tenant_name", ("tenant_id", "name")),
+    ("acc_journal_entries", "ix_acc_journal_entries_tenant_date", ("tenant_id", "entry_date")),
+    ("acc_journal_entry_lines", "ix_acc_journal_entry_lines_account", ("account_id",)),
+    ("pos_sales", "ix_pos_sales_tenant_created", ("tenant_id", "created_at")),
+    ("purchase_orders", "ix_purchase_orders_tenant_supplier", ("tenant_id", "supplier_id")),
+    ("purchase_orders", "ix_purchase_orders_tenant_order_date", ("tenant_id", "order_date")),
+    ("receiving_headers", "ix_receiving_headers_po", ("po_id",)),
+    ("receiving_lines", "ix_receiving_lines_header", ("header_id",)),
+)
+
+
+def _index_names(inspector, table):
+    names = set()
+    for idx in inspector.get_indexes(table):
+        name = idx["name"] if isinstance(idx, dict) else getattr(idx, "name", None)
+        if name:
+            names.add(name)
+    return names
+
+
+def ensure_hot_indexes(bind=None) -> dict:
+    """يُنشئ الفهارس الناقصة على الجداول الساخنة (idempotent). يُرجع {"created": [...]}."""
+    if bind is None:
+        bind = db.get_engine()
+
+    report = {"created": []}
+
+    def _run(conn) -> None:
+        inspector = inspect(conn)
+        existing_tables = set(inspector.get_table_names())
+        for table, name, columns in HOT_INDEXES:
+            if table not in existing_tables:
+                continue
+            table_columns = {c["name"] for c in inspector.get_columns(table)}
+            if not set(columns) <= table_columns:
+                continue
+            if name in _index_names(inspector, table):
+                continue
+            cols = ", ".join(columns)
+            conn.execute(text(f"CREATE INDEX IF NOT EXISTS {name} ON {table} ({cols})"))
+            report["created"].append(name)
+
+    if isinstance(bind, Engine):
+        with bind.begin() as conn:
+            _run(conn)
+    else:
+        _run(bind)
+    return report

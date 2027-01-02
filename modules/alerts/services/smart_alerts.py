@@ -100,19 +100,33 @@ def _alert(kind, severity, title, message, *, item=None, item_id=None, item_name
 #   المصادر الأربعة
 # ============================================================
 
-def _stockout_alerts(tenant_id, terms, limit, today):
-    alerts = []
-    records = (
+def _balance_records(tenant_id, on_hand_only=False):
+    """أرصدة الشركة مع الصنف والمستودع محمّلين مسبقًا (المرحلة 6): استعلام واحد
+    بدل استعلام لكل صف لكل من inv.item و inv.warehouse.name."""
+    from sqlalchemy.orm import joinedload
+
+    query = (
         InventoryItem.query
+        .options(joinedload(InventoryItem.item), joinedload(InventoryItem.warehouse))
         .filter(InventoryItem.tenant_id == tenant_id)
-        .all()
+    )
+    if on_hand_only:
+        query = query.filter(InventoryItem.on_hand > 0)
+    return query.all()
+
+
+def _stockout_alerts(tenant_id, terms, limit, today, records=None):
+    alerts = []
+    if records is None:
+        records = _balance_records(tenant_id)
+    # المرحلة 6: خطط كل الأرصدة في استعلام واحد بدل استعلامين لكل رصيد (N+1)
+    plans = PlanningEngine.plan_many(
+        records,
+        days=DEFAULT_USAGE_WINDOW_DAYS, lead_time_days=DEFAULT_LEAD_TIME_DAYS,
+        tenant_id=tenant_id, end=today,
     )
     for inv in records:
-        plan = PlanningEngine.plan(
-            inv.item_id, inv.warehouse_id,
-            days=DEFAULT_USAGE_WINDOW_DAYS, lead_time_days=DEFAULT_LEAD_TIME_DAYS,
-            tenant_id=tenant_id, end=today,
-        )
+        plan = plans[(inv.item_id, inv.warehouse_id)]
         item = inv.item
         warehouse_name = inv.warehouse.name if inv.warehouse else "—"
         available = plan["available"]
@@ -173,13 +187,12 @@ def _last_movement_dates(tenant_id, outbound_only=False):
         StockMovement.item_id, StockMovement.warehouse_id).all()}
 
 
-def _slow_alerts(tenant_id, terms, today):
+def _slow_alerts(tenant_id, terms, today, records=None):
     alerts = []
     last_out = _last_movement_dates(tenant_id, outbound_only=True)
     last_any = _last_movement_dates(tenant_id, outbound_only=False)
-    records = InventoryItem.query.filter(
-        InventoryItem.tenant_id == tenant_id, InventoryItem.on_hand > 0
-    ).all()
+    if records is None:
+        records = _balance_records(tenant_id, on_hand_only=True)
     for inv in records:
         key = (inv.item_id, inv.warehouse_id)
         last = last_out.get(key) or last_any.get(key)
@@ -220,7 +233,7 @@ def _last_inbound_dates(tenant_id):
         StockMovement.item_id, StockMovement.warehouse_id).all()}
 
 
-def _expiry_alerts(tenant_id, terms, today):
+def _expiry_alerts(tenant_id, terms, today, records=None):
     """انتهاء الصلاحية: تاريخ الصنف الصريح، أو عمره الافتراضي منذ آخر دخول."""
     alerts = []
     items = Item.query.filter(
@@ -232,9 +245,8 @@ def _expiry_alerts(tenant_id, terms, today):
         return alerts
 
     last_in = _last_inbound_dates(tenant_id)
-    records = InventoryItem.query.filter(
-        InventoryItem.tenant_id == tenant_id, InventoryItem.on_hand > 0
-    ).all()
+    if records is None:
+        records = _balance_records(tenant_id, on_hand_only=True)
     by_item = {}
     for inv in records:
         by_item.setdefault(inv.item_id, []).append(inv)
@@ -327,17 +339,22 @@ def build_smart_alerts(tenant_id, limit=12, sector_ctx=None, today: date = None)
         sector_ctx = get_sector_context(db.session.get(Tenant, tenant_id))
     terms = _terms(sector_ctx)
 
+    # المرحلة 6: تُقرأ الأرصدة مرة واحدة (مع الصنف والمستودع) وتُشارك بين المصادر
+    # بدل تحميل كل الأرصدة ثلاث مرات واستعلام لكل صف
+    all_records = _balance_records(tenant_id)
+    positive_records = [inv for inv in all_records if float(inv.on_hand or 0) > 0]
+
     sources = (
-        (_ledger_alerts, (tenant_id, terms)),
-        (_stockout_alerts, (tenant_id, terms, limit, today)),
-        (_expiry_alerts, (tenant_id, terms, today)),
-        (_slow_alerts, (tenant_id, terms, today)),
+        (_ledger_alerts, (tenant_id, terms), {}),
+        (_stockout_alerts, (tenant_id, terms, limit, today), {"records": all_records}),
+        (_expiry_alerts, (tenant_id, terms, today), {"records": positive_records}),
+        (_slow_alerts, (tenant_id, terms, today), {"records": positive_records}),
     )
     alerts = []
     errors = []
-    for func, args in sources:
+    for func, args, kwargs in sources:
         try:
-            alerts.extend(func(*args))
+            alerts.extend(func(*args, **kwargs))
         except Exception as exc:  # مصدر يفشل لا يُسقط اللوحة
             db.session.rollback()
             errors.append({"source": func.__name__, "error": str(exc)})

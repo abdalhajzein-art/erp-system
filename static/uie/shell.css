@@ -260,6 +260,17 @@ body.nav-open #uie-overlay { opacity: 1; pointer-events: auto; }
 .uie-flex-between > input[type="text"],
 .uie-flex-between > input[type="search"] { flex: 1 1 160px; min-width: 0; }
 
+/* شريط فلاتر/أدوات التقرير (المرحلة 6): بديل الأنماط المضمنة في صفحات التقارير */
+.uie-filter-bar {
+    display: flex;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+    align-items: flex-end;
+    min-width: 0;
+}
+.uie-filter-bar > .form-group { min-width: 150px; margin: 0; }
+.uie-filter-bar--end { justify-content: flex-end; align-items: center; }
+
 /* ============================================================================
    8) BUTTONS — أحجام موحّدة وأهداف لمس 44px على الجوال
 ============================================================================ */

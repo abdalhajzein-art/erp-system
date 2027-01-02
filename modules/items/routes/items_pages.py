@@ -7,43 +7,12 @@ from modules.items.models.items_model import Item
 from modules.items.services.core.items_service import items_service
 from modules.items.services.report.report_service import get_items_report
 
-from datetime import datetime
-
 bp = Blueprint(
     "items",
     __name__,
     url_prefix="/items",
     template_folder="../templates/items"
 )
-
-# ============================
-# HELPERS
-# ============================
-
-def smart_column_widths(headers, rows, max_width=190, min_width=20):
-    if not rows:
-        col_count = len(headers)
-        base = max_width / col_count
-        return [base for _ in headers]
-
-    lengths = []
-
-    for col in range(len(headers)):
-        col_texts = [str(headers[col])] + [str(r[col]) for r in rows]
-        max_len = max(len(t) for t in col_texts)
-        lengths.append(max_len or 1)
-
-    total_len = sum(lengths)
-    widths = [(l / total_len) * max_width for l in lengths]
-    widths = [max(w, min_width) for w in widths]
-
-    total = sum(widths)
-    if total > max_width:
-        scale = max_width / total
-        widths = [w * scale for w in widths]
-
-    return widths
-
 
 # ============================
 # HTML PAGES ONLY
@@ -162,68 +131,8 @@ def items_report_page():
 @login_required
 @permission_required("items.view")
 def export_pdf():
-    type_filter = request.args.get("type")
-    behavior_filter = request.args.get("behavior")
-    status_filter = request.args.get("status")
-
-    filters = {
-        "type": type_filter or None,
-        "behavior": behavior_filter or None,
-        "status": status_filter or None,
-    }
-
-    report = get_items_report(filters)
-
-    pdf = ReportPDF(
-        title="تقرير المنتجات",
-        subtitle="تقرير صادر عن قسم المنتجات"
-    )
-
-    summary_rows = [
-        ("عدد المنتجات", len(report)),
-        ("عدد الأنواع", len({r['type'] for r in report if r['type']})),
-        ("عدد السلوكيات", len({r['behavior'] for r in report if r['behavior']})),
-    ]
-
-    headers = [
-        "الاسم",
-        "الكود",
-        "النوع",
-        "السلوك",
-        "الوحدة",
-        "سعر البيع",
-        "سعر التكلفة",
-        "الحالة"
-    ]
-
-    rows = [
-        [
-            r["name"],
-            r["code"],
-            r["type"] or "-",
-            r["behavior"] or "-",
-            r["base_unit"] or "-",
-            r["base_price"],
-            r["cost_price"],
-            r["status"],
-        ]
-        for r in report
-    ]
-
-    widths = smart_column_widths(headers, rows)
-
-    pdf.add_page()
-    pdf.add_summary(summary_rows, datetime.now())
-    pdf.add_table(headers, widths, rows)
-
-    pdf.set_compression(False)
-    pdf_bytes = pdf.output(dest="S").encode("latin1", "replace")
-
-    return Response(
-        pdf_bytes,
-        mimetype="application/pdf",
-        headers={"Content-Disposition": "attachment; filename=items_report.pdf"}
-    )
+    """المرحلة 6: يوجّه إلى نسخة الطباعة النظيفة بدل محرك PDF غير المثبّت."""
+    return redirect(url_for("print_docs.items_report", **request.args))
 
 
 @bp.route("/report-data")

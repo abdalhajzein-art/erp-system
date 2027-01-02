@@ -343,3 +343,103 @@ def report_balance_sheet():
 
     data = balance_sheet(tenant_id, as_of)
     return render_template("accounting/balance_sheet.html", data=data, as_of=as_of)
+
+
+# ============================================================
+#   تصدير التقارير المالية Excel (المرحلة 6)
+# ============================================================
+
+def _num(value):
+    return round(float(value or 0), 2)
+
+
+def _period_meta(start_date, end_date):
+    meta = []
+    if start_date:
+        meta.append(["من تاريخ", start_date])
+    if end_date:
+        meta.append(["إلى تاريخ", end_date])
+    return meta
+
+
+def _send_workbook(wb, filename):
+    from flask import send_file
+    from modules.reports.services.excel_export import workbook_bytes
+
+    return send_file(
+        workbook_bytes(wb),
+        as_attachment=True,
+        download_name=filename,
+        mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
+
+
+@bp.route("/trial-balance/export/excel")
+@login_required
+@permission_required("accounting.reports")
+def export_trial_balance_excel():
+    from modules.reports.services.excel_export import build_document_workbook
+
+    start_date = request.args.get("start_date") or None
+    end_date = request.args.get("end_date") or None
+    data = trial_balance(current_tenant_id(), start_date, end_date)
+    wb = build_document_workbook(
+        "ميزان المراجعة",
+        meta_rows=_period_meta(start_date, end_date),
+        headers=["الرمز", "الحساب", "مدين", "دائن"],
+        rows=[[r.get("code"), r.get("name"), _num(r.get("debit")), _num(r.get("credit"))] for r in data["rows"]],
+        totals=[["إجمالي المدين", data["total_debit"]], ["إجمالي الدائن", data["total_credit"]],
+                ["حالة التوازن", "متوازن" if data.get("balanced") else "غير متوازن"]],
+        sheet_title="Trial Balance",
+    )
+    return _send_workbook(wb, "trial_balance.xlsx")
+
+
+@bp.route("/income-statement/export/excel")
+@login_required
+@permission_required("accounting.reports")
+def export_income_statement_excel():
+    from modules.reports.services.excel_export import build_document_workbook
+
+    start_date = request.args.get("start_date") or None
+    end_date = request.args.get("end_date") or None
+    data = income_statement(current_tenant_id(), start_date, end_date)
+
+    def _section(title, rows):
+        return [[title, r.get("code"), r.get("name"), _num(r.get("amount"))] for r in rows]
+
+    wb = build_document_workbook(
+        "قائمة الدخل",
+        meta_rows=_period_meta(start_date, end_date),
+        headers=["القسم", "الرمز", "الحساب", "المبلغ"],
+        rows=_section("الإيرادات", data["revenues"]) + _section("المصروفات", data["expenses"]),
+        totals=[["إجمالي الإيرادات", data["total_revenue"]], ["إجمالي المصروفات", data["total_expense"]],
+                ["صافي الربح", data["net_profit"]]],
+        sheet_title="Income Statement",
+    )
+    return _send_workbook(wb, "income_statement.xlsx")
+
+
+@bp.route("/balance-sheet/export/excel")
+@login_required
+@permission_required("accounting.reports")
+def export_balance_sheet_excel():
+    from modules.reports.services.excel_export import build_document_workbook
+
+    as_of = request.args.get("as_of") or None
+    data = balance_sheet(current_tenant_id(), as_of)
+
+    def _section(title, rows):
+        return [[title, r.get("code"), r.get("name"), _num(r.get("amount"))] for r in rows]
+
+    wb = build_document_workbook(
+        "الميزانية العمومية",
+        meta_rows=[["حتى تاريخ", as_of]] if as_of else [],
+        headers=["القسم", "الرمز", "الحساب", "الرصيد"],
+        rows=_section("الأصول", data["assets"]) + _section("الالتزامات", data["liabilities"]) + _section("حقوق الملكية", data["equity"]),
+        totals=[["إجمالي الأصول", data["total_assets"]], ["إجمالي الالتزامات", data["total_liabilities"]],
+                ["إجمالي حقوق الملكية", data["total_equity"]],
+                ["حالة التوازن", "متوازنة" if data.get("balanced") else "غير متوازنة"]],
+        sheet_title="Balance Sheet",
+    )
+    return _send_workbook(wb, "balance_sheet.xlsx")

@@ -124,8 +124,15 @@ def login_required(f):
     @wraps(f)
     def wrapper(*args, **kwargs):
 
-        # 1) تحقق من صلاحية الجلسة
-        result = enforce_session_validity()
+        # 1) تحقق من صلاحية الجلسة — مرة واحدة لكل طلب (قبل الطلب ينفّذها أيضًا)
+        from flask import g
+
+        result = getattr(g, "_session_validity_result", None)
+        already = getattr(g, "_session_checked", False) or getattr(g, "_session_validity_checked", False)
+        if not already:
+            result = enforce_session_validity()
+            g._session_validity_result = result
+            g._session_validity_checked = True
         if result is not None:
             return result  # redirect إذا لزم
 

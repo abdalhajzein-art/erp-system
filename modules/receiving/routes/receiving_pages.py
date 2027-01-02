@@ -1,40 +1,25 @@
-from flask import Blueprint, render_template, request
-from modules.receiving.services.receiving_service import ReceivingService
-from modules.purchase_orders.models.purchase_order_model import PurchaseOrder
+# -*- coding: utf-8 -*-
+"""صفحات استلام HTML (المرحلة 6).
+
+كان هنا مسار GET ينشئ مستند استلام كأثر جانبي بلا حماية ويعرض قالبًا غير موجود،
+ومسار عرض يعتمد القالب نفسه. أُزيل مسار الإنشاء (الإنشاء يتم عبر
+`POST /api/receiving/create` المحمي) وصار مسار العرض يوجّه إلى نسخة الطباعة النظيفة.
+"""
+from flask import Blueprint, abort, redirect, request, url_for
+from flask_login import login_required
+
+from rbac.middleware.access_control import permission_required
 
 receiving_pages = Blueprint("receiving_pages", __name__)
 
 
-# ============================================================
-#   صفحة إنشاء استلام من أمر شراء
-# ============================================================
-@receiving_pages.route("/receiving/create/<int:po_id>")
-def receiving_create_page(po_id):
-    po = PurchaseOrder.query.get(po_id)
-    if not po:
-        return "أمر الشراء غير موجود", 404
-
-    # إنشاء استلام جديد
-    header = ReceivingService.create_from_po(po_id)
-
-    return render_template(
-        "receiving/index.html",
-        receiving_id=header.id,
-        po=po
-    )
-
-
-# ============================================================
-#   صفحة عرض استلام
-# ============================================================
-@receiving_pages.route("/receiving/view/<int:receiving_id>")
+@receiving_pages.get("/receiving/view/<int:receiving_id>")
+@login_required
+@permission_required("purchase_orders.view")
 def receiving_view_page(receiving_id):
+    from modules.receiving.services.receiving_service import ReceivingService
+
     header = ReceivingService.get_receiving(receiving_id)
     if not header:
-        return "الاستلام غير موجود", 404
-
-    return render_template(
-        "receiving/index.html",
-        receiving_id=header.id,
-        po=header.po
-    )
+        abort(404)
+    return redirect(url_for("print_docs.receiving", receiving_id=header.id), code=303)

@@ -158,7 +158,12 @@ def permission_required(permission_code):
         @wraps(func)
         def wrapper(*args, **kwargs):
 
-            sec = validate_session_security()
+            # المرحلة 6: فحص أمن الجلسة مرة واحدة لكل طلب (النتيجة تُحفظ على g) — كان
+            # يُنفَّذ في كل مصمَّم صلاحية ويُعيد تحميل الجلسة والمستخدم والأدوار بلا داعٍ
+            sec = getattr(g, "_session_security_result", None)
+            if sec is None:
+                sec = validate_session_security()
+                g._session_security_result = sec
             if sec is not True:
                 return sec
 

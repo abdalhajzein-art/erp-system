@@ -738,7 +738,7 @@ FullView.startReceiving = function(id) {
    EXPORTS
 ============================ */
 FullView.exportPOPDF = function (id) {
-    window.open(`/purchase-orders/${id}/export/pdf`, "_blank");
+    window.open(`/print/purchase-order/${id}`, "_blank");
 };
 
 FullView.exportPOExcel = function (id) {

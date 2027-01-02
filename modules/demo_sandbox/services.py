@@ -27,20 +27,37 @@ DEFAULT_MAX_LIVE = 25
 #   إعدادات
 # ============================================================
 
+def _setting(key, default):
+    """قيمة من إعداد التطبيق أو متغير البيئة بالاسم نفسه (المتغير أولًا) ثم الافتراضي."""
+    from os import getenv
+
+    env_value = getenv(key)
+    if env_value not in (None, ""):
+        return env_value
+    return current_app.config.get(key, default)
+
+
+def _flag(key, default=True) -> bool:
+    value = _setting(key, default)
+    if isinstance(value, str):
+        return value.strip().lower() in {"1", "true", "yes", "on"}
+    return bool(value)
+
+
 def sandbox_enabled() -> bool:
-    return bool(current_app.config.get("DEMO_SANDBOX_ENABLED", True))
+    return _flag("DEMO_SANDBOX_ENABLED", True)
 
 
 def ttl_hours() -> int:
     try:
-        return max(1, int(current_app.config.get("DEMO_SANDBOX_TTL_HOURS", DEFAULT_TTL_HOURS)))
+        return max(1, int(_setting("DEMO_SANDBOX_TTL_HOURS", DEFAULT_TTL_HOURS)))
     except (TypeError, ValueError):
         return DEFAULT_TTL_HOURS
 
 
 def max_live() -> int:
     try:
-        return max(1, int(current_app.config.get("DEMO_SANDBOX_MAX_LIVE", DEFAULT_MAX_LIVE)))
+        return max(1, int(_setting("DEMO_SANDBOX_MAX_LIVE", DEFAULT_MAX_LIVE)))
     except (TypeError, ValueError):
         return DEFAULT_MAX_LIVE
 

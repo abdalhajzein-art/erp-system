@@ -1,0 +1,308 @@
+/* ============================================================================
+   DNA ERP — مستندات الطباعة النظيفة (المرحلة 6)
+   قوالب طباعة مستقلة (بلا شريط جانبي) للفواتير وأوامر الشراء ومستندات الاستلام
+   وكشوف الحساب والتقارير: ورق A4، عربي RTL، رؤوس جداول تتكرر على كل صفحة،
+   وأزرار تختفي عند الطباعة. كل الألوان من tokens.css (الوضع النهاري).
+============================================================================ */
+@import url("tokens.css");
+
+html[data-theme="light"] body.print-page {
+    margin: 0;
+    background: var(--surface-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.print-sheet {
+    width: 210mm;
+    max-width: 100%;
+    min-height: 297mm;
+    margin: 16px auto;
+    padding: 16mm 14mm;
+    box-sizing: border-box;
+    background: var(--surface-card);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-md);
+}
+
+/* ---- أزرار الشاشة ---- */
+.print-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--sp-2);
+    margin: 16px auto 0;
+    width: 210mm;
+    max-width: 100%;
+}
+
+.print-actions .uie-btn {
+    min-height: 40px;
+}
+
+/* ---- رأس المستند ---- */
+.print-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--sp-4);
+    padding-block-end: var(--sp-3);
+    border-block-end: 2px solid var(--brand-500);
+    margin-block-end: var(--sp-4);
+}
+
+.print-company-name {
+    font-size: 20px;
+    font-weight: var(--fw-bold);
+    color: var(--text-primary);
+}
+
+.print-company-meta {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-block-start: 2px;
+}
+
+.print-doc-title {
+    text-align: end;
+}
+
+.print-doc-title h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: var(--fw-bold);
+    color: var(--brand-600);
+}
+
+.print-doc-title .print-doc-meta {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- بطاقات الأطراف ---- */
+.print-parties {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--sp-3);
+    margin-block-end: var(--sp-4);
+}
+
+.print-party {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    padding: var(--sp-2) var(--sp-3);
+    background: var(--surface-sunken);
+}
+
+.print-party-title {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-block-end: 2px;
+}
+
+.print-party-value {
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary);
+}
+
+/* ---- الجداول ---- */
+.print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.print-table th,
+.print-table td {
+    padding: 6px 8px;
+    border-block-end: 1px solid var(--border-default);
+    text-align: start;
+    vertical-align: top;
+}
+
+.print-table th {
+    background: var(--surface-sunken);
+    font-weight: var(--fw-semibold);
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.print-table .num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.print-table tfoot td {
+    font-weight: var(--fw-semibold);
+    border-block-end: none;
+    border-block-start: 2px solid var(--border-strong);
+}
+
+.print-status {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-default);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.print-status.is-approved { border-color: var(--success-brd); color: var(--success-fg); background: var(--success-bg); }
+.print-status.is-draft { border-color: var(--warning-brd); color: var(--warning-fg); background: var(--warning-bg); }
+.print-status.is-cancelled,
+.print-status.is-rejected { border-color: var(--danger-brd); color: var(--danger-fg); background: var(--danger-bg); }
+
+/* ---- الإجماليات ---- */
+.print-totals {
+    display: flex;
+    justify-content: flex-end;
+    margin-block-start: var(--sp-3);
+}
+
+.print-totals table {
+    width: 70mm;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.print-totals td {
+    padding: 4px 8px;
+    border-block-end: 1px solid var(--border-subtle);
+}
+
+.print-totals td:last-child {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+
+.print-totals .is-grand td {
+    font-size: 15px;
+    font-weight: var(--fw-bold);
+    border-block-end: none;
+    border-block-start: 2px solid var(--border-strong);
+}
+
+.print-notes {
+    margin-block-start: var(--sp-4);
+    padding: var(--sp-2) var(--sp-3);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 12px;
+    white-space: pre-wrap;
+}
+
+.print-section-title {
+    margin: var(--sp-4) 0 var(--sp-2);
+    font-size: 14px;
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary);
+}
+
+.print-foot {
+    margin-block-start: 12mm;
+    padding-block-start: var(--sp-2);
+    border-block-start: 1px solid var(--border-default);
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.print-empty {
+    padding: var(--sp-5);
+    text-align: center;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-default);
+    border-radius: var(--radius-md);
+}
+
+/* ---- الطباعة ---- */
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+@media print {
+    html[data-theme="light"] body.print-page {
+        background: var(--surface-card);
+        font-size: 11.5pt;
+    }
+
+    .print-sheet {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .print-actions,
+    .no-print {
+        display: none;
+    }
+
+    .print-table thead {
+        display: table-header-group;
+    }
+
+    .print-table tr,
+    .print-party,
+    .print-totals {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .print-section-title {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+}
+
+/* ---- مكونات دنيا مستقلة (الصفحة لا تحمّل shell.css) ---- */
+.print-page .uie-icon {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+}
+
+.print-page .uie-icon-sm {
+    width: 16px;
+    height: 16px;
+}
+
+.print-page .uie-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.print-page .uie-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-card);
+    color: var(--text-primary);
+    font: inherit;
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.print-page .uie-btn.primary {
+    background: var(--brand-500);
+    border-color: var(--brand-500);
+    color: var(--text-on-brand);
+}
