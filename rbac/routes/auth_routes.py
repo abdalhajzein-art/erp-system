@@ -117,15 +117,11 @@ def _complete_login(user):
         is_owner = bool(user.is_owner)
         target_url = "/system-owner/companies" if is_owner else "/welcome"
         
-        resp = redirect(target_url)
-        resp.set_cookie(
-            "X-SESSION-ID",
-            str(new_session.id),
-            httponly=True,
-            samesite="Lax",
-            secure=False
-        )
-        return resp
+        # المرحلة 6: لم يعد يُضبط ملف تعريف منفصل X-SESSION-ID — الخوادم خلف وكلاء
+        # PythonAnywhere تحتفظ بآخر ترويسة Cookie فقط، والمتصفح (HTTP/2) يرسل ملفات
+        # التعريف في ترويسات متعددة فيضيع ملف الجلسة ويُطرد المستخدم بعد الدخول مباشرة.
+        # معرّف الجلسة متاح أصلًا في session["session_id"] ولا يقرأ X-SESSION-ID أي كود خادمي.
+        return redirect(target_url)
 
 
 @bp.route("/totp", methods=["GET", "POST"])
