@@ -478,3 +478,20 @@ class TestPurchaseOrderNumbering:
                                                "items": [{"item_id": item.id, "quantity": 1, "unit_price": 1}]})
             numbers.append(db.session.get(PurchaseOrder, po_id).po_number)
         assert len(set(numbers)) == 3, numbers
+
+
+# ============================================================
+#   5) ملف تعريف واحد للجلسة (خلف وكلاء PythonAnywhere)
+# ============================================================
+
+class TestSingleSessionCookie:
+
+    def test_login_sets_only_the_session_cookie(self, app, db, client, perf_world):
+        response = client.post("/auth/login", data={"identifier": perf_world["user"].email, "password": "Test#12345"})
+        assert response.status_code == 302
+        set_cookies = [value for name, value in response.headers if name.lower() == "set-cookie"]
+        names = [value.split("=", 1)[0] for value in set_cookies]
+        assert names == ["session"], names
+        assert "X-SESSION-ID" not in response.headers.get("Set-Cookie", "")
+        # الجلسة كاملة بلا الاعتماد على ملف تعريف ثانٍ
+        assert client.get("/api/sales-orders/report").status_code == 200
