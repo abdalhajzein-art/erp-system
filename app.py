@@ -68,6 +68,9 @@ def _resolve_sse_enabled() -> bool:
 SSE_ENABLED = _resolve_sse_enabled()
 
 
+_DIAG_LOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'instance', 'deploy.log')
+
+
 def create_app():
     app = Flask(__name__)
     app.config["SSE_ENABLED"] = SSE_ENABLED  # يُقرأ في base.html لاختيار SSE أو الاستقصاء
@@ -912,8 +915,33 @@ def create_app():
         return response
 
     # ============================================================
-    #   Teardown
+    #   TEMP DIAGNOSTIC (PR #9) — session persistence behind PythonAnywhere
+    #   يُحذف بعد التشخيص. يكتب سطرًا بلا أسرار (أسماء المفاتيح فقط) إلى سجل النشر.
     # ============================================================
+    @app.after_request
+    def _diag_session(request_response=None, *args, **kwargs):
+        response = request_response
+        try:
+            if request.path in ("/welcome", "/welcome/", "/auth/demo", "/auth/login"):
+                from flask_login import current_user as _cu
+
+                raw = request.headers.get("Cookie", "") or ""
+                names = [c.split("=")[0].strip() for c in raw.split(";") if c.strip()]
+                session_cookie = request.cookies.get("session") or ""
+                sess_view = {"user_id": session.get("_user_id"), "session_id": session.get("session_id"), "sandbox": "demo_sandbox" in session}
+                line = (
+                    f"[DIAG pid={os.getpid()}] {request.method} {request.path} -> {response.status_code} "
+                    f"loc={response.headers.get('Location')} user={getattr(_cu, 'id', None)} auth={_cu.is_authenticated} "
+                    f"tenant={g.get('current_tenant_id', 'NA')} ra={request.remote_addr} xff={(request.headers.get('X-Forwarded-For') or '')[:40]} "
+                    f"cookies={names} sess_cookie_len={len(session_cookie)} sess={sess_view} "
+                    f"flask_sess_keys={sorted(session.keys())} fresh={session.get('_fresh')} "
+                    f"set_cookie={[v.split('=')[0] for k, v in response.headers if k.lower() == 'set-cookie']}"
+                )
+                with open(_DIAG_LOG_PATH, "a", encoding="utf-8") as fh:
+                    fh.write(line + "\n")
+        except Exception:  # noqa: BLE001
+            pass
+        return response
 
     @app.teardown_appcontext
     def shutdown_session(exception=None):
