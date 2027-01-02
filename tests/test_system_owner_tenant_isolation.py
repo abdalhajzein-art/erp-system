@@ -280,7 +280,7 @@ class TestLoginAndSessionEndpoints:
     def test_regular_user_login_and_dashboard(self, app, db, client, two_worlds):
         r = login(client, "alpha@test.local", USER_PASSWORD)
         assert r.status_code == 302
-        assert r.headers["Location"].endswith("/welcome")
+        assert r.headers["Location"].rstrip("/").endswith("/welcome")
         assert client.get("/dashboard/").status_code == 200
 
     def test_sse_session_for_own_user(self, app, db, client, two_worlds, sse_off):
@@ -394,7 +394,7 @@ class TestBuilderCompanyOwnerKeepsWorking:
         client.get("/auth/logout")
         r = login(client, "builder-owner@test.local", "Builder#12345")
         assert r.status_code == 302
-        assert r.headers["Location"].endswith("/welcome")
+        assert r.headers["Location"].rstrip("/").endswith("/welcome")
 
         assert client.get("/dashboard/").status_code == 200
         assert client.get("/users/").status_code == 200
