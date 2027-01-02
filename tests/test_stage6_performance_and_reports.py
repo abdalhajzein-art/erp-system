@@ -396,15 +396,19 @@ class TestPrintAndExports:
             g.current_tenant_id = perf_world["tenant"].id
             add_item_to_sales_order(order_id, {"item_id": item.id, "quantity": 3, "unit_price": 5})
         assert total() == 35
+        # تُختار البنود بقيمها لا بترتيب المجموعة (ترتيب الصفوف على PostgreSQL
+        # يتغير بعد UPDATE لأن الصف المحدَّث يُكتب في موضع جديد)
+        def item_id_with(price):
+            db.session.expire_all()
+            return next(it.id for it in db.session.get(SalesOrder, order_id).items if float(it.unit_price) == price)
+
         with app.test_request_context():
             g.current_tenant_id = perf_world["tenant"].id
-            first_item_id = db.session.get(SalesOrder, order_id).items[0].id
-            update_sales_order_item(first_item_id, {"quantity": 4, "unit_price": 10})
+            update_sales_order_item(item_id_with(10), {"quantity": 4, "unit_price": 10})
         assert total() == 55
         with app.test_request_context():
             g.current_tenant_id = perf_world["tenant"].id
-            second_item_id = db.session.get(SalesOrder, order_id).items[1].id
-            delete_sales_order_item(second_item_id)
+            delete_sales_order_item(item_id_with(5))
         assert total() == 40
 
         _login(client, perf_world["user"])
