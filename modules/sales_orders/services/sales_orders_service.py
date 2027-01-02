@@ -23,8 +23,6 @@ from modules.sales_orders.services.workflow_service import (
 
 from modules.tenants.utils import current_tenant_id
 
-from openpyxl import Workbook
-from openpyxl.styles import Font
 
 
 # ============================================================
@@ -617,7 +615,14 @@ def report_sales(filters=None):
             dt = datetime.strptime(filters["date_to"], "%Y-%m-%d")
             query = query.filter(SalesOrder.order_date <= dt)
 
-    orders = query.order_by(SalesOrder.order_date.desc()).all()
+    # المرحلة 6: تحميل العميل والمستودع مسبقًا بدل استعلامين لكل أمر (N+1)
+    from sqlalchemy.orm import joinedload
+
+    orders = (
+        query.options(joinedload(SalesOrder.customer), joinedload(SalesOrder.warehouse))
+        .order_by(SalesOrder.order_date.desc(), SalesOrder.id.desc())
+        .all()
+    )
 
     report = []
     total_amount = 0
@@ -638,31 +643,24 @@ def report_sales(filters=None):
 
 
 def export_sales_to_excel(filters=None):
+    """المرحلة 6: مصنف Excel عربي RTL بالترميز الموحّد (بدل رؤوس إنجليزية)."""
+    from modules.reports.services.excel_export import build_document_workbook
+
     report, total = report_sales(filters)
+    meta = []
+    for key, label in (("customer_id", "معرف العميل"), ("warehouse_id", "معرف المستودع"), ("date_from", "من تاريخ"), ("date_to", "إلى تاريخ")):
+        if (filters or {}).get(key):
+            meta.append([label, filters[key]])
+    meta.append(["عدد الطلبات", len(report)])
 
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "Sales Report"
-
-    headers = ["ID", "Customer", "Warehouse", "Status", "Total", "Date"]
-    ws.append(headers)
-
-    for cell in ws[1]:
-        cell.font = Font(bold=True)
-
-    for r in report:
-        ws.append([
-            r["id"],
-            r["customer_name"],
-            r["warehouse_name"],
-            r["status"],
-            float(r["total_amount"] or 0),
-            r["order_date"].strftime("%Y-%m-%d") if r["order_date"] else "",
-        ])
-
-    ws.append(["", "", "", "TOTAL", total, ""])
-
-    return wb
+    headers = ["رقم الأمر", "العميل", "المستودع", "الحالة", "الإجمالي", "التاريخ"]
+    rows = [
+        [r["id"], r.get("customer_name") or "—", r.get("warehouse_name") or "—", r.get("status") or "",
+         float(r.get("total_amount") or 0), r["order_date"].strftime("%Y-%m-%d") if r.get("order_date") else ""]
+        for r in report
+    ]
+    return build_document_workbook("تقرير المبيعات", meta_rows=meta, headers=headers, rows=rows,
+                                  totals=[["إجمالي المبيعات", round(float(total or 0), 2)]], sheet_title="Sales Report")
 
 
 # ============================================================
@@ -675,3 +673,47 @@ delete_sales_order_item = delete_order_item
 
 approve_sales_order = approve_order
 cancel_sales_order = cancel_order
+
+
+# ============================================================
+#   تصدير أمر بيع مفرد إلى Excel (المرحلة 6)
+# ============================================================
+
+def export_sales_order_excel(order_id):
+    """مصنف Excel لأمر بيع واحد (كان الزر يفتح ملف JS ثابتًا غير موجود)."""
+    from modules.reports.services.excel_export import build_document_workbook
+
+    order = _get_order_for_tenant_or_404(order_id)
+    items = order.items or []
+
+    meta = [
+        ["رقم الأمر", order.id],
+        ["العميل", order.customer.name if order.customer else "—"],
+        ["المستودع", order.warehouse.name if order.warehouse else "—"],
+        ["تاريخ الأمر", order.order_date.strftime("%Y-%m-%d") if order.order_date else "—"],
+        ["الحالة", order.status or ""],
+    ]
+    headers = ["#", "الصنف", "الكود", "الوحدة", "الكمية", "سعر الوحدة", "الإجمالي"]
+    rows = []
+    for idx, it in enumerate(items, start=1):
+        item = it.item
+        rows.append([
+            idx,
+            item.name if item else f"صنف #{it.item_id}",
+            (item.code if item and item.code else "—"),
+            (item.base_unit if item and getattr(item, "base_unit", None) else "—"),
+            float(it.quantity or 0),
+            float(it.unit_price or 0),
+            float(it.total_price or 0),
+        ])
+
+    totals = [["المجموع قبل الضريبة", round(float(order.total_amount or 0), 2)]]
+    if getattr(order, "tax_amount", None):
+        totals.append(["الضريبة", round(float(order.tax_amount or 0), 2)])
+    totals.append(["الإجمالي", round(float(getattr(order, "grand_total", None) or order.total_amount or 0), 2)])
+
+    if order.notes:
+        meta.append(["ملاحظات", order.notes])
+
+    return build_document_workbook("أمر بيع", meta_rows=meta, headers=headers, rows=rows, totals=totals,
+                                  sheet_title="Sales Order")

@@ -360,66 +360,10 @@ def export_excel():
 @login_required
 @permission_required("sales_orders.view")
 def export_pdf():
-    from utils.pdf_engine import ReportPDF
-    from datetime import datetime
+    """المرحلة 6: يوجّه إلى نسخة الطباعة النظيفة (PDF من المتصفح) بدل محرك PDF غير المثبّت."""
+    return redirect(url_for("print_docs.sales_report", **request.args))
 
-    customer_id = request.args.get("customer_id")
-    warehouse_id = request.args.get("warehouse_id")
-    date_from = request.args.get("date_from")
-    date_to = request.args.get("date_to")
 
-    filters = {
-        "customer_id": customer_id or None,
-        "warehouse_id": warehouse_id or None,
-        "date_from": date_from or None,
-        "date_to": date_to or None,
-    }
-
-    report, total = report_sales(filters)
-
-    pdf = ReportPDF(
-        title="تقرير المبيعات",
-        subtitle="تقرير صادر عن قسم المبيعات"
-    )
-
-    summary_rows = [
-        ("عدد الطلبات", len(report)),
-        ("إجمالي المبيعات", total),
-    ]
-
-    headers = ["رقم الطلب", "العميل", "المستودع", "الحالة", "الإجمالي", "تاريخ الطلب"]
-    widths  = [25, 40, 35, 28, 25, 33]
-
-    rows = []
-    for r in report:
-        if r["order_date"]:
-            date_str = r["order_date"].strftime("%d.%m.%Y")
-            time_str = r["order_date"].strftime("%H:%M")
-            full_date = f"{date_str} . {time_str}"
-        else:
-            full_date = "-"
-
-        rows.append([
-            r["id"],
-            r["customer_name"],
-            r["warehouse_name"],
-            r["status"],
-            f"{float(r['total_amount']):.2f}",
-            full_date,
-        ])
-
-    pdf.add_page()
-    pdf.add_summary(summary_rows, datetime.now())
-    pdf.add_table(headers, widths, rows)
-
-    pdf_bytes = bytes(pdf.output(dest="S"))
-
-    return Response(
-        pdf_bytes,
-        mimetype="application/pdf",
-        headers={"Content-Disposition": "attachment; filename=sales_report.pdf"}
-    )
-    
 # ============================================================
 #   API البحث الذكي (المفقود)
 # ============================================================
@@ -439,3 +383,22 @@ def api_search():
     
     results = list_sales_orders(filters)
     return {"ok": True, "items": results}
+
+# ============================================================
+#   تصدير أمر بيع مفرد Excel (المرحلة 6)
+# ============================================================
+
+@bp.route("/<int:order_id>/export/excel")
+@login_required
+@permission_required("sales_orders.view")
+def export_order_excel(order_id):
+    from modules.sales_orders.services.sales_orders_service import export_sales_order_excel
+    from modules.reports.services.excel_export import workbook_bytes
+
+    wb = export_sales_order_excel(order_id)
+    return send_file(
+        workbook_bytes(wb),
+        as_attachment=True,
+        download_name=f"sales_order_{order_id}.xlsx",
+        mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )

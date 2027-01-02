@@ -12,38 +12,11 @@ from modules.purchase_orders.services.workflow_service import (
     receive_purchase_order,
 )
 
-from modules.purchase_orders.services.totals_service import recalc_totals
+from modules.purchase_orders.services.totals_service import generate_po_number, recalc_totals
 from modules.purchase_orders.services.search_service import (
     list_purchase_orders,
     search_purchase_orders,
 )
-
-# ============================================================
-#   PO NUMBER GENERATOR
-# ============================================================
-
-def generate_po_number():
-    year = datetime.utcnow().year
-
-    last_po = (
-        PurchaseOrder.query
-        .filter(PurchaseOrder.po_number.like(f"PO-{year}-%"))
-        .order_by(PurchaseOrder.id.desc())
-        .first()
-    )
-
-    if last_po:
-        try:
-            last_seq = int(last_po.po_number.split("-")[-1])
-        except Exception:
-            last_seq = 0
-        new_seq = last_seq + 1
-    else:
-        new_seq = 1
-
-    seq_str = str(new_seq).zfill(5)
-    return f"PO-{year}-{seq_str}"
-
 
 # ============================================================
 #   LIST / GET

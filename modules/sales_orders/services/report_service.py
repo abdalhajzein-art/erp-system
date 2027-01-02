@@ -2,8 +2,6 @@ from datetime import datetime
 from extensions import db
 
 from modules.sales_orders.models.sales_orders_model import SalesOrder
-from openpyxl import Workbook
-from openpyxl.styles import Font
 
 
 # ============================================================
@@ -53,28 +51,7 @@ def report_sales(filters=None):
 # ============================================================
 
 def export_sales_to_excel(filters=None):
-    report, total = report_sales(filters)
+    """المرحلة 6: يفوّض إلى المُصدِّر العربي الموحّد (كانت نسخة إنجليزية مكرّرة)."""
+    from modules.sales_orders.services.sales_orders_service import export_sales_to_excel as _unified
 
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "Sales Report"
-
-    headers = ["ID", "Customer", "Warehouse", "Status", "Total", "Date"]
-    ws.append(headers)
-
-    for cell in ws[1]:
-        cell.font = Font(bold=True)
-
-    for r in report:
-        ws.append([
-            r["id"],
-            r["customer_name"],
-            r["warehouse_name"],
-            r["status"],
-            float(r["total_amount"] or 0),
-            r["order_date"].strftime("%Y-%m-%d") if r["order_date"] else "",
-        ])
-
-    ws.append(["", "", "", "TOTAL", total, ""])
-
-    return wb
+    return _unified(filters)

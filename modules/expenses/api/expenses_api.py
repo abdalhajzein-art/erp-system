@@ -1,4 +1,5 @@
-from flask import Blueprint, request, jsonify, send_file
+from flask import Blueprint, request, jsonify, redirect, send_file, url_for
+from flask_login import login_required
 from rbac.middleware.access_control import permission_required
 
 from modules.suppliers.models.suppliers_model import Supplier
@@ -148,68 +149,10 @@ def api_expenses_report():
 # EXPENSES REPORT PDF
 # ============================================================
 @bp.get("/report/pdf")
+@login_required
 @permission_required("expenses.view")
 def api_expenses_report_pdf():
+    """المرحلة 6: يوجّه إلى نسخة الطباعة النظيفة بدل محرك PDF غير المثبّت."""
+    return redirect(url_for("print_docs.expenses_report", **request.args))
 
-    from rbac.utils.pdf_engine import ReportPDF
 
-    start_date = request.args.get("start_date")
-    end_date = request.args.get("end_date")
-    category = request.args.get("category")
-    supplier_id = request.args.get("supplier_id")
-
-    expenses, total = list_expenses_report(
-        start_date=start_date,
-        end_date=end_date,
-        category=category,
-        supplier_id=supplier_id,
-    )
-
-    pdf = ReportPDF(
-        title="تقرير المصاريف",
-        subtitle="حسب الفلاتر الحالية"
-    )
-    pdf.add_page()
-
-    summary_rows = [
-        ("إجمالي المصاريف", f"{total:,.2f} ريال"),
-        ("عدد العمليات", len(expenses)),
-    ]
-
-    if start_date:
-        summary_rows.append(("من تاريخ", start_date))
-    if end_date:
-        summary_rows.append(("إلى تاريخ", end_date))
-    if category:
-        summary_rows.append(("التصنيف", category))
-
-    pdf.add_summary(summary_rows, datetime.now())
-
-    headers = ["التاريخ", "التصنيف", "المورد", "المبلغ", "ملاحظات"]
-    rows = [
-        [
-            e.date.strftime("%Y-%m-%d"),
-            e.category,
-            e.supplier.name if e.supplier else "-",
-            f"{e.amount:,.2f}",
-            e.notes or "",
-        ]
-        for e in expenses
-    ]
-
-    widths = pdf.auto_column_widths(headers, rows)
-    pdf.add_section_title("تفاصيل المصاريف")
-    pdf.add_table(headers, widths, rows)
-
-    buffer = BytesIO()
-    buffer.write(pdf.output(dest="S"))
-    buffer.seek(0)
-
-    filename = f"expenses_report_{datetime.now().strftime('%Y%m%d_%H%M')}.pdf"
-
-    return send_file(
-        buffer,
-        as_attachment=True,
-        download_name=filename,
-        mimetype="application/pdf"
-    )

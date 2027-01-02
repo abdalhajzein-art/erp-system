@@ -1,0 +1,37 @@
+{% extends "print/base_print.html" %}
+{% import "print/_macros.html" as m %}
+{% block document %}
+<div class="print-parties">
+    {{ m.party("المستودع", [warehouse.name if warehouse else "كل المستودعات"]) }}
+    {{ m.party("عدد الأصناف", [rows | length | string]) }}
+    {{ m.party("قيمة المخزون بالتكلفة", [m.money(total_value)]) }}
+</div>
+<table class="print-table">
+    <thead>
+        <tr>
+            <th>الرمز</th>
+            <th>الصنف</th>
+            <th>المستودع</th>
+            <th class="num">الرصيد</th>
+            <th class="num">متوسط التكلفة</th>
+            <th class="num">قيمة المخزون</th>
+            <th>آخر حركة</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in rows %}
+        <tr>
+            <td>{{ r.item_code }}</td>
+            <td>{{ r.item_name }}</td>
+            <td>{{ r.warehouse_name }}</td>
+            <td class="num">{{ m.qty(r.quantity) }}</td>
+            <td class="num">{{ m.money(r.unit_cost) }}</td>
+            <td class="num">{{ m.money(r.stock_value) }}</td>
+            <td>{{ r.last_movement_date }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7"><div class="print-empty">لا توجد أرصدة</div></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

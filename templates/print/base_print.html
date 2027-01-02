@@ -1,0 +1,40 @@
+{# ============================================================================
+   قالب الطباعة الموحّد (المرحلة 6) — مستند مستقل بلا هيكل التطبيق:
+   ورق A4، عربي RTL، ألوان من رموز الوضع النهاري، وأزرار طباعة/إغلاق تختفي عند الطباعة.
+   المتغيرات: title, doc_meta (قائمة نصوص), company, subtitle (اختياري)
+============================================================================ #}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} — {{ company }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uie/print.css', v='stage6') }}">
+    <script src="{{ url_for('static', filename='uie/icons.js') }}" defer></script>
+</head>
+<body class="print-page">
+    <article class="print-sheet">
+        <header class="print-head">
+            <div>
+                <div class="print-company-name">{{ company }}</div>
+                {% if company_meta %}<div class="print-company-meta">{{ company_meta }}</div>{% endif %}
+            </div>
+            <div class="print-doc-title">
+                <h1>{{ title }}</h1>
+                {% for line in doc_meta %}
+                <div class="print-doc-meta">{{ line }}</div>
+                {% endfor %}
+            </div>
+        </header>
+        {% block document %}{% endblock %}
+        <footer class="print-foot">
+            <span>{{ company }} — DNA ERP</span>
+            <span>طُبع في {{ printed_at }}</span>
+        </footer>
+    </article>
+    <div class="print-actions no-print">
+        <button type="button" class="uie-btn primary" onclick="window.print()"><span class="uie-icon uie-icon-sm" data-icon="printer"></span> طباعة / حفظ PDF</button>
+        <a href="{{ back_url or '/' }}" class="uie-btn light"><span class="uie-icon uie-icon-sm" data-icon="arrow-right"></span> رجوع</a>
+    </div>
+</body>
+</html>

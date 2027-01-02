@@ -154,7 +154,7 @@ window.ItemsReportModal = {
     ============================================================ */
     exportPDF() {
         const filters = this.getFilters();
-        window.open(`/items/report/pdf?` + new URLSearchParams(filters));
+        window.open(`/print/items-report?` + new URLSearchParams(filters), "_blank");
     },
 
     /* ============================================================

@@ -1796,28 +1796,39 @@ def api_get_warehouse_items():
         result = []
 
         # -------------------------------------------------------
-        # 2) حساب الاستهلاك السنوي لكل صنف
+        # 2) حساب الاستهلاك السنوي لكل صنف — المرحلة 6: استعلام مجمّع واحد
+        #    لكل أصناف المستودع بدل استعلام لكل صنف (N+1)
         # -------------------------------------------------------
-        for item_id, code, name, unit_cost, on_hand in rows:
+        from sqlalchemy import func as _func
 
-            movements = (
-                StockMovement.query
+        usage_rows = []
+        item_ids = [row[0] for row in rows]
+        if item_ids:
+            usage_rows = (
+                db.session.query(
+                    StockMovement.item_id.label("item_id"),
+                    _func.sum(_func.abs(StockMovement.quantity)).label("annual_usage"),
+                    _func.count(StockMovement.id).label("movement_count"),
+                    _func.max(StockMovement.created_at).label("last_movement"),
+                )
                 .filter(
-                    StockMovement.item_id == item_id,
+                    StockMovement.item_id.in_(item_ids),
                     StockMovement.warehouse_id == warehouse_id,
                     StockMovement.movement_type.in_(["OUT", "COM"]),
                     StockMovement.created_at >= (datetime.utcnow() - timedelta(days=365))
                 )
+                .group_by(StockMovement.item_id)
                 .all()
             )
+        usage_by_item = {row.item_id: row for row in usage_rows}
 
-            annual_usage = sum(abs(m.quantity) for m in movements)
-            movement_count = len(movements)
+        for item_id, code, name, unit_cost, on_hand in rows:
 
-            last_movement = (
-                max(m.created_at for m in movements).isoformat()
-                if movements else None
-            )
+            usage = usage_by_item.get(item_id)
+            annual_usage = float(usage.annual_usage or 0) if usage else 0
+            movement_count = int(usage.movement_count or 0) if usage else 0
+
+            last_movement = usage.last_movement.isoformat() if usage and usage.last_movement else None
 
             # 🔥 أهم سطر: حساب القيمة السنوية
             annual_value = (annual_usage or 0) * (unit_cost or 0)

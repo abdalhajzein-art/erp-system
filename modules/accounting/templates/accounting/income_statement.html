@@ -8,7 +8,7 @@
 <!-- الفلاتر -->
 <div class="card space-md">
     <div class="card-content">
-        <form method="get" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+        <form method="get" class="uie-filter-bar">
             <div class="form-group">
                 <label>من تاريخ</label>
                 <input type="date" name="start_date" value="{{ start_date or '' }}">
@@ -18,6 +18,8 @@
                 <input type="date" name="end_date" value="{{ end_date or '' }}">
             </div>
             <button class="uie-btn light">تطبيق</button>
+            <button type="button" class="uie-btn light" data-print-url="/print/accounting/income-statement">طباعة / PDF</button>
+            <button type="button" class="uie-btn light" data-export-url="/accounting/income-statement/export/excel">تصدير Excel</button>
             <a href="{{ url_for('accounting.report_income_statement') }}" class="uie-btn light">من بداية الأعمال</a>
         </form>
     </div>

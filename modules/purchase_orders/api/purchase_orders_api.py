@@ -525,6 +525,7 @@ def api_purchases_report():
         "date_to": request.args.get("date_to"),
     }
 
-    report = report_purchases(filters)
+    # المرحلة 6: الخدمة ترجع (report, total) — كان الزوج يُرسل كقائمة واحدة فيكسر شكل الاستجابة
+    report, total = report_purchases(filters)
 
-    return {"ok": True, "report": report}
+    return {"ok": True, "report": report, "total": total}

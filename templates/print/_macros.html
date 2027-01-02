@@ -1,0 +1,20 @@
+{# ماكروات مشتركة لقوالب الطباعة #}
+
+{% macro status_badge(status, labels) -%}
+<span class="print-status is-{{ status }}">{{ labels.get(status, status) }}</span>
+{%- endmacro %}
+
+{% macro party(title, lines) -%}
+<div class="print-party">
+    <div class="print-party-title">{{ title }}</div>
+    {% for line in lines %}{% if line %}<div class="print-party-value">{{ line }}</div>{% endif %}{% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro money(value) -%}
+{{ "{:,.2f}".format(value or 0) }}
+{%- endmacro %}
+
+{% macro qty(value) -%}
+{{ "{:,.2f}".format(value or 0).rstrip("0").rstrip(".") if value else "0" }}
+{%- endmacro %}

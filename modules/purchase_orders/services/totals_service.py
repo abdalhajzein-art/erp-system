@@ -13,13 +13,30 @@ from modules.purchase_orders.models.purchase_order_model import (
 
 def generate_po_number():
     """
-    توليد رقم أمر شراء بشكل متسلسل:
+    توليد رقم أمر شراء بشكل متسلسل عالميًا:
     PO-2026-00001
+
+    عمود po_number فريد عالميًا (unique) لكن استعلام ORM يُفلتر على مستأجر الجلسة،
+    فكان كل مستأجر بلا أوامر يولّد الرقم نفسه PO-<السنة>-00001 ويفشل إنشاء ثاني
+    أمر شراء في المنصة بقيد UNIQUE (المرحلة 6). يُقرأ آخر تسلسل فعلي لسنة العمل
+    من كل الشركات عبر SQL مباشر (قراءة أرقام فقط، بلا بيانات أعمال).
     """
-    last_order = PurchaseOrder.query.order_by(PurchaseOrder.id.desc()).first()
-    next_id = (last_order.id + 1) if last_order else 1
+    from sqlalchemy import text
+
     year = datetime.utcnow().year
-    return f"PO-{year}-{str(next_id).zfill(5)}"
+    prefix = f"PO-{year}-"
+    numbers = db.session.execute(
+        text("SELECT po_number FROM purchase_orders WHERE po_number LIKE :pattern"),
+        {"pattern": f"{prefix}%"},
+    ).scalars().all()
+
+    last_seq = 0
+    for number in numbers:
+        try:
+            last_seq = max(last_seq, int(str(number)[len(prefix):]))
+        except ValueError:
+            continue
+    return f"{prefix}{str(last_seq + 1).zfill(5)}"
 
 
 # ------------------------------------------------------------
@@ -97,10 +114,19 @@ def recalc_totals(order: PurchaseOrder):
     landed_cost_total = 0.0
     variance_total = 0.0
 
+    # المرحلة 6: تُقرأ البنود من قاعدة البيانات بعد flush بدل مجموعة order.items
+    # المُحمّلة مسبقًا (قد تكون قديمة بعد إضافة/حذف بند بالمعرّف مباشرةً)
+    db.session.flush()
+    po_items = (
+        PurchaseOrderItem.query
+        .filter(PurchaseOrderItem.purchase_order_id == order.id)
+        .all()
+    )
+
     # --------------------------------------------------------
     #   سطور أمر الشراء
     # --------------------------------------------------------
-    for item in (order.items or []):
+    for item in po_items:
         qty = float(item.quantity or 0)
         price = float(item.unit_price or 0)
         discount = float(item.discount or 0)

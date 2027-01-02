@@ -1,0 +1,46 @@
+{% extends "print/base_print.html" %}
+{% import "print/_macros.html" as m %}
+{% block document %}
+<div class="print-parties">
+    {{ m.party("العميل", [customer.name, customer.phone, customer.email]) }}
+    {{ m.party("الشركة", [customer.company_name]) }}
+    {{ m.party("الفئة", [customer.grade ~ " (" ~ customer.type ~ ")"] if customer.grade else [customer.type]) }}
+    {{ m.party("عدد الأوامر", [orders | length | string]) }}
+</div>
+
+<h2 class="print-section-title">أوامر البيع</h2>
+<table class="print-table">
+    <thead>
+        <tr>
+            <th>رقم الأمر</th>
+            <th>التاريخ</th>
+            <th>الحالة</th>
+            <th class="num">الإجمالي</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for o in orders %}
+        <tr>
+            <td>#{{ o.id }}</td>
+            <td>{{ o.order_date.strftime("%Y-%m-%d") if o.order_date else "—" }}</td>
+            <td>{{ m.status_badge(o.status, labels) }}</td>
+            <td class="num">{{ m.money(o.total_amount) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4"><div class="print-empty">لا توجد أوامر بيع لهذا العميل</div></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="print-totals">
+    <table>
+        <tr><td>إجمالي أوامر البيع</td><td>{{ m.money(total_orders) }}</td></tr>
+        <tr><td>أوامر مفتوحة (غير مغلقة/ملغاة)</td><td>{{ open_count }}</td></tr>
+        <tr class="is-grand"><td>قيمة الأوامر المفتوحة</td><td>{{ m.money(open_total) }}</td></tr>
+    </table>
+</div>
+
+{% if customer.notes %}
+<div class="print-notes"><strong>ملاحظات:</strong> {{ customer.notes }}</div>
+{% endif %}
+{% endblock %}

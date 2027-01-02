@@ -6,7 +6,7 @@ from modules.purchase_orders.models.purchase_order_model import (
     PurchaseOrderItem,
 )
 
-from .totals_service import recalc_totals
+from .totals_service import generate_po_number, recalc_totals
 
 
 # ------------------------------------------------------------
@@ -27,30 +27,6 @@ def _is_order_locked(order: PurchaseOrder) -> bool:
             return True
 
     return False
-
-
-# ------------------------------------------------------------
-#  GENERATE PO NUMBER (PO-YYYY-00001)
-# ------------------------------------------------------------
-
-def generate_po_number():
-    year = datetime.utcnow().year
-
-    last_po = (
-        PurchaseOrder.query
-        .filter(PurchaseOrder.po_number.like(f"PO-{year}-%"))
-        .order_by(PurchaseOrder.id.desc())
-        .first()
-    )
-
-    if last_po:
-        last_seq = int(last_po.po_number.split("-")[-1])
-        new_seq = last_seq + 1
-    else:
-        new_seq = 1
-
-    seq_str = str(new_seq).zfill(5)
-    return f"PO-{year}-{seq_str}"
 
 
 # ------------------------------------------------------------

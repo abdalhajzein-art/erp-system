@@ -8,7 +8,7 @@
 async function fetchSalesReport(filters = {}) {
 
     const params = new URLSearchParams(filters).toString();
-    const url = `/sales-orders/report-data?${params}`;
+    const url = `/api/sales-orders/report?${params}`;
 
     const res = await fetch(url);
     const data = await res.json().catch(() => ({}));

@@ -699,21 +699,28 @@ def api_show_all_paginated():
     except Exception:
         page, page_size = 1, 100
 
+    # المرحلة 6: حدّ أقصى لحجم الصفحة + الفرز بعمود فاصل ثانوي لثبات الترتيب
+    page = max(page, 1)
+    page_size = min(max(page_size, 1), 200)
+
     try:
+        from modules.items.services.overview.overview_service import get_items_overview_batch
+
         q = Item.query.filter(Item.status != "deleted")
         q = _with_tenant(q)
 
         total = q.count()
 
         items = (
-            q.order_by(Item.name.asc())
+            q.order_by(Item.name.asc(), Item.id.asc())
             .offset((page - 1) * page_size)
             .limit(page_size)
             .all()
         )
 
+        # المرحلة 6: تجميع الإحصاءات لكل صفحة بدل ~12 استعلامًا لكل صنف (N+1)
         return _success({
-            "items": [get_item_overview(i.id) for i in items],
+            "items": get_items_overview_batch(items),
             "total": total,
             "page": page,
             "page_size": page_size,

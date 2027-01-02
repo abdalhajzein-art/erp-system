@@ -1,0 +1,50 @@
+{% extends "print/base_print.html" %}
+{% import "print/_macros.html" as m %}
+{% block document %}
+<div class="print-parties">
+    {{ m.party("العميل", [order.customer.name if order.customer else "—", order.customer.phone if order.customer else None, order.customer.company_name if order.customer and order.customer.company_name else None]) }}
+    {{ m.party("المستودع", [order.warehouse.name if order.warehouse else "المستودع الافتراضي"]) }}
+    {{ m.party("الحالة", [m.status_badge(order.status, labels)]) }}
+    {{ m.party("تاريخ الأمر", [order.order_date.strftime("%Y-%m-%d") if order.order_date else "—"]) }}
+</div>
+
+<table class="print-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>الصنف</th>
+            <th>الرمز</th>
+            <th class="num">الكمية</th>
+            <th class="num">سعر الوحدة</th>
+            <th class="num">الإجمالي</th>
+            <th class="num">المشحون</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for line in order.items %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ line.item.name if line.item else "—" }}</td>
+            <td>{{ line.item.code if line.item else "—" }}</td>
+            <td class="num">{{ m.qty(line.quantity) }}</td>
+            <td class="num">{{ m.money(line.unit_price) }}</td>
+            <td class="num">{{ m.money(line.total_price) }}</td>
+            <td class="num">{{ m.qty(line.shipped_qty) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7"><div class="print-empty">لا توجد أصناف في هذا الأمر</div></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="print-totals">
+    <table>
+        <tr><td>الإجمالي قبل الضريبة</td><td>{{ m.money(order.total_amount) }}</td></tr>
+        <tr class="is-grand"><td>الإجمالي</td><td>{{ m.money(order.total_amount) }}</td></tr>
+    </table>
+</div>
+
+{% if order.notes %}
+<div class="print-notes"><strong>ملاحظات:</strong> {{ order.notes }}</div>
+{% endif %}
+{% endblock %}

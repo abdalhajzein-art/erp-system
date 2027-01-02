@@ -1,0 +1,44 @@
+{% extends "print/base_print.html" %}
+{% import "print/_macros.html" as m %}
+{% block document %}
+<div class="print-parties">
+    {{ m.party("المورد", [supplier.name, supplier.phone, supplier.email]) }}
+    {{ m.party("الشركة", [supplier.company_name]) }}
+    {{ m.party("التصنيف", [supplier.grade ~ " (" ~ supplier.type ~ ")"] if supplier.grade else [supplier.type]) }}
+    {{ m.party("عدد الأوامر", [orders | length | string]) }}
+</div>
+
+<h2 class="print-section-title">أوامر الشراء</h2>
+<table class="print-table">
+    <thead>
+        <tr>
+            <th>رقم الأمر</th>
+            <th>التاريخ</th>
+            <th>الحالة</th>
+            <th class="num">الإجمالي</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for o in orders %}
+        <tr>
+            <td>{{ o.po_number }}</td>
+            <td>{{ o.order_date.strftime("%Y-%m-%d") if o.order_date else "—" }}</td>
+            <td>{{ m.status_badge(o.status, labels) }}</td>
+            <td class="num">{{ m.money(o.grand_total or o.total_amount) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4"><div class="print-empty">لا توجد أوامر شراء لهذا المورد</div></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="print-totals">
+    <table>
+        <tr class="is-grand"><td>إجمالي أوامر الشراء</td><td>{{ m.money(total_orders) }}</td></tr>
+    </table>
+</div>
+
+{% if supplier.notes %}
+<div class="print-notes"><strong>ملاحظات:</strong> {{ supplier.notes }}</div>
+{% endif %}
+{% endblock %}

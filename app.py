@@ -426,6 +426,7 @@ def create_app():
     from modules.api_access.routes.public_api import bp as public_api_bp
     from modules.alerts.routes.alerts_routes import bp as alerts_api_bp
     from modules.quick_search.routes import bp as quick_search_api_bp
+    from modules.demo_sandbox.routes import bp as demo_sandbox_bp
 
 
     api_blueprints = [
@@ -445,10 +446,19 @@ def create_app():
         public_api_bp,
         alerts_api_bp,
         quick_search_api_bp,
+        demo_sandbox_bp,
     ]
 
     for bp in api_blueprints:
         app.register_blueprint(bp)
+
+    # المرحلة 6 — مستندات الطباعة النظيفة (/print/…)
+    from modules.print_documents.routes import bp as print_docs_bp
+    app.register_blueprint(print_docs_bp)
+
+    # المرحلة 6 — العرض التفاعلي: حارس جلسات العرض ومُعالِجات السياق (بعد تسجيل المسارات)
+    from modules.demo_sandbox.routes import init_app as init_demo_sandbox
+    init_demo_sandbox(app)
 
     # ============================================================
     #   HTML Blueprints
@@ -1011,6 +1021,15 @@ with app.app_context():
     except Exception as e:
         db.session.rollback()
         print(f"⚠ تخطي ترقية أعمدة التكلفة: {e}")
+    try:
+        from modules.inventory.schema_upgrade import ensure_hot_indexes
+
+        hot = ensure_hot_indexes()
+        if hot["created"]:
+            print(f"⚡ الأداء: أُنشئت الفهارس: {', '.join(hot['created'])}")
+    except Exception as e:
+        db.session.rollback()
+        print(f"⚠ تخطي إنشاء فهارس الأداء: {e}")
     try:
         from rbac.utils.permission_map import sync_permissions_to_db
         sync_permissions_to_db()

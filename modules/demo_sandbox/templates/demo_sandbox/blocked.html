@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block page_title %}غير متاح في العرض — DNA ERP{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='uie/auth.css', v='stage6') }}">
+{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <span class="uie-icon" data-icon="dna"></span>
+            <span class="auth-brand-text">DNA ERP</span>
+        </div>
+        <h2 class="auth-title">هذا القسم غير متاح في جلسة العرض</h2>
+        <p class="auth-demo-sub">العرض التفاعلي مخصص لتجربة العمليات اليومية: المبيعات، الشراء، المخزون، العملاء والمحاسبة. إعدادات الفوترة ومفاتيح API ومنطقة مالك النظام تظهر بعد إنشاء شركة حقيقية.</p>
+        <div class="auth-links">
+            <a href="/dashboard/" class="uie-btn primary">العودة إلى لوحة التحكم</a>
+            <a href="/register-company" class="uie-btn light">إنشاء شركة جديدة</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{# ============================================================================
+   شريط جلسة العرض التفاعلي — يظهر أعلى كل صفحة داخل التطبيق لجلسة العرض السارية
+============================================================================ #}
+{% set sb = demo_session() %}
+{% if sb %}
+<div class="sandbox-banner" role="status" data-sandbox-banner>
+    <span class="uie-icon" data-icon="sparkles"></span>
+    <span class="sandbox-banner-text">
+        <strong>وضع العرض التفاعلي</strong> — شركة تجريبية معزولة خاصة بجلستك
+        ({{ demo_sector_name(sb.sector) }}). البيانات تُحذف تلقائيًا بعد انتهاء الجلسة.
+    </span>
+    <span class="sandbox-banner-actions">
+        <button type="button" class="uie-btn light uie-btn-compact" data-sandbox-reset>
+            <span class="uie-icon uie-icon-sm" data-icon="refresh-cw"></span> إعادة ضبط البيانات
+        </button>
+        <a href="/auth/logout" class="uie-btn outline uie-btn-compact">
+            <span class="uie-icon uie-icon-sm" data-icon="log-out"></span> إنهاء العرض
+        </a>
+    </span>
+</div>
+<script>
+(function () {
+    var btn = document.querySelector('[data-sandbox-reset]');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+        var notify = function (kind, msg) { if (window.UIE && UIE.notify && UIE.notify[kind]) UIE.notify[kind](msg); };
+        btn.disabled = true;
+        fetch('/demo/reset', { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-Token': (document.querySelector('meta[name="csrf-token"]') || {}).content || '' } })
+            .then(function (r) { return r.json().catch(function () { return {}; }); })
+            .then(function (data) {
+                if (data && data.ok) { notify('success', 'أُعيد ضبط بيانات العرض'); setTimeout(function () { window.location.reload(); }, 600); }
+                else { notify('error', (data && data.error) || 'تعذر إعادة الضبط'); btn.disabled = false; }
+            })
+            .catch(function () { notify('error', 'تعذر إعادة الضبط'); btn.disabled = false; });
+    });
+})();
+</script>
+{% endif %}

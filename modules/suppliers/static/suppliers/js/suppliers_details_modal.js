@@ -563,6 +563,12 @@ const SupplierDetailsModal = {
                         excelBtn.onclick = () =>
                             exportSupplierExcel(this.currentId);
                     }
+                    // المرحلة 6: زر PDF يفتح كشف حساب المورد القابل للطباعة
+                    const pdfBtn = document.getElementById("sdm-export-pdf");
+                    if (pdfBtn) {
+                        pdfBtn.onclick = () =>
+                            window.open(`/print/supplier-statement/${this.currentId}`, "_blank");
+                    }
                 }
             };
         });

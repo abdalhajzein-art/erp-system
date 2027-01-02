@@ -1,0 +1,36 @@
+{% extends "print/base_print.html" %}
+{% import "print/_macros.html" as m %}
+
+{# جدول تقرير عام: ملخص + رؤوس + صفوف نصية جاهزة للعرض (أرقام الأعمدة في num_cols تُحاذى يمينًا) #}
+{% block document %}
+<div class="print-parties">
+    {% for label, value in summary %}
+    {{ m.party(label, [value]) }}
+    {% endfor %}
+</div>
+
+<table class="print-table">
+    <thead>
+        <tr>
+            {% for h in headers %}
+            <th{% if loop.index0 in num_cols %} class="num"{% endif %}>{{ h }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in rows %}
+        <tr>
+            {% for v in r %}
+            <td{% if loop.index0 in num_cols %} class="num"{% endif %}>{{ v }}</td>
+            {% endfor %}
+        </tr>
+        {% else %}
+        <tr><td colspan="{{ headers | length }}"><div class="print-empty">لا توجد بيانات مطابقة</div></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if note %}
+<div class="print-notes">{{ note }}</div>
+{% endif %}
+{% endblock %}

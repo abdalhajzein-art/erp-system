@@ -94,8 +94,9 @@ def create_sales_order(data):
 
         db.session.add(so_item)
 
-    db.session.commit()
+    # المرحلة 6: إعادة حساب الإجماليات قبل الحفظ (كانت تُحسب بعد commit فلا تُخزَّن)
     recalc_totals(order)
+    db.session.commit()
 
     return order.id
 
@@ -138,8 +139,9 @@ def update_sales_order(order_id, data):
     if "operational_data" in data:
         order.operational_data = data["operational_data"] or {}
 
-    db.session.commit()
+    # المرحلة 6: إعادة حساب الإجماليات قبل الحفظ (كانت تُحسب بعد commit فلا تُخزَّن)
     recalc_totals(order)
+    db.session.commit()
 
     return {"ok": True}
 
@@ -185,8 +187,9 @@ def add_item_to_sales_order(order_id, data):
     )
 
     db.session.add(item)
-    db.session.commit()
+    # المرحلة 6: إعادة حساب الإجماليات قبل الحفظ (كانت تُحسب بعد commit فلا تُخزَّن)
     recalc_totals(order)
+    db.session.commit()
 
     return {"ok": True}
 
@@ -209,8 +212,9 @@ def update_sales_order_item(item_id, data):
     item.unit_price  = price
     item.total_price = qty * price
 
-    db.session.commit()
+    # المرحلة 6: إعادة حساب الإجماليات قبل الحفظ (كانت تُحسب بعد commit فلا تُخزَّن)
     recalc_totals(order)
+    db.session.commit()
 
     return {"ok": True}
 
@@ -227,7 +231,8 @@ def delete_sales_order_item(item_id):
         return {"ok": False, "error": "order_locked"}
 
     db.session.delete(item)
-    db.session.commit()
+    # المرحلة 6: إعادة حساب الإجماليات قبل الحفظ (كانت تُحسب بعد commit فلا تُخزَّن)
     recalc_totals(order)
+    db.session.commit()
 
     return {"ok": True}

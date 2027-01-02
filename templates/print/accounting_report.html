@@ -1,0 +1,68 @@
+{% extends "print/base_print.html" %}
+{% import "print/_macros.html" as m %}
+{% block document %}
+{% if report == "trial-balance" %}
+<table class="print-table">
+    <thead>
+        <tr><th>الرمز</th><th>الحساب</th><th class="num">مدين</th><th class="num">دائن</th></tr>
+    </thead>
+    <tbody>
+        {% for r in rows %}
+        <tr>
+            <td>{{ r.code }}</td>
+            <td>{{ r.name }}</td>
+            <td class="num">{{ m.money(r.debit) }}</td>
+            <td class="num">{{ m.money(r.credit) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4"><div class="print-empty">لا توجد قيود في الفترة</div></td></tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr><td colspan="2">الإجمالي</td><td class="num">{{ m.money(total_debit) }}</td><td class="num">{{ m.money(total_credit) }}</td></tr>
+    </tfoot>
+</table>
+<div class="print-notes">حالة التوازن: {{ "متوازن" if balanced else "غير متوازن" }}</div>
+
+{% elif report == "income-statement" %}
+<h2 class="print-section-title">الإيرادات</h2>
+<table class="print-table">
+    <thead><tr><th>الرمز</th><th>الحساب</th><th class="num">المبلغ</th></tr></thead>
+    <tbody>
+        {% for r in revenues %}<tr><td>{{ r.code }}</td><td>{{ r.name }}</td><td class="num">{{ m.money(r.amount) }}</td></tr>{% else %}
+        <tr><td colspan="3"><div class="print-empty">لا توجد إيرادات</div></td></tr>{% endfor %}
+    </tbody>
+    <tfoot><tr><td colspan="2">إجمالي الإيرادات</td><td class="num">{{ m.money(total_revenue) }}</td></tr></tfoot>
+</table>
+<h2 class="print-section-title">المصروفات</h2>
+<table class="print-table">
+    <thead><tr><th>الرمز</th><th>الحساب</th><th class="num">المبلغ</th></tr></thead>
+    <tbody>
+        {% for r in expenses %}<tr><td>{{ r.code }}</td><td>{{ r.name }}</td><td class="num">{{ m.money(r.amount) }}</td></tr>{% else %}
+        <tr><td colspan="3"><div class="print-empty">لا توجد مصروفات</div></td></tr>{% endfor %}
+    </tbody>
+    <tfoot><tr><td colspan="2">إجمالي المصروفات</td><td class="num">{{ m.money(total_expense) }}</td></tr></tfoot>
+</table>
+<div class="print-totals">
+    <table><tr class="is-grand"><td>صافي الربح</td><td>{{ m.money(net_profit) }}</td></tr></table>
+</div>
+
+{% else %}
+{% for section_name, section_rows in sections.items() %}
+<h2 class="print-section-title">{{ section_name }}</h2>
+<table class="print-table">
+    <thead><tr><th>الرمز</th><th>الحساب</th><th class="num">الرصيد</th></tr></thead>
+    <tbody>
+        {% for r in section_rows %}<tr><td>{{ r.code }}</td><td>{{ r.name }}</td><td class="num">{{ m.money(r.amount) }}</td></tr>{% else %}
+        <tr><td colspan="3"><div class="print-empty">لا توجد أرصدة</div></td></tr>{% endfor %}
+    </tbody>
+</table>
+{% endfor %}
+<div class="print-totals">
+    <table>
+        <tr><td>إجمالي الأصول</td><td>{{ m.money(totals.assets) }}</td></tr>
+        <tr><td>إجمالي الالتزامات وحقوق الملكية</td><td>{{ m.money(totals.liabilities_equity) }}</td></tr>
+    </table>
+</div>
+{% endif %}
+{% endblock %}
